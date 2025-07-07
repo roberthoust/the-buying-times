@@ -25,7 +25,7 @@ app.post('/api/verify-captcha', async (req, res) => {
 
     const data = response.data;
 
-    if (data.success && data.score >= 0.5) {
+    if (data.success) {
       res.json({ success: true });
     } else {
       res.status(403).json({ success: false, message: 'Failed captcha verification' });
