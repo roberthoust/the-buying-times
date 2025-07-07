@@ -10,7 +10,7 @@ function Contact() {
     setStatus('sending');
 
     // Step 1: Verify reCAPTCHA token with your backend
-    const verifyRes = await fetch('http://localhost:4000/api/verify-captcha', {
+    const verifyRes = await fetch('https://thebuyingtimes-backend.onrender.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token: captchaToken }),
