@@ -26,7 +26,7 @@ import About from './pages/About';
 function App() {
   return (
     <Router>
-      <ScrollToTop /> {/* ✅ Add this here */}
+      <ScrollToTop /> 
       <NavBar />
 
       <div style={{ paddingTop: '2rem' }}>
@@ -46,7 +46,7 @@ function App() {
               <Route path="/blog/what-makes-a-good-air-fryer" element={<WhatMakesAGoodAirFryer />} />
               <Route path="/blog/how-to-choose-a-blender" element={<HowToChooseABlender />} />
               <Route path="/blog/how-to-choose-best-ssd" element={<HowToChooseBestSSD />} />
-              
+
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<h2>404 Not Found</h2>} />
