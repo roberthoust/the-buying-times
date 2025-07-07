@@ -1,74 +1,206 @@
 .container {
-  max-width: 800px;
-  margin: auto;
-  padding: 2rem;
-  font-family: system-ui, sans-serif;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.header {
+  margin-bottom: 2rem;
 }
 
 .title {
-  font-size: 2rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #d62828;
   margin-bottom: 0.5rem;
 }
 
-.image {
-  max-width: 200px;
-  width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto 1rem;
-  border-radius: 8px;
+.rating,
+.readTime {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 0.25rem;
 }
 
-.rating {
-  font-weight: bold;
+.image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin: 2rem 0;
+  background: #fafafa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: #555;
+  background: #f5f5f5;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2.5rem;
+}
+
+.toc {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background-color: #fafafa;
+  border-left: 4px solid #d62828;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.tocTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #111;
+  margin: 0 0 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+.tocTitleAccent {
+  color: #d62828;
+}
+
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.toc li {
+  margin-bottom: 0.5rem;
+}
+
+.tocLink {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #d62828;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.tocLink:hover,
+.tocLink:focus,
+.tocLink:active {
+  color: #a80000;
+  background: none;
+  outline: none;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+.contentBlock {
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  scroll-margin-top: 220px; /* adjust for fixed nav height */
+  text-align: left;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #222;
+  border-left: 4px solid #d62828;
+  padding-left: 1rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
+  background: linear-gradient(to right, rgba(214, 40, 40, 0.05), transparent);
+  line-height: 1.4;
 }
 
 .paragraph {
-  margin-bottom: 1rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 1.25rem;
 }
 
 .highlights {
   display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  margin: 2rem 0;
   flex-wrap: wrap;
-}
-
-.highlights > div {
-  flex: 1 1 45%;
-  background-color: #f9f9f9;
+  gap: 2rem;
+  margin-top: 3rem;
+  background: #f9f9f9;
+  padding: 1.5rem;
   border-radius: 10px;
-  padding: 1rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-.highlights strong {
-  display: block;
-  font-size: 1.1rem;
+.highlights div {
+  flex: 1;
+  min-width: 200px;
+}
+
+.highlights h4 {
   margin-bottom: 0.5rem;
-  color: #333;
+  font-size: 1.1rem;
+  color: #222;
 }
 
 .highlights ul {
+  margin: 0;
   padding-left: 1.2rem;
-  list-style: disc;
+  line-height: 1.6;
 }
 
 .button {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 0.75rem 1.5rem;
-  background-color: #e63946;
+  display: block;
+  margin: 3rem auto 1rem;
+  background-color: #d62828;
   color: white;
-  text-decoration: none;
+  padding: 0.85rem 1.75rem;
   border-radius: 6px;
+  font-size: 1rem;
   font-weight: bold;
-  transition: background-color 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  width: fit-content;
 }
 
 .button:hover {
-  background-color: #d62839;
+  background-color: #a80000;
+}
+
+.otherReviews {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #ddd;
+}
+
+.otherReviews h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.otherReviews ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.otherReviews li {
+  margin-bottom: 0.5rem;
+}
+
+.otherReviews a {
+  color: #d62828;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.otherReviews a:hover {
+  color: #a80000;
+  text-decoration: underline;
 }
