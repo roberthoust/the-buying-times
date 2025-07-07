@@ -5,7 +5,6 @@ function Contact() {
   const [status, setStatus] = useState('idle');
   const [captchaToken, setCaptchaToken] = useState('');
 
-  // Register global callback once
   useEffect(() => {
     window.recaptchaCallback = (token) => {
       setCaptchaToken(token);
@@ -25,41 +24,54 @@ function Contact() {
     e.preventDefault();
     setStatus('sending');
 
-    // Step 1: Verify reCAPTCHA token with your backend
-    const verifyRes = await fetch('https://thebuyingtimes-backend.onrender.com/api/verify-captcha', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token: captchaToken }),
-    });
+    const form = e.target;
 
-    const verifyData = await verifyRes.json();
+    // Step 1: Verify reCAPTCHA
+    try {
+      const verifyRes = await fetch('https://thebuyingtimes-backend.onrender.com/api/verify-captcha', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: captchaToken }),
+      });
 
-    if (!verifyData.success) {
+      const verifyData = await verifyRes.json();
+
+      if (!verifyData.success) {
+        setStatus('error');
+        alert("Captcha verification failed. Please try again.");
+        return;
+      }
+    } catch (err) {
+      console.error("Captcha verification error:", err);
       setStatus('error');
-      alert("Captcha verification failed. Please try again.");
+      alert("Error verifying captcha.");
       return;
     }
 
-    // Step 2: Submit form to Formspree
-    const form = e.target;
+    // Step 2: Submit message to backend
     const data = {
       name: form.name.value,
       email: form.email.value,
       message: form.message.value,
     };
 
-    const response = await fetch('https://formspree.io/f/movwzobj', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
+    try {
+      const response = await fetch('https://thebuyingtimes-backend.onrender.com/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
 
-    if (response.ok) {
-      setStatus('sent');
-      form.reset();
-      setCaptchaToken('');
-      window.grecaptcha.reset();
-    } else {
+      if (response.ok) {
+        setStatus('sent');
+        form.reset();
+        setCaptchaToken('');
+        window.grecaptcha.reset();
+      } else {
+        setStatus('error');
+      }
+    } catch (err) {
+      console.error("Email send error:", err);
       setStatus('error');
     }
   };
@@ -71,8 +83,7 @@ function Contact() {
         <input type="text" name="name" placeholder="Your Name" required />
         <input type="email" name="email" placeholder="Your Email" required />
         <textarea name="message" placeholder="Your Message" required />
-        
-        {/* reCAPTCHA box */}
+
         <div
           className="g-recaptcha"
           data-sitekey="6Lcz1XorAAAAAJiObIVyzoG_OeswXsddiMOWrxJ6"
