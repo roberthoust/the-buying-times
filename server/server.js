@@ -61,7 +61,7 @@ app.post('/api/send-email', async (req, res) => {
     await transporter.sendMail({
       from: `"${name}" <${email}>`,
       to: 'robertallenhoust@gmail.com',  // ✅ recipient email
-      subject: `New Contact Message from ${name}`,
+      subject: `The Buying Times: Contact From - ${name}`,
       text: `From: ${name} <${email}>\n\n${message}`
     });
 
