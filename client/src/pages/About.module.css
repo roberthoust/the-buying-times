@@ -1,0 +1,21 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  color: #222;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #d62828;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paragraph {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}

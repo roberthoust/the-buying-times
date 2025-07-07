@@ -1,0 +1,101 @@
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-width: 600px;
+  min-height: 420px; /* Optional, for layout consistency */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.image {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 1rem;
+  border-radius: 8px;
+}
+
+.rating {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #d62828;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+h3 {
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 1rem 0;
+  flex: 1 1 auto;
+}
+
+.highlights div {
+  flex: 1;
+  min-width: 120px;
+}
+
+.highlights ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.highlights li {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.button,
+.buttonOutline {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.button {
+  background: #d62828;
+  color: white;
+  border: none;
+}
+
+.button:hover {
+  background: #a80000;
+}
+
+.buttonOutline {
+  border: 2px solid #d62828;
+  color: #d62828;
+  background: transparent;
+}
+
+.buttonOutline:hover {
+  background: #d62828;
+  color: white;
+}

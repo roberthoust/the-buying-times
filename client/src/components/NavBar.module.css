@@ -1,0 +1,118 @@
+/* === Main Navbar Container === */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: white;
+  padding: 1rem 2rem;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  font-family: system-ui, sans-serif;
+}
+
+/* === Layout === */
+.navGroup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 2rem;
+}
+
+.logo a {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #d62828;
+  text-decoration: none;
+}
+
+/* === Main Links === */
+.links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.links li {
+  position: relative;
+}
+
+.links a,
+.links span {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.links a:hover,
+.links span:hover {
+  color: #d62828;
+}
+
+/* === Mega Menu Dropdown === */
+/* Make sure the entire dropdown area (trigger + menu) is hovered */
+.dropdown {
+  position: relative;
+}
+
+/* Mega menu appears directly below */
+.megaMenu {
+  display: none;
+  position: absolute;
+  top: 100%; /* aligns right below the trigger */
+  left: 0;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  width: 500px;
+  z-index: 200;
+  display: none;
+}
+
+/* Prevent the dropdown from disappearing when moving toward it */
+.dropdown:hover .megaMenu {
+  display: flex;
+}
+
+/* === Columns in Mega Menu === */
+.menuColumn {
+  flex: 1;
+}
+
+.menuColumn h4 {
+  margin-bottom: 0.5rem;
+  color: #d62828;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.menuColumn ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menuColumn li {
+  margin-bottom: 0.25rem;
+}
+
+.menuColumn a {
+  color: #333;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  display: block;
+}
+
+.menuColumn a:hover {
+  color: #d62828;
+  text-decoration: underline;
+}

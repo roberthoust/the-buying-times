@@ -1,0 +1,213 @@
+/* === Layout === */
+.wrapper {
+  font-family: 'Segoe UI', sans-serif;
+  max-width: 1140px;
+  margin: 0 auto;
+  margin-top: none;
+  color: #222;
+}
+
+.header {
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 3rem;
+  color: #d62828;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.header p {
+  font-size: 1.15rem;
+  color: #666;
+}
+
+/* === Main Sections === */
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* === Featured Section === */
+.featured {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease-in-out;
+  text-align: center;
+}
+
+.featured h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #d62828;
+  margin-bottom: 1.25rem;
+  position: relative;
+  display: inline-block;
+}
+
+.featured h2::after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 3px;
+  background-color: #d62828;
+  left: 25%;
+  bottom: -10px;
+  border-radius: 2px;
+}
+
+/* === CTA Button === */
+.browseBtn {
+  margin-top: 1.5rem;
+  padding: 0.65rem 1.25rem;
+  background-color: #d62828;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.browseBtn:hover {
+  background-color: #b32638;
+}
+
+/* === Slider === */
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sliderContainer {
+  overflow: hidden;
+  width: 100%;
+}
+
+.sliderTrack {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #d62828;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.85rem;
+  font-size: 1.4rem;
+  border-radius: 10%;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s ease;
+}
+
+.arrow:hover {
+  background: #a80000;
+}
+
+.arrow.left {
+  left: -20px;
+}
+
+.arrow.right {
+  right: -20px;
+}
+
+/* === Newsletter === */
+.newsletter {
+  background: #f9fafb;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+.newsletter h2 {
+  font-size: 1.5rem;
+  color: #222;
+}
+
+.newsletter form {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.newsletter input {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.newsletter button {
+  padding: 0.75rem 1.25rem;
+  background-color: #1d3557;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.newsletter button:hover {
+  background-color: #16324f;
+}
+
+/* === Footer === */
+.footer {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* === Animation Helpers === */
+.right {
+  animation: slideInRight 0.4s ease-in-out;
+}
+.left {
+  animation: slideInLeft 0.4s ease-in-out;
+}
+
+@keyframes slideInRight {
+  0% { transform: translateX(100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInLeft {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}

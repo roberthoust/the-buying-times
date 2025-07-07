@@ -1,0 +1,46 @@
+.postContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  background: var(--bg, #fff);
+  color: var(--text, #222);
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d62828;
+  margin-bottom: 1rem;
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin-top: 2rem;
+  color: #222;
+}
+
+ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.backLink {
+  margin-top: 3rem;
+}
+
+.backLink a {
+  text-decoration: none;
+  color: #d62828;
+  font-weight: 600;
+}
+
+.backLink a:hover {
+  text-decoration: underline;
+}
