@@ -1,7 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
-import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop'; // ✅ Add this
 
 import Home from './pages/Home';
@@ -31,7 +30,6 @@ function App() {
       <NavBar />
 
       <div style={{ paddingTop: '2rem' }}>
-        <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
@@ -52,7 +50,6 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="*" element={<h2>404 Not Found</h2>} />
           </Routes>
-        </Layout>
       </div>
       <Footer /> {/* ✅ Renders after all page content, outside Layout */}
     </Router>

@@ -39,7 +39,7 @@ function FullReview() {
           <h2 className={styles.tocTitle}>
             <span className={styles.tocTitleAccent}>Review Summary</span> & Key Insights
           </h2>
-           <ul className={styles.tocList}>
+          <ul className={styles.tocList}>
             {review.content
               .filter(block => block.title)
               .map((block, i) => (
@@ -77,7 +77,7 @@ function FullReview() {
       </section>
 
       <section className={styles.highlights}>
-        <div>
+        <div className={styles.highlightsBox}>
           <h4>Pros</h4>
           <ul>
             {review.pros.map((item, i) => (
@@ -85,7 +85,7 @@ function FullReview() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className={styles.highlightsBox}>
           <h4>Cons</h4>
           <ul>
             {review.cons.map((item, i) => (

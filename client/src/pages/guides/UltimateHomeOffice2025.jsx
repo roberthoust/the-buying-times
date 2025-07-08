@@ -23,27 +23,27 @@ function HomeOffice2025() {
         </p>
       </section>
 
-        <section className={styles.section}>
+      <section className={styles.section}>
         <h2>Audio: Sony WH-1000XM5 Headphones</h2>
         <p>
-            For an office that values both great audio and minimal clutter, the <a href="https://www.amazon.com/dp/B0B2GH2ZHR" target="_blank" rel="noopener noreferrer">Sony WH-1000XM5</a> is a top-tier choice. These wireless noise-canceling headphones deliver detailed, immersive sound with long battery life—perfect for deep work, calls, and casual listening.
+          For an office that values both great audio and minimal clutter, the Sony WH-1000XM5 is a top-tier choice. These wireless noise-canceling headphones deliver detailed, immersive sound with long battery life—perfect for deep work, calls, and casual listening.
         </p>
         <p>
-            Prefer something more budget-friendly? The <strong>Bose QuietComfort 45</strong> and <strong>Apple AirPods Max</strong> are excellent alternatives that pair seamlessly with macOS.
+          Prefer something more budget-friendly? The Bose QuietComfort 45 and Apple AirPods Max are excellent alternatives that pair seamlessly with macOS.
         </p>
-</section>
+      </section>
 
       <section className={styles.section}>
         <h2>Chair: Hbada Ergonomic Office Chair</h2>
         <p>
-          The <a href="https://www.amazon.com/dp/B082XJHZ52" target="_blank" rel="noopener noreferrer">Hbada Ergonomic Chair</a> offers excellent lumbar support, adjustable height, and breathable mesh—ideal for long work sessions without breaking the bank.
+          The Hbada Ergonomic Chair offers excellent lumbar support, adjustable height, and breathable mesh—ideal for long work sessions without breaking the bank.
         </p>
       </section>
 
       <section className={styles.section}>
         <h2>Desk: CubiCubi Modern 55” Writing Desk</h2>
         <p>
-          The <a href="https://www.amazon.com/dp/B086PBDK7Z" target="_blank" rel="noopener noreferrer">CubiCubi 55” Desk</a> is simple, sturdy, and budget-friendly. With a sleek black frame and ample space for your laptop and accessories, it’s a smart choice for minimal setups.
+          The CubiCubi 55” Desk is simple, sturdy, and budget-friendly. With a sleek black frame and ample space for your laptop and accessories, it’s a smart choice for minimal setups.
         </p>
       </section>
 

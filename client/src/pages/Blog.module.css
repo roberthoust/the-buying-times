@@ -10,13 +10,14 @@
 .container {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 3rem 1.5rem;
+  padding: 2rem 1rem;
   font-family: 'Segoe UI', system-ui, sans-serif;
   color: #222;
+  background: var(--bg);
 }
 
 .pageTitle {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
   text-align: center;
   color: var(--accent);
@@ -25,34 +26,35 @@
 
 .description {
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--muted);
-  margin-bottom: 3rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 1rem auto 2.5rem;
+  max-width: 640px;
+  line-height: 1.5;
 }
 
+/* === Blog Grid === */
 .postList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
+/* === Blog Card === */
 .postCard {
   background: var(--card-bg);
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--border);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .postCard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
 }
 
 .meta {
@@ -62,16 +64,17 @@
 }
 
 .cardContent h2 {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  margin: 0 0 0.5rem;
+  margin-bottom: 0.5rem;
   color: #222;
 }
 
 .cardContent p {
-  margin: 0.5rem 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #444;
+  line-height: 1.6;
+  margin-bottom: 1rem;
 }
 
 .readMore {
@@ -80,10 +83,49 @@
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
-  margin-top: 1.25rem;
   transition: color 0.2s ease;
+  font-size: 0.95rem;
 }
 
 .readMore:hover {
   color: var(--accent-hover);
+}
+
+/* === Tablet and Up === */
+@media (min-width: 600px) {
+  .pageTitle {
+    font-size: 2.25rem;
+  }
+
+  .description {
+    font-size: 1.05rem;
+  }
+
+  .postList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cardContent h2 {
+    font-size: 1.35rem;
+  }
+
+  .cardContent p {
+    font-size: 1rem;
+  }
+}
+
+/* === Desktop === */
+@media (min-width: 900px) {
+  .pageTitle {
+    font-size: 2.5rem;
+  }
+
+  .postList {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .readMore {
+    font-size: 1rem;
+  }
 }

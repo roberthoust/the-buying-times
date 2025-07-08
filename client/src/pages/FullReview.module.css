@@ -16,6 +16,7 @@
   font-weight: 700;
   color: #d62828;
   margin-bottom: 0.5rem;
+  text-align: center;
 }
 
 .rating,
@@ -23,6 +24,7 @@
   font-size: 1rem;
   color: #555;
   margin-bottom: 0.25rem;
+  text-align: center;
 }
 
 .image {
@@ -38,15 +40,21 @@
 .metaRow {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   font-size: 0.95rem;
   color: #555;
   background: #f5f5f5;
-  padding: 1rem;
+  padding: 1rem 1.25rem;
   border-radius: 8px;
   margin-bottom: 2.5rem;
+  text-align: left;
+  flex-wrap: wrap;
 }
 
+.metaRow span {
+  flex: 1 1 45%;
+}
 .toc {
   margin-bottom: 2rem;
   padding: 1rem 1.25rem 1.25rem;
@@ -107,7 +115,7 @@
 }
 
 .sectionTitle {
-  scroll-margin-top: 220px; /* adjust for fixed nav height */
+  scroll-margin-top: 220px;
   text-align: left;
   font-size: 1.5rem;
   font-weight: 700;
@@ -125,34 +133,111 @@
   line-height: 1.7;
   color: #444;
   margin-bottom: 1.25rem;
+  text-align: left;
 }
 
 .highlights {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: 1.5rem;
   margin-top: 3rem;
-  background: #f9f9f9;
-  padding: 1.5rem;
+  justify-content: space-between;
+}
+
+.highlightsBox {
+  flex: 1 1 45%;
+  background: #fdfdfd;
+  border: 1px solid #e6e6e6;
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  padding: 1.25rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.highlights div {
-  flex: 1;
-  min-width: 200px;
-}
-
-.highlights h4 {
+.highlightsBox h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #d62828;
   margin-bottom: 0.5rem;
-  font-size: 1.1rem;
-  color: #222;
+  border-bottom: 1px solid #d62828;
+  padding-bottom: 0.25rem;
 }
 
-.highlights ul {
+.highlightsBox ul {
+  list-style: none;
   margin: 0;
+  padding: 0;
+}
+
+.highlightsBox li {
+  font-size: 0.95rem;
+  color: #333;
   padding-left: 1.2rem;
-  line-height: 1.6;
+  position: relative;
+  line-height: 1.5;
+}
+
+.highlightsBox li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #d62828;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .metaRow {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sectionTitle {
+    font-size: 1.3rem;
+    padding-left: 0.75rem;
+  }
+
+  .paragraph {
+    font-size: 0.95rem;
+  }
+
+  .tocTitle {
+    font-size: 1.2rem;
+  }
+
+  .highlights {
+    flex-direction: column;
+  }
+
+  .highlightsBox {
+    flex: 1 1 100%;
+  }
+
+  .button {
+    width: auto;
+    max-width: 90%;
+    display: inline-block;
+    margin: 3rem auto 1rem;
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .otherReviews h3 {
+    font-size: 1.15rem;
+    text-align: center;
+  }
 }
 
 .button {
@@ -203,4 +288,22 @@
 .otherReviews a:hover {
   color: #a80000;
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .tocTitle {
+    font-size: 1.1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.2rem;
+  }
+
+  .paragraph {
+    font-size: 0.92rem;
+  }
 }

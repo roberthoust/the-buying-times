@@ -10,14 +10,14 @@
 .container {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 3rem 1.5rem;
+  padding: 2rem 1rem;
   background: var(--bg);
   color: var(--text);
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
 .pageTitle {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--accent);
   text-align: center;
@@ -26,45 +26,47 @@
 
 .intro {
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--muted);
-  margin-bottom: 3rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 1rem auto 2.5rem;
+  max-width: 600px;
+  line-height: 1.5;
+  padding: 0 1rem;
 }
 
+/* === Guide Grid === */
 .guideList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
+/* === Guide Card === */
 .guideCard {
   background: #fdfdfd;
   border: 1px solid var(--border);
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .guideCard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
 }
 
 .guideTitle {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   color: var(--text);
 }
 
 .guideDescription {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   line-height: 1.6;
 }
 
@@ -74,11 +76,50 @@
   text-decoration: none;
   color: white;
   background: var(--accent);
-  padding: 0.5rem 1.25rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 6px;
+  font-size: 0.95rem;
   transition: background 0.3s ease;
 }
 
 .readMore:hover {
   background: var(--accent-hover);
+}
+
+/* === Tablet and Up === */
+@media (min-width: 600px) {
+  .guideList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pageTitle {
+    font-size: 2.25rem;
+  }
+
+  .guideTitle {
+    font-size: 1.4rem;
+  }
+
+  .guideDescription {
+    font-size: 1rem;
+  }
+}
+
+/* === Desktop === */
+@media (min-width: 900px) {
+  .guideList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pageTitle {
+    font-size: 2.5rem;
+  }
+
+  .intro {
+    font-size: 1.1rem;
+  }
+
+  .readMore {
+    font-size: 1rem;
+  }
 }

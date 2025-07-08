@@ -36,7 +36,7 @@ function WhatMakesAGoodAirFryer() {
       </p>
 
       <div className={styles.backLink}>
-        <Link to="/blog">&larr; Back to Blog</Link>
+        <Link to="/blog">&larr; Back to Blogs</Link>
       </div>
     </div>
   );

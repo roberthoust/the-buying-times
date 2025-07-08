@@ -45,8 +45,10 @@ body.dark {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
+  gap: 1rem 1.5rem; /* Better horizontal & vertical spacing */
+  margin: 0 auto 3rem;
+  max-width: 100%;
+  padding: 0 1rem;
 }
 
 .categoryBtn {
@@ -57,13 +59,16 @@ body.dark {
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .categoryBtn:hover {
   background-color: var(--accent);
   color: #fff;
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* === Subcategory Buttons === */
@@ -172,4 +177,64 @@ body.dark {
 
 .button:hover {
   background: var(--accent-hover);
+}
+@media (max-width: 768px) {
+  .pageTitle {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+    .categoryButtons {
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+  }
+
+  .categoryBtn {
+    text-align: center;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+  }
+
+
+  .subcategoryBtn {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.6rem;
+  }
+
+  .subcategoryTitle {
+    font-size: 1.1rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+  }
+
+  .button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
 }
