@@ -20,24 +20,67 @@ function FullReview() {
     .sort(() => 0.5 - Math.random())
     .slice(0, 3);
 
-  // Generate SEO Description from first paragraph
-  const firstParagraph =
-    review.content.find(block => block.text)?.text || '';
-  const description = firstParagraph
-    .split(' ')
-    .slice(0, 35)
-    .join(' ')
-    .replace(/\.$/, '') + '...';
+  const firstParagraph = review.content.find(block => block.text)?.text || '';
+  const description = (review.description || firstParagraph.split(' ').slice(0, 35).join(' ') + '...').replace(/\.$/, '');
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": review.title,
+    "image": `https://www.thebuyingtimes.com${review.image}`,
+    "description": description,
+    "url": `https://www.thebuyingtimes.com/reviews/${review.id}`,
+    "brand": {
+      "@type": "Brand",
+      "name": review.brand || "Unknown"
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": review.rating,
+        "bestRating": "5"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Buying Times"
+      }
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": review.rating,
+      "reviewCount": 1
+    },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "url": review.link,
+      "availability": "https://schema.org/InStock"
+    }
+  };
 
   return (
     <article className={styles.container}>
       <Helmet>
         <title>{review.title} Review | The Buying Times</title>
         <meta name="description" content={description} />
-        <link
-          rel="canonical"
-          href={`https://www.thebuyingtimes.com/reviews/${review.id}`}
-        />
+        <link rel="canonical" href={`https://www.thebuyingtimes.com/reviews/${review.id}`} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={`${review.title} Review | The Buying Times`} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={`https://www.thebuyingtimes.com/reviews/${review.id}`} />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content={`https://www.thebuyingtimes.com${review.image}`} />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${review.title} Review | The Buying Times`} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`https://www.thebuyingtimes.com${review.image}`} />
+
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
       </Helmet>
 
       <header className={styles.header}>
@@ -46,7 +89,11 @@ function FullReview() {
         <p className={styles.readTime}>Estimated read time: {estimatedMinutes} min</p>
       </header>
 
-      <img src={review.image} alt={review.title} className={styles.image} />
+      <img
+        src={review.image}
+        alt={`Product image for ${review.title}`}
+        className={styles.image}
+      />
 
       <section className={styles.metaRow}>
         <span><strong>Category:</strong> {review.category}</span>
@@ -59,25 +106,23 @@ function FullReview() {
             <span className={styles.tocTitleAccent}>Review Summary</span> & Key Insights
           </h2>
           <ul className={styles.tocList}>
-            {review.content
-              .filter(block => block.title)
-              .map((block, i) => (
-                <li key={`toc-${i}`} className={styles.tocItem}>
-                  <button
-                    className={styles.tocLink}
-                    onClick={() => {
-                      const el = document.getElementById(`section-${i}`);
-                      if (el) {
-                        const yOffset = -220;
-                        const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }
-                    }}
-                  >
-                    {block.title}
-                  </button>
-                </li>
-              ))}
+            {review.content.filter(block => block.title).map((block, i) => (
+              <li key={`toc-${i}`} className={styles.tocItem}>
+                <button
+                  className={styles.tocLink}
+                  onClick={() => {
+                    const el = document.getElementById(`section-${i}`);
+                    if (el) {
+                      const yOffset = -220;
+                      const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+                      window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                  }}
+                >
+                  {block.title}
+                </button>
+              </li>
+            ))}
           </ul>
         </aside>
       )}

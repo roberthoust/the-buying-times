@@ -110,8 +110,7 @@ function Products() {
               <div className={styles.grid}>
                 {items.map((review) => (
                   <div key={review.id} className={styles.card}>
-                    <img src={review.image} alt={review.title} />
-                    <h3>{review.title}</h3>
+                    <img src={review.image} alt={review.title} loading="lazy" />                    <h3>{review.title}</h3>
                     <p className={styles.rating}>Rating: {review.rating} / 5</p>
                     <Link to={`/reviews/${review.id}`} className={styles.button}>
                       Read Full Review

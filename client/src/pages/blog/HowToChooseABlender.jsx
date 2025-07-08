@@ -3,18 +3,52 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function HowToChooseABlender() {
+  const blogUrl = 'https://www.thebuyingtimes.com/blog/how-to-choose-a-blender';
+  const blogTitle = 'How to Choose a Blender';
+  const description = 'Learn what to look for when choosing a blender. Discover why the Ninja SS151 TWISTi Blender is one of our top picks for 2025.';
+  const image = 'https://www.thebuyingtimes.com/images/ninja-ss151-blender.jpg'; // Replace with your actual blog image if available
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": blogTitle,
+    "description": description,
+    "url": blogUrl,
+    "datePublished": "2025-07-01",
+    "author": {
+      "@type": "Organization",
+      "name": "Buying Times"
+    },
+    "image": image
+  };
+
   return (
     <div className={styles.postContainer}>
       <Helmet>
-        <title>How to Choose a Blender | The Buying Times</title>
-        <meta
-          name="description"
-          content="Learn what to look for when choosing a blender. Discover why the Ninja SS151 TWISTi Blender is one of our top picks for 2025."
-        />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/blog/how-to-choose-a-blender" />
+        <title>{blogTitle} | The Buying Times</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={blogUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={`${blogTitle} | The Buying Times`} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={blogUrl} />
+        <meta property="og:image" content={image} />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${blogTitle} | The Buying Times`} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+
+        {/* JSON-LD */}
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
 
-      <h1 className={styles.title}>How to Choose a Blender</h1>
+      <h1 className={styles.title}>{blogTitle}</h1>
       <p className={styles.meta}>Published July 2025 • 5 min read</p>
 
       <p>

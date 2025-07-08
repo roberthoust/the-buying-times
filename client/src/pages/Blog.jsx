@@ -33,6 +33,28 @@ function Blog() {
           content="Explore buying guides, product comparisons, and expert tips to help you choose the best tech, kitchen, and lifestyle gear. Updated regularly."
         />
         <link rel="canonical" href="https://www.thebuyingtimes.com/blog" />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "The Buying Times Blog",
+            "description": "Product buying guides, comparisons, and lifestyle tips.",
+            "url": "https://www.thebuyingtimes.com/blog",
+            "blogPost": posts.map((post, index) => ({
+              "@type": "BlogPosting",
+              "headline": post.title,
+              "url": `https://www.thebuyingtimes.com/blog/${post.slug}`,
+              "datePublished": "2025-07-01",
+              "description": post.summary,
+              "position": index + 1,
+              "author": {
+                "@type": "Organization",
+                "name": "Buying Times"
+              }
+            }))
+          })}
+        </script>
       </Helmet>
 
       <h1 className={styles.pageTitle}>Blog</h1>

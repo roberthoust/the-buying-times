@@ -3,23 +3,57 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function HowToChooseBestSSD() {
+  const blogUrl = 'https://www.thebuyingtimes.com/blog/how-to-choose-best-ssd';
+  const blogTitle = 'How to Choose the Best SSD';
+  const description = 'Learn what to look for in a great SSD—speed, endurance, DRAM cache, and compatibility. Discover our top pick for 2025.';
+  const image = 'https://www.thebuyingtimes.com/images/samsung-t5-ssd.jpg'; // Replace with your actual image path if needed
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": blogTitle,
+    "description": description,
+    "url": blogUrl,
+    "datePublished": "2025-07-01",
+    "author": {
+      "@type": "Organization",
+      "name": "Buying Times"
+    },
+    "image": image
+  };
+
   return (
     <div className={styles.postContainer}>
       <Helmet>
-        <title>How to Choose the Best SSD | The Buying Times</title>
-        <meta
-          name="description"
-          content="Learn what to look for in a great SSD—speed, endurance, DRAM cache, and compatibility. Discover our top pick for 2025."
-        />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/blog/how-to-choose-best-ssd" />
+        <title>{blogTitle} | The Buying Times</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={blogUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={`${blogTitle} | The Buying Times`} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={blogUrl} />
+        <meta property="og:image" content={image} />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${blogTitle} | The Buying Times`} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
 
-      <h1 className={styles.title}>How to Choose the Best SSD</h1>
+      <h1 className={styles.title}>{blogTitle}</h1>
       <p className={styles.meta}>Published July 2025 • 4 min read</p>
 
       <p>
         If you’re upgrading your setup and want faster boot times, quicker file transfers, and better reliability,
-        an SSD is one of the most important upgrades you can make. But choosing the *right* one can be tricky.
+        an SSD is one of the most important upgrades you can make. But choosing the <em>right</em> one can be tricky.
         That’s why I put together a guide—and also why I reviewed the <Link to="/reviews/samsung-t5-2tb">Samsung T5 2TB Portable SSD</Link>,
         a standout option for both speed and value in 2025.
       </p>
