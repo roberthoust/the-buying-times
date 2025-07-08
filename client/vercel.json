@@ -6,28 +6,20 @@
   },
   "rewrites": [
     {
-      "source": "/images/(.*)",
-      "destination": "/images/$1"
-    },
-    {
-      "source": "/product-images/(.*)",
-      "destination": "/product-images/$1"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/(?<slug>.*)",
       "has": [
         {
           "type": "host",
           "value": "the-buying-times.vercel.app"
         }
       ],
-      "destination": "https://www.thebuyingtimes.com/:1",
+      "destination": "https://www.thebuyingtimes.com/:slug",
       "permanent": true
     }
   ]
