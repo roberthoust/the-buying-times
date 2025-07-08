@@ -40,16 +40,12 @@ function Home() {
   };
 
   const prev = () => {
-    setIndex(prevIndex =>
-      prevIndex === 0 ? featured.length - 1 : prevIndex - 1
-    );
+    setIndex(prev => (prev === 0 ? featured.length - 1 : prev - 1));
     startAutoSlide();
   };
 
   const next = () => {
-    setIndex(prevIndex =>
-      prevIndex === featured.length - 1 ? 0 : prevIndex + 1
-    );
+    setIndex(prev => (prev === featured.length - 1 ? 0 : prev + 1));
     startAutoSlide();
   };
 
@@ -75,6 +71,45 @@ function Home() {
         <meta name="twitter:title" content="Buying Times – Honest Product Reviews & Guides" />
         <meta name="twitter:description" content="Explore honest tech, home, and kitchen reviews to make smarter buying decisions." />
         <meta name="twitter:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {`
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Buying Times",
+            "url": "https://www.thebuyingtimes.com",
+            "description": "Buying Times is a personal product review site featuring honest reviews and curated buying guides for tech, kitchen, and lifestyle gear.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Buying Times",
+              "url": "https://www.thebuyingtimes.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.thebuyingtimes.com/images/logo.png"
+              }
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://www.thebuyingtimes.com/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+          `}
+        </script>
+
+        <script type="application/ld+json">
+          {`
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Buying Times",
+            "url": "https://www.thebuyingtimes.com",
+            "logo": "https://www.thebuyingtimes.com/images/logo.png"
+          }
+          `}
+        </script>
       </Helmet>
 
       <header className={styles.header}>
