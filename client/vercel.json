@@ -9,18 +9,5 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ],
-  "redirects": [
-    {
-      "source": "/(?<slug>.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "the-buying-times.vercel.app"
-        }
-      ],
-      "destination": "https://www.thebuyingtimes.com/:slug",
-      "permanent": true
-    }
   ]
 }
