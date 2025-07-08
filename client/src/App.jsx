@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -7,7 +8,7 @@ import Home from './pages/Home';
 import Products from './pages/Products';
 import FullReview from './pages/FullReview';
 import CategoryPage from './pages/CategoryPage';
-import PageNotFound from './pages/PageNotFound'; // ✅ 404 component
+import PageNotFound from './pages/PageNotFound';
 
 import Guides from './pages/Guides';
 import UltimateHomeOffice2025 from './pages/guides/UltimateHomeOffice2025';
@@ -21,10 +22,16 @@ import Contact from './pages/Contact';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
 
-
 function App() {
   return (
     <Router>
+      {/* ✅ Inject AdSense script globally */}
+      <Helmet>
+          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4924106151383166"
+          crossorigin="anonymous">
+          </script>
+      </Helmet>
+
       <ScrollToTop />
       <NavBar />
 
@@ -48,7 +55,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />
 
-          {/* 404 route must be last */}
+          {/* 404 fallback route */}
           <Route path="*" element={<PageNotFound />} />
         </Routes>
       </div>
