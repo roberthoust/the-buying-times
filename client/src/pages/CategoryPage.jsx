@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import { useParams, Link } from 'react-router-dom';
 import reviewData from '../data/reviews.json';
 import styles from './CategoryPage.module.css';
@@ -20,7 +21,7 @@ const subcategoryNames = {
   backpacks: 'Backpacks',
 };
 
-// Helper to format names with caps and spaces
+// Format URL slugs into capitalized readable titles
 function formatName(slug) {
   return slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
 }
@@ -29,7 +30,6 @@ function CategoryPage() {
   const { category, subcategory } = useParams();
 
   let filteredReviews = reviewData.filter((review) => review.category === category);
-
   if (subcategory) {
     filteredReviews = filteredReviews.filter((review) => review.subcategory === subcategory);
   }
@@ -43,18 +43,33 @@ function CategoryPage() {
     });
   }
 
+  // SEO-friendly titles
+  const displayName = subcategory
+    ? subcategoryNames[subcategory] || formatName(subcategory)
+    : formatName(category);
+
+  const description = subcategory
+    ? `Browse honest reviews of the best ${displayName.toLowerCase()} for every need.`
+    : `Explore our top-rated ${displayName.toLowerCase()} products, with detailed comparisons and insights.`;
+
   return (
     <div className={styles.container}>
+      {/* ✅ SEO Meta Tags */}
+      <Helmet>
+        <title>{`${displayName} Reviews | The Buying Times`}</title>
+        <meta name="description" content={description} />
+        <link
+          rel="canonical"
+          href={`https://www.thebuyingtimes.com/products/${category}${subcategory ? `/${subcategory}` : ''}`}
+        />
+      </Helmet>
+
       <div className={styles.backWrap}>
         <Link to="/products" className={styles.backBtn}>← Back to Products</Link>
       </div>
 
       <h1 className={styles.pageTitle}>
-        <span className={styles.red}>
-          {subcategory
-            ? subcategoryNames[subcategory] || formatName(subcategory)
-            : formatName(category)}
-        </span>
+        <span className={styles.red}>{displayName}</span>
       </h1>
 
       {subcategory ? (

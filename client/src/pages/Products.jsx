@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import reviewData from '../data/reviews.json';
 import styles from './Products.module.css';
@@ -20,6 +21,16 @@ function Products() {
 
   return (
     <div className={styles.container}>
+      {/* ✅ SEO META TAGS */}
+      <Helmet>
+        <title>Explore Product Reviews | The Buying Times</title>
+        <meta
+          name="description"
+          content="Honest, in-depth reviews of top-rated tech, kitchen, home, and lifestyle products. Compare and discover the best gear to buy with confidence."
+        />
+        <link rel="canonical" href="https://www.thebuyingtimes.com/products" />
+      </Helmet>
+
       <h1 className={styles.pageTitle}>Explore Product Reviews</h1>
       <p className={styles.description}>
         In-depth, honest reviews to help you make confident buying decisions.

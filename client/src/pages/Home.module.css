@@ -125,34 +125,40 @@
   position: relative;
 }
 
-/* === Arrows (Visible on Desktop) === */
+
+
 .arrow {
-  position: absolute;
-  top: 45%;
-  transform: translateY(-50%);
-  background: #d62828;
-  color: white;
-  border: none;
-  padding: 0.6rem 1.1rem;
-  font-size: 1.5rem;
-  border-radius: 10px;
+  background: none;
+  color: #d62828;
+  border: 2px solid #d62828;
+  width: 40px;
+  height: 40px;
+  font-size: 1.4rem;
+  border-radius: 50%;
   cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 10;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .arrow:hover {
-  background: #a80000;
+  background-color: #d62828;
+  color: white;
 }
 
 .arrow.left {
-  left: 12px;
+  left: -20px;
 }
 
 .arrow.right {
-  right: 12px;
+  right: -20px;
 }
+
 
 /* === Mobile Adjustments === */
 @media (max-width: 768px) {

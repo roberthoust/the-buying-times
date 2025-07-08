@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import reviewData from '../data/reviews.json';
 import styles from './FullReview.module.css';
+import { Helmet } from 'react-helmet-async';
 
 function FullReview() {
   const { id } = useParams();
@@ -19,8 +20,26 @@ function FullReview() {
     .sort(() => 0.5 - Math.random())
     .slice(0, 3);
 
+  // Generate SEO Description from first paragraph
+  const firstParagraph =
+    review.content.find(block => block.text)?.text || '';
+  const description = firstParagraph
+    .split(' ')
+    .slice(0, 35)
+    .join(' ')
+    .replace(/\.$/, '') + '...';
+
   return (
     <article className={styles.container}>
+      <Helmet>
+        <title>{review.title} Review | The Buying Times</title>
+        <meta name="description" content={description} />
+        <link
+          rel="canonical"
+          href={`https://www.thebuyingtimes.com/reviews/${review.id}`}
+        />
+      </Helmet>
+
       <header className={styles.header}>
         <h1 className={styles.title}>{review.title}</h1>
         <p className={styles.rating}>Rating: {review.rating} ⭐</p>

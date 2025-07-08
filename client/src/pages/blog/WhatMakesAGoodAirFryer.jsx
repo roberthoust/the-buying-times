@@ -1,17 +1,27 @@
-import { Link } from 'react-router-dom'; 
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
-
 
 function WhatMakesAGoodAirFryer() {
   return (
     <div className={styles.postContainer}>
+      <Helmet>
+        <title>What Makes a Good Air Fryer? | The Buying Times</title>
+        <meta
+          name="description"
+          content="Explore key features to look for in an air fryer—from size to performance. See why the Ninja AF101 is our top choice for 2025."
+        />
+        <link rel="canonical" href="https://www.thebuyingtimes.com/blog/what-makes-a-good-air-fryer" />
+      </Helmet>
+
       <h1 className={styles.title}>What Makes a Good Air Fryer?</h1>
       <p className={styles.meta}>Published July 2025 • 4 min read</p>
 
       <p>
-        Air fryers have exploded in popularity—and for good reason. A good air fryer brings
-        crispy, golden food to your counter without the guilt of deep-frying. But what should
-        you actually look for when buying one?
+        Air fryers have exploded in popularity—and for good reason. The right model can bring
+        crispy, golden meals to your table with little oil and minimal mess. After reviewing
+        several top contenders, I found the <Link to="/reviews/ninja-af101-air-fryer">Ninja AF101 Air Fryer</Link> to be the most
+        balanced for performance, ease of use, and value—especially for smaller households.
       </p>
 
       <h2>Key Features to Consider</h2>
@@ -25,14 +35,14 @@ function WhatMakesAGoodAirFryer() {
 
       <p>
         Brands like <strong>Ninja</strong> and <strong>Instant Pot</strong> continue to dominate because they balance
-        performance, ease of use, and price. If you're tight on counter space, consider a compact
-        model or a dual-use appliance.
+        performance, usability, and price. If you're short on counter space, look for compact models
+        or multi-use air fryer ovens.
       </p>
 
-      <h2>Recommended Models</h2>
+      <h2>Our Recommendation</h2>
       <p>
-        Check out our full review of the <Link to="/reviews/ninja-af101-air-fryer">Ninja AF101 Air Fryer</Link>
-        — it's one of our top picks for small households.
+        The <Link to="/reviews/ninja-af101-air-fryer">Ninja AF101 Air Fryer</Link> delivers consistent results with a compact footprint
+        and intuitive digital controls. Read our full review to learn why it's one of the best air fryers you can buy in 2025.
       </p>
 
       <div className={styles.backLink}>

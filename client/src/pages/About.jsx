@@ -1,26 +1,34 @@
+import { Helmet } from 'react-helmet-async';
 import styles from './About.module.css';
 
 function About() {
   return (
     <div className={styles.container}>
+      <Helmet>
+        <title>About | Buying Times</title>
+        <meta
+          name="description"
+          content="Buying Times is a trusted resource for honest product reviews and curated guides, helping shoppers make smarter purchasing decisions with confidence."
+        />
+        <link rel="canonical" href="https://www.thebuyingtimes.com/about" />
+      </Helmet>
+
       <h1 className={styles.title}>About Buying Times</h1>
-      
+
       <p className={styles.paragraph}>
-        Hi! I’m <strong>Robert</strong>, a Computer Science student with a passion for technology, consumer electronics, and clean web design.
-        I created <strong>Buying Times</strong> as a space to share honest, detailed product reviews and help people make better buying decisions—while also improving my skills as a developer.
+        <strong>Buying Times</strong> is an independent review site focused on helping people find the right products through honest insights, curated comparisons, and practical advice.
       </p>
 
       <p className={styles.paragraph}>
-        This site is built with <strong>React</strong> and <strong>Node.js</strong>, styled using <strong>CSS Modules</strong>, and powered by structured data and dynamic routing. 
-        While a JSON-based system helps organize the reviews, every review is personally customized—each one written and formatted with care, not auto-generated.
+        We specialize in tech, kitchen, home, and lifestyle gear—highlighting only what’s worth your time and money. Each review and guide is carefully written to cut through marketing fluff and deliver real, useful information.
       </p>
 
       <p className={styles.paragraph}>
-        Whether you're shopping for tech, home gear, or kitchen tools, I aim to deliver thoughtful, personal insights that are genuinely useful.
+        Whether you're upgrading your workspace, choosing your next appliance, or picking the perfect gift, our goal is to help you buy smarter—not just more.
       </p>
 
       <p className={styles.paragraph}>
-        Feel free to check out the <strong>Contact</strong> page if you'd like to get in touch, share feedback, or recommend products to review!
+        Explore our <strong>Product Reviews</strong>, check out detailed <strong>Buying Guides</strong>, and browse the <strong>Blog</strong> for helpful tips and explainers. Got feedback? Head over to our <strong>Contact</strong> page—we’d love to hear from you.
       </p>
     </div>
   );

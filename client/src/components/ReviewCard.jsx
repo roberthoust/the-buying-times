@@ -5,27 +5,62 @@ function ReviewCard({ review }) {
   const { id, title, image, rating, pros, cons, link } = review;
 
   return (
-    <div className={styles.card}>
-      <img src={image} alt={title} className={styles.image} />
-      <h3>{title}</h3>
-      <p className={styles.rating}>Rating: {rating}</p>
+    <article className={styles.card}>
+      <img
+        src={image}
+        alt={`Product image for ${title}`}
+        className={styles.image}
+        loading="lazy"
+      />
+
+      <h3 className={styles.cardTitle}>
+        <Link to={`/reviews/${id}`} className={styles.cardTitleLink}>
+          {title}
+        </Link>
+      </h3>
+
+      <div className={styles.ratingBadge}>
+        {rating} / 5
+      </div>
 
       <div className={styles.highlights}>
         <div className={styles.pros}>
-          <strong>Pros:</strong>
-          <ul>{(pros || []).map((item, i) => <li key={i}>{item}</li>)}</ul>
+          <h4 className={styles.highlightTitle}>Pros</h4>
+          <ul className={styles.highlightList}>
+            {(pros || []).map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
         </div>
         <div className={styles.cons}>
-          <strong>Cons:</strong>
-          <ul>{(cons || []).map((item, i) => <li key={i}>{item}</li>)}</ul>
+          <h4 className={styles.highlightTitle}>Cons</h4>
+          <ul className={styles.highlightList}>
+            {(cons || []).map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
       <div className={styles.actions}>
-        <a href={link} target="_blank" rel="noopener noreferrer" className={styles.button}>View on Amazon</a>
-        <Link to={`/reviews/${id}`} className={styles.buttonOutline}>Full Review</Link>
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.button}
+          aria-label={`View ${title} on Amazon`}
+        >
+          View on Amazon
+        </a>
+        <Link
+          to={`/reviews/${id}`}
+          className={styles.buttonOutline}
+          aria-label={`Read full review of ${title}`}
+        >
+          Full Review
+        </Link>
       </div>
-    </div>
+    </article>
   );
 }
 

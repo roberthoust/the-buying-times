@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import styles from './Guides.module.css';
 
 function Guides() {
@@ -14,6 +15,15 @@ function Guides() {
 
   return (
     <div className={styles.container}>
+      <Helmet>
+        <title>Product Buying Guides | The Buying Times</title>
+        <meta
+          name="description"
+          content="Curated guides to help you find the best tech, home, and lifestyle products. Get expert recommendations on home offices, productivity gear, and more."
+        />
+        <link rel="canonical" href="https://www.thebuyingtimes.com/guides" />
+      </Helmet>
+
       <h1 className={styles.pageTitle}>Product Guides</h1>
       <p className={styles.intro}>
         Explore curated setups designed to maximize comfort, productivity, and style—tailored to your lifestyle and goals.

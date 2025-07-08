@@ -6,45 +6,48 @@
   color: #222;
 }
 
+/* === Page Title === */
 .title {
   font-size: 2.5rem;
   color: #d62828;
-  font-weight: bold;
-  margin-bottom: 1rem;
+  font-weight: 700;
   text-align: center;
+  margin-bottom: 1rem;
 }
 
+/* === Intro Paragraph === */
 .intro {
   font-size: 1.1rem;
   color: #444;
   text-align: center;
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto 2rem;
+  max-width: 720px;
+  line-height: 1.6;
 }
 
+/* === Section Blocks === */
 .section {
   margin-bottom: 2.5rem;
-  border-left: 4px solid #d62828;
   padding-left: 1rem;
+  border-left: 4px solid #d62828;
   background: linear-gradient(to right, rgba(214, 40, 40, 0.03), transparent);
   border-radius: 4px;
 }
 
 .section h2 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   color: #1d3557;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .section p {
-  line-height: 1.6;
   font-size: 1rem;
   color: #333;
+  line-height: 1.6;
   margin-bottom: 1rem;
 }
 
+/* === Links === */
 a {
   color: #d62828;
   text-decoration: none;
@@ -55,12 +58,95 @@ a:hover {
   text-decoration: underline;
 }
 
+/* === Back Link === */
 .backLink {
   margin-top: 3rem;
   text-align: center;
 }
 
-/* === Mobile Styles === */
+/* === BUY SECTION === */
+.buySection {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px solid #eee;
+}
+
+.buySection h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  color: #1d3557;
+}
+
+.buyIntro {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.buyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.buyItem {
+  background: #f9f9f9;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.itemLabel {
+  display: block;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #222;
+  margin-bottom: 0.5rem;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buyButton,
+.buyButtonOutline {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.buyButton {
+  background: #d62828;
+  color: white;
+  border: none;
+}
+
+.buyButton:hover {
+  background: #a80000;
+}
+
+.buyButtonOutline {
+  border: 2px solid #d62828;
+  color: #d62828;
+  background: transparent;
+}
+
+.buyButtonOutline:hover {
+  background: #d62828;
+  color: white;
+}
+
+/* === Responsive === */
 @media (max-width: 768px) {
   .title {
     font-size: 2rem;
@@ -71,21 +157,27 @@ a:hover {
     padding: 0 0.5rem;
   }
 
-  .section h2 {
-    font-size: 1.3rem;
-  }
-
   .section {
     padding-left: 0.75rem;
     margin-bottom: 2rem;
+  }
+
+  .section h2 {
+    font-size: 1.4rem;
   }
 
   .section p {
     font-size: 0.95rem;
   }
 
-  .backLink a {
-    font-size: 0.95rem;
+  .buyButton,
+  .buyButtonOutline {
+    font-size: 0.9rem;
+    padding: 0.45rem 1rem;
+  }
+
+  .buyItem {
+    padding: 0.85rem 1rem;
   }
 }
 
@@ -99,14 +191,25 @@ a:hover {
   }
 
   .section h2 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 
   .section p {
     font-size: 0.9rem;
   }
 
-  .backLink {
-    margin-top: 2rem;
+  .linkRow {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .buyButton,
+  .buyButtonOutline {
+    width: 100%;
+    text-align: center;
+  }
+
+  .buyItem {
+    padding: 0.75rem 0.9rem;
   }
 }
