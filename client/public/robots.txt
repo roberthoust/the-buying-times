@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /404
+Disallow: /reviews
+Allow: /
+
+Sitemap: https://www.thebuyingtimes.com/sitemap.xml
