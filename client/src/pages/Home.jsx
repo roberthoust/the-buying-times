@@ -9,36 +9,49 @@ function Home() {
     'apple-macbook-air-m4-2025',
     'yamaha-hs8',
     'ninja-ss151-blender',
-    'tcl-55r646'
+    'tcl-55r646',
   ];
   const featured = featuredOrder
-    .map(id => reviewData.find(r => r.id === id))
+    .map((id) => reviewData.find((r) => r.id === id))
     .filter(Boolean);
 
   const [index, setIndex] = useState(0);
-  const intervalRef = useRef(null); // 🔁 store interval ID
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const intervalRef = useRef(null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const startAutoSlide = () => {
     clearInterval(intervalRef.current);
     intervalRef.current = setInterval(() => {
-      setIndex(prev => (prev === featured.length - 1 ? 0 : prev + 1));
-    }, 4000);
-  };
-
-  const prev = () => {
-    setIndex(prevIndex => (prevIndex === 0 ? featured.length - 1 : prevIndex - 1));
-    startAutoSlide(); // reset interval
-  };
-
-  const next = () => {
-    setIndex(prevIndex => (prevIndex === featured.length - 1 ? 0 : prevIndex + 1));
-    startAutoSlide(); // reset interval
+      setIndex((prev) => (prev === featured.length - 1 ? 0 : prev + 1));
+    }, 5500);
   };
 
   useEffect(() => {
-    startAutoSlide(); // Start on mount
-    return () => clearInterval(intervalRef.current); // Cleanup
+    startAutoSlide();
+    return () => clearInterval(intervalRef.current);
   }, [featured.length]);
+
+  const prev = () => {
+    setIndex((prevIndex) =>
+      prevIndex === 0 ? featured.length - 1 : prevIndex - 1
+    );
+    startAutoSlide();
+  };
+
+  const next = () => {
+    setIndex((prevIndex) =>
+      prevIndex === featured.length - 1 ? 0 : prevIndex + 1
+    );
+    startAutoSlide();
+  };
 
   return (
     <div className={styles.wrapper}>
@@ -52,41 +65,39 @@ function Home() {
           <h2 className={styles.featuredTitle}>Featured Reviews</h2>
 
           <div className={styles.sliderWrapper}>
-            <button className={`${styles.arrow} ${styles.left}`} onClick={prev}>‹</button>
+            {!isMobile && (
+              <button className={`${styles.arrow} ${styles.left}`} onClick={prev}>
+                ‹
+              </button>
+            )}
 
             <div className={styles.sliderContainer}>
-              <div
-                className={styles.sliderTrack}
-                style={{ transform: `translateX(-${index * 100}%)`, transition: 'transform 0.6s ease' }}
-              >
-                {featured.map((review) => (
-                  <div key={review.id} className={styles.slide}>
+              <div className={styles.sliderTrack} style={{
+                transform: window.innerWidth > 768 ? `translateX(-${index * 100}%)` : undefined
+              }}>
+                {featured.map((review, i) => (
+                  <div
+                    key={review.id}
+                    className={`${styles.slide} ${window.innerWidth <= 768 && index === i ? styles.active : ''}`}
+                  >
                     <ReviewCard review={review} />
                   </div>
                 ))}
               </div>
             </div>
 
-            <button className={`${styles.arrow} ${styles.right}`} onClick={next}>›</button>
+            {!isMobile && (
+              <button className={`${styles.arrow} ${styles.right}`} onClick={next}>
+                ›
+              </button>
+            )}
           </div>
 
-          <Link to="/products" style={{ textDecoration: 'none' }} className={styles.ctaLink}>
+          <Link to="/products" className={styles.ctaLink}>
             <button className={styles.browseBtn}>Browse All Reviews</button>
           </Link>
         </section>
-
-        <section className={styles.newsletter}>
-          <h2>Stay in the loop</h2>
-          <form>
-            <input type="email" placeholder="you@example.com" />
-            <button type="submit">Subscribe</button>
-          </form>
-        </section>
       </main>
-
-      <footer className={styles.footer}>
-        &copy; {new Date().getFullYear()} Buying Times. All rights reserved.
-      </footer>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import NavBar from './components/NavBar';
+import Footer from './components/Footer';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop'; // ✅ Add this
 
@@ -53,6 +54,7 @@ function App() {
           </Routes>
         </Layout>
       </div>
+      <Footer /> {/* ✅ Renders after all page content, outside Layout */}
     </Router>
   );
 }

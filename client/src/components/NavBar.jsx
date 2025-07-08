@@ -1,12 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './NavBar.module.css';
 
 function NavBar() {
   const [showMenu, setShowMenu] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  const handleMenuEnter = () => setShowMenu(true);
-  const handleMenuLeave = () => setShowMenu(false);
+  useEffect(() => {
+    const updateSize = () => setIsMobile(window.innerWidth <= 768);
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
+  const handleMenuEnter = () => !isMobile && setShowMenu(true);
+  const handleMenuLeave = () => !isMobile && setShowMenu(false);
   const handleLinkClick = () => setShowMenu(false);
 
   return (
@@ -17,44 +25,50 @@ function NavBar() {
         </div>
 
         <ul className={styles.links}>
-          <li
-            className={styles.dropdown}
-            onMouseEnter={handleMenuEnter}
-            onMouseLeave={handleMenuLeave}
-          >
-            <span className={styles.dropdownTrigger}>Products</span>
-            {showMenu && (
-              <div className={styles.megaMenu}>
-                <div className={styles.menuColumn}>
-                  <h4>Tech</h4>
-                  <ul>
-                    <li><Link to="/products/tech/headphones" onClick={handleLinkClick}>Headphones</Link></li>
-                    <li><Link to="/products/tech/mice" onClick={handleLinkClick}>Mice</Link></li>
-                    <li><Link to="/products/tech/keyboards" onClick={handleLinkClick}>Keyboards</Link></li>
-                    <li><Link to="/products/tech/monitors" onClick={handleLinkClick}>Monitors</Link></li>
-                    <li><Link to="/products/tech/speakers" onClick={handleLinkClick}>Speakers</Link></li>
-                    <li><Link to="/products/tech/laptops" onClick={handleLinkClick}>Laptops</Link></li>
-                  </ul>
+          {isMobile ? (
+            <li>
+              <Link to="/products">Products</Link>
+            </li>
+          ) : (
+            <li
+              className={styles.dropdown}
+              onMouseEnter={handleMenuEnter}
+              onMouseLeave={handleMenuLeave}
+            >
+              <span className={styles.dropdownTrigger}>Products</span>
+              {showMenu && (
+                <div className={styles.megaMenu}>
+                  <div className={styles.menuColumn}>
+                    <h4>Tech</h4>
+                    <ul>
+                      <li><Link to="/products/tech/headphones" onClick={handleLinkClick}>Headphones</Link></li>
+                      <li><Link to="/products/tech/mice" onClick={handleLinkClick}>Mice</Link></li>
+                      <li><Link to="/products/tech/keyboards" onClick={handleLinkClick}>Keyboards</Link></li>
+                      <li><Link to="/products/tech/monitors" onClick={handleLinkClick}>Monitors</Link></li>
+                      <li><Link to="/products/tech/speakers" onClick={handleLinkClick}>Speakers</Link></li>
+                      <li><Link to="/products/tech/laptops" onClick={handleLinkClick}>Laptops</Link></li>
+                    </ul>
+                  </div>
+                  <div className={styles.menuColumn}>
+                    <h4>Home</h4>
+                    <ul>
+                      <li><Link to="/products/home/backpacks" onClick={handleLinkClick}>Backpacks</Link></li>
+                      <li><Link to="/products/home/printers" onClick={handleLinkClick}>Printers</Link></li>
+                    </ul>
+                    <h4>Kitchen</h4>
+                    <ul>
+                      <li><Link to="/products/kitchen/blenders" onClick={handleLinkClick}>Blenders</Link></li>
+                      <li><Link to="/products/kitchen/air-fryers" onClick={handleLinkClick}>Air Fryers</Link></li>
+                    </ul>
+                    <h4>Entertainment</h4>
+                    <ul>
+                      <li><Link to="/products/entertainment/tv" onClick={handleLinkClick}>TVs</Link></li>
+                    </ul>
+                  </div>
                 </div>
-                <div className={styles.menuColumn}>
-                  <h4>Home</h4>
-                  <ul>
-                    <li><Link to="/products/home/backpacks" onClick={handleLinkClick}>Backpacks</Link></li>
-                    <li><Link to="/products/home/printers" onClick={handleLinkClick}>Printers</Link></li>
-                  </ul>
-                  <h4>Kitchen</h4>
-                  <ul>
-                    <li><Link to="/products/kitchen/blenders" onClick={handleLinkClick}>Blenders</Link></li>
-                    <li><Link to="/products/kitchen/air-fryers" onClick={handleLinkClick}>Air Fryers</Link></li>
-                  </ul>
-                  <h4>Entertainment</h4>
-                  <ul>
-                    <li><Link to="/products/entertainment/tv" onClick={handleLinkClick}>TVs</Link></li>
-                  </ul>
-                </div>
-              </div>
-            )}
-          </li>
+              )}
+            </li>
+          )}
 
           <li><Link to="/guides">Guides</Link></li>
           <li><Link to="/blog">Blog</Link></li>

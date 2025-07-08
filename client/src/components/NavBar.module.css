@@ -18,6 +18,7 @@
   max-width: 1200px;
   margin: 0 auto;
   gap: 2rem;
+  flex-wrap: wrap;
 }
 
 .logo a {
@@ -25,13 +26,16 @@
   font-weight: bold;
   color: #d62828;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 /* === Main Links === */
 .links {
   list-style: none;
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1.5rem;
   align-items: center;
   margin: 0;
   padding: 0;
@@ -49,6 +53,7 @@
   padding: 0.5rem 0.25rem;
   cursor: pointer;
   transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
 .links a:hover,
@@ -61,25 +66,34 @@
   position: relative;
 }
 
-/* Mega menu hidden by default */
-/* === Mega Menu Dropdown (Desktop) === */
 .megaMenu {
+  display: none;
   position: absolute;
   top: 100%;
   left: 0;
   background: white;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   border-radius: 12px;
-  padding: 2rem 2.5rem;
-  width: 750px;
+  padding: 2rem;
   z-index: 200;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem 3rem;
+  width: 100%;
+  max-width: 850px;
+  min-width: 600px;
+  overflow-x: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
 }
 
-/* === Menu Column === */
+.dropdown:hover .megaMenu {
+  display: flex;
+}
+
 .menuColumn {
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: 250px;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -95,12 +109,12 @@
 }
 
 .menuColumn ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .menuColumn li {
@@ -129,61 +143,61 @@
   }
 
   .links {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
     width: 100%;
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .links li {
-    width: 100%;
+    width: auto;
   }
 
-  /* Override hover display for mobile */
-  /* Mobile Mega Menu Layout */
-.dropdown:hover .megaMenu {
-  position: relative;
-  display: block;
-  box-shadow: none;
-  background: #fdfdfd;
-  padding: 1rem;
-  width: 100%;
-}
+  .dropdown:hover .megaMenu,
+  .dropdown:focus-within .megaMenu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+    background: #fdfdfd;
+    padding: 1rem;
+    width: 100%;
+    gap: 2rem;
+  }
 
-/* Use columns inside the menuColumn on mobile */
-.megaMenu {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: 2rem;
-}
+  .megaMenu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 2rem;
+  }
 
-.menuColumn {
-  width: 100%;
-  padding: 0;
-}
+  .menuColumn {
+    width: 100%;
+    padding: 0;
+  }
 
-.menuColumn h4 {
-  text-align: left;
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: #d62828;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 0.25rem;
-}
+  .menuColumn h4 {
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #d62828;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.25rem;
+  }
 
-/* ⚠️ New: Turn inner links into a 2-column grid */
-.menuColumn ul {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem 1rem;
-  padding: 0;
-  margin: 0;
-}
+  .menuColumn ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem 1rem;
+    padding: 0;
+    margin: 0;
+  }
 
-.menuColumn li {
-  margin: 0;
-  list-style: none;
-}
+  .menuColumn li {
+    margin: 0;
+    list-style: none;
+  }
 }
