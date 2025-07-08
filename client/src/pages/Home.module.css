@@ -191,13 +191,15 @@
     width: 100%;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 0.4s ease-out, visibility 0s linear 0.4s;
   }
 
   .slide.active {
     opacity: 1;
     visibility: visible;
     position: relative;
+    transition: opacity 1s ease-in, visibility 0s;
+
   }
 
   .arrow {
