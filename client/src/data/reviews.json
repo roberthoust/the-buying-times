@@ -4,7 +4,7 @@
     "category": "tech",
     "subcategory": "speakers",
     "title": "Yamaha HS8 Studio Monitors",
-    "image": "/product-images/Yamaha-HS8.jpg",
+    "image": "/images/Yamaha-HS8.jpg",
     "rating": 4.9,
     "pros": [
       "Exceptional clarity and flat frequency response",
@@ -40,7 +40,7 @@
     "category": "tech",
     "subcategory": "speakers",
     "title": "Yamaha HS8 Studio Subwoofer",
-    "image": "/product-images/yamaha-hs8-subwoofer.jpg",
+    "image": "/images/yamaha-hs8-subwoofer.jpg",
     "rating": 4.9,
     "pros": [
       "Accurate, deep bass response",
@@ -76,7 +76,7 @@
     "category": "entertainment",
     "subcategory": "TVs",
     "title": "TCL 55R646 55-Inch QLED 4K Smart TV",
-    "image": "/product-images/TCL-55R646.png",
+    "image": "/images/TCL-55R646.png",
     "rating": 4.1,
     "pros": [
       "QLED panel delivers vivid, high-contrast visuals",
@@ -118,7 +118,7 @@
     "category": "tech",
     "subcategory": "mice",
     "title": "Corsair M55 RGB Pro Wired",
-    "image": "/product-images/Corsair-M55-RGB-Mouse.jpg",
+    "image": "/images/Corsair-M55-RGB-Mouse.jpg",
     "rating": 4.3,
     "pros": [
       "Ambidextrous design suitable for left- and right-handed users",
@@ -160,7 +160,7 @@
     "category": "tech",
     "subcategory": "keyboards",
     "title": "DURGOD K310 Corona White Backlit Full Size Mechanical Keyboard",
-    "image": "/product-images/DURGOD-K310-Corona-White-Keyboard.jpg",
+    "image": "/images/DURGOD-K310-Corona-White-Keyboard.jpg",
     "rating": 4.6,
     "pros": [
       "Excellent build quality",
@@ -200,7 +200,7 @@
     "category": "tech",
     "subcategory": "keyboards",
     "title": "Logitech MK335 Quiet Wireless Keyboard and Mouse Combo",
-    "image": "/product-images/Logitech-MK335-Keyboard-Mouse.jpg",
+    "image": "/images/Logitech-MK335-Keyboard-Mouse.jpg",
     "rating": 4.2,
     "pros": [
       "Quiet keys",
@@ -232,7 +232,7 @@
     "category": "tech",
     "subcategory": "storage",
     "title": "SAMSUNG T5 Portable SSD 2TB",
-    "image": "/product-images/Samsung-T5-SSD.jpg",
+    "image": "/images/Samsung-T5-SSD.jpg",
     "rating": 4.8,
     "pros": [
       "Fast transfer speeds",
@@ -268,7 +268,7 @@
     "category": "tech",
     "subcategory": "laptops",
     "title": "Apple 2025 MacBook Air 15-inch Laptop with M4 chip",
-    "image": "/product-images/Apple-2025-MacBook-Air-Laptop.jpg",
+    "image": "/images/Apple-2025-MacBook-Air-Laptop.jpg",
     "rating": 4.9,
     "pros": [
       "Blazing fast M4 chip performance",
@@ -315,7 +315,7 @@
     "category": "tech",
     "subcategory": "laptops",
     "title": "Dell Latitude 5420 14\" Laptop",
-    "image": "/product-images/Dell-Latitude-5420.jpg",
+    "image": "/images/Dell-Latitude-5420.jpg",
     "rating": 4.4,
     "pros": [
       "Sturdy build",
@@ -355,7 +355,7 @@
     "category": "home",
     "subcategory": "printers",
     "title": "Brother HL-L2405W Printer",
-    "image": "/product-images/Brother-HL-L2405W-Printer.jpg",
+    "image": "/images/Brother-HL-L2405W-Printer.jpg",
     "rating": 4.3,
     "pros": [
       "Fast printing",
@@ -391,7 +391,7 @@
     "category": "tech",
     "subcategory": "monitors",
     "title": "MSI Optix G27C2 27 Inch 1ms 144Hz Full HD Curved Gaming Monitor",
-    "image": "/product-images/MSI-Optix-G27C2-Monitor.jpg",
+    "image": "/images/MSI-Optix-G27C2-Monitor.jpg",
     "rating": 4.5,
     "pros": [
       "144Hz refresh rate",
@@ -427,7 +427,7 @@
     "category": "home",
     "subcategory": "backpacks",
     "title": "THE NORTH FACE Jester Laptop Backpack, TNF White/TNF Black",
-    "image": "/product-images/TheNorthFace-Jester-Laptop-Backpack.jpg",
+    "image": "/images/TheNorthFace-Jester-Laptop-Backpack.jpg",
     "rating": 4.7,
     "pros": [
       "Durable material",
@@ -463,7 +463,7 @@
     "category": "home",
     "subcategory": "backpacks",
     "title": "JanSport SuperBreak One Backpacks",
-    "image": "/product-images/Jansport-SuperBreak-One.jpg",
+    "image": "/images/Jansport-SuperBreak-One.jpg",
     "rating": 4.4,
     "pros": [
       "Lightweight",
@@ -499,7 +499,7 @@
     "category": "kitchen",
     "subcategory": "air-fryers",
     "title": "Ninja AF101 Air Fryer",
-    "image": "/product-images/Ninja-Airfryer-AF101.jpg",
+    "image": "/images/Ninja-Airfryer-AF101.jpg",
     "rating": 4.8,
     "pros": [
       "Crisps food well",
@@ -539,7 +539,7 @@
     "category": "kitchen",
     "subcategory": "blenders",
     "title": "Ninja SS151 TWISTi Blender",
-    "image": "/product-images/Ninja-SS151-Blender.jpg",
+    "image": "/images/Ninja-SS151-Blender.jpg",
     "rating": 4.7,
     "pros": [
       "Strong motor",
@@ -579,7 +579,7 @@
     "category": "tech",
     "subcategory": "headphones",
     "title": "Bose QuietComfort 35 II Wireless Bluetooth Headphones",
-    "image": "/product-images/bose-quietcomfort-35-II.jpg",
+    "image": "/images/bose-quietcomfort-35-II.jpg",
     "rating": 4.9,
     "pros": [
       "Exceptional sound quality",
@@ -624,7 +624,7 @@
     "category": "tech",
     "subcategory": "headphones",
     "title": "Audio-Technica ATH-M50x Professional Studio Monitor Headphones",
-    "image": "/product-images/Audio-Technica-ATH-M50x.jpg",
+    "image": "/images/Audio-Technica-ATH-M50x.jpg",
     "rating": 5.0,
     "pros": [
       "Professional-grade sound quality",
@@ -664,7 +664,7 @@
     "category": "tech",
     "subcategory": "headphones",
     "title": "TOZO E2 Wireless Earbuds with 10mm Drivers and App-Enabled 32 EQs",
-    "image": "/product-images/tozo-e2-wireless-earbuds.jpg",
+    "image": "/images/tozo-e2-wireless-earbuds.jpg",
     "rating": 4.5,
     "pros": [
       "Powerful bass with 10mm dynamic drivers",
