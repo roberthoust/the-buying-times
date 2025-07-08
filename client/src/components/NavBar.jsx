@@ -1,7 +1,14 @@
-import styles from './NavBar.module.css';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import styles from './NavBar.module.css';
 
 function NavBar() {
+  const [showMenu, setShowMenu] = useState(false);
+
+  const handleMenuEnter = () => setShowMenu(true);
+  const handleMenuLeave = () => setShowMenu(false);
+  const handleLinkClick = () => setShowMenu(false);
+
   return (
     <nav className={styles.nav}>
       <div className={styles.navGroup}>
@@ -10,43 +17,45 @@ function NavBar() {
         </div>
 
         <ul className={styles.links}>
-          {/* PRODUCTS MENU */}
-          <li className={styles.dropdown}>
-            <Link to="/products" className={styles.dropdownTrigger}>Products</Link>
-            <div className={styles.megaMenu}>
-              <div className={styles.menuColumn}>
-                <h4>Tech</h4>
-                <ul>
-                  <li><Link to="/products/tech/headphones">Headphones</Link></li>
-                  <li><Link to="/products/tech/mice">Mice</Link></li>
-                  <li><Link to="/products/tech/keyboards">Keyboards</Link></li>
-                  <li><Link to="/products/tech/monitors">Monitors</Link></li>
-                  <li><Link to="/products/tech/speakers">Speakers</Link></li>
-                  <li><Link to="/products/tech/laptops">Laptops</Link></li>
-                </ul>
+          <li
+            className={styles.dropdown}
+            onMouseEnter={handleMenuEnter}
+            onMouseLeave={handleMenuLeave}
+          >
+            <span className={styles.dropdownTrigger}>Products</span>
+            {showMenu && (
+              <div className={styles.megaMenu}>
+                <div className={styles.menuColumn}>
+                  <h4>Tech</h4>
+                  <ul>
+                    <li><Link to="/products/tech/headphones" onClick={handleLinkClick}>Headphones</Link></li>
+                    <li><Link to="/products/tech/mice" onClick={handleLinkClick}>Mice</Link></li>
+                    <li><Link to="/products/tech/keyboards" onClick={handleLinkClick}>Keyboards</Link></li>
+                    <li><Link to="/products/tech/monitors" onClick={handleLinkClick}>Monitors</Link></li>
+                    <li><Link to="/products/tech/speakers" onClick={handleLinkClick}>Speakers</Link></li>
+                    <li><Link to="/products/tech/laptops" onClick={handleLinkClick}>Laptops</Link></li>
+                  </ul>
+                </div>
+                <div className={styles.menuColumn}>
+                  <h4>Home</h4>
+                  <ul>
+                    <li><Link to="/products/home/backpacks" onClick={handleLinkClick}>Backpacks</Link></li>
+                    <li><Link to="/products/home/printers" onClick={handleLinkClick}>Printers</Link></li>
+                  </ul>
+                  <h4>Kitchen</h4>
+                  <ul>
+                    <li><Link to="/products/kitchen/blenders" onClick={handleLinkClick}>Blenders</Link></li>
+                    <li><Link to="/products/kitchen/air-fryers" onClick={handleLinkClick}>Air Fryers</Link></li>
+                  </ul>
+                  <h4>Entertainment</h4>
+                  <ul>
+                    <li><Link to="/products/entertainment/tv" onClick={handleLinkClick}>TVs</Link></li>
+                  </ul>
+                </div>
               </div>
-              <div className={styles.menuColumn}>
-                <h4>Home</h4>
-                <ul>
-                  <li><Link to="/products/home/backpacks">Backpacks</Link></li>
-                  <li><Link to="/products/home/printers">Printers</Link></li>
-                </ul>
-
-                <h4>Kitchen</h4>
-                <ul>
-                  <li><Link to="/products/kitchen/blenders">Blenders</Link></li>
-                  <li><Link to="/products/kitchen/air-fryers">Air Fryers</Link></li>
-                </ul>
-
-                <h4>Entertainment</h4>
-                <ul>
-                  <li><Link to="/products/entertainment/tv">TVs</Link></li>
-                </ul>
-              </div>
-            </div>
+            )}
           </li>
 
-          {/* OTHER TOP-LEVEL NAV ITEMS */}
           <li><Link to="/guides">Guides</Link></li>
           <li><Link to="/blog">Blog</Link></li>
           <li><Link to="/contact">Contact</Link></li>

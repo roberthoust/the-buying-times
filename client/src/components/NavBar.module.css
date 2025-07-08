@@ -57,62 +57,133 @@
 }
 
 /* === Mega Menu Dropdown === */
-/* Make sure the entire dropdown area (trigger + menu) is hovered */
 .dropdown {
   position: relative;
 }
 
-/* Mega menu appears directly below */
+/* Mega menu hidden by default */
+/* === Mega Menu Dropdown (Desktop) === */
 .megaMenu {
-  display: none;
   position: absolute;
-  top: 100%; /* aligns right below the trigger */
+  top: 100%;
   left: 0;
   background: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  padding: 1rem;
-  width: 500px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  width: 750px;
   z-index: 200;
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 3rem;
 }
 
-/* Prevent the dropdown from disappearing when moving toward it */
-.dropdown:hover .megaMenu {
-  display: flex;
-}
-
-/* === Columns in Mega Menu === */
+/* === Menu Column === */
 .menuColumn {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .menuColumn h4 {
-  margin-bottom: 0.5rem;
   color: #d62828;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.25rem;
 }
 
 .menuColumn ul {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .menuColumn li {
-  margin-bottom: 0.25rem;
+  margin: 0;
 }
 
 .menuColumn a {
   color: #333;
-  text-decoration: none;
   font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
   padding: 0.25rem 0;
-  display: block;
 }
 
 .menuColumn a:hover {
   color: #d62828;
   text-decoration: underline;
+}
+
+/* === Responsive Adjustments === */
+@media (max-width: 768px) {
+  .navGroup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .links li {
+    width: 100%;
+  }
+
+  /* Override hover display for mobile */
+  /* Mobile Mega Menu Layout */
+.dropdown:hover .megaMenu {
+  position: relative;
+  display: block;
+  box-shadow: none;
+  background: #fdfdfd;
+  padding: 1rem;
+  width: 100%;
+}
+
+/* Use columns inside the menuColumn on mobile */
+.megaMenu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 2rem;
+}
+
+.menuColumn {
+  width: 100%;
+  padding: 0;
+}
+
+.menuColumn h4 {
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #d62828;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.25rem;
+}
+
+/* ⚠️ New: Turn inner links into a 2-column grid */
+.menuColumn ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.menuColumn li {
+  margin: 0;
+  list-style: none;
+}
 }
