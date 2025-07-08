@@ -16,11 +16,156 @@ function HomeOffice2025() {
         <meta property="og:url" content="https://www.thebuyingtimes.com/guides/ultimate-home-office-2025" />
         <meta property="og:type" content="article" />
         <link rel="canonical" href="https://www.thebuyingtimes.com/guides/ultimate-home-office-2025" />
+      
+        <script type="application/ld+json">
+        {`
+        {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Ultimate Home Office Guide: 2025",
+        "description": "A curated setup of top-rated tech and office gear for productivity, ergonomics, and clean workspace design in 2025.",
+        "url": "https://www.thebuyingtimes.com/guides/ultimate-home-office-2025",
+        "itemListElement": [
+            {
+            "@type": "Product",
+            "position": 1,
+            "name": "Apple MacBook Air M4 (2025)",
+            "url": "https://www.thebuyingtimes.com/reviews/apple-macbook-air-m4-2025",
+            "image": "https://www.thebuyingtimes.com/path-to-macbook-image.jpg",
+            "description": "The latest MacBook Air with the M4 chip, designed for professionals seeking performance and portability.",
+            "brand": {
+                "@type": "Brand",
+                "name": "Apple"
+            },
+            "review": {
+                "@type": "Review",
+                "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+                },
+                "author": {
+                "@type": "Organization",
+                "name": "Buying Times"
+                }
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://amzn.to/44PNZVr",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "price": "1299.00"
+            }
+            },
+            {
+            "@type": "Product",
+            "position": 2,
+            "name": "Samsung T5 Portable SSD 2TB",
+            "url": "https://www.thebuyingtimes.com/reviews/samsung-t5-2tb",
+            "image": "https://www.thebuyingtimes.com/path-to-samsung-ssd-image.jpg",
+            "description": "A compact and reliable portable SSD with USB-C, perfect for fast backups and creative workflows.",
+            "brand": {
+                "@type": "Brand",
+                "name": "Samsung"
+            },
+            "review": {
+                "@type": "Review",
+                "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "4.5",
+                "bestRating": "5"
+                },
+                "author": {
+                "@type": "Organization",
+                "name": "Buying Times"
+                }
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://amzn.to/4li3bAJ",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "price": "139.99"
+            }
+            },
+            {
+            "@type": "Product",
+            "position": 3,
+            "name": "Bose QuietComfort Wireless Headphones",
+            "url": "https://amzn.to/44QH9Pt",
+            "image": "https://www.thebuyingtimes.com/path-to-bose-headphones.jpg",
+            "description": "Noise-canceling Bluetooth headphones with all-day comfort and top-tier audio quality.",
+            "brand": {
+                "@type": "Brand",
+                "name": "Bose"
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://amzn.to/44QH9Pt",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "price": "299.00"
+            }
+            },
+            {
+            "@type": "Product",
+            "position": 4,
+            "name": "Steelcase Series 1 Office Chair",
+            "url": "https://amzn.to/45Yy8VK",
+            "image": "https://www.thebuyingtimes.com/path-to-steelcase-image.jpg",
+            "description": "An ergonomic, adjustable office chair designed for extended comfort and support.",
+            "brand": {
+                "@type": "Brand",
+                "name": "Steelcase"
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://amzn.to/45Yy8VK",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "price": "489.00"
+            }
+            },
+            {
+            "@type": "Product",
+            "position": 5,
+            "name": "SHW 55-Inch L-Shaped Standing Desk",
+            "url": "https://amzn.to/405vA4k",
+            "image": "https://www.thebuyingtimes.com/path-to-shw-desk.jpg",
+            "description": "Electric height-adjustable L-shaped desk with programmable presets and sturdy construction.",
+            "brand": {
+                "@type": "Brand",
+                "name": "SHW"
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": "https://amzn.to/405vA4k",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "price": "359.99"
+            }
+            }
+        ]
+        }
+        `}
+        </script>
+
       </Helmet>
 
       <h1 className={styles.title}>Ultimate Home Office Guide: 2025</h1>
+
       <p className={styles.intro}>
-        Create a sleek, efficient workspace with essentials that complement one another in style and performance. Whether you're working from home, freelancing, or studying, this guide highlights top-rated gear to keep you productive and inspired.
+        This guide isn't just a collection of high-rated products—it’s a modern, purpose-built home office setup designed for 2025. Every item here was selected not only for performance, but also for how well it fits into a cohesive workflow and aesthetic. Whether you're a remote worker, freelancer, or full-time student, this setup helps you stay productive, focused, and comfortable—all while keeping your space clean and professional.
+      </p>
+
+      <p className={styles.themeBlock}>
+        <strong>💡 Productivity & Performance:</strong> The MacBook Air and Samsung SSD combine to give you blazing-fast boot times, file transfers, and multitasking power.
+        <br />
+        <strong>🎧 Focus & Comfort:</strong> Bose headphones block distractions while the Steelcase chair supports long work sessions without fatigue.
+        <br />
+        <strong>🧍 Ergonomics & Movement:</strong> A spacious L-shaped electric standing desk makes it easy to alternate between sitting and standing.
+        <br />
+        <strong>🧼 Cohesive Style:</strong> Each product features a sleek, minimalist design that works together visually—creating a space that feels as good as it functions.
       </p>
 
       <section className={styles.section}>
@@ -58,90 +203,98 @@ function HomeOffice2025() {
         </p>
       </section>
 
+      <p className={styles.closingNote}>
+        Great setups don’t happen by accident. This collection of gear is designed to eliminate friction—so you’re never slowed down by discomfort, clutter, or lag. With the right tech and workspace, you can focus deeply, move freely, and work smarter every day. Whether you’re building your first home office or upgrading a tired space, this guide brings it all together in one cohesive ecosystem.
+      </p>
+
+      <p className={styles.ctaNote}>
+        Ready to upgrade your space? Browse the gear below or check out our full product reviews to learn why each pick made the cut.
+      </p>
+
       {/* === BUY BUTTONS === */}
-        <section className={styles.buySection}>
+      <section className={styles.buySection}>
         <h2>Buy the Gear</h2>
         <p className={styles.buyIntro}>
-            Explore or purchase everything featured in this home office setup:
+          Explore or purchase everything featured in this home office setup:
         </p>
         <ul className={styles.buyList}>
-            <li className={styles.buyItem}>
+          <li className={styles.buyItem}>
             <span className={styles.itemLabel}>💻 MacBook Air M4 (2025)</span>
             <div className={styles.linkRow}>
-                <Link to="/reviews/apple-macbook-air-m4-2025" className={styles.buyButtonOutline}>
+              <Link to="/reviews/apple-macbook-air-m4-2025" className={styles.buyButtonOutline}>
                 Read Review
-                </Link>
-                <a
+              </Link>
+              <a
                 href="https://amzn.to/44PNZVr"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.buyButton}
-                >
+              >
                 Buy on Amazon
-                </a>
+              </a>
             </div>
-            </li>
+          </li>
 
-            <li className={styles.buyItem}>
+          <li className={styles.buyItem}>
             <span className={styles.itemLabel}>💾 Samsung T5 SSD</span>
             <div className={styles.linkRow}>
-                <Link to="/reviews/samsung-t5-2tb" className={styles.buyButtonOutline}>
+              <Link to="/reviews/samsung-t5-2tb" className={styles.buyButtonOutline}>
                 Read Review
-                </Link>
-                <a
+              </Link>
+              <a
                 href="https://amzn.to/4li3bAJ"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.buyButton}
-                >
+              >
                 Buy on Amazon
-                </a>
+              </a>
             </div>
-            </li>
+          </li>
 
-            <li className={styles.buyItem}>
+          <li className={styles.buyItem}>
             <span className={styles.itemLabel}>🎧 Bose QuietComfort Headphones</span>
             <div className={styles.linkRow}>
-                <a
+              <a
                 href="https://amzn.to/44QH9Pt"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.buyButton}
-                >
+              >
                 Buy on Amazon
-                </a>
+              </a>
             </div>
-            </li>
+          </li>
 
-            <li className={styles.buyItem}>
+          <li className={styles.buyItem}>
             <span className={styles.itemLabel}>💺 Steelcase Series 1 Chair</span>
             <div className={styles.linkRow}>
-                <a
+              <a
                 href="https://amzn.to/45Yy8VK"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.buyButton}
-                >
+              >
                 Buy on Amazon
-                </a>
+              </a>
             </div>
-            </li>
+          </li>
 
-            <li className={styles.buyItem}>
+          <li className={styles.buyItem}>
             <span className={styles.itemLabel}>🧍 SHW Standing Desk</span>
             <div className={styles.linkRow}>
-                <a
+              <a
                 href="https://amzn.to/405vA4k"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.buyButton}
-                >
+              >
                 Buy on Amazon
-                </a>
+              </a>
             </div>
-            </li>
+          </li>
         </ul>
-        </section>
+      </section>
 
       <div className={styles.backLink}>
         <Link to="/guides">← Back to Guides</Link>
