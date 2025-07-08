@@ -24,44 +24,60 @@ import Privacy from './pages/Privacy';
 
 function App() {
   return (
-    <Router>
-      {/* ✅ Inject AdSense script globally */}
+    <>
+      {/* ✅ Global Helmet scripts for AdSense + Google Analytics */}
       <Helmet>
-          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4924106151383166"
-          crossorigin="anonymous">
-          </script>
+        {/* AdSense script */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4924106151383166"
+          crossOrigin="anonymous"
+        ></script>
+
+        {/* Google Analytics (GA4) script */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-PT301DEC01"></script>
+        <script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-PT301DEC01');
+          `}
+        </script>
       </Helmet>
 
-      <ScrollToTop />
-      <NavBar />
+      <Router>
+        <ScrollToTop />
+        <NavBar />
 
-      <div style={{ paddingTop: '2rem' }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/reviews/:id" element={<FullReview />} />
-          <Route path="/products/:category" element={<CategoryPage />} />
-          <Route path="/products/:category/:subcategory" element={<CategoryPage />} />
+        <div style={{ paddingTop: '2rem' }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/reviews/:id" element={<FullReview />} />
+            <Route path="/products/:category" element={<CategoryPage />} />
+            <Route path="/products/:category/:subcategory" element={<CategoryPage />} />
 
-          <Route path="/guides" element={<Guides />} />
-          <Route path="/guides/ultimate-home-office-2025" element={<UltimateHomeOffice2025 />} />
+            <Route path="/guides" element={<Guides />} />
+            <Route path="/guides/ultimate-home-office-2025" element={<UltimateHomeOffice2025 />} />
 
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/what-makes-a-good-air-fryer" element={<WhatMakesAGoodAirFryer />} />
-          <Route path="/blog/how-to-choose-a-blender" element={<HowToChooseABlender />} />
-          <Route path="/blog/how-to-choose-best-ssd" element={<HowToChooseBestSSD />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/what-makes-a-good-air-fryer" element={<WhatMakesAGoodAirFryer />} />
+            <Route path="/blog/how-to-choose-a-blender" element={<HowToChooseABlender />} />
+            <Route path="/blog/how-to-choose-best-ssd" element={<HowToChooseBestSSD />} />
 
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/privacy" element={<Privacy />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<Privacy />} />
 
-          {/* 404 fallback route */}
-          <Route path="*" element={<PageNotFound />} />
-        </Routes>
-      </div>
+            {/* 404 fallback route */}
+            <Route path="*" element={<PageNotFound />} />
+          </Routes>
+        </div>
 
-      <Footer />
-    </Router>
+        <Footer />
+      </Router>
+    </>
   );
 }
 
