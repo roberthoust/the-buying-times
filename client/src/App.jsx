@@ -19,6 +19,8 @@ import HowToChooseBestSSD from './pages/blog/HowToChooseBestSSD';
 
 import Contact from './pages/Contact';
 import About from './pages/About';
+import Privacy from './pages/Privacy';
+
 
 function App() {
   return (
@@ -44,6 +46,7 @@ function App() {
 
           <Route path="/contact" element={<Contact />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
 
           {/* 404 route must be last */}
           <Route path="*" element={<PageNotFound />} />
