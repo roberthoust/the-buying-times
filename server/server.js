@@ -15,6 +15,7 @@ app.use(bodyParser.json());
 // ✅ reCAPTCHA secret key
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET;
 
+// ✅ Nodemailer setup
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
@@ -23,7 +24,7 @@ const transporter = nodemailer.createTransport({
   }
 });
 
-// ✅ Verify reCAPTCHA
+// ✅ reCAPTCHA verification endpoint
 app.post('/api/verify-captcha', async (req, res) => {
   const token = req.body.token;
 
@@ -36,9 +37,7 @@ app.post('/api/verify-captcha', async (req, res) => {
       `https://www.google.com/recaptcha/api/siteverify?secret=${RECAPTCHA_SECRET}&response=${token}`
     );
 
-    const data = response.data;
-
-    if (data.success) {
+    if (response.data.success) {
       res.json({ success: true });
     } else {
       res.status(403).json({ success: false, message: 'Failed captcha verification' });
@@ -49,7 +48,7 @@ app.post('/api/verify-captcha', async (req, res) => {
   }
 });
 
-// ✅ Send contact form email
+// ✅ Contact form submission handler
 app.post('/api/send-email', async (req, res) => {
   const { name, email, message } = req.body;
 
@@ -57,18 +56,34 @@ app.post('/api/send-email', async (req, res) => {
     return res.status(400).json({ success: false, message: 'Missing required fields' });
   }
 
+  // Submit to Formspree (wait for result)
   try {
-    await transporter.sendMail({
-      from: `"${name}" <${email}>`,
-      to: 'robertallenhoust@gmail.com',  // ✅ recipient email
-      subject: `The Buying Times: Contact From - ${name}`,
-      text: `From: ${name} <${email}>\n\n${message}`
+    await axios.post('https://formspree.io/f/movwzobj', {
+      name,
+      email,
+      message
+    }, {
+      headers: {
+        Accept: 'application/json'
+      }
     });
 
+    // Respond to the user quickly
     res.json({ success: true });
+
+    // ✅ Send email via Nodemailer (non-blocking)
+    transporter.sendMail({
+      from: `"${name}" <${email}>`,
+      to: 'robertallenhoust@gmail.com',
+      subject: `The Buying Times: Contact Form - ${name}`,
+      text: `From: ${name} <${email}>\n\n${message}`
+    }).catch(err => {
+      console.error('Nodemailer send error (non-blocking):', err);
+    });
+
   } catch (error) {
-    console.error('Email send error:', error);
-    res.status(500).json({ success: false, message: 'Email failed to send' });
+    console.error('Formspree error:', error.response?.data || error.message);
+    res.status(500).json({ success: false, message: 'Formspree submission failed' });
   }
 });
 
