@@ -135,13 +135,13 @@ function HomeOffice2025() {
       </p>
 
       <p className={styles.themeBlock}>
-        <strong>💡 Productivity & Performance:</strong> The MacBook Air and Samsung SSD combine to give you blazing-fast boot times, file transfers, and multitasking power.
+        <strong>Productivity & Performance:</strong> The MacBook Air and Samsung SSD combine to give you blazing-fast boot times, file transfers, and multitasking power.
         <br />
-        <strong>🎧 Focus & Comfort:</strong> Bose headphones block distractions while the Steelcase chair supports long work sessions without fatigue.
+        <strong>Focus & Comfort:</strong> Bose headphones block distractions while the Steelcase chair supports long work sessions without fatigue.
         <br />
-        <strong>🧍 Ergonomics & Movement:</strong> A spacious L-shaped electric standing desk makes it easy to alternate between sitting and standing.
+        <strong>Ergonomics & Movement:</strong> A spacious L-shaped electric standing desk makes it easy to alternate between sitting and standing.
         <br />
-        <strong>🧼 Cohesive Style:</strong> Each product features a sleek, minimalist design that works together visually—creating a space that feels as good as it functions.
+        <strong>Cohesive Style:</strong> Each product features a sleek, minimalist design that works together visually—creating a space that feels as good as it functions.
       </p>
 
       <section className={styles.section}>

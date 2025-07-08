@@ -107,9 +107,10 @@ body.dark {
 }
 
 .subcategoryTitle {
-  font-size: 1.3rem;
+  font-size: 2rem;
   margin: 1rem 0 0.5rem;
-  color: var(--muted);
+  padding-bottom: 1rem;
+  color: #222;
 }
 
 /* === Grid and Cards === */
@@ -156,10 +157,17 @@ body.dark {
   color: var(--muted);
 }
 
-.rating {
-  color: var(--accent);
+
+.ratingBadge {
+  background-color: #ffffff;
+  color: #d62828;
+  border: 2px solid #d62828;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 1.rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+  width: fit-content;
 }
 
 /* === Buttons === */

@@ -15,21 +15,32 @@
 }
 
 .cardTitle {
-  font-size: 1.25rem;
+  font-size: 1.23rem;
   text-align: center;
   margin: 0.5rem 0;
   font-weight: 600;
   color: #222;
 }
 
+.cardTitleLink {
+  color: #222;
+; /* or any hex code you want */
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.cardTitleLink:hover {
+  text-decoration: underline;
+}
+
 .ratingBadge {
   background-color: #ffffff;
   color: #d62828;
-  border: 1px solid #d62828;
+  border: 2px solid #d62828;
   font-weight: 600;
   padding: 0.3rem 0.75rem;
-  font-size: 0.95rem;
-  margin: 0 auto 1rem;
+  font-size: 1.rem;
+  margin: 0 auto 2rem;
   text-align: center;
   width: fit-content;
 }
