@@ -116,6 +116,7 @@ body.dark {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
+  animation: fadeIn 0.3s ease;
 }
 
 .card {
@@ -182,6 +183,25 @@ body.dark {
 
 .button:hover {
   background: var(--accent-hover);
+}
+
+/* === Prevent layout jump on tab change === */
+.contentBlock {
+  transition: all 0.3s ease;
+  min-height: 150px;
+  padding-bottom: 2rem;
+}
+
+/* === Fade-in animation === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* === Responsive === */

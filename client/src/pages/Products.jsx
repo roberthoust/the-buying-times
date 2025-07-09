@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import reviewData from '../data/reviews.json';
@@ -20,22 +20,22 @@ function Products() {
   const formatText = (str) =>
     str.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 
-  // Derive categories/subcategories safely
   const categoryKeys = Object.keys(grouped);
-  const [activeCategory, setActiveCategory] = useState(categoryKeys[0]);
+  const initialCategory = categoryKeys[0];
+  const initialSubcategory = Object.keys(grouped[initialCategory])[0];
+
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [activeSubcategory, setActiveSubcategory] = useState(initialSubcategory);
+
+  const handleCategoryClick = (cat) => {
+    setActiveCategory(cat);
+    const firstSub = Object.keys(grouped[cat])[0];
+    setActiveSubcategory(firstSub);
+  };
 
   const subcategoryKeys = grouped[activeCategory]
     ? Object.keys(grouped[activeCategory])
     : [];
-  const [activeSubcategory, setActiveSubcategory] = useState(subcategoryKeys[0]);
-
-  // Update active subcategory if activeCategory changes
-  useEffect(() => {
-    if (grouped[activeCategory]) {
-      const firstSub = Object.keys(grouped[activeCategory])[0];
-      setActiveSubcategory(firstSub);
-    }
-  }, [activeCategory]);
 
   const productListSchema = {
     "@context": "https://schema.org",
@@ -65,7 +65,22 @@ function Products() {
   return (
     <div className={styles.container}>
       <Helmet>
-        {/* ... Helmet meta and schema unchanged ... */}
+        {/* Helmet meta and schema */}
+        <title>Explore Product Reviews | The Buying Times</title>
+        <meta name="description" content="Honest, in-depth reviews of top-rated tech, kitchen, home, and lifestyle products. Compare and discover the best gear to buy with confidence." />
+        <link rel="canonical" href="https://www.thebuyingtimes.com/products" />
+        <meta property="og:title" content="Explore Product Reviews | The Buying Times" />
+        <meta property="og:description" content="Browse honest reviews across categories like tech, kitchen, and lifestyle gear." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.thebuyingtimes.com/products" />
+        <meta property="og:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Explore Product Reviews | The Buying Times" />
+        <meta name="twitter:description" content="Browse honest product reviews across tech, kitchen, and lifestyle categories." />
+        <meta name="twitter:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+        <script type="application/ld+json">
+          {JSON.stringify(productListSchema)}
+        </script>
       </Helmet>
 
       <h1 className={styles.pageTitle}>Explore Product Reviews</h1>
@@ -79,47 +94,48 @@ function Products() {
           <button
             key={cat}
             className={`${styles.tabBtn} ${activeCategory === cat ? styles.active : ''}`}
-            onClick={() => setActiveCategory(cat)}
+            onClick={() => handleCategoryClick(cat)}
           >
             {formatText(cat)}
           </button>
         ))}
       </div>
 
-      {/* Subcategory Buttons */}
-      {subcategoryKeys.length > 0 && (
-        <div className={styles.subcategoryButtons}>
-          {subcategoryKeys.map((sub) => (
-            <button
-              key={sub}
-              className={`${styles.subcategoryBtn} ${activeSubcategory === sub ? styles.active : ''}`}
-              onClick={() => setActiveSubcategory(sub)}
-            >
-              {formatText(sub)}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Subcategory + Grid in a stable wrapper */}
+      <div className={styles.contentBlock}>
+        {subcategoryKeys.length > 0 && (
+          <div className={styles.subcategoryButtons}>
+            {subcategoryKeys.map((sub) => (
+              <button
+                key={sub}
+                className={`${styles.subcategoryBtn} ${activeSubcategory === sub ? styles.active : ''}`}
+                onClick={() => setActiveSubcategory(sub)}
+              >
+                {formatText(sub)}
+              </button>
+            ))}
+          </div>
+        )}
 
-      {/* Product Grid */}
-      {grouped[activeCategory] && grouped[activeCategory][activeSubcategory] ? (
-        <div className={styles.grid}>
-          {grouped[activeCategory][activeSubcategory].map((review) => (
-            <div key={review.id} className={styles.card}>
-              <img src={review.image} alt={review.title} loading="lazy" />
-              <h3>{review.title}</h3>
-              <div className={styles.ratingBadge}>
-                {review.rating} / 5
+        {grouped[activeCategory] && grouped[activeCategory][activeSubcategory] ? (
+          <div className={styles.grid}>
+            {grouped[activeCategory][activeSubcategory].map((review) => (
+              <div key={review.id} className={styles.card}>
+                <img src={review.image} alt={review.title} loading="lazy" />
+                <h3>{review.title}</h3>
+                <div className={styles.ratingBadge}>
+                  {review.rating} / 5
+                </div>
+                <Link to={`/reviews/${review.id}`} className={styles.button}>
+                  Read Full Review
+                </Link>
               </div>
-              <Link to={`/reviews/${review.id}`} className={styles.button}>
-                Read Full Review
-              </Link>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p style={{ textAlign: 'center' }}>No products found in this subcategory.</p>
-      )}
+            ))}
+          </div>
+        ) : (
+          <p style={{ textAlign: 'center' }}>No products found in this subcategory.</p>
+        )}
+      </div>
 
       <div style={{ textAlign: 'center', marginTop: '4rem' }}>
         <Link to="/" className={styles.button}>← Back to Home</Link>
