@@ -6,6 +6,7 @@
   --accent-hover: #b32638;
   --card-bg: #ffffff;
   --border: #e6e6e6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 body.dark {
@@ -14,12 +15,13 @@ body.dark {
   --muted: #bbb;
   --card-bg: #1e1e1e;
   --border: #333;
+  --shadow: 0 4px 10px rgba(255, 255, 255, 0.08);
 }
 
 .container {
   background: var(--bg);
   color: var(--text);
-  padding: none 1.5rem;
+  padding: 2rem 1.5rem;
   max-width: 1140px;
   margin: 0 auto;
   font-family: 'Segoe UI', system-ui, sans-serif;
@@ -40,34 +42,37 @@ body.dark {
   margin-bottom: 2.5rem;
 }
 
-/* === Category Buttons === */
-.categoryButtons {
+/* === Category Tabs === */
+.categoryTabs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem 1.5rem; /* Better horizontal & vertical spacing */
-  margin: 0 auto 3rem;
-  max-width: 100%;
-  padding: 0 1rem;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
 }
 
-.categoryBtn {
-  padding: 0.75rem 1.5rem;
+.tabBtn {
   background-color: var(--card-bg);
   border: 2px solid var(--accent);
-  border-radius: 8px;
   color: var(--accent);
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
   font-weight: 600;
-  text-decoration: none;
   font-size: 0.95rem;
-  transition: all 0.25s ease;
+  cursor: pointer;
+  transition: all 0.3s ease;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-.categoryBtn:hover {
+.tabBtn:hover {
   background-color: var(--accent);
   color: #fff;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+}
+
+.tabBtn.active {
+  background-color: var(--accent);
+  color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -75,8 +80,9 @@ body.dark {
 .subcategoryButtons {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
-  margin: 1.5rem 0 2rem;
+  margin: 1.5rem 0 2.5rem;
 }
 
 .subcategoryBtn {
@@ -89,36 +95,27 @@ body.dark {
   font-weight: 500;
   text-decoration: none;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .subcategoryBtn:hover {
   background: var(--accent);
   color: #fff;
-  transform: translateY(-1px);
 }
 
-/* === Titles === */
-.sectionTitle {
-  font-size: 2rem;
-  font-weight: 600;
-  margin-top: 3rem;
-  margin-bottom: 1.25rem;
-  color: var(--text);
+.subcategoryBtn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
-.subcategoryTitle {
-  font-size: 2rem;
-  margin: 1rem 0 0.5rem;
-  padding-bottom: 1rem;
-  color: #222;
-}
-
-/* === Grid and Cards === */
+/* === Product Grid === */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 4rem;
 }
 
 .card {
@@ -128,12 +125,12 @@ body.dark {
   border-radius: 12px;
   text-align: center;
   transition: box-shadow 0.3s ease, transform 0.2s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow);
 }
 
 .card:hover {
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  transform: translateY(-6px);
 }
 
 .card img {
@@ -142,7 +139,7 @@ body.dark {
   object-fit: contain;
   margin-bottom: 1rem;
   border-radius: 8px;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 
 .card h3 {
@@ -157,20 +154,20 @@ body.dark {
   color: var(--muted);
 }
 
-
 .ratingBadge {
-  background-color: #ffffff;
-  color: #d62828;
-  border: 2px solid #d62828;
+  background-color: #fff;
+  color: var(--accent);
+  border: 2px solid var(--accent);
   font-weight: 600;
-  padding: 0.3rem 0.75rem;
-  font-size: 1.rem;
-  margin: 0 auto 2rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.95rem;
+  margin: 0 auto 1rem;
   text-align: center;
+  border-radius: 6px;
   width: fit-content;
 }
 
-/* === Buttons === */
+/* === Button === */
 .button {
   display: inline-block;
   margin-top: 0.75rem;
@@ -186,47 +183,15 @@ body.dark {
 .button:hover {
   background: var(--accent-hover);
 }
+
+/* === Responsive === */
 @media (max-width: 768px) {
   .pageTitle {
     font-size: 2rem;
-    margin-bottom: 0.25rem;
   }
 
   .description {
     font-size: 1rem;
-    margin-bottom: 2rem;
-  }
-
-    .categoryButtons {
-    justify-content: center;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
-    padding: 0 0.5rem;
-  }
-
-  .categoryBtn {
-    text-align: center;
-    padding: 0.65rem 1rem;
-    font-size: 0.9rem;
-  }
-
-
-  .subcategoryBtn {
-    padding: 0.4rem 1rem;
-    font-size: 0.9rem;
-  }
-
-  .sectionTitle {
-    font-size: 1.6rem;
-  }
-
-  .subcategoryTitle {
-    font-size: 1.1rem;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
   }
 
   .card {
@@ -237,12 +202,40 @@ body.dark {
     font-size: 1rem;
   }
 
-  .card p {
+  .ratingBadge {
     font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
   }
 
   .button {
-    padding: 0.5rem 1rem;
     font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+    gap: 1.5rem;
+  }
+
+  .subcategoryButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .subcategoryBtn {
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    white-space: nowrap;
+    flex: 0 1 auto;
+  }
+
+  .tabBtn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
   }
 }

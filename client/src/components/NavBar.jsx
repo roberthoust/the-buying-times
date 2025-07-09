@@ -27,7 +27,7 @@ function NavBar() {
         <ul className={styles.links}>
           {isMobile ? (
             <li>
-              <Link to="/products" onClick={handleLinkClick}>Products</Link>
+              <Link to="/products" onClick={handleLinkClick}>Reviews</Link>
             </li>
           ) : (
             <li
@@ -36,7 +36,7 @@ function NavBar() {
               onMouseLeave={handleMenuLeave}
             >
               <Link to="/products" className={styles.dropdownTrigger} onClick={handleLinkClick}>
-                Products
+                Reviews
               </Link>
               {showMenu && (
                 <div className={styles.megaMenu}>
@@ -72,8 +72,8 @@ function NavBar() {
             </li>
           )}
 
+          <li><Link to="/blog" onClick={handleLinkClick}>Blogs</Link></li>
           <li><Link to="/guides" onClick={handleLinkClick}>Guides</Link></li>
-          <li><Link to="/blog" onClick={handleLinkClick}>Blog</Link></li>
           <li><Link to="/contact" onClick={handleLinkClick}>Contact</Link></li>
           <li><Link to="/about" onClick={handleLinkClick}>About</Link></li>
         </ul>
