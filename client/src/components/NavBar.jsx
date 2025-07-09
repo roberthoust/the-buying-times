@@ -64,7 +64,7 @@ function NavBar() {
                     </ul>
                     <h4>Entertainment</h4>
                     <ul>
-                      <li><Link to="/products/entertainment/tv" onClick={handleLinkClick}>TVs</Link></li>
+                      <li><Link to="/products/entertainment/TVs" onClick={handleLinkClick}>TVs</Link></li>
                     </ul>
                   </div>
                 </div>
