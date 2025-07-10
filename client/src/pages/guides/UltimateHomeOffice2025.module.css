@@ -147,6 +147,7 @@
   transition: all 0.2s ease;
 }
 
+
 .buyButton {
   background: #d62828;
   color: white;
@@ -239,12 +240,14 @@
   .linkRow {
     flex-direction: column;
     gap: 0.5rem;
+    width: 100%;
   }
 
   .buyButton,
   .buyButtonOutline {
     width: 100%;
     text-align: center;
+    box-sizing: border-box;
   }
 
   .buyItem {

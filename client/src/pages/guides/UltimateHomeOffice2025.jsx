@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import styles from './UltimateHomeOffice2025.module.css';
 
-function HomeOffice2025() {
+function UltimateHomeOffice2025() {
   return (
     <div className={styles.container}>
 <Helmet
@@ -279,4 +279,4 @@ function HomeOffice2025() {
   );
 }
 
-export default HomeOffice2025;
+export default UltimateHomeOffice2025;
