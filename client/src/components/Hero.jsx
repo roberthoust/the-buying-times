@@ -8,7 +8,7 @@ function Hero() {
         {/* Left: Logo */}
         <div className={styles.logoBlock}>
           <img
-            src="/images/TheBuyingTimes_Logo_Original_Size_TRANSPARENT.png"
+            src="/images/logo_og_size.png"
             alt="The Buying Times Logo"
             className={styles.logo}
           />

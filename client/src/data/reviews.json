@@ -4,7 +4,7 @@
     "category": "tech",
     "subcategory": "speakers",
     "title": "Yamaha HS8 Studio Monitors",
-    "image": "/images/Yamaha-HS8.jpg",
+    "image": "/images/reviews/yamaha-hs8/cover.jpg",
     "rating": 4.9,
     "pros": [
       "Exceptional clarity and flat frequency response",
@@ -40,7 +40,7 @@
     "category": "tech",
     "subcategory": "speakers",
     "title": "Yamaha HS8 Studio Subwoofer",
-    "image": "/images/yamaha-hs8-subwoofer.jpg",
+    "image": "/images/reviews/yamaha-hs8-subwoofer/cover.jpg",
     "rating": 4.9,
     "pros": [
       "Accurate, deep bass response",
@@ -76,7 +76,7 @@
     "category": "entertainment",
     "subcategory": "TVs",
     "title": "TCL 55R646 55-Inch QLED 4K Smart TV",
-    "image": "/images/TCL-55R646.png",
+    "image": "/images/reviews/tcl-55r646/cover.jpg",
     "rating": 4.1,
     "pros": [
       "QLED panel delivers vivid, high-contrast visuals",
@@ -118,7 +118,7 @@
     "category": "tech",
     "subcategory": "mice",
     "title": "Corsair M55 RGB Pro Wired",
-    "image": "/images/Corsair-M55-RGB-Mouse.jpg",
+    "image": "/images/reviews/corsair-m55-rgb-pro/cover.jpg",
     "rating": 4.3,
     "pros": [
       "Ambidextrous design suitable for left- and right-handed users",
@@ -160,7 +160,7 @@
     "category": "tech",
     "subcategory": "keyboards",
     "title": "DURGOD K310 Corona White Backlit Full Size Mechanical Keyboard",
-    "image": "/images/DURGOD-K310-Corona-White-Keyboard.jpg",
+    "image": "/images/reviews/durgod-k310-corona/cover.jpg",
     "rating": 4.6,
     "pros": [
       "Excellent build quality",
@@ -200,7 +200,7 @@
     "category": "tech",
     "subcategory": "keyboards",
     "title": "Logitech MK335 Quiet Wireless Keyboard and Mouse Combo",
-    "image": "/images/Logitech-MK335-Keyboard-Mouse.jpg",
+    "image": "/images/reviews/logitech-mk335-combo/cover.jpg",
     "rating": 4.2,
     "pros": [
       "Quiet keys",
@@ -232,7 +232,7 @@
     "category": "tech",
     "subcategory": "storage",
     "title": "SAMSUNG T5 Portable SSD 2TB",
-    "image": "/images/Samsung-T5-SSD.jpg",
+    "image": "/images/reviews/samsung-t5-2tb/cover.jpg",
     "rating": 4.8,
     "pros": [
       "Fast transfer speeds",
@@ -263,66 +263,66 @@
       }
     ]
   },
-{
-  "id": "apple-macbook-air-m4-2025",
-  "category": "tech",
-  "subcategory": "laptops",
-  "title": "Apple 2025 MacBook Air 15-inch Laptop with M4 Chip",
-  "image": "/images/Apple-2025-MacBook-Air-Laptop.jpg",
-  "rating": 4.9,
-  "pros": [
-    "Blazing fast M4 chip with 3nm efficiency",
-    "Fanless design delivers silent operation",
-    "Vibrant and sharp 15.3-inch Retina display",
-    "Excellent battery life (up to 18 hours)",
-    "Lightweight and ultra-portable design",
-    "Outstanding built-in speakers with Spatial Audio"
-  ],
-  "cons": [
-    "Premium price point for a non-Pro machine",
-    "Limited port selection (only two Thunderbolt 4 ports)",
-    "No SD card slot or HDMI port",
-    "No Face ID (still uses Touch ID)",
-    "Non-upgradable RAM and storage after purchase"
-  ],
-  "link": "https://amzn.to/4leQ7fc",
-  "content": [
-    {
-      "title": "A Big Leap in Fanless Performance",
-      "text": "The 2025 MacBook Air features Apple's latest M4 chip built on an advanced 3nm architecture. It delivers a noticeable bump in speed and efficiency, handling multitasking, 4K editing, and app-heavy workflows with ease—all in complete silence thanks to its fanless design. This is the most powerful Air yet."
-    },
-    {
-      "title": "Retina Display: More Room to Create",
-      "text": "The 15.3-inch Liquid Retina display sports a 2880x1864 resolution with True Tone and P3 wide color. Whether you're editing photos, streaming video, or reading text, the visuals are razor-sharp, bright (up to 500 nits), and color-accurate. The extra screen real estate makes multitasking more comfortable compared to the 13-inch model."
-    },
-    {
-      "title": "Sound That Fills the Room",
-      "text": "Despite its slim build, the six-speaker sound system surprises with rich, full audio. Spatial Audio with Dolby Atmos support makes it an immersive option for media consumption and Zoom calls alike. Few ultraportables come close to this audio experience."
-    },
-    {
-      "title": "Battery That Lasts All Day",
-      "text": "With up to 18 hours of battery life for video playback or around 15 hours of real-world usage, the MacBook Air is a dependable companion for on-the-go work. The MagSafe charger keeps both USB-C ports free for accessories when docked."
-    },
-    {
-      "title": "Design & Build: Thin, Light, and Refined",
-      "text": "Weighing just 3.3 pounds and measuring under half an inch thick, the Air remains one of the most portable laptops on the market. The aluminum unibody design feels premium and is available in multiple finishes, including Midnight and Starlight. Touch ID remains quick and reliable, though Face ID is still absent."
-    },
-    {
-      "title": "Connectivity Limitations",
-      "text": "The two Thunderbolt 4 ports offer fast I/O and support for external displays, but the lack of an SD card reader or HDMI port limits out-of-the-box usability for creatives and power users. Expect to carry a dongle or hub for anything beyond the basics."
-    },
-    {
-      "title": "Final Verdict",
-      "text": "The MacBook Air M4 (2025) is Apple’s best fanless laptop to date. It blends impressive performance, top-tier battery life, and a stunning display into a silent, lightweight package. While it’s not for those needing serious I/O or post-purchase flexibility, it’s perfect for students, professionals, and creatives seeking a quiet, capable everyday machine with premium flair."
-    }
-  ]
-},
+  {
+    "id": "apple-macbook-air-m4-2025",
+    "category": "tech",
+    "subcategory": "laptops",
+    "title": "Apple 2025 MacBook Air 15-inch Laptop with M4 Chip",
+    "image": "/images/reviews/apple-macbook-air-m4-2025/cover.jpg",
+    "rating": 4.9,
+    "pros": [
+      "Blazing fast M4 chip with 3nm efficiency",
+      "Fanless design delivers silent operation",
+      "Vibrant and sharp 15.3-inch Retina display",
+      "Excellent battery life (up to 18 hours)",
+      "Lightweight and ultra-portable design",
+      "Outstanding built-in speakers with Spatial Audio"
+    ],
+    "cons": [
+      "Premium price point for a non-Pro machine",
+      "Limited port selection (only two Thunderbolt 4 ports)",
+      "No SD card slot or HDMI port",
+      "No Face ID (still uses Touch ID)",
+      "Non-upgradable RAM and storage after purchase"
+    ],
+    "link": "https://amzn.to/4leQ7fc",
+    "content": [
+      {
+        "title": "A Big Leap in Fanless Performance",
+        "text": "The 2025 MacBook Air features Apple's latest M4 chip built on an advanced 3nm architecture. It delivers a noticeable bump in speed and efficiency, handling multitasking, 4K editing, and app-heavy workflows with ease—all in complete silence thanks to its fanless design. This is the most powerful Air yet."
+      },
+      {
+        "title": "Retina Display: More Room to Create",
+        "text": "The 15.3-inch Liquid Retina display sports a 2880x1864 resolution with True Tone and P3 wide color. Whether you're editing photos, streaming video, or reading text, the visuals are razor-sharp, bright (up to 500 nits), and color-accurate. The extra screen real estate makes multitasking more comfortable compared to the 13-inch model."
+      },
+      {
+        "title": "Sound That Fills the Room",
+        "text": "Despite its slim build, the six-speaker sound system surprises with rich, full audio. Spatial Audio with Dolby Atmos support makes it an immersive option for media consumption and Zoom calls alike. Few ultraportables come close to this audio experience."
+      },
+      {
+        "title": "Battery That Lasts All Day",
+        "text": "With up to 18 hours of battery life for video playback or around 15 hours of real-world usage, the MacBook Air is a dependable companion for on-the-go work. The MagSafe charger keeps both USB-C ports free for accessories when docked."
+      },
+      {
+        "title": "Design & Build: Thin, Light, and Refined",
+        "text": "Weighing just 3.3 pounds and measuring under half an inch thick, the Air remains one of the most portable laptops on the market. The aluminum unibody design feels premium and is available in multiple finishes, including Midnight and Starlight. Touch ID remains quick and reliable, though Face ID is still absent."
+      },
+      {
+        "title": "Connectivity Limitations",
+        "text": "The two Thunderbolt 4 ports offer fast I/O and support for external displays, but the lack of an SD card reader or HDMI port limits out-of-the-box usability for creatives and power users. Expect to carry a dongle or hub for anything beyond the basics."
+      },
+      {
+        "title": "Final Verdict",
+        "text": "The MacBook Air M4 (2025) is Apple’s best fanless laptop to date. It blends impressive performance, top-tier battery life, and a stunning display into a silent, lightweight package. While it’s not for those needing serious I/O or post-purchase flexibility, it’s perfect for students, professionals, and creatives seeking a quiet, capable everyday machine with premium flair."
+      }
+    ]
+  },
   {
     "id": "dell-latitude-5420",
     "category": "tech",
     "subcategory": "laptops",
     "title": "Dell Latitude 5420 14\" Laptop",
-    "image": "/images/Dell-Latitude-5420.jpg",
+    "image": "/images/reviews/dell-latitude-5420/cover.jpg",
     "rating": 4.4,
     "pros": [
       "Sturdy build",
@@ -362,7 +362,7 @@
     "category": "home",
     "subcategory": "printers",
     "title": "Brother HL-L2405W Printer",
-    "image": "/images/Brother-HL-L2405W-Printer.jpg",
+    "image": "/images/reviews/brother-hl-l2405w/cover.jpg",
     "rating": 4.3,
     "pros": [
       "Fast printing",
@@ -398,7 +398,7 @@
     "category": "tech",
     "subcategory": "monitors",
     "title": "MSI Optix G27C2 27 Inch 1ms 144Hz Full HD Curved Gaming Monitor",
-    "image": "/images/MSI-Optix-G27C2-Monitor.jpg",
+    "image": "/images/reviews/msi-optix-g27c2/cover.jpg",
     "rating": 4.5,
     "pros": [
       "144Hz refresh rate",
@@ -434,7 +434,7 @@
     "category": "home",
     "subcategory": "backpacks",
     "title": "THE NORTH FACE Jester Laptop Backpack, TNF White/TNF Black",
-    "image": "/images/TheNorthFace-Jester-Laptop-Backpack.jpg",
+    "image": "/images/reviews/north-face-jester-backpack/cover.jpg",
     "rating": 4.7,
     "pros": [
       "Durable material",
@@ -470,7 +470,7 @@
     "category": "home",
     "subcategory": "backpacks",
     "title": "JanSport SuperBreak One Backpacks",
-    "image": "/images/Jansport-SuperBreak-One.jpg",
+    "image": "/images/reviews/jansport-superbreak/cover.jpg",
     "rating": 4.4,
     "pros": [
       "Lightweight",
@@ -506,7 +506,7 @@
     "category": "kitchen",
     "subcategory": "air-fryers",
     "title": "Ninja AF101 Air Fryer",
-    "image": "/images/Ninja-Airfryer-AF101.jpg",
+    "image": "/images/reviews/ninja-af101-air-fryer/cover.jpg",
     "rating": 4.8,
     "pros": [
       "Crisps food well",
@@ -546,7 +546,7 @@
     "category": "kitchen",
     "subcategory": "blenders",
     "title": "Ninja SS151 TWISTi Blender",
-    "image": "/images/Ninja-SS151-Blender.jpg",
+    "image": "/images/reviews/ninja-ss151-blender/cover.jpg",
     "rating": 4.7,
     "pros": [
       "Strong motor",
@@ -586,7 +586,7 @@
     "category": "tech",
     "subcategory": "headphones",
     "title": "Bose QuietComfort 35 II Wireless Bluetooth Headphones",
-    "image": "/images/bose-quietcomfort-35-II.jpg",
+    "image": "/images/reviews/bose-quietcomfort-35-ii/cover.jpg",
     "rating": 4.9,
     "pros": [
       "Exceptional sound quality",
@@ -631,8 +631,8 @@
     "category": "tech",
     "subcategory": "headphones",
     "title": "Audio-Technica ATH-M50x Professional Studio Monitor Headphones",
-    "image": "/images/Audio-Technica-ATH-M50x.jpg",
-    "rating": 5.0,
+    "image": "/images/reviews/audio-technica-ath-m50x/cover.jpg",
+    "rating": 5,
     "pros": [
       "Professional-grade sound quality",
       "Excellent comfort for long sessions",
@@ -671,7 +671,7 @@
     "category": "tech",
     "subcategory": "headphones",
     "title": "TOZO E2 Wireless Earbuds with 10mm Drivers and App-Enabled 32 EQs",
-    "image": "/images/tozo-e2-wireless-earbuds.jpg",
+    "image": "/images/reviews/tozo-e2-wireless-earbuds/cover.jpg",
     "rating": 4.5,
     "pros": [
       "Powerful bass with 10mm dynamic drivers",
