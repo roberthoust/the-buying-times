@@ -9,5 +9,12 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "https://thebuyingtimes.com/:path*",
+      "destination": "https://www.thebuyingtimes.com/:path*",
+      "permanent": true
+    }
   ]
 }
