@@ -263,53 +263,60 @@
       }
     ]
   },
-  {
-    "id": "apple-macbook-air-m4-2025",
-    "category": "tech",
-    "subcategory": "laptops",
-    "title": "Apple 2025 MacBook Air 15-inch Laptop with M4 chip",
-    "image": "/images/Apple-2025-MacBook-Air-Laptop.jpg",
-    "rating": 4.9,
-    "pros": [
-      "Blazing fast M4 chip performance",
-      "Stunning Retina display with vibrant colors",
-      "Impressive battery life",
-      "Loud, clear built-in speakers",
-      "Runs cool with a completely fanless design",
-      "Silent operation adds to a quiet work environment"
-    ],
-    "cons": [
-      "Premium price point",
-      "Limited port selection (two Thunderbolt 4 ports)"
-    ],
-    "link": "https://amzn.to/4leQ7fc",
-    "content": [
-      {
-        "title": "A Leap in Silent Power",
-        "text": "The 2025 MacBook Air with the M4 chip marks a new milestone in ultra-thin performance laptops. With Apple's latest 3nm M4 architecture, it delivers lightning-fast responsiveness and unmatched energy efficiency. Whether you're compiling code, editing 4K video, or juggling dozens of browser tabs, this machine handles it all—without a fan in sight."
-      },
-      {
-        "title": "Retina Display: Bigger and Brighter",
-        "text": "The 15.3-inch Liquid Retina display features a native resolution of 2880x1864 with True Tone and P3 wide color support. Text appears razor-sharp, colors pop with vibrancy, and brightness reaches up to 500 nits, making it excellent for photo editing, media consumption, and outdoor use."
-      },
-      {
-        "title": "Thermal Performance & Noise",
-        "text": "Thanks to the M4's improved efficiency cores and lack of a fan, the laptop remains whisper-quiet while staying cool—even under sustained workloads. It's perfect for libraries, studios, or late-night work environments where silence is appreciated."
-      },
-      {
-        "title": "Built-In Audio That Surprises",
-        "text": "Apple continues to impress with built-in speakers. The six-speaker sound system with force-canceling woofers supports Spatial Audio and Dolby Atmos, offering surprisingly full sound from such a slim chassis—ideal for casual editing, calls, or movie watching."
-      },
-      {
-        "title": "A Premium Yet Minimalist Machine",
-        "text": "With a chassis just under half an inch thin and weighing 3.3 lbs, the 2025 Air remains effortlessly portable. Battery life stretches over 17 hours for typical use, while MagSafe charging frees up the dual Thunderbolt 4 ports. However, the lack of an SD card slot or HDMI port means you’ll likely need adapters for a full creative workflow."
-      },
-      {
-        "title": "Final Thoughts",
-        "text": "The MacBook Air M4 2025 is a top-tier choice for professionals, creatives, students, and anyone who values sleek design, all-day battery, and uncompromising speed. While port limitations and its premium price may deter some, this is arguably the best fanless laptop Apple has ever made."
-      }
-    ]
-  },
+{
+  "id": "apple-macbook-air-m4-2025",
+  "category": "tech",
+  "subcategory": "laptops",
+  "title": "Apple 2025 MacBook Air 15-inch Laptop with M4 Chip",
+  "image": "/images/Apple-2025-MacBook-Air-Laptop.jpg",
+  "rating": 4.9,
+  "pros": [
+    "Blazing fast M4 chip with 3nm efficiency",
+    "Fanless design delivers silent operation",
+    "Vibrant and sharp 15.3-inch Retina display",
+    "Excellent battery life (up to 18 hours)",
+    "Lightweight and ultra-portable design",
+    "Outstanding built-in speakers with Spatial Audio"
+  ],
+  "cons": [
+    "Premium price point for a non-Pro machine",
+    "Limited port selection (only two Thunderbolt 4 ports)",
+    "No SD card slot or HDMI port",
+    "No Face ID (still uses Touch ID)",
+    "Non-upgradable RAM and storage after purchase"
+  ],
+  "link": "https://amzn.to/4leQ7fc",
+  "content": [
+    {
+      "title": "A Big Leap in Fanless Performance",
+      "text": "The 2025 MacBook Air features Apple's latest M4 chip built on an advanced 3nm architecture. It delivers a noticeable bump in speed and efficiency, handling multitasking, 4K editing, and app-heavy workflows with ease—all in complete silence thanks to its fanless design. This is the most powerful Air yet."
+    },
+    {
+      "title": "Retina Display: More Room to Create",
+      "text": "The 15.3-inch Liquid Retina display sports a 2880x1864 resolution with True Tone and P3 wide color. Whether you're editing photos, streaming video, or reading text, the visuals are razor-sharp, bright (up to 500 nits), and color-accurate. The extra screen real estate makes multitasking more comfortable compared to the 13-inch model."
+    },
+    {
+      "title": "Sound That Fills the Room",
+      "text": "Despite its slim build, the six-speaker sound system surprises with rich, full audio. Spatial Audio with Dolby Atmos support makes it an immersive option for media consumption and Zoom calls alike. Few ultraportables come close to this audio experience."
+    },
+    {
+      "title": "Battery That Lasts All Day",
+      "text": "With up to 18 hours of battery life for video playback or around 15 hours of real-world usage, the MacBook Air is a dependable companion for on-the-go work. The MagSafe charger keeps both USB-C ports free for accessories when docked."
+    },
+    {
+      "title": "Design & Build: Thin, Light, and Refined",
+      "text": "Weighing just 3.3 pounds and measuring under half an inch thick, the Air remains one of the most portable laptops on the market. The aluminum unibody design feels premium and is available in multiple finishes, including Midnight and Starlight. Touch ID remains quick and reliable, though Face ID is still absent."
+    },
+    {
+      "title": "Connectivity Limitations",
+      "text": "The two Thunderbolt 4 ports offer fast I/O and support for external displays, but the lack of an SD card reader or HDMI port limits out-of-the-box usability for creatives and power users. Expect to carry a dongle or hub for anything beyond the basics."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "The MacBook Air M4 (2025) is Apple’s best fanless laptop to date. It blends impressive performance, top-tier battery life, and a stunning display into a silent, lightweight package. While it’s not for those needing serious I/O or post-purchase flexibility, it’s perfect for students, professionals, and creatives seeking a quiet, capable everyday machine with premium flair."
+    }
+  ]
+},
   {
     "id": "dell-latitude-5420",
     "category": "tech",
