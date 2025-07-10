@@ -1,21 +1,24 @@
+// ========== Environment Setup ==========
 require('dotenv').config();
 
+// ========== Core Dependencies ==========
 const express = require('express');
 const axios = require('axios');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const nodemailer = require('nodemailer');
 
+// ========== Express App Setup ==========
 const app = express();
 const PORT = 4000;
 
 app.use(cors());
 app.use(bodyParser.json());
 
-// ✅ reCAPTCHA secret key
+// ========== reCAPTCHA Secret ==========
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET;
 
-// ✅ Nodemailer setup
+// ========== Nodemailer Setup ==========
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
@@ -48,7 +51,7 @@ app.post('/api/verify-captcha', async (req, res) => {
   }
 });
 
-// ✅ Contact form submission handler
+// ========== Contact Form Handler ==========
 app.post('/api/send-email', async (req, res) => {
   const { name, email, message } = req.body;
 
@@ -56,29 +59,22 @@ app.post('/api/send-email', async (req, res) => {
     return res.status(400).json({ success: false, message: 'Missing required fields' });
   }
 
-  // Submit to Formspree (wait for result)
   try {
-    await axios.post('https://formspree.io/f/movwzobj', {
-      name,
-      email,
-      message
-    }, {
-      headers: {
-        Accept: 'application/json'
-      }
+    // Forward to Formspree
+    await axios.post('https://formspree.io/f/movwzobj', { name, email, message }, {
+      headers: { Accept: 'application/json' }
     });
 
-    // Respond to the user quickly
     res.json({ success: true });
 
-    // ✅ Send email via Nodemailer (non-blocking)
+    // Optional: Send to yourself via Nodemailer (non-blocking)
     transporter.sendMail({
       from: `"${name}" <${email}>`,
       to: 'robertallenhoust@gmail.com',
       subject: `The Buying Times: Contact Form - ${name}`,
       text: `From: ${name} <${email}>\n\n${message}`
     }).catch(err => {
-      console.error('Nodemailer send error (non-blocking):', err);
+      console.error('Nodemailer send error:', err);
     });
 
   } catch (error) {
@@ -87,6 +83,7 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
+// ========== Start Server ==========
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

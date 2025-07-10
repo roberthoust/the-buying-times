@@ -3,14 +3,13 @@
   font-family: 'Segoe UI', sans-serif;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 1rem;
   color: #222;
 }
 
 .header {
   text-align: center;
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
+  margin-top: 0rem;       /* ⬅️ remove top gap */
+  margin-bottom: 1.25rem; /* ⬅️ tighter bottom margin */
 }
 
 .header h1 {
@@ -25,16 +24,51 @@
   color: #666;
 }
 
-.main {
+/* ========== Triple Column Layout (Guides | Blogs | Newsletter) ========== */
+.tripleColumnRow {
   display: flex;
-  flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0;
+  flex-wrap: wrap; /* Enables wrapping on smaller screens */
 }
 
+/* Child components should take equal space on desktop */
+.tripleColumnRow > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Tablet (wrap gracefully into 2 rows if needed) */
+@media (max-width: 1023px) {
+  .tripleColumnRow {
+    gap: 1.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tripleColumnRow > * {
+    flex: 1 1 calc(50% - 1rem);
+  }
+}
+
+/* Mobile (stack vertically) */
+@media (max-width: 767px) {
+  .tripleColumnRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tripleColumnRow > * {
+    width: 100%;
+    max-width: 95%;
+  }
+}
 /* === Featured Section === */
 .featured {
   background: #fff;
-  padding: 2rem;
+  padding: 1.5rem; /* ⬅️ less padding */
   border-radius: 12px;
   border: 1px solid #ddd;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
@@ -45,7 +79,7 @@
   font-size: 2rem;
   font-weight: 700;
   color: #d62828;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   position: relative;
   display: inline-block;
 }
@@ -63,13 +97,13 @@
 
 /* === CTA Button === */
 .ctaLink {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   display: flex;
   justify-content: center;
 }
 
 .browseBtn {
-  padding: 0.75rem 1.5rem;
+  padding: 0.65rem 1.3rem;
   background-color: #d62828;
   color: #fff;
   border: none;
@@ -96,7 +130,6 @@
   align-items: center;
 }
 
-/* === Slider Container === */
 .sliderContainer {
   overflow: hidden;
   width: 100%;
@@ -104,7 +137,6 @@
   justify-content: center;
 }
 
-/* === Slider Track === */
 .sliderTrack {
   display: flex;
   width: 100%;
@@ -113,7 +145,6 @@
   will-change: transform;
 }
 
-/* === Each Slide === */
 .slide {
   flex: 0 0 100%;
   display: flex;
@@ -124,41 +155,6 @@
   visibility: visible;
   position: relative;
 }
-
-
-
-.arrow {
-  background: none;
-  color: #d62828;
-  border: 2px solid #d62828;
-  width: 40px;
-  height: 40px;
-  font-size: 1.4rem;
-  border-radius: 50%;
-  cursor: pointer;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.arrow:hover {
-  background-color: #d62828;
-  color: white;
-}
-
-.arrow.left {
-  left: -20px;
-}
-
-.arrow.right {
-  right: -20px;
-}
-
 
 /* === Mobile Adjustments === */
 @media (max-width: 768px) {
@@ -205,7 +201,6 @@
     visibility: visible;
     position: relative;
     transition: opacity 1s ease-in, visibility 0s;
-
   }
 
   .arrow {

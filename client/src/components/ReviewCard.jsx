@@ -27,7 +27,7 @@ function ReviewCard({ review }) {
         <div className={styles.pros}>
           <h4 className={styles.highlightTitle}>Pros</h4>
           <ul className={styles.highlightList}>
-            {(pros || []).map((item, i) => (
+            {(pros || []).slice(0, 3).map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
@@ -35,7 +35,7 @@ function ReviewCard({ review }) {
         <div className={styles.cons}>
           <h4 className={styles.highlightTitle}>Cons</h4>
           <ul className={styles.highlightList}>
-            {(cons || []).map((item, i) => (
+            {(cons || []).slice(0, 3).map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>

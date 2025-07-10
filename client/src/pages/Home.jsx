@@ -1,54 +1,13 @@
-import { useState, useEffect, useRef } from 'react';
+// Home.jsx (or your main landing page file)
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
-import reviewData from '../data/reviews.json';
-import ReviewCard from '../components/ReviewCard';
+import Hero from '../components/Hero';
+import FeaturedReviewsSlideshow from '../components/FeaturedReviewsSlideshow';
+import FeaturedReviewsRow from '../components/FeaturedReviewsRow';
+import ExcerptsPanel from '../components/ExcerptsPanel';
+import NewsletterSignup from '../components/NewsletterSignup';
 
 function Home() {
-  const featuredOrder = [
-    'apple-macbook-air-m4-2025',
-    'yamaha-hs8',
-    'durgod-k310-corona',
-    'tcl-55r646',
-  ];
-
-  const featured = featuredOrder
-    .map(id => reviewData.find(r => r.id === id))
-    .filter(Boolean);
-
-  const [index, setIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-  const intervalRef = useRef(null);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  useEffect(() => {
-    startAutoSlide();
-    return () => clearInterval(intervalRef.current);
-  }, [featured.length]);
-
-  const startAutoSlide = () => {
-    clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => {
-      setIndex(prev => (prev === featured.length - 1 ? 0 : prev + 1));
-    }, 5500);
-  };
-
-  const prev = () => {
-    setIndex(prev => (prev === 0 ? featured.length - 1 : prev - 1));
-    startAutoSlide();
-  };
-
-  const next = () => {
-    setIndex(prev => (prev === featured.length - 1 ? 0 : prev + 1));
-    startAutoSlide();
-  };
-
   return (
     <div className={styles.wrapper}>
       <Helmet>
@@ -98,71 +57,22 @@ function Home() {
           }
           `}
         </script>
-
-        <script type="application/ld+json">
-          {`
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Buying Times",
-            "url": "https://www.thebuyingtimes.com",
-            "logo": "https://www.thebuyingtimes.com/images/logo.png"
-          }
-          `}
-        </script>
       </Helmet>
 
-      <header className={styles.header}>
-        <h1>Buying Times</h1>
-        <p>Your trusted source for personal product opinions and reviews</p>
-      </header>
+      <Hero />
+      
+      <hr className={styles.divider} />
+      
+      <div className={styles.tripleColumnRow}>
+        <ExcerptsPanel type="guides" />
+        <ExcerptsPanel type="blogs" />
+        <NewsletterSignup />
+      </div>
+      
+      <hr className={styles.divider} />
 
-      <main className={styles.main}>
-        <section className={styles.featured}>
-          <h2 className={styles.featuredTitle}>Featured Reviews</h2>
-          <p className={styles.featuredSubtitle}>
-            Carefully selected picks across tech, kitchen, and home gear.
-          </p>
 
-          <div className={styles.sliderWrapper}>
-            {!isMobile && (
-              <button className={`${styles.arrow} ${styles.left}`} onClick={prev}>
-                <span>&#10094;</span>
-              </button>
-            )}
-
-            <div className={styles.sliderContainer}>
-              <div
-                className={styles.sliderTrack}
-                style={{
-                  transform: !isMobile ? `translateX(-${index * 100}%)` : undefined,
-                }}
-              >
-                {featured.map((review, i) => (
-                  <div
-                    key={review.id}
-                    className={`${styles.slide} ${isMobile && index === i ? styles.active : ''}`}
-                  >
-                    <ReviewCard review={review} />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {!isMobile && (
-              <button className={`${styles.arrow} ${styles.right}`} onClick={next}>
-                <span>&#10095;</span>
-              </button>
-            )}
-          </div>
-
-          <div className={styles.ctaLink}>
-            <Link to="/products" className={styles.browseBtn}>
-              Browse All Reviews
-            </Link>
-          </div>
-        </section>
-      </main>
+      <FeaturedReviewsRow />
     </div>
   );
 }

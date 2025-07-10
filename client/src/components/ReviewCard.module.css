@@ -7,6 +7,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box; /* ✅ Ensure padding doesn’t cause overflow */
+  overflow: hidden; /* ✅ Prevent scrollbars caused by overflowing content */
   transition: transform 0.2s ease;
 }
 
