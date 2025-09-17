@@ -5,7 +5,7 @@ const baseUrl = 'https://www.thebuyingtimes.com';
 
 const staticRoutes = [
   '/',
-  '/products',
+  '/reviews',
   '/blog',
   '/guides',
   '/about',

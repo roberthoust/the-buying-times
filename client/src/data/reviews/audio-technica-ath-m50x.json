@@ -1,0 +1,41 @@
+{
+  "id": "audio-technica-ath-m50x",
+  "category": "tech",
+  "subcategory": "headphones",
+  "title": "Audio-Technica ATH-M50x Professional Studio Monitor Headphones",
+  "image": "/images/reviews/audio-technica-ath-m50x/cover.jpg",
+  "rating": 5,
+  "pros": [
+    "Professional-grade sound quality",
+    "Excellent comfort for long sessions",
+    "Replaceable earpads extend product life",
+    "Ideal for studio monitoring and mixing"
+  ],
+  "cons": [
+    "Not wireless"
+  ],
+  "link": "https://amzn.to/3Iea9bc",
+  "content": [
+    {
+      "title": "Trusted Sound for Studio or Home",
+      "text": "The Audio-Technica ATH-M50x is a staple in home and professional studios — and for good reason. Its 45mm large-aperture drivers deliver rich bass, detailed mids, and crisp highs that remain true to the source. These headphones don’t artificially boost any part of the spectrum, which makes them excellent for mixing, monitoring, and critical listening."
+    },
+    {
+      "title": "Comfort Designed for Long Hours",
+      "text": "With padded ear cups and a wide, cushioned headband, the M50x is surprisingly comfortable for long editing or recording sessions. The closed-back design isolates sound well, reducing outside noise without the need for active cancellation. The cups swivel 90 degrees, making them great for one-ear monitoring or flat storage."
+    },
+    {
+      "title": "Built to Last and Customize",
+      "text": "The build quality is solid, with a rugged plastic frame that balances durability and weight. Earpads are fully replaceable, which adds longevity — a key consideration for professionals. It also includes three detachable cables: a coiled studio-style, a long straight one for setups, and a short straight cable for portable use."
+    },
+    {
+      "title": "Connectivity and Limitations",
+      "text": "The main tradeoff here is that the ATH-M50x is strictly wired — there’s no Bluetooth version in the base model (though the M50xBT series adds that). This may be a downside for mobile users, but it also means zero latency and no battery worries, which is essential in studio settings."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "For anyone serious about sound — whether you’re a producer, streamer, or audio enthusiast — the ATH-M50x remains one of the best wired headphones under $200. It nails what matters most: neutral sound, lasting comfort, and studio-grade reliability."
+    }
+  ],
+  "slug": "audio-technica-ath-m50x"
+}

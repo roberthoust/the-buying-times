@@ -1,0 +1,37 @@
+{
+  "id": "yamaha-hs8",
+  "category": "tech",
+  "subcategory": "speakers",
+  "title": "Yamaha HS8 Studio Monitors",
+  "image": "/images/reviews/yamaha-hs8/cover.jpg",
+  "rating": 4.9,
+  "pros": [
+    "Exceptional clarity and flat frequency response",
+    "Great for mixing and production",
+    "Solid build quality"
+  ],
+  "cons": [
+    "Lacks low-end without subwoofer",
+    "Large size may not fit small desks"
+  ],
+  "link": "https://amzn.to/4lCiGTB",
+  "content": [
+    {
+      "title": "Accurate Sound for Critical Listening",
+      "text": "The Yamaha HS8 studio monitors are known for their legendary flat frequency response, which makes them a top pick for mixing, mastering, and other audio-critical tasks. Rather than coloring the sound, these monitors present audio with clarity and precision — letting you hear every detail and flaw."
+    },
+    {
+      "title": "Built for Professional and Home Studios",
+      "text": "With an 8-inch woofer and 1-inch dome tweeter, the HS8s offer tight mids, clean highs, and decent low-end. Their bi-amplified design ensures balanced output and reliability during long sessions. The minimalist white-cone aesthetic also gives them a professional studio look."
+    },
+    {
+      "title": "Downsides to Consider",
+      "text": "While the HS8s excel in sound accuracy, they do have limitations. The low-end response is not as pronounced as some might prefer, especially for casual music listening or cinematic audio. This is particularly noticeable if you’re not pairing them with a subwoofer. Additionally, their size can be a drawback for smaller desks or compact setups."
+    },
+    {
+      "title": "Final Thoughts",
+      "text": "Overall, the Yamaha HS8s are an excellent investment for anyone serious about audio production. They may not be the best choice for casual listeners or those with limited space, but for professionals and enthusiasts, they deliver unmatched sound quality and reliability."
+    }
+  ],
+  "slug": "yamaha-hs8"
+}

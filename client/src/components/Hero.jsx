@@ -23,7 +23,7 @@ function Hero() {
           </p>
 
           <div className={styles.buttonRow}>
-            <Link to="/products" className={styles.buttonFilled}>
+            <Link to="/reviews" className={styles.buttonFilled}>
               Browse Reviews
             </Link>
             <Link to="/guides" className={styles.buttonOutline}>

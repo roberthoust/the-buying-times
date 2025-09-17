@@ -1,0 +1,37 @@
+{
+  "id": "jansport-superbreak",
+  "category": "home",
+  "subcategory": "backpacks",
+  "title": "JanSport SuperBreak One Backpacks",
+  "image": "/images/reviews/jansport-superbreak/cover.jpg",
+  "rating": 4.4,
+  "pros": [
+    "Lightweight",
+    "Classic design",
+    "Affordable"
+  ],
+  "cons": [
+    "Minimal padding",
+    "Not waterproof"
+  ],
+  "link": "https://amzn.to/44grXuT",
+  "content": [
+    {
+      "title": "Iconic Simplicity That Just Works",
+      "text": "The JanSport SuperBreak has remained a staple for students for decades — and for good reason. Its classic, single-compartment design offers a straightforward way to carry books, notebooks, or light daily essentials. The 25-liter capacity is ideal for minimalists or younger users."
+    },
+    {
+      "title": "Lightweight and Affordable",
+      "text": "Weighing under a pound, the SuperBreak is one of the lightest backpacks on the market. It’s a great pick for those who prioritize simplicity and affordability without needing extra bells and whistles."
+    },
+    {
+      "title": "Tradeoffs in Comfort and Protection",
+      "text": "The bag offers minimal padding in both the straps and the main compartment, so it may not be ideal for carrying heavy textbooks or electronics. It also lacks water resistance, which could be a concern in rainy climates."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "Perfect for light use, casual outings, or as a secondary bag, the JanSport SuperBreak remains a top choice in the budget category. If you need something simple and stylish that won’t break the bank, this is it."
+    }
+  ],
+  "slug": "jansport-superbreak"
+}

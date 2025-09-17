@@ -1,0 +1,37 @@
+{
+  "id": "samsung-t5-2tb",
+  "category": "tech",
+  "subcategory": "storage",
+  "title": "SAMSUNG T5 Portable SSD 2TB",
+  "image": "/images/reviews/samsung-t5-2tb/cover.jpg",
+  "rating": 4.8,
+  "pros": [
+    "Fast transfer speeds",
+    "Compact and durable",
+    "USB-C support"
+  ],
+  "cons": [
+    "Expensive",
+    "No hardware encryption"
+  ],
+  "link": "https://amzn.to/45XO4Ye",
+  "content": [
+    {
+      "title": "Blazing Fast, Pocket-Sized Storage",
+      "text": "The SAMSUNG T5 SSD is a high-performance external storage solution that combines speed and portability in a sleek metal shell. With read and write speeds up to 540MB/s, it outpaces traditional hard drives by a wide margin — ideal for transferring large video files, running software from the drive, or backing up your most important data without delays. Its performance is consistent whether you're using USB-C or USB-A with the included cables."
+    },
+    {
+      "title": "Built to Travel, Built to Last",
+      "text": "What makes the T5 especially appealing is its ultra-compact design. It easily fits into the palm of your hand, making it one of the most portable drives available today. The sturdy aluminum casing also gives it a premium feel and resistance to drops or scratches, giving creators and professionals peace of mind when working on the go."
+    },
+    {
+      "title": "Great for Creators and Professionals",
+      "text": "Whether you're a photographer, video editor, or just someone who needs reliable external storage, the T5 checks all the boxes. It's fast enough to edit footage directly from the drive, and light enough to carry with your laptop. The only missing feature is hardware encryption, which might be a consideration for users storing sensitive information."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "While priced higher than most portable drives, the T5 earns its keep with blazing performance, compact form, and long-term reliability. If speed, portability, and build quality matter to you, it’s easily one of the best SSDs in its class."
+    }
+  ],
+  "slug": "samsung-t5-2tb"
+}

@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useParams, Link } from 'react-router-dom';
-import reviewData from '../data/reviews.json';
+import { getAllReviews } from "../lib/reviews";
 import styles from './CategoryPage.module.css';
 import ReviewCard from '../components/ReviewCard';
 
@@ -29,7 +29,9 @@ function formatName(slug) {
 function CategoryPage() {
   const { category, subcategory } = useParams();
 
-  let filteredReviews = reviewData.filter((review) => review.category === category);
+  const allReviews = getAllReviews();
+
+  let filteredReviews = allReviews.filter((review) => review.category === category);
   if (subcategory) {
     filteredReviews = filteredReviews.filter((review) => review.subcategory === subcategory);
   }
@@ -52,6 +54,15 @@ function CategoryPage() {
     ? `Browse honest reviews of the best ${displayName.toLowerCase()} for every need.`
     : `Explore our top-rated ${displayName.toLowerCase()} products, with detailed comparisons and insights.`;
 
+  function normalize(r) {
+    const slug = r.slug ?? r.id;
+    return {
+      ...r,
+      id: slug,
+      image: r.image ?? r.media?.cover ?? `/images/reviews/${slug}/cover.jpg`,
+    };
+  }
+
   return (
     <div className={styles.container}>
       {/* ✅ SEO Meta Tags */}
@@ -60,12 +71,12 @@ function CategoryPage() {
         <meta name="description" content={description} />
         <link
           rel="canonical"
-          href={`https://www.thebuyingtimes.com/products/${category}${subcategory ? `/${subcategory}` : ''}`}
+          href={`https://www.thebuyingtimes.com/reviews/${category}${subcategory ? `/${subcategory}` : ''}`}
         />
       </Helmet>
 
       <div className={styles.backWrap}>
-        <Link to="/products" className={styles.backBtn}>← Back to Products</Link>
+        <Link to="/reviews" className={styles.backBtn}>← Back to Reviews</Link>
       </div>
 
       <h1 className={styles.pageTitle}>
@@ -74,9 +85,10 @@ function CategoryPage() {
 
       {subcategory ? (
         <div className={styles.grid}>
-          {filteredReviews.map((item) => (
-            <ReviewCard key={item.id} review={item} />
-          ))}
+          {filteredReviews.map((item) => {
+            const n = normalize(item);
+            return (<ReviewCard key={n.id} review={n} />);
+          })}
         </div>
       ) : (
         Object.entries(grouped).map(([sub, items]) => (
@@ -85,9 +97,10 @@ function CategoryPage() {
               {subcategoryNames[sub] || formatName(sub)}
             </h2>
             <div className={styles.grid}>
-              {items.map((item) => (
-                <ReviewCard key={item.id} review={item} />
-              ))}
+              {items.map((item) => {
+                const n = normalize(item);
+                return (<ReviewCard key={n.id} review={n} />);
+              })}
             </div>
           </div>
         ))

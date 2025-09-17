@@ -1,0 +1,37 @@
+{
+  "id": "brother-hl-l2405w",
+  "category": "home",
+  "subcategory": "printers",
+  "title": "Brother HL-L2405W Printer",
+  "image": "/images/reviews/brother-hl-l2405w/cover.jpg",
+  "rating": 4.3,
+  "pros": [
+    "Fast printing",
+    "Wireless support",
+    "Compact size"
+  ],
+  "cons": [
+    "No color printing",
+    "No scanner"
+  ],
+  "link": "https://amzn.to/40siizd",
+  "content": [
+    {
+      "title": "A Monochrome Workhorse for Daily Printing",
+      "text": "The Brother HL-L2405W is a no-nonsense monochrome laser printer that excels in efficiency and reliability. With print speeds of up to 30 pages per minute and a first-page-out time under 10 seconds, it handles everyday document needs without skipping a beat. Whether you're printing assignments, invoices, or reports, it gets the job done quickly and consistently."
+    },
+    {
+      "title": "Compact, Wireless Convenience",
+      "text": "Despite its power, the HL-L2405W remains compact enough to fit comfortably on a shelf or desk. It supports both Wi-Fi and USB connectivity, allowing for easy setup with laptops, desktops, and mobile devices. Brother’s mobile app makes wireless printing from your smartphone intuitive and fast — a real plus for home offices and hybrid work setups."
+    },
+    {
+      "title": "Limitations to Note",
+      "text": "This model is strictly a black-and-white printer and does not include scanning or copying capabilities. That makes it best for users who only need straightforward printing and can do without an all-in-one machine. If your needs include color or document digitization, you may want to look elsewhere — but for pure document printing, it’s excellent."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "If you’re looking for an affordable, compact printer that delivers sharp, fast black-and-white prints without the fuss, the HL-L2405W is a great value. It's ideal for students, remote workers, or anyone tired of unreliable inkjets."
+    }
+  ],
+  "slug": "brother-hl-l2405w"
+}

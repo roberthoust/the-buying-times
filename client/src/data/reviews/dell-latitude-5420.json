@@ -1,0 +1,41 @@
+{
+  "id": "dell-latitude-5420",
+  "category": "tech",
+  "subcategory": "laptops",
+  "title": "Dell Latitude 5420 14\" Laptop",
+  "image": "/images/reviews/dell-latitude-5420/cover.jpg",
+  "rating": 4.4,
+  "pros": [
+    "Sturdy build",
+    "Good performance",
+    "Plenty of ports"
+  ],
+  "cons": [
+    "Display could be brighter",
+    "Slightly heavy"
+  ],
+  "link": "https://amzn.to/3TmvQrY",
+  "content": [
+    {
+      "title": "Reliable Build, Built for Business",
+      "text": "The Dell Latitude 5420 features a robust magnesium-alloy chassis and military-grade durability certification (MIL-STD-810H), making it an excellent choice for professionals on the move. Its understated design doesn’t scream for attention, but it’s built to last through frequent travel and work environments."
+    },
+    {
+      "title": "Solid Performance Under Pressure",
+      "text": "Powered by up to Intel Core i7-1185G7 processors with integrated Iris Xe graphics, the Latitude 5420 handles multitasking, spreadsheets, conferencing, and light creative workloads smoothly. It supports up to 64GB of RAM and PCIe NVMe SSDs, ensuring fast boot times and snappy application performance."
+    },
+    {
+      "title": "A Port Selection That Just Works",
+      "text": "Unlike many modern laptops, the 5420 includes a full-size HDMI, RJ-45 Ethernet, two Thunderbolt 4 ports, USB-A 3.2, and even a microSD card reader. This makes it a rare gem for those needing flexible connectivity without dongles."
+    },
+    {
+      "title": "A Few Weak Spots",
+      "text": "While the 14-inch Full HD display is serviceable, it only reaches about 250 nits of brightness, which may not be ideal for well-lit rooms or outdoor use. The device also weighs around 3.2 lbs, which makes it slightly bulky by modern ultrabook standards."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "If you're seeking a professional workhorse laptop with rugged reliability and a generous port layout, the Dell Latitude 5420 remains a standout. It’s not the flashiest machine, but it excels where it counts: durability, performance, and practicality."
+    }
+  ],
+  "slug": "dell-latitude-5420"
+}

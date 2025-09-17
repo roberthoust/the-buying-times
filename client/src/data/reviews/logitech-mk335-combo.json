@@ -1,0 +1,33 @@
+{
+  "id": "logitech-mk335-combo",
+  "category": "tech",
+  "subcategory": "keyboards",
+  "title": "Logitech MK335 Quiet Wireless Keyboard and Mouse Combo",
+  "image": "/images/reviews/logitech-mk335-combo/cover.jpg",
+  "rating": 4.2,
+  "pros": [
+    "Quiet keys",
+    "Wireless convenience",
+    "Long battery life"
+  ],
+  "cons": [
+    "Basic features",
+    "Mouse is small"
+  ],
+  "link": "https://amzn.to/3Ge6f1v",
+  "content": [
+    {
+      "title": "A Reliable and Low-Profile Office Companion",
+      "text": "The Logitech MK335 combo is designed with simplicity and practicality in mind. The keyboard has a slim, low-profile build that feels comfortable during long typing sessions, while also keeping noise to a minimum. Whether you're working in a shared space or just prefer a quieter environment, the MK335 delivers a peaceful, no-fuss experience. The mouse, while compact, handles general tasks with ease and tucks neatly into any bag or drawer."
+    },
+    {
+      "title": "Wireless Freedom and Battery Efficiency",
+      "text": "One of the biggest strengths of the MK335 combo is its wireless convenience. Using a single USB receiver, both keyboard and mouse connect seamlessly with minimal setup. Logitech’s wireless tech is stable, with no noticeable input lag or dropouts. The combo also boasts an impressive battery life — often lasting months on a single set of batteries — making it an excellent set-it-and-forget-it option for productivity-focused users."
+    },
+    {
+      "title": "Limitations and Use Case",
+      "text": "The MK335 is not built for enthusiasts or those seeking advanced features. There’s no backlighting, programmable keys, or ergonomic shaping. The mouse, in particular, is best suited for users with smaller hands or occasional use. Still, for everyday office tasks, casual web browsing, or remote work setups, the MK335 hits the right balance of affordability, reliability, and simplicity."
+    }
+  ],
+  "slug": "logitech-mk335-combo"
+}

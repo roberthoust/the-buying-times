@@ -1,0 +1,43 @@
+{
+  "id": "corsair-m55-rgb-pro",
+  "category": "tech",
+  "subcategory": "mice",
+  "title": "Corsair M55 RGB Pro Wired",
+  "image": "/images/reviews/corsair-m55-rgb-pro/cover.jpg",
+  "rating": 4.3,
+  "pros": [
+    "Ambidextrous design suitable for left- and right-handed users",
+    "Customizable RGB lighting via software",
+    "Good performance for casual gaming and daily tasks",
+    "Has lasted over 2 years with regular use"
+  ],
+  "cons": [
+    "Wired only — no wireless option",
+    "Mouse wheel and switches degrade after extended use",
+    "Software required to unlock full features"
+  ],
+  "link": "https://amzn.to/44z4S5E",
+  "content": [
+    {
+      "title": "A Comfortable and Adaptable Everyday Mouse",
+      "text": "The Corsair M55 RGB Pro is designed with versatility at its core. Its true ambidextrous shape, featuring mirrored thumb buttons on both sides, makes it a rare gem for left-handed users without compromising comfort for right-handed folks. The contoured body feels natural in the hand and supports various grip styles, whether you're a fingertip, claw, or palm gripper. Its matte finish also helps resist sweat during long work or gaming sessions, a small but welcome touch that adds to its day-to-day usability."
+    },
+    {
+      "title": "Solid Performance with Room to Customize",
+      "text": "Under the hood, the M55 packs a 12,400 DPI optical sensor, which may not match the ultra-high-end models, but performs more than capably for casual to intermediate gaming and productivity tasks. Tracking is smooth and responsive, even on less-than-ideal surfaces. Corsair's iCUE software allows for precise tuning of DPI steps, polling rate, and RGB zones — though some users might find the software interface less intuitive at first. Once configured, you can save your settings directly to the onboard memory, making it easy to move between systems without reprogramming."
+    },
+    {
+      "title": "Long-Term Use and Durability Concerns",
+      "text": "While the M55 impresses initially, its long-term durability isn’t flawless. Over time, the mouse wheel may become less tactile and the primary switches can develop a slightly mushy feel — particularly after a year or more of heavy use. Still, the mouse has held up well in general usage scenarios for over two years in our experience. This makes it a solid performer in the budget-to-mid-range category, especially for users who don’t abuse their gear or need esports-level precision."
+    },
+    {
+      "title": "A Fair Tradeoff for the Price",
+      "text": "The biggest compromise is the lack of wireless connectivity. For some, the wired connection ensures lower latency and peace of mind during intense moments, but for others, it's a tether that feels outdated in 2025. That said, you’re getting excellent reliability, ambidextrous ergonomics, RGB customization, and decent performance — all for a very reasonable price point."
+    },
+    {
+      "title": "Final Thoughts",
+      "text": "If you’re after a well-rounded wired mouse that feels comfortable no matter your dominant hand, the Corsair M55 RGB Pro is a smart buy. It won’t blow you away with cutting-edge tech, but it nails the fundamentals and offers enough customization to make it feel like yours. Just keep expectations in check for long-term switch durability, and you’ll likely be pleasantly surprised by how far your dollar stretches here."
+    }
+  ],
+  "slug": "corsair-m55-rgb-pro"
+}

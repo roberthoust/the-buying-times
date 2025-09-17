@@ -1,0 +1,37 @@
+{
+  "id": "north-face-jester-backpack",
+  "category": "home",
+  "subcategory": "backpacks",
+  "title": "THE NORTH FACE Jester Laptop Backpack, TNF White/TNF Black",
+  "image": "/images/reviews/north-face-jester-backpack/cover.jpg",
+  "rating": 4.7,
+  "pros": [
+    "Durable material",
+    "Good storage compartments",
+    "Comfortable straps"
+  ],
+  "cons": [
+    "Not water-resistant",
+    "Slightly bulky"
+  ],
+  "link": "https://amzn.to/4lnOfRG",
+  "content": [
+    {
+      "title": "Built for Daily Commutes and Campus Life",
+      "text": "The North Face Jester is a rugged yet stylish backpack tailored for students, commuters, and everyday users. It offers a 28-liter capacity with a padded sleeve for laptops up to 15 inches, plus internal organization for notebooks, cables, and pens. The bungee cord on the front adds a quick stash space for jackets or gym gear."
+    },
+    {
+      "title": "Comfort-First Design",
+      "text": "Featuring the FlexVent™ suspension system, this pack includes padded shoulder straps and a breathable back panel designed for all-day wear. Even when fully loaded, it sits comfortably on your back without digging into your shoulders, making it perfect for biking or long walks."
+    },
+    {
+      "title": "What You Might Miss",
+      "text": "The Jester isn’t water-resistant by default, so you’ll want a rain cover if you live in a wet climate. It’s also a bit bulkier than some minimalist backpacks, though that bulk comes with storage perks."
+    },
+    {
+      "title": "Final Thoughts",
+      "text": "The Jester continues to be a reliable go-to for students and commuters. With smart storage, solid construction, and all-day comfort, it delivers on what matters most — function and durability."
+    }
+  ],
+  "slug": "north-face-jester-backpack"
+}

@@ -56,7 +56,7 @@ function FeaturedReviewsSlideshow() {
       </div>
 
       <div className={styles.ctaLink}>
-        <Link to="/products" className={styles.browseBtn}>
+        <Link to="/reviews" className={styles.browseBtn}>
           Browse All Reviews
         </Link>
       </div>

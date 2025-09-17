@@ -1,12 +1,12 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 
 import Home from './pages/Home';
-import Products from './pages/Products';
-import FullReview from './pages/FullReview';
+import ReviewsList from './pages/ReviewsList';
+import ReviewDetail from './pages/ReviewDetail';
 import CategoryPage from './pages/CategoryPage';
 import PageNotFound from './pages/PageNotFound';
 
@@ -53,10 +53,10 @@ function App() {
         <div style={{ paddingTop: '2rem' }}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/reviews/:id" element={<FullReview />} />
-            <Route path="/products/:category" element={<CategoryPage />} />
-            <Route path="/products/:category/:subcategory" element={<CategoryPage />} />
+            <Route path="/reviews" element={<ReviewsList />} />
+            <Route path="/reviews/:slug" element={<ReviewDetail />} />
+            <Route path="/reviews/:category" element={<CategoryPage />} />
+            <Route path="/reviews/:category/:subcategory" element={<CategoryPage />} />
 
             <Route path="/guides" element={<Guides />} />
             <Route path="/guides/ultimate-home-office-2025" element={<UltimateHomeOffice2025 />} />
@@ -69,6 +69,9 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
+
+            {/* Redirect old /products URLs to /reviews */}
+            <Route path="/products/*" element={<Navigate to="/reviews" replace />} />
 
             {/* 404 fallback route */}
             <Route path="*" element={<PageNotFound />} />

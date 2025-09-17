@@ -27,7 +27,7 @@ function NavBar() {
         <ul className={styles.links}>
           {isMobile ? (
             <li>
-              <Link to="/products" onClick={handleLinkClick}>Reviews</Link>
+              <Link to="/reviews" onClick={handleLinkClick}>Reviews</Link>
             </li>
           ) : (
             <li
@@ -35,7 +35,7 @@ function NavBar() {
               onMouseEnter={handleMenuEnter}
               onMouseLeave={handleMenuLeave}
             >
-              <Link to="/products" className={styles.dropdownTrigger} onClick={handleLinkClick}>
+              <Link to="/reviews" className={styles.dropdownTrigger} onClick={handleLinkClick}>
                 Reviews
               </Link>
               {showMenu && (
@@ -43,28 +43,28 @@ function NavBar() {
                   <div className={styles.menuColumn}>
                     <h4>Tech</h4>
                     <ul>
-                      <li><Link to="/products/tech/headphones" onClick={handleLinkClick}>Headphones</Link></li>
-                      <li><Link to="/products/tech/mice" onClick={handleLinkClick}>Mice</Link></li>
-                      <li><Link to="/products/tech/keyboards" onClick={handleLinkClick}>Keyboards</Link></li>
-                      <li><Link to="/products/tech/monitors" onClick={handleLinkClick}>Monitors</Link></li>
-                      <li><Link to="/products/tech/speakers" onClick={handleLinkClick}>Speakers</Link></li>
-                      <li><Link to="/products/tech/laptops" onClick={handleLinkClick}>Laptops</Link></li>
+                      <li><Link to="/reviews/tech/headphones" onClick={handleLinkClick}>Headphones</Link></li>
+                      <li><Link to="/reviews/tech/mice" onClick={handleLinkClick}>Mice</Link></li>
+                      <li><Link to="/reviews/tech/keyboards" onClick={handleLinkClick}>Keyboards</Link></li>
+                      <li><Link to="/reviews/tech/monitors" onClick={handleLinkClick}>Monitors</Link></li>
+                      <li><Link to="/reviews/tech/speakers" onClick={handleLinkClick}>Speakers</Link></li>
+                      <li><Link to="/reviews/tech/laptops" onClick={handleLinkClick}>Laptops</Link></li>
                     </ul>
                   </div>
                   <div className={styles.menuColumn}>
                     <h4>Home</h4>
                     <ul>
-                      <li><Link to="/products/home/backpacks" onClick={handleLinkClick}>Backpacks</Link></li>
-                      <li><Link to="/products/home/printers" onClick={handleLinkClick}>Printers</Link></li>
+                      <li><Link to="/reviews/home/backpacks" onClick={handleLinkClick}>Backpacks</Link></li>
+                      <li><Link to="/reviews/home/printers" onClick={handleLinkClick}>Printers</Link></li>
                     </ul>
                     <h4>Kitchen</h4>
                     <ul>
-                      <li><Link to="/products/kitchen/blenders" onClick={handleLinkClick}>Blenders</Link></li>
-                      <li><Link to="/products/kitchen/air-fryers" onClick={handleLinkClick}>Air Fryers</Link></li>
+                      <li><Link to="/reviews/kitchen/blenders" onClick={handleLinkClick}>Blenders</Link></li>
+                      <li><Link to="/reviews/kitchen/air-fryers" onClick={handleLinkClick}>Air Fryers</Link></li>
                     </ul>
                     <h4>Entertainment</h4>
                     <ul>
-                      <li><Link to="/products/entertainment/TVs" onClick={handleLinkClick}>TVs</Link></li>
+                      <li><Link to="/reviews/entertainment/TVs" onClick={handleLinkClick}>TVs</Link></li>
                     </ul>
                   </div>
                 </div>

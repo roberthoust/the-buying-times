@@ -7,14 +7,18 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "new:review": "node scripts/newReview.js",
+    "check:reviews": "node scripts/validateReviews.js",
+    "postbuild": "node scripts/generateSitemap.js"
   },
   "dependencies": {
     "jimp": "^1.6.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^7.6.3"
+    "react-router-dom": "^7.6.3",
+    "zod": "^4.1.9"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",

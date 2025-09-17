@@ -1,0 +1,37 @@
+{
+  "id": "msi-optix-g27c2",
+  "category": "tech",
+  "subcategory": "monitors",
+  "title": "MSI Optix G27C2 27 Inch 1ms 144Hz Full HD Curved Gaming Monitor",
+  "image": "/images/reviews/msi-optix-g27c2/cover.jpg",
+  "rating": 4.5,
+  "pros": [
+    "144Hz refresh rate",
+    "Curved display",
+    "Great value for gamers"
+  ],
+  "cons": [
+    "1080p resolution",
+    "Color accuracy is average"
+  ],
+  "link": "https://amzn.to/4lqAjGc",
+  "content": [
+    {
+      "title": "Immersive Curved Experience for Gamers",
+      "text": "The MSI Optix G27C2 brings an immersive feel to any desk setup with its 1800R curved panel. The 27-inch screen wraps slightly around your field of vision, making gameplay — especially in first-person shooters and racing sims — feel more engaging and lifelike."
+    },
+    {
+      "title": "Smooth Performance with 144Hz Refresh Rate",
+      "text": "Equipped with a 144Hz refresh rate and 1ms response time, this monitor is a dream for fast-paced gaming. Ghosting and motion blur are minimal, and FreeSync support helps eliminate screen tearing when paired with compatible graphics cards."
+    },
+    {
+      "title": "Trade-Offs for the Price",
+      "text": "The G27C2’s resolution maxes out at 1080p, which is decent but not sharp by today’s standards for a 27-inch screen. Color reproduction is fine for casual use and gaming, but professionals doing color-sensitive work will likely need something more accurate."
+    },
+    {
+      "title": "Final Verdict",
+      "text": "If you're building a budget-conscious gaming setup, the MSI Optix G27C2 hits a great balance between performance and price. It’s a solid entry-level 144Hz monitor with enough features to satisfy most casual and competitive gamers."
+    }
+  ],
+  "slug": "msi-optix-g27c2"
+}
