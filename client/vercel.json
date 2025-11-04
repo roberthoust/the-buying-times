@@ -12,7 +12,10 @@
   ],
   "redirects": [
     {
-      "source": "https://thebuyingtimes.com/:path*",
+      "source": "/:path*",
+      "has": [
+        { "type": "host", "value": "thebuyingtimes.com" }
+      ],
       "destination": "https://www.thebuyingtimes.com/:path*",
       "permanent": true
     }
