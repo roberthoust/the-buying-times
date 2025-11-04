@@ -10,10 +10,13 @@ const nodemailer = require('nodemailer');
 
 // ========== Express App Setup ==========
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 
-app.use(cors());
+const ORIGIN = process.env.CLIENT_ORIGIN || '*';
+app.use(cors({ origin: ORIGIN }));
 app.use(bodyParser.json());
+
+app.get('/', (_req, res) => res.send('ok'));
 
 // ========== reCAPTCHA Secret ==========
 const RECAPTCHA_SECRET = process.env.RECAPTCHA_SECRET;
@@ -36,15 +39,20 @@ app.post('/api/verify-captcha', async (req, res) => {
   }
 
   try {
-    const response = await axios.post(
-      `https://www.google.com/recaptcha/api/siteverify?secret=${RECAPTCHA_SECRET}&response=${token}`
+    const params = new URLSearchParams();
+    params.append('secret', RECAPTCHA_SECRET);
+    params.append('response', token);
+
+    const { data } = await axios.post(
+      'https://www.google.com/recaptcha/api/siteverify',
+      params,
+      { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }
     );
 
-    if (response.data.success) {
-      res.json({ success: true });
-    } else {
-      res.status(403).json({ success: false, message: 'Failed captcha verification' });
+    if (data.success) {
+      return res.json({ success: true });
     }
+    return res.status(403).json({ success: false, message: 'Failed captcha verification' });
   } catch (err) {
     console.error('Captcha error:', err);
     res.status(500).json({ success: false, message: 'Verification error' });
