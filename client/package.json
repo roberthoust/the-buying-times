@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "new:review": "node scripts/newReview.js",
     "check:reviews": "node scripts/validateReviews.js",
-    "postbuild": "node scripts/generate-Sitemap.cjs"
+    "postbuild": "node client/scripts/generate-Sitemap.cjs"
   },
   "dependencies": {
     "jimp": "^1.6.0",
