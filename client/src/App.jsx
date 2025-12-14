@@ -11,7 +11,7 @@ import CategoryPage from './pages/CategoryPage';
 import PageNotFound from './pages/PageNotFound';
 
 import Guides from './pages/Guides';
-import UltimateHomeOffice2025 from './pages/guides/UltimateHomeOffice2025';
+import GuidePage from './pages/guides/GuidePage';
 
 import Blog from './pages/Blog';
 import WhatMakesAGoodAirFryer from './pages/blog/WhatMakesAGoodAirFryer';
@@ -59,7 +59,7 @@ function App() {
             <Route path="/reviews/:category/:subcategory" element={<CategoryPage />} />
 
             <Route path="/guides" element={<Guides />} />
-            <Route path="/guides/ultimate-home-office-2025" element={<UltimateHomeOffice2025 />} />
+            <Route path="/guides/:slug" element={<GuidePage />} />
 
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/what-makes-a-good-air-fryer" element={<WhatMakesAGoodAirFryer />} />

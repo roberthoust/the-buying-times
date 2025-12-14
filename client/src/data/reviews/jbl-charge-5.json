@@ -1,0 +1,43 @@
+{
+  "id": "jbl-charge-5",
+  "category": "tech",
+  "subcategory": "speakers",
+  "title": "JBL Charge 5 Portable Bluetooth Speaker",
+  "image": "/images/reviews/jbl-charge-5/cover.jpg",
+  "rating": 4.8,
+  "pros": [
+    "Crisp, detailed sound with strong bass and volume",
+    "IP67 waterproof and dustproof build",
+    "20-hour battery life with power-bank function",
+    "Durable design that lasts for years of use"
+  ],
+  "cons": [
+    "No AUX input",
+    "No built-in microphone for calls",
+    "Slight audio distortion when battery is low"
+  ],
+  "link": "https://amzn.to/43Tkscy",
+  "content": [
+    {
+      "title": "Built to Last and Ready for Anywhere",
+      "text": "After more than three years of regular use, my JBL Charge 5 still performs flawlessly. Its IP67 rating protects it from water and dust, and the rubberized edges handle drops and scuffs easily. The compact form and strong battery make it perfect for travel, work, or outdoor use."
+    },
+    {
+      "title": "Crisp, Loud, and Energetic Sound",
+      "text": "The Charge 5 produces impressively crisp highs and full mids while maintaining JBL’s trademark punchy bass. It gets loud enough to fill a backyard or large room without distortion at normal charge levels, delivering balanced clarity even at max volume. The dedicated tweeter and racetrack woofer give the sound real depth for its size."
+    },
+    {
+      "title": "Battery and Power-Bank Functionality",
+      "text": "Battery endurance remains around 18–20 hours per charge, and it doubles as a power bank for phones via USB-A. USB-C input makes recharging quick and simple, keeping it ready for long trips or daily use. The only flaw I’ve noticed is mild audio distortion when the battery runs very low, which clears up immediately after charging."
+    },
+    {
+      "title": "Connectivity and App Support",
+      "text": "Bluetooth 5.1 provides a steady connection with minimal lag. It can sync with other JBL PartyBoost speakers for a wider stereo field. The JBL Portable app allows firmware updates and playback control, though advanced EQ is limited."
+    },
+    {
+      "title": "Verdict",
+      "text": "The JBL Charge 5 remains one of the most reliable and best-sounding portable speakers under $200. Its loud, crisp output, rugged durability, and long battery life make it an easy recommendation for anyone who wants a speaker that just works—and keeps working."
+    }
+  ],
+  "slug": "jbl-charge-5"
+}

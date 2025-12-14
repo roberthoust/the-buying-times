@@ -2,18 +2,15 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import styles from './Guides.module.css';
 
-function Guides() {
-  const guides = [
-    {
-      title: 'Ultimate Home Office 2025',
-      description:
-        'A modern and powerful work-from-home setup featuring top-rated gear that works together seamlessly.',
-      slug: 'ultimate-home-office-2025',
-      url: 'https://www.thebuyingtimes.com/guides/ultimate-home-office-2025'
-    }
-    // Add more guides here as needed
-  ];
+const guideModules = import.meta.glob('/src/data/guides/*.json', { eager: true, import: 'default' });
+const guides = Object.values(guideModules).map((guide) => ({
+  title: guide.title,
+  description: guide.description,
+  slug: guide.slug,
+  url: `https://www.thebuyingtimes.com/guides/${guide.slug}`
+}));
 
+function Guides() {
   const guideSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",

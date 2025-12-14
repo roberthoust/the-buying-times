@@ -1,0 +1,54 @@
+{
+  "slug": "ultimate-home-office-2025",
+  "title": "Ultimate Home Office Guide: 2025",
+  "description": "A curated setup of top-rated tech and office gear for productivity, ergonomics, and clean workspace design in 2025.",
+  "heroImage": "/images/preview.jpg",
+  "intro": "This guide isn't just a collection of high-rated products—it’s a modern, purpose-built home office setup designed for 2025. Every item here was selected not only for performance, but also for how well it fits into a cohesive workflow and aesthetic. Whether you're a remote worker, freelancer, or full-time student, this setup helps you stay productive, focused, and comfortable—all while keeping your space clean and professional.",
+  "items": [
+    {
+      "name": "Apple MacBook Air M4 (2025)",
+      "image": "https://www.thebuyingtimes.com/images/Apple-2025-MacBook-Air-Laptop.jpg",
+      "blurb": "Blazing-fast M4, excellent battery, ideal for deep work and everyday use.",
+      "tags": ["M4", "Retina", "All-day battery"],
+      "rating": 5.0,
+      "affiliateUrl": "https://amzn.to/44PNZVr",
+      "internalUrl": "/reviews/apple-macbook-air-m4-2025"
+    },
+    {
+      "name": "Samsung T5 Portable SSD 2TB",
+      "image": "https://www.thebuyingtimes.com/images/Samsung-T5-SSD.jpg",
+      "blurb": "Compact, durable USB-C SSD for fast backups and creative workflows.",
+      "tags": ["USB-C", "Portable", "Fast transfers"],
+      "rating": 4.5,
+      "affiliateUrl": "https://amzn.to/4li3bAJ",
+      "internalUrl": "/reviews/samsung-t5-2tb"
+    },
+    {
+      "name": "Bose QuietComfort Wireless Headphones",
+      "image": "https://www.thebuyingtimes.com/images/bose-quietcomfort-bluetooth-headphones.jpg",
+      "blurb": "Excellent ANC, all-day comfort, and clear calls for focused work.",
+      "tags": ["ANC", "Bluetooth", "Comfort"],
+      "rating": 4.6,
+      "affiliateUrl": "https://amzn.to/44QH9Pt"
+    },
+    {
+      "name": "Steelcase Series 1 Office Chair",
+      "image": "https://www.thebuyingtimes.com/images/steelcase-series-1-chair.jpg",
+      "blurb": "Adjustable ergonomic support, breathable design, built to last.",
+      "tags": ["Ergonomics", "Adjustable", "Durable"],
+      "rating": 4.7,
+      "affiliateUrl": "https://amzn.to/45Yy8VK"
+    },
+    {
+      "name": "SHW 55-Inch L-Shaped Electric Standing Desk",
+      "image": "https://www.thebuyingtimes.com/images/shw-l-shaped-desk.jpg",
+      "blurb": "Spacious L-shape, programmable heights, sturdy frame for multitasking.",
+      "tags": ["Electric", "Standing desk", "L-shape"],
+      "rating": 4.4,
+      "affiliateUrl": "https://amzn.to/405vA4k"
+    }
+  ],
+  "ctaNote": "Tip: Pair a quiet chair and ANC headphones for long focus blocks, and use a standing desk preset to switch positions every 45–60 minutes.",
+  "ogImage": "https://www.thebuyingtimes.com/images/preview.jpg",
+  "canonical": "https://www.thebuyingtimes.com/guides/ultimate-home-office-2025"
+}
