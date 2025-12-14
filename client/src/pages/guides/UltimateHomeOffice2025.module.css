@@ -149,24 +149,25 @@
 
 
 .buyButton {
-  background: #d62828;
+  background: var(--accent-red, #d62828);
   color: white;
   border: none;
 }
 
 .buyButton:hover {
-  background: #b71c1c;
+  background: var(--accent-red, #d62828);
 }
 
 .buyButtonOutline {
-  border: 2px solid #d62828;
-  color: #d62828;
+  border: 2px solid var(--accent-red, #d62828);
+  color: var(--accent-red, #d62828);
   background: transparent;
 }
 
 .buyButtonOutline:hover {
-  background: #d62828;
+  background: var(--accent-red, #d62828);
   color: white;
+  border-color: var(--accent-red, #d62828);
 }
 
 /* === Back Link === */

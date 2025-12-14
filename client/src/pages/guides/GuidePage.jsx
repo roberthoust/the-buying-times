@@ -1,5 +1,6 @@
 // /src/pages/guides/GuidePage.jsx
 import { useParams, Link } from 'react-router-dom';
+import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './GuidePage.module.css';
 
@@ -50,6 +51,8 @@ export default function GuidePage() {
     );
   }
 
+  const [showHero, setShowHero] = useState(true);
+
   const ld = buildItemListLD(guide);
 
   return (
@@ -69,7 +72,15 @@ export default function GuidePage() {
       </Helmet>
 
       <h1 className={styles.title}>{guide.title}</h1>
-      {guide.heroImage && <img src={guide.heroImage} alt={guide.title} className={styles.hero} />}
+      {guide.heroImage && showHero ? (
+        <img
+          src={guide.heroImage}
+          alt={guide.title}
+          className={styles.hero}
+          loading="lazy"
+          onError={() => setShowHero(false)}
+        />
+      ) : null}
       <p className={styles.intro}>{guide.intro}</p>
 
       {/* Above-the-fold CTA */}
