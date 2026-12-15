@@ -45,14 +45,14 @@ export default function ReviewsList() {
     name: "Product Reviews – The Buying Times",
     description:
       "Explore honest product reviews for tech, kitchen, home, and lifestyle gear to help you buy smarter.",
-    url: "https://www.thebuyingtimes.com/reviews",
+    url: "https://thebuyingtimes.vercel.app/reviews",
     mainEntity: allFlat.map((item, i) => ({
       "@type": "Product",
       name: item.title,
       image:
         item.media?.cover ??
-        `https://www.thebuyingtimes.com/images/reviews/${item.slug}/cover.jpg`,
-      url: `https://www.thebuyingtimes.com/reviews/${item.slug}`,
+        `https://thebuyingtimes.vercel.app/images/reviews/${item.slug}/cover.jpg`,
+      url: `https://thebuyingtimes.vercel.app/reviews/${item.slug}`,
       description: item.description || `Review of ${item.title}`,
       brand: item.brand ? { "@type": "Brand", name: item.brand } : undefined,
       aggregateRating:
@@ -71,22 +71,22 @@ export default function ReviewsList() {
           name="description"
           content="Honest, in-depth reviews of top-rated tech, kitchen, home, and lifestyle products. Compare and discover the best gear to buy with confidence."
         />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/reviews" />
+        <link rel="canonical" href="https://thebuyingtimes.vercel.app/reviews" />
         <meta property="og:title" content="Explore Product Reviews | The Buying Times" />
         <meta
           property="og:description"
           content="Browse honest reviews across categories like tech, kitchen, and lifestyle gear."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.thebuyingtimes.com/reviews" />
-        <meta property="og:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+        <meta property="og:url" content="https://thebuyingtimes.vercel.app/reviews" />
+        <meta property="og:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Explore Product Reviews | The Buying Times" />
         <meta
           name="twitter:description"
           content="Browse honest product reviews across tech, kitchen, and lifestyle categories."
         />
-        <meta name="twitter:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+        <meta name="twitter:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
         <script type="application/ld+json">{JSON.stringify(productListSchema)}</script>
       </Helmet>
 

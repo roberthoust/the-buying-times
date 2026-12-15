@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function HowToChooseABlender() {
-  const blogUrl = 'https://www.thebuyingtimes.com/blog/how-to-choose-a-blender';
+  const blogUrl = 'https://thebuyingtimes.vercel.app/blog/how-to-choose-a-blender';
   const blogTitle = 'How to Choose a Blender';
   const description = 'Learn what to look for when choosing a blender. Discover why the Ninja SS151 TWISTi Blender is one of our top picks for 2025.';
-  const image = 'https://www.thebuyingtimes.com/images/ninja-ss151-blender.jpg'; // Replace with your actual blog image if available
+  const image = 'https://thebuyingtimes.vercel.app/images/ninja-ss151-blender.jpg'; // Replace with your actual blog image if available
 
   const structuredData = {
     "@context": "https://schema.org",

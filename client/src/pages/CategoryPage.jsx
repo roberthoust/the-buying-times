@@ -71,7 +71,7 @@ function CategoryPage() {
         <meta name="description" content={description} />
         <link
           rel="canonical"
-          href={`https://www.thebuyingtimes.com/reviews/${category}${subcategory ? `/${subcategory}` : ''}`}
+          href={`https://thebuyingtimes.vercel.app/reviews/${category}${subcategory ? `/${subcategory}` : ''}`}
         />
       </Helmet>
 

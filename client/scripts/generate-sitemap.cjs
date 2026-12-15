@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const baseUrl = 'https://www.thebuyingtimes.com';
+const baseUrl = 'https://thebuyingtimes.vercel.app';
 
 const staticRoutes = [
   '/',

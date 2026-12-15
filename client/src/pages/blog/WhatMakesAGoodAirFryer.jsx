@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function WhatMakesAGoodAirFryer() {
-  const blogUrl = 'https://www.thebuyingtimes.com/blog/what-makes-a-good-air-fryer';
+  const blogUrl = 'https://thebuyingtimes.vercel.app/blog/what-makes-a-good-air-fryer';
   const blogTitle = 'What Makes a Good Air Fryer?';
   const description = 'Explore key features to look for in an air fryer—from size to performance. See why the Ninja AF101 is our top choice for 2025.';
-  const image = 'https://www.thebuyingtimes.com/images/ninja-af101-air-fryer.jpg'; // replace with actual image if available
+  const image = 'https://thebuyingtimes.vercel.app/images/ninja-af101-air-fryer.jpg'; // replace with actual image if available
 
   const structuredData = {
     "@context": "https://schema.org",

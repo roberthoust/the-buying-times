@@ -19,7 +19,7 @@ function buildItemListLD(g) {
       "item": {
         "@type": "Product",
         "name": it.name,
-        "image": `https://www.thebuyingtimes.com${it.image}`,
+        "image": `https://thebuyingtimes.vercel.app${it.image}`,
         "description": it.blurb,
         "brand": { "@type": "Brand", "name": it.name.split(' ')[0] },
         "review": {

@@ -10,7 +10,7 @@ function Privacy() {
           name="description"
           content="Read the privacy policy for Buying Times. Learn how we handle data, affiliate links, and your information responsibly."
         />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/privacy" />
+        <link rel="canonical" href="https://thebuyingtimes.vercel.app/privacy" />
       </Helmet>
 
       <h1 className={styles.title}>Privacy Policy</h1>

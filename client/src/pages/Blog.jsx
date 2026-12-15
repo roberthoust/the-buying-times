@@ -32,7 +32,7 @@ function Blog() {
           name="description"
           content="Explore buying guides, product comparisons, and expert tips to help you choose the best tech, kitchen, and lifestyle gear. Updated regularly."
         />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/blog" />
+        <link rel="canonical" href="https://thebuyingtimes.vercel.app/blog" />
 
         <script type="application/ld+json">
           {JSON.stringify({
@@ -40,11 +40,11 @@ function Blog() {
             "@type": "Blog",
             "name": "The Buying Times Blog",
             "description": "Product buying guides, comparisons, and lifestyle tips.",
-            "url": "https://www.thebuyingtimes.com/blog",
+            "url": "https://thebuyingtimes.vercel.app/blog",
             "blogPost": posts.map((post, index) => ({
               "@type": "BlogPosting",
               "headline": post.title,
-              "url": `https://www.thebuyingtimes.com/blog/${post.slug}`,
+              "url": `https://thebuyingtimes.vercel.app/blog/${post.slug}`,
               "datePublished": "2025-07-01",
               "description": post.summary,
               "position": index + 1,

@@ -28,20 +28,20 @@ function Contact() {
           name="description"
           content="Get in touch with the team at Buying Times. Send feedback, ask questions, or suggest products for review."
         />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/contact" />
+        <link rel="canonical" href="https://thebuyingtimes.vercel.app/contact" />
 
         {/* Open Graph */}
         <meta property="og:title" content="Contact Us | Buying Times" />
         <meta property="og:description" content="Send us feedback, questions, or product suggestions at Buying Times." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.thebuyingtimes.com/contact" />
-        <meta property="og:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+        <meta property="og:url" content="https://thebuyingtimes.vercel.app/contact" />
+        <meta property="og:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Us | Buying Times" />
         <meta name="twitter:description" content="Send us feedback, questions, or product suggestions at Buying Times." />
-        <meta name="twitter:image" content="https://www.thebuyingtimes.com/images/preview.jpg" />
+        <meta name="twitter:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
@@ -50,14 +50,14 @@ function Contact() {
             "@type": "ContactPage",
             "name": "Contact Us",
             "description": "Get in touch with the team at Buying Times. Send feedback, ask questions, or suggest products for review.",
-            "url": "https://www.thebuyingtimes.com/contact",
+            "url": "https://thebuyingtimes.vercel.app/contact",
             "publisher": {
               "@type": "Organization",
               "name": "Buying Times",
-              "url": "https://www.thebuyingtimes.com",
+              "url": "https://thebuyingtimes.vercel.app",
               "logo": {
                 "@type": "ImageObject",
-                "url": "https://www.thebuyingtimes.com/images/logo.png"
+                "url": "https://thebuyingtimes.vercel.app/images/logo.png"
               }
             }
           })}
