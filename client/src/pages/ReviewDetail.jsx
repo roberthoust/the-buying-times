@@ -1,6 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getReview, getAllReviews } from "../lib/reviews";
+
+// "air-fryers" -> "air fryers" for section labels
+const label = (s = '') => s.replace(/-/g, ' ');
 import styles from "./FullReview.module.css";
 
 export default function ReviewDetail() {
@@ -34,6 +37,10 @@ export default function ReviewDetail() {
     firstParagraph.split(" ").slice(0, 35).join(" ") + "..."
   ).replace(/\.$/, "");
 
+  // First sentence of the final section, used as the summary under the headline
+  const lastText = contentBlocks[contentBlocks.length - 1]?.text || "";
+  const verdictLine = lastText.split(/(?<=\.)\s/)[0];
+
   const related = all
     .filter(
       (r) =>
@@ -41,7 +48,7 @@ export default function ReviewDetail() {
         (r.slug ?? r.id) !== (review.slug ?? review.id)
     )
     .sort(() => 0.5 - Math.random())
-    .slice(0, 3);
+    .slice(0, 4);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -118,135 +125,148 @@ export default function ReviewDetail() {
       </Helmet>
 
       <header className={styles.header}>
+        <p className={styles.breadcrumb}>
+          <Link to="/reviews">Reviews</Link>
+          {review.category && review.subcategory && (
+            <>
+              {" › "}
+              <Link to={`/reviews/${review.category}/${review.subcategory}`}>
+                {label(review.subcategory)}
+              </Link>
+            </>
+          )}
+        </p>
+        <span className="kicker">Review</span>
         <h1 className={styles.title}>{review.title}</h1>
-        {typeof review.rating === "number" && (
-          <p className={styles.rating}>Rating: {review.rating} ⭐</p>
-        )}
-        <p className={styles.readTime}>
-          Estimated read time: {estimatedMinutes} min
+        {verdictLine && <p className={styles.dek}>{verdictLine}</p>}
+        <p className={styles.byline}>
+          By The Buying Times · {estimatedMinutes} min read
         </p>
       </header>
 
-      <img
-        src={image}
-        alt={`Product image for ${review.title}`}
-        className={styles.image}
-      />
+      <figure className={styles.figure}>
+        <img
+          src={image}
+          alt={`Product image for ${review.title}`}
+          className={styles.image}
+        />
+      </figure>
 
-      <section className={styles.metaRow}>
-        {review.category && (
-          <span>
-            <strong>Category:</strong> {review.category}
-          </span>
-        )}
-        {review.subcategory && (
-          <span>
-            <strong>Subcategory:</strong> {review.subcategory}
-          </span>
-        )}
-      </section>
-
-      {contentBlocks.length > 3 && (
-        <aside className={styles.toc}>
-          <h2 className={styles.tocTitle}>
-            <span className={styles.tocTitleAccent}>Review Summary</span> &amp; Key Insights
-          </h2>
-          <ul className={styles.tocList}>
-            {contentBlocks
-              .map((b, i) => ({ ...b, i }))
-              .filter((b) => b.title)
-              .map((b) => (
-                <li key={`toc-${b.i}`} className={styles.tocItem}>
-                  <button
-                    className={styles.tocLink}
-                    onClick={() => {
-                      const el = document.getElementById(`section-${b.i}`);
-                      if (el) {
-                        const yOffset = -220;
-                        const y =
-                          el.getBoundingClientRect().top +
-                          window.scrollY +
-                          yOffset;
-                        window.scrollTo({ top: y, behavior: "smooth" });
-                      }
-                    }}
-                  >
-                    {b.title}
-                  </button>
-                </li>
-              ))}
-          </ul>
-        </aside>
-      )}
-
-      <section className={styles.content}>
-        {contentBlocks.map((block, index) => (
-          <div
-            key={index}
-            className={styles.contentBlock}
-            id={block.title ? `section-${index}` : undefined}
-          >
-            {block.title && (
-              <h3 className={styles.sectionTitle}>{block.title}</h3>
-            )}
-            {block.text && <p className={styles.paragraph}>{block.text}</p>}
-          </div>
-        ))}
-      </section>
-
-      {(review.pros?.length || review.cons?.length) && (
-        <section className={styles.highlights}>
-          {review.pros?.length ? (
-            <div className={styles.highlightsBox}>
-              <h4>Pros</h4>
-              <ul>
-                {review.pros.map((item, i) => (
-                  <li key={`pro-${i}`}>{item}</li>
-                ))}
-              </ul>
+      <div className={styles.columns}>
+        <section className={styles.content}>
+          {contentBlocks.map((block, index) => (
+            <div
+              key={index}
+              className={styles.contentBlock}
+              id={block.title ? `section-${index}` : undefined}
+            >
+              {block.title && (
+                <h2 className={styles.sectionTitle}>{block.title}</h2>
+              )}
+              {block.text && <p className={styles.paragraph}>{block.text}</p>}
             </div>
-          ) : null}
-
-          {review.cons?.length ? (
-            <div className={styles.highlightsBox}>
-              <h4>Cons</h4>
-              <ul>
-                {review.cons.map((item, i) => (
-                  <li key={`con-${i}`}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          ))}
         </section>
-      )}
 
-      {link && link !== "#" && (
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.button}
-        >
-          View on Amazon
-        </a>
-      )}
+        <aside className={styles.sidebar}>
+          <div className={styles.verdict}>
+            <h2 className={styles.verdictLabel}>The Verdict</h2>
+            {typeof review.rating === "number" && (
+              <p className={styles.score}>
+                {review.rating.toFixed(1)} <span>out of 5</span>
+              </p>
+            )}
+
+            {review.pros?.length ? (
+              <div className={styles.highlightsBox}>
+                <h3>What we like</h3>
+                <ul>
+                  {review.pros.map((item, i) => (
+                    <li key={`pro-${i}`}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {review.cons?.length ? (
+              <div className={styles.highlightsBox}>
+                <h3>What we don’t</h3>
+                <ul>
+                  {review.cons.map((item, i) => (
+                    <li key={`con-${i}`}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {link && link !== "#" && (
+              <>
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.button}
+                >
+                  Check price on Amazon
+                </a>
+                <p className={styles.disclosure}>
+                  We may earn a commission when you buy through links on our site.
+                </p>
+              </>
+            )}
+          </div>
+
+          {contentBlocks.length > 3 && (
+            <nav className={styles.toc} aria-label="In this review">
+              <h2 className={styles.verdictLabel}>In this review</h2>
+              <ul>
+                {contentBlocks
+                  .map((b, i) => ({ ...b, i }))
+                  .filter((b) => b.title)
+                  .map((b) => (
+                    <li key={`toc-${b.i}`}>
+                      <button
+                        className={styles.tocLink}
+                        onClick={() => {
+                          const el = document.getElementById(`section-${b.i}`);
+                          if (el) {
+                            const y =
+                              el.getBoundingClientRect().top + window.scrollY - 80;
+                            window.scrollTo({ top: y, behavior: "smooth" });
+                          }
+                        }}
+                      >
+                        {b.title}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+          )}
+        </aside>
+      </div>
 
       {related.length > 0 && (
         <section className={styles.otherReviews}>
-          <h3>
-            More{" "}
+          <h2 className="section-label">
+            More in{" "}
             {review.category
               ? review.category.charAt(0).toUpperCase() + review.category.slice(1)
-              : "Related"}{" "}
-            Reviews
-          </h3>
-          <ul>
+              : "Reviews"}
+          </h2>
+          <div className={styles.relatedGrid}>
             {related.map((r) => (
-              <li key={r.slug}>
-                <Link to={`/reviews/${r.slug}`}>{r.title}</Link>
-              </li>
+              <Link key={r.slug} to={`/reviews/${r.slug}`} className={styles.relatedCard}>
+                <img
+                  src={r.image ?? `/images/reviews/${r.slug}/cover.jpg`}
+                  alt={r.title}
+                  loading="lazy"
+                />
+                {r.subcategory && <span className="kicker">{label(r.subcategory)}</span>}
+                <span className={styles.relatedHed}>{r.title}</span>
+              </Link>
             ))}
-          </ul>
+          </div>
         </section>
       )}
     </article>

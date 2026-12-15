@@ -2,7 +2,7 @@
   max-width: 960px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: var(--font-serif);
   color: #222;
   line-height: 1.65;
   background-color: #fff;
@@ -11,7 +11,7 @@
 /* === Page Title === */
 .title {
   font-size: 2.75rem;
-  color: #d62828;
+  color: var(--ink);
   font-weight: 700;
   text-align: center;
   margin-bottom: 1.2rem;
@@ -29,9 +29,9 @@
 /* === Highlighted Info Block === */
 .themeBlock {
   background: #fdf2f2;
-  border-left: 5px solid #d62828;
+  border-left: 5px solid var(--ink);
   padding: 1rem 1.25rem;
-  border-radius: 6px;
+  border-radius: 0;
   margin: 2rem 0 3rem;
   font-size: 1.05rem;
 }
@@ -113,13 +113,13 @@
   background: #fdfdfd;
   padding: 1.1rem 1.5rem;
   border: 1px solid #e2e2e2;
-  border-radius: 8px;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.03);
+  border-radius: 0;
+  box-shadow: none;
   transition: box-shadow 0.2s ease;
 }
 
 .buyItem:hover {
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
 }
 
 .itemLabel {
@@ -142,32 +142,32 @@
   padding: 0.5rem 1.15rem;
   font-weight: 600;
   font-size: 0.95rem;
-  border-radius: 6px;
+  border-radius: 0;
   text-align: center;
   transition: all 0.2s ease;
 }
 
 
 .buyButton {
-  background: var(--accent-red, #d62828);
+  background: var(--accent-red, var(--ink));
   color: white;
   border: none;
 }
 
 .buyButton:hover {
-  background: var(--accent-red, #d62828);
+  background: var(--accent-red, var(--ink));
 }
 
 .buyButtonOutline {
-  border: 2px solid var(--accent-red, #d62828);
-  color: var(--accent-red, #d62828);
+  border: 2px solid var(--accent-red, var(--ink));
+  color: var(--accent-red, var(--ink));
   background: transparent;
 }
 
 .buyButtonOutline:hover {
-  background: var(--accent-red, #d62828);
+  background: var(--accent-red, var(--ink));
   color: white;
-  border-color: var(--accent-red, #d62828);
+  border-color: var(--accent-red, var(--ink));
 }
 
 /* === Back Link === */
@@ -184,7 +184,7 @@
 }
 
 .backLink a:hover {
-  color: #d62828;
+  color: var(--ink);
 }
 
 /* === Responsive Adjustments === */

@@ -3,12 +3,12 @@
   margin: 3rem auto;
   padding: 2rem;
   background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-  font-family: system-ui, sans-serif;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: var(--font-serif);
 }
 
-h2 {
+.container h2 {
   text-align: center;
   font-size: 1.75rem;
   margin-bottom: 1.5rem;
@@ -25,7 +25,7 @@ h2 {
 input,
 textarea {
   padding: 0.8rem 1rem;
-  border-radius: 8px;
+  border-radius: 0;
   border: 1px solid #ddd;
   font-size: 1rem;
   background-color: #fafafa;
@@ -47,17 +47,17 @@ textarea {
 button {
   padding: 0.9rem;
   font-size: 1rem;
-  background-color: #d62828;
+  background-color: var(--ink);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   cursor: pointer;
   font-weight: 500;
   transition: background-color 0.2s;
 }
 
 button:hover {
-  background-color: #d62828;
+  background-color: var(--ink);
 }
 
 button:disabled {
@@ -77,5 +77,5 @@ button:disabled {
 }
 
 .error {
-  color: #d60000;
+  color: #000;
 }

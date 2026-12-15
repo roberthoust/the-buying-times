@@ -1,6 +1,6 @@
 :root {
-  --accent: #d62828;
-  --accent-hover: #a80000;
+  --accent: var(--ink);
+  --accent-hover: #000;
   --muted: #777;
   --bg: #ffffff;
   --card-bg: #fdfdfd;
@@ -11,7 +11,7 @@
   max-width: 1140px;
   margin: 0 auto;
   padding: 2rem 1rem;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-serif);
   color: #222;
   background: var(--bg);
 }
@@ -44,9 +44,9 @@
 .postCard {
   background: var(--card-bg);
   padding: 1.5rem;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid var(--border);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -54,7 +54,7 @@
 
 .postCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
 }
 
 .meta {

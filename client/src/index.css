@@ -1,7 +1,68 @@
+/* === Theme: newspaper style === */
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+
+  --ink: #121212;
+  --ink-soft: #363636;
+  --muted: #5a5a5a;
+  --rule: #dfdfdf;
+  --paper: #ffffff;
+  --paper-tint: #f7f5f0;
+  --accent: #b3261e; /* used sparingly: section labels */
+}
+
 html {
   scrollbar-gutter: stable;
 }
 html, body {
   overflow-x: hidden;
   max-width: 100vw;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+}
+
+button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+}
+
+/* Small uppercase section label ("kicker") */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: left;
+}
+
+/* Section heading with a heavy top rule */
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  padding-top: 0.5rem;
+  margin: 0 0 1rem;
+  text-align: left;
 }

@@ -10,7 +10,7 @@
   font-weight: 700;
   margin-bottom: 1.5rem;
   text-align: center;
-  color: var(--accent, #b32638);
+  color: var(--accent, #000);
 }
 
 .subtitle {
@@ -24,10 +24,10 @@
 
 .hero {
   width: 100%;
-  border-radius: 10px;
+  border-radius: 0;
   margin-bottom: 1.5rem;
   object-fit: cover;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .intro {
@@ -50,7 +50,7 @@
 
 .card {
   background: #fff;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--border, #e6e6e6);
   display: flex;
@@ -60,7 +60,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .image {
@@ -91,7 +91,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--accent, #b32638);
+  background: var(--accent, #000);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 700;
@@ -107,7 +107,7 @@
   background: #ffe9cf;
   border: 1px solid #ffd5a3;
   padding: 0.15rem 0.5rem;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .product {
@@ -134,7 +134,7 @@
   color: #333;
   font-size: 0.8rem;
   padding: 0.25rem 0.6rem;
-  border-radius: 6px;
+  border-radius: 0;
   margin: 0 0.3rem 0.3rem 0;
 }
 
@@ -147,17 +147,17 @@
 }
 
 .buyButton {
-  background-color: var(--accent, #b32638);
+  background-color: var(--accent, #000);
   color: white;
   text-decoration: none;
   padding: 0.6rem 1.2rem;
-  border-radius: 6px;
+  border-radius: 0;
   font-weight: 600;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .buyButton:hover {
-  background-color: var(--accent-hover, #9e1f2f);
+  background-color: var(--accent-hover, #000);
   transform: translateY(-1px);
 }
 
@@ -166,7 +166,7 @@
   color: var(--text, #222);
   text-decoration: none;
   padding: 0.55rem 1rem;
-  border-radius: 6px;
+  border-radius: 0;
   font-weight: 600;
   background: #fafafa;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -196,13 +196,13 @@
 }
 
 .backLink a {
-  color: var(--accent, #b32638);
+  color: var(--accent, #000);
   text-decoration: none;
   font-weight: 500;
 }
 
 .backLink a:hover {
-  color: var(--accent-hover, #9e1f2f);
+  color: var(--accent-hover, #000);
 }
 
 /* Responsive tweaks */
@@ -222,7 +222,7 @@
   }
 
   .card {
-    border-radius: 8px;
+    border-radius: 0;
   }
 
   .image {

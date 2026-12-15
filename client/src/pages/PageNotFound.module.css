@@ -3,13 +3,13 @@
   padding: 4rem 1.5rem;
   max-width: 700px;
   margin: 0 auto;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: var(--font-serif);
 }
 
 .code {
   font-size: 6rem;
   font-weight: 800;
-  color: #d62828;
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
@@ -28,14 +28,14 @@
 .homeBtn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background-color: #d62828;
+  background-color: var(--ink);
   color: white;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 0;
   font-weight: 600;
   transition: background 0.2s ease;
 }
 
 .homeBtn:hover {
-  background-color: #a80000;
+  background-color: #000;
 }

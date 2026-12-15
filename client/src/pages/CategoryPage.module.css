@@ -2,8 +2,8 @@
   --bg: #ffffff;
   --text: #222;
   --muted: #555;
-  --accent: #d62828;
-  --accent-hover: #b32638;
+  --accent: var(--ink);
+  --accent-hover: #000;
   --card-bg: #fff;
   --border: #eee;
 }
@@ -14,7 +14,7 @@
   margin: 0 auto;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-serif);
 }
 
 .backWrap {
@@ -31,12 +31,12 @@
   color: var(--accent);
   border: 2px solid var(--accent);
   padding: 0.5rem 1.25rem;
-  border-radius: 8px;
+  border-radius: 0;
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 }
 
 .backBtn::before {
@@ -47,7 +47,7 @@
 .backBtn:hover {
   background-color: var(--accent);
   color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
