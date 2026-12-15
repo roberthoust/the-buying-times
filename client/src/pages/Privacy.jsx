@@ -46,21 +46,14 @@ function Privacy() {
       </section>
 
       <section>
-        <h2>5. Google AdSense</h2>
-        <p>
-          We may display ads via Google AdSense. Google and its partners may use cookies to serve ads based on your visits to this and other sites. You can opt out of personalized ads in your <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google ad settings</a>.
-        </p>
-      </section>
-
-      <section>
-        <h2>6. Your Rights</h2>
+        <h2>5. Your Rights</h2>
         <p>
           You can request that we delete any personal information you’ve submitted via our contact form. Simply <a href="/contact">get in touch</a>.
         </p>
       </section>
 
       <section>
-        <h2>7. Changes</h2>
+        <h2>6. Changes</h2>
         <p>
           We may update this policy from time to time. Any changes will be reflected on this page.
         </p>
