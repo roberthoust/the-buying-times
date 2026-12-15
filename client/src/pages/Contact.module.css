@@ -79,8 +79,3 @@ button:disabled {
 .error {
   color: #d60000;
 }
-
-/* reCAPTCHA margin fix */
-.g-recaptcha {
-  margin-top: 0.5rem;
-}

@@ -32,3 +32,5 @@ lerna-debug.log*
 # OS-specific
 Thumbs.db
 ehthumbs.db
+# Vercel
+.vercel
