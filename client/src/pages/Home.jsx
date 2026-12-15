@@ -2,7 +2,6 @@
 import { Helmet } from 'react-helmet-async';
 import styles from './Home.module.css';
 import Hero from '../components/Hero';
-import FeaturedReviewsSlideshow from '../components/FeaturedReviewsSlideshow';
 import FeaturedReviewsRow from '../components/FeaturedReviewsRow';
 import ExcerptsPanel from '../components/ExcerptsPanel';
 import NewsletterSignup from '../components/NewsletterSignup';

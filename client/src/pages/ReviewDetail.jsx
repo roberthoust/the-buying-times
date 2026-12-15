@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getReview, getAllReviews } from "../lib/reviews";
@@ -22,13 +21,11 @@ export default function ReviewDetail() {
     review.sections?.map((s) => ({ title: s.heading, text: s.body })) ??
     [];
 
-  const estimatedMinutes = useMemo(() => {
-    const chars = contentBlocks.reduce(
-      (acc, cur) => acc + (cur?.text?.length || 0),
-      0
-    );
-    return Math.ceil(chars / 800);
-  }, [contentBlocks]);
+  const chars = contentBlocks.reduce(
+    (acc, cur) => acc + (cur?.text?.length || 0),
+    0
+  );
+  const estimatedMinutes = Math.ceil(chars / 800);
 
   const firstParagraph =
     contentBlocks.find((b) => b?.text)?.text || "";
@@ -37,16 +34,14 @@ export default function ReviewDetail() {
     firstParagraph.split(" ").slice(0, 35).join(" ") + "..."
   ).replace(/\.$/, "");
 
-  const related = useMemo(() => {
-    return all
-      .filter(
-        (r) =>
-          r.category === review.category &&
-          (r.slug ?? r.id) !== (review.slug ?? review.id)
-      )
-      .sort(() => 0.5 - Math.random())
-      .slice(0, 3);
-  }, [all, review.category, review.slug, review.id]);
+  const related = all
+    .filter(
+      (r) =>
+        r.category === review.category &&
+        (r.slug ?? r.id) !== (review.slug ?? review.id)
+    )
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 3);
 
   const productSchema = {
     "@context": "https://schema.org",
