@@ -3,7 +3,7 @@ import styles from './NewsletterSignup.module.css';
 function NewsletterSignup() {
   return (
     <div className={styles.signupBox}>
-      <div className={styles.centeredContent}>
+      <div>
         <h3 className={styles.title}>Newsletter Coming Soon</h3>
         <p className={styles.description}>
           You’ll soon be able to get honest reviews, curated buying guides, and product picks straight to your inbox.

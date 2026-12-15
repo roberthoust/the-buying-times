@@ -17,12 +17,24 @@ function NavBar() {
   const handleMenuLeave = () => !isMobile && setShowMenu(false);
   const handleLinkClick = () => setShowMenu(false);
 
+  const today = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+
   return (
-    <nav className={styles.nav}>
+    <>
+    <header className={styles.masthead}>
+      <p className={styles.dateline}>{today}</p>
+      <Link to="/" className={styles.wordmark}>The Buying Times</Link>
+      <p className={styles.tagline}>
+        Real opinions, helpful guides, and researched picks. We keep it simple so you can buy with confidence.
+      </p>
+    </header>
+    <nav className={styles.nav} aria-label="Sections">
       <div className={styles.navGroup}>
-        <div className={styles.logo}>
-          <Link to="/">Buying Times</Link>
-        </div>
 
         <ul className={styles.links}>
           {isMobile ? (
@@ -72,13 +84,14 @@ function NavBar() {
             </li>
           )}
 
-          <li><Link to="/blog" onClick={handleLinkClick}>Blogs</Link></li>
+          <li><Link to="/blog" onClick={handleLinkClick}>Blog</Link></li>
           <li><Link to="/guides" onClick={handleLinkClick}>Guides</Link></li>
           <li><Link to="/contact" onClick={handleLinkClick}>Contact</Link></li>
           <li><Link to="/about" onClick={handleLinkClick}>About</Link></li>
         </ul>
       </div>
     </nav>
+    </>
   );
 }
 

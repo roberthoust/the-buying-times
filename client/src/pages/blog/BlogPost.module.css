@@ -4,14 +4,14 @@
   padding: 3rem 1.5rem;
   background: var(--bg, #fff);
   color: var(--text, #222);
-  font-family: 'Segoe UI', sans-serif;
+  font-family: var(--font-serif);
   line-height: 1.6;
 }
 
 .title {
   font-size: 2rem;
   font-weight: 700;
-  color: #d62828;
+  color: var(--ink);
   margin-bottom: 1rem;
   text-align: center;
 }
@@ -23,13 +23,13 @@
   text-align: center;
 }
 
-h2 {
+.postContainer h2 {
   margin-top: 2rem;
   color: #222;
   font-size: 1.4rem;
 }
 
-ul {
+.postContainer ul {
   padding-left: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -41,7 +41,7 @@ ul {
 
 .backLink a {
   text-decoration: none;
-  color: #d62828;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -65,11 +65,11 @@ ul {
     text-align: center;
   }
 
-  h2 {
+  .postContainer h2 {
     font-size: 1.25rem;
   }
 
-  ul {
+  .postContainer ul {
     padding-left: 1.25rem;
   }
 
@@ -83,7 +83,7 @@ ul {
     font-size: 1.45rem;
   }
 
-  h2 {
+  .postContainer h2 {
     font-size: 1.15rem;
   }
 }

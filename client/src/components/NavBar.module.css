@@ -1,44 +1,67 @@
-/* === Main Navbar Container === */
+/* === Masthead === */
+.masthead {
+  width: calc(100% - 3rem);
+  max-width: calc(1200px - 3rem);
+  margin: 0 auto;
+  padding: 1rem 0 0.9rem;
+  text-align: center;
+  border-bottom: 1px solid var(--ink);
+  box-sizing: border-box;
+}
+
+.dateline {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+
+.wordmark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tagline {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* === Section nav === */
 .nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: white;
-  padding: 1rem 2rem;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  font-family: system-ui, sans-serif;
+  background: var(--paper);
+  font-family: var(--font-sans);
 }
 
-/* === Layout === */
 .navGroup {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
   max-width: 1200px;
   margin: 0 auto;
-  gap: 2rem;
-  flex-wrap: wrap;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
 }
 
-.logo a {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: #d62828;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-/* === Main Links === */
 .links {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 1.5rem;
-  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 2rem;
   margin: 0;
-  padding: 0;
+  padding: 0.7rem 0;
+  border-bottom: 3px double var(--ink);
 }
 
 .links li {
@@ -47,18 +70,18 @@
 
 .links a,
 .links span {
-  color: #333;
+  color: var(--ink);
   text-decoration: none;
+  font-size: 0.85rem;
   font-weight: 500;
   padding: 0.5rem 0.25rem;
   cursor: pointer;
-  transition: color 0.2s ease;
   white-space: nowrap;
 }
 
 .links a:hover,
 .links span:hover {
-  color: #d62828;
+  text-decoration: underline;
 }
 
 /* === Mega Menu Dropdown === */
@@ -67,137 +90,78 @@
 }
 
 .megaMenu {
-  display: none;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 0.7rem);
   left: 0;
-  background: white;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  padding: 2rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 1.5rem 2rem;
   z-index: 200;
-  width: 100%;
-  max-width: 850px;
-  min-width: 600px;
-  overflow-x: auto;
+  min-width: 520px;
   box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   gap: 2rem;
+  text-align: left;
 }
 
-.dropdown:hover .megaMenu {
-  display: flex;
+/* invisible bridge so the menu stays open while the mouse moves down */
+.megaMenu::before {
+  content: '';
+  position: absolute;
+  top: -0.8rem;
+  left: 0;
+  right: 0;
+  height: 0.8rem;
 }
 
 .menuColumn {
   flex: 1 1 200px;
   min-width: 180px;
-  max-width: 250px;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .menuColumn h4 {
-  color: #d62828;
-  font-size: 1.1rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 0.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
 }
 
 .menuColumn ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
+  flex-direction: column;
+  gap: 0.35rem;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0.75rem;
   list-style: none;
 }
 
-.menuColumn li {
-  margin: 0;
-}
-
 .menuColumn a {
-  color: #333;
+  font-family: var(--font-serif);
   font-size: 0.95rem;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  padding: 0.25rem 0;
+  font-weight: 400;
+  padding: 0.15rem 0;
 }
 
-.menuColumn a:hover {
-  color: #d62828;
-  text-decoration: underline;
-}
-
-/* === Responsive Adjustments === */
+/* === Responsive === */
 @media (max-width: 768px) {
-  .navGroup {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+  .dateline {
+    text-align: center;
+  }
+
+  .tagline {
+    font-size: 0.85rem;
   }
 
   .links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    width: 100%;
-    gap: 1rem;
-  }
-
-  .links li {
-    width: auto;
-  }
-
-  .dropdown:hover .megaMenu,
-  .dropdown:focus-within .megaMenu {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    box-shadow: none;
-    background: #fdfdfd;
-    padding: 1rem;
-    width: 100%;
-    gap: 2rem;
-  }
-
-  .megaMenu {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 2rem;
-  }
-
-  .menuColumn {
-    width: 100%;
-    padding: 0;
-  }
-
-  .menuColumn h4 {
-    text-align: left;
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: #d62828;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 0.25rem;
-  }
-
-  .menuColumn ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 0.5rem 1rem;
-    padding: 0;
-    margin: 0;
-  }
-
-  .menuColumn li {
-    margin: 0;
-    list-style: none;
+    gap: 0.25rem 1.1rem;
   }
 }
