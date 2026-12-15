@@ -4,6 +4,16 @@ A product review and affiliate marketing website. Reviews, buying guides, and bl
 
 **Live site:** https://thebuyingtimes.vercel.app
 
+![Home page](docs/screenshots/home.jpg)
+
+| Reviews with category filters | Review page |
+| --- | --- |
+| ![Reviews list](docs/screenshots/reviews.jpg) | ![Review page](docs/screenshots/review-detail.jpg) |
+
+| Buying guide |
+| --- |
+| ![Buying guide](docs/screenshots/guide.jpg) |
+
 ## Features
 
 - **19 product reviews** loaded from JSON files, each with a rating, pros and cons, and affiliate links
