@@ -27,9 +27,9 @@ function FullReview() {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": review.title,
-    "image": `https://www.thebuyingtimes.com${review.image}`,
+    "image": `https://thebuyingtimes.vercel.app${review.image}`,
     "description": description,
-    "url": `https://www.thebuyingtimes.com/reviews/${review.id}`,
+    "url": `https://thebuyingtimes.vercel.app/reviews/${review.id}`,
     "brand": {
       "@type": "Brand",
       "name": review.brand || "Unknown"
@@ -64,20 +64,20 @@ function FullReview() {
       <Helmet>
         <title>{review.title} Review | The Buying Times</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={`https://www.thebuyingtimes.com/reviews/${review.id}`} />
+        <link rel="canonical" href={`https://thebuyingtimes.vercel.app/reviews/${review.id}`} />
 
         {/* Open Graph */}
         <meta property="og:title" content={`${review.title} Review | The Buying Times`} />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content={`https://www.thebuyingtimes.com/reviews/${review.id}`} />
+        <meta property="og:url" content={`https://thebuyingtimes.vercel.app/reviews/${review.id}`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={`https://www.thebuyingtimes.com${review.image}`} />
+        <meta property="og:image" content={`https://thebuyingtimes.vercel.app${review.image}`} />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${review.title} Review | The Buying Times`} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={`https://www.thebuyingtimes.com${review.image}`} />
+        <meta name="twitter:image" content={`https://thebuyingtimes.vercel.app${review.image}`} />
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">{JSON.stringify(productSchema)}</script>

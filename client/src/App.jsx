@@ -25,16 +25,8 @@ import Privacy from './pages/Privacy';
 function App() {
   return (
     <>
-      {/* ✅ Global Helmet scripts for AdSense + Google Analytics */}
+      {/* Google Analytics (GA4) */}
       <Helmet>
-        {/* AdSense script */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4924106151383166"
-          crossOrigin="anonymous"
-        ></script>
-
-        {/* Google Analytics (GA4) script */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-PT301DEC01"></script>
         <script>
           {`

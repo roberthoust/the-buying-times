@@ -10,7 +10,7 @@ function About() {
           name="description"
           content="Buying Times is a trusted resource for honest product reviews and curated guides, helping shoppers make smarter purchasing decisions with confidence."
         />
-        <link rel="canonical" href="https://www.thebuyingtimes.com/about" />
+        <link rel="canonical" href="https://thebuyingtimes.vercel.app/about" />
       </Helmet>
 
       <h1 className={styles.title}>About Buying Times</h1>

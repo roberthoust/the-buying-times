@@ -1,6 +1,6 @@
 // /src/pages/guides/GuidePage.jsx
 import { useParams, Link } from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './GuidePage.module.css';
 
@@ -19,7 +19,7 @@ function buildItemListLD(g) {
       "item": {
         "@type": "Product",
         "name": it.name,
-        "image": `https://www.thebuyingtimes.com${it.image}`,
+        "image": `https://thebuyingtimes.vercel.app${it.image}`,
         "description": it.blurb,
         "brand": { "@type": "Brand", "name": it.name.split(' ')[0] },
         "review": {
@@ -41,6 +41,7 @@ function buildItemListLD(g) {
 export default function GuidePage() {
   const { slug } = useParams();
   const guide = Object.values(guides).find(g => g.slug === slug);
+  const [showHero, setShowHero] = useState(true);
 
   if (!guide) {
     return (
@@ -50,8 +51,6 @@ export default function GuidePage() {
       </div>
     );
   }
-
-  const [showHero, setShowHero] = useState(true);
 
   const ld = buildItemListLD(guide);
 

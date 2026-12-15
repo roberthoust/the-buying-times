@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function HowToChooseBestSSD() {
-  const blogUrl = 'https://www.thebuyingtimes.com/blog/how-to-choose-best-ssd';
+  const blogUrl = 'https://thebuyingtimes.vercel.app/blog/how-to-choose-best-ssd';
   const blogTitle = 'How to Choose the Best SSD';
   const description = 'Learn what to look for in a great SSD—speed, endurance, DRAM cache, and compatibility. Discover our top pick for 2025.';
-  const image = 'https://www.thebuyingtimes.com/images/samsung-t5-ssd.jpg'; // Replace with your actual image path if needed
+  const image = 'https://thebuyingtimes.vercel.app/images/samsung-t5-ssd.jpg'; // Replace with your actual image path if needed
 
   const structuredData = {
     "@context": "https://schema.org",

@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getReview, getAllReviews } from "../lib/reviews";
@@ -22,13 +21,11 @@ export default function ReviewDetail() {
     review.sections?.map((s) => ({ title: s.heading, text: s.body })) ??
     [];
 
-  const estimatedMinutes = useMemo(() => {
-    const chars = contentBlocks.reduce(
-      (acc, cur) => acc + (cur?.text?.length || 0),
-      0
-    );
-    return Math.ceil(chars / 800);
-  }, [contentBlocks]);
+  const chars = contentBlocks.reduce(
+    (acc, cur) => acc + (cur?.text?.length || 0),
+    0
+  );
+  const estimatedMinutes = Math.ceil(chars / 800);
 
   const firstParagraph =
     contentBlocks.find((b) => b?.text)?.text || "";
@@ -37,24 +34,22 @@ export default function ReviewDetail() {
     firstParagraph.split(" ").slice(0, 35).join(" ") + "..."
   ).replace(/\.$/, "");
 
-  const related = useMemo(() => {
-    return all
-      .filter(
-        (r) =>
-          r.category === review.category &&
-          (r.slug ?? r.id) !== (review.slug ?? review.id)
-      )
-      .sort(() => 0.5 - Math.random())
-      .slice(0, 3);
-  }, [all, review.category, review.slug, review.id]);
+  const related = all
+    .filter(
+      (r) =>
+        r.category === review.category &&
+        (r.slug ?? r.id) !== (review.slug ?? review.id)
+    )
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 3);
 
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: review.title,
-    image: `https://www.thebuyingtimes.com${image.startsWith("/") ? image : `/${image}`}`,
+    image: `https://thebuyingtimes.vercel.app${image.startsWith("/") ? image : `/${image}`}`,
     description,
-    url: `https://www.thebuyingtimes.com/reviews/${review.slug ?? review.id}`,
+    url: `https://thebuyingtimes.vercel.app/reviews/${review.slug ?? review.id}`,
     brand: review.brand ? { "@type": "Brand", name: review.brand } : undefined,
     review: typeof review.rating === "number" ? {
       "@type": "Review",
@@ -85,7 +80,7 @@ export default function ReviewDetail() {
         <meta name="description" content={description} />
         <link
           rel="canonical"
-          href={`https://www.thebuyingtimes.com/reviews/${review.slug ?? review.id}`}
+          href={`https://thebuyingtimes.vercel.app/reviews/${review.slug ?? review.id}`}
         />
 
         {/* Open Graph */}
@@ -96,12 +91,12 @@ export default function ReviewDetail() {
         <meta property="og:description" content={description} />
         <meta
           property="og:url"
-          content={`https://www.thebuyingtimes.com/reviews/${review.slug ?? review.id}`}
+          content={`https://thebuyingtimes.vercel.app/reviews/${review.slug ?? review.id}`}
         />
         <meta property="og:type" content="article" />
         <meta
           property="og:image"
-          content={`https://www.thebuyingtimes.com${image.startsWith("/") ? image : `/${image}`}`}
+          content={`https://thebuyingtimes.vercel.app${image.startsWith("/") ? image : `/${image}`}`}
         />
 
         {/* Twitter Card */}
@@ -113,7 +108,7 @@ export default function ReviewDetail() {
         <meta name="twitter:description" content={description} />
         <meta
           name="twitter:image"
-          content={`https://www.thebuyingtimes.com${image.startsWith("/") ? image : `/${image}`}`}
+          content={`https://thebuyingtimes.vercel.app${image.startsWith("/") ? image : `/${image}`}`}
         />
 
         {/* JSON-LD Structured Data */}
