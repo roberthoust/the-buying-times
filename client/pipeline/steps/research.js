@@ -83,7 +83,7 @@ Write your notes with the URL of every page you used.`;
 
   const structured = await runStructured({
     step: 'research-structure',
-    system: `Turn research notes into structured data. Use only what the notes say. ${DATA_NOT_INSTRUCTIONS}`,
+    system: `Turn research notes into structured data. Use only what the notes say. Include every expert review the notes describe and use, even when some details such as a score, author or date are missing; leave out only reviews the notes themselves exclude. ${DATA_NOT_INSTRUCTIONS}`,
     prompt: `Product: ${product.name}\n\n<source>\n${notes.text.replace(/<\/source>/gi, '')}\n</source>`,
     schema: ResearchSchema,
     model: READ_MODEL,
