@@ -28,12 +28,19 @@
     },
     "api/admin/drafts.js": {
       "includeFiles": "node_modules/@jsquash/webp/codec/dec/*.wasm"
+    },
+    "api/cron/indexnow.js": {
+      "includeFiles": "src/data/verdicts/**"
     }
   },
   "crons": [
     {
       "path": "/api/cron/check-links",
       "schedule": "0 13 * * 1"
+    },
+    {
+      "path": "/api/cron/indexnow",
+      "schedule": "0 15 * * *"
     }
   ],
   "headers": [

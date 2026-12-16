@@ -1,13 +1,13 @@
 # Tests
 
-The project has **41 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **45 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 41 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 45 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
@@ -173,6 +173,9 @@ YouTube's free quota (10,000 units a day; a search costs 100) limits how many pr
 
 **41. queue: a used-up YouTube quota puts the product back and stops the run**
 The product goes back to "queued" (nothing was spent), and the products after it aren't tried, because they would hit the same limit.
+
+**42. indexnow: sends only recently approved verdicts, with the key the site serves**
+The daily IndexNow cron sends verdicts approved or updated in the last two days (plus /reviews and the home page), sends nothing when there is nothing new, uses the key that `public/<key>.txt` serves, and reports a refusal instead of hiding it.
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 

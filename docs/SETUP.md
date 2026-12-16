@@ -37,7 +37,7 @@ Copy `client/.env.example` to `client/.env` and fill it in. `client/.env` is in 
 | `SITE_BRANCH` | Mac and Vercel | `main` |
 | `ADMIN_PASSWORD` | Vercel (and Mac for `vercel dev`) | 16+ characters; shorter passwords are refused |
 | `ADMIN_SESSION_SECRET` | Vercel | 32+ random characters: `openssl rand -base64 48` |
-| `CRON_SECRET` | Vercel | Random string that Vercel sends to the weekly link check |
+| `CRON_SECRET` | Vercel | Random string that Vercel sends to the cron jobs (weekly link check, daily IndexNow ping) |
 | `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_HOST`, `EMAIL_PORT`, `CONTACT_TO` | Vercel | Zoho Mail SMTP for the contact form (`smtp.zoho.com`, port 465). Leave `EMAIL_HOST` empty to use Gmail. `CONTACT_TO` defaults to `EMAIL_USER` |
 
 The AI keys never go to Vercel. The live site doesn't call Claude, Gemini or YouTube.

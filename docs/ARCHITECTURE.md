@@ -47,6 +47,7 @@ A full pipeline run takes several minutes, longer than a Vercel function is allo
 | `/api/admin/session` | Editor sign-in and sign-out (signed cookie) |
 | `/api/admin/drafts` | List drafts, show one, serve its photo, and edit, approve or reject it |
 | `/api/admin/queue` | Add to, list and remove from the "To research" queue |
+| `/api/cron/indexnow` | Daily ping to IndexNow (Bing and others) for verdicts approved in the last two days |
 | `/api/cron/check-links` | Weekly check that every source link still works (Vercel cron, Mondays) |
 
 ## Key folders
