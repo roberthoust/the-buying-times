@@ -50,7 +50,7 @@ Every Claude and Gemini call is logged with its tokens and price (`client/pipeli
 
 The first real test run (December 2026, before the cost fixes) cost $4.03, and about $3 of that was the web-search research step. The fixes (medium effort for research, a smaller page-text limit, the early stop and a cheaper Gemini model) haven't been measured on a full run yet, so check the per-step costs on the next draft.
 
-Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (7), `fetchTokens` (6,000 per page), prompt caching on the research call (its search and fetch rounds re-read everything gathered so far), research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
+Main cost controls in `config.js`: `maxSearches` (12), `maxFetches` (9), `fetchTokens` (6,000 per page), prompt caching on the research call (its search and fetch rounds re-read everything gathered so far), research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
 
 ## How the Claude calls work (`pipeline/claude.js`)
 
