@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
@@ -35,7 +35,7 @@ function App() {
         <script src="/analytics.js"></script>
       </Helmet>
 
-      <Router>
+      {/* The router comes from main.jsx (browser) or entry-server.jsx (prerender). */}
         <ScrollToTop />
         <NavBar />
 
@@ -69,7 +69,6 @@ function App() {
         </main>
 
         <Footer />
-      </Router>
     </>
   );
 }

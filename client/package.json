@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr",
     "lint": "eslint .",
     "preview": "vite preview",
-    "postbuild": "node scripts/generate-sitemap.cjs",
+    "postbuild": "node scripts/generate-sitemap.cjs && node scripts/prerender.js",
     "check:verdicts": "node scripts/validateVerdicts.js",
     "prebuild": "node scripts/validateVerdicts.js",
     "verdict": "node scripts/verdict.js",

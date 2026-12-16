@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
-import { TAGLINE, AFFILIATE_DISCLOSURE } from '../lib/site';
+import { TAGLINE, AFFILIATE_DISCLOSURE, SOCIALS } from '../lib/site';
 import styles from './Footer.module.css';
 
 export default function Footer() {
@@ -10,6 +10,11 @@ export default function Footer() {
         <div className={styles.brand}>
           <Logo size={24} />
           <p className={styles.tagline}>{TAGLINE}</p>
+          <p className={styles.socials}>
+            {SOCIALS.map((s) => (
+              <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer me">{s.name}</a>
+            ))}
+          </p>
         </div>
         <nav aria-label="Footer" className={styles.links}>
           <Link to="/reviews">All verdicts</Link>

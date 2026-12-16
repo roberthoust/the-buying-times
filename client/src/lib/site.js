@@ -28,6 +28,16 @@ export const CATEGORIES = {
   kitchen: { name: 'Kitchen', subcategories: { blenders: 'Blenders', 'air-fryers': 'Air fryers' } },
 };
 
+// Official social profiles. Shown in the footer, and search engines use the
+// URLs (schema.org sameAs) to connect the accounts to the site.
+export const SOCIALS = [
+  { name: 'Pinterest', url: 'https://www.pinterest.com/buyingverdict/' },
+  { name: 'Instagram', url: 'https://www.instagram.com/buyingverdict/' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@buyingverdict' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@buyingverdict' },
+];
+export const SOCIAL_PROFILES = SOCIALS.map((s) => s.url);
+
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
 // Amazon link for a product. With an ASIN we build the link ourselves so the
@@ -36,3 +46,21 @@ export function amazonLink(amazon = {}) {
   if (amazon.asin) return `https://www.amazon.com/dp/${amazon.asin}?tag=${AMAZON_TAG}`;
   return amazon.url || null;
 }
+
+// schema.org data that tells search engines who publishes the site.
+export const ORGANIZATION_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: absoluteUrl('/web-app-manifest-512x512.png'),
+  email: 'hello@buyingverdict.com',
+  ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
+};
+
+// Breadcrumb trail for search results, from a list of [name, path] pairs.
+export const breadcrumbLd = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(path) })),
+});
