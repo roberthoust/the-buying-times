@@ -48,3 +48,10 @@ input[type='password'], input[type='text'] { padding: 10px 12px; border: 1px sol
 .page .reject button { background: var(--surface); color: var(--skip); border-color: var(--skip); }
 .page .reject button:hover:not(:disabled) { background: var(--skip-soft); }
 @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+.queue { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.queue h2 { font-size: 1.1rem; margin: 0 0 4px; }
+.queueForm { display: grid; gap: 8px; margin: 10px 0; }
+.queueItem { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.smallHead { font-size: 0.9rem; margin: 14px 0 4px; }
+.list li.queueItem > button { width: auto; display: inline; border: none; background: none; color: var(--accent); padding: 0; font-weight: 500; }
+.list li.queueItem > button:hover:not(:disabled) { background: none; text-decoration: underline; }

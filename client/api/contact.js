@@ -2,8 +2,10 @@
 // Emails contact form submissions to the site owner through Gmail (Nodemailer).
 //
 // Environment variables (set in Vercel, or in client/.env for `vercel dev`):
-//   EMAIL_USER  Gmail address that sends the email
-//   EMAIL_PASS  Gmail app password for that address
+//   EMAIL_USER  address that sends the email (e.g. hello@buyingverdict.com)
+//   EMAIL_PASS  app password for that address
+//   EMAIL_HOST  SMTP server, e.g. smtp.zoho.com (leave unset for Gmail)
+//   EMAIL_PORT  SMTP port (default 465)
 //   CONTACT_TO  Address that receives messages (defaults to EMAIL_USER)
 import nodemailer from 'nodemailer';
 import { clientIp, createRateLimiter } from '../pipeline/rateLimit.js';
@@ -47,10 +49,14 @@ export default async function handler(req, res) {
     return res.status(500).json({ success: false, message: 'Email is not configured.' });
   }
 
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: { user: EMAIL_USER, pass: EMAIL_PASS },
-  });
+  // EMAIL_HOST picks the mail server, e.g. smtp.zoho.com for hello@buyingverdict.com.
+  // Without it, Gmail is used.
+  const { EMAIL_HOST, EMAIL_PORT } = process.env;
+  const transporter = nodemailer.createTransport(
+    EMAIL_HOST
+      ? { host: EMAIL_HOST, port: Number(EMAIL_PORT || 465), secure: Number(EMAIL_PORT || 465) === 465, auth: { user: EMAIL_USER, pass: EMAIL_PASS } }
+      : { service: 'gmail', auth: { user: EMAIL_USER, pass: EMAIL_PASS } },
+  );
 
   try {
     await transporter.sendMail({

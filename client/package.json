@@ -12,7 +12,10 @@
     "check:verdicts": "node scripts/validateVerdicts.js",
     "prebuild": "node scripts/validateVerdicts.js",
     "verdict": "node scripts/verdict.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "queue": "node scripts/runQueue.js",
+    "schedule:install": "bash scripts/schedule.sh",
+    "schedule:remove": "bash scripts/schedule.sh remove"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
