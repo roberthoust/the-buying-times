@@ -108,13 +108,14 @@ test('pipeline end to end with fakes: valid draft, robots-blocked source dropped
   assert.ok(draft.cost.entries.some((e) => e.provider === 'google'));
   // Haiku reads (research, comment sorting) with no fallback (it has none);
   // Opus writes (analysis, writer, fact-check) with server-side fallback.
-  // Every call uses prompt caching and an explicit effort.
+  // Only the call with server tools (research) caches: one-shot calls never re-read.
+  // Every call sets an explicit effort.
   const reading = /^(You research products|Turn research notes|You classify YouTube comments)/;
   for (const call of client.calls) {
     const reads = reading.test(call.system);
     assert.equal(call.model, reads ? 'claude-haiku-5-5' : 'claude-opus-5-5', call.system.slice(0, 40));
     assert.equal(call.fallbacks, reads ? undefined : 'default');
-    assert.deepEqual(call.cache_control, { type: 'ephemeral' });
+    assert.deepEqual(call.cache_control, call.tools ? { type: 'ephemeral' } : undefined);
     assert.ok(call.output_config.effort);
   }
   // Research may never touch Amazon or Reddit.

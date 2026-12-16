@@ -29,11 +29,11 @@ function checkStop(message, step) {
 const FALLBACK = { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
 const fallbackFor = (model) => (model.startsWith('claude-haiku') ? {} : FALLBACK);
 
-// Automatic prompt caching: the API puts a cache point on the last block and
-// moves it forward. It matters most in research, where every search or fetch
-// round re-reads all the pages gathered so far; with caching on, the server
-// tools also cache after each tool result, so those re-reads are billed at
-// the cache-read price (5% of input) instead of full price.
+// Automatic prompt caching, for calls with server tools only. In research,
+// every search or fetch round re-reads all the pages gathered so far; with
+// caching on, those re-reads are billed at the cache-read price instead of in
+// full. A one-shot call (runStructured) never re-reads its prompt, so caching
+// there would only add the 25% cache-write charge; the first real run showed it.
 const CACHE = { cache_control: { type: 'ephemeral' } };
 
 // The model that actually answered (it differs from the requested one after a fallback).
@@ -66,7 +66,6 @@ export async function runStructured({ step, system, prompt, schema, model = WRIT
   const message = await client.beta.messages
     .stream({
       ...fallbackFor(model),
-      ...CACHE,
       model,
       max_tokens: maxTokens,
       system,
