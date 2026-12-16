@@ -16,7 +16,6 @@ All routes are defined in `client/src/App.jsx`.
 | `/how-we-make-verdicts` | `HowWeMakeVerdicts` | The method, the score formula, the honesty rules and how the site makes money |
 | `/guides` | `Guides` | Lists the "Best X" guides |
 | `/best/:subcategory` | `Best` | Every verdict of one product type, ranked by score, with a quick-picks list, best for / skip if, and links to comparisons between them. Built by `src/lib/best.js` for any subcategory with at least 2 verdicts |
-| `/blog`, `/blog/...` | `Blog` and one component per post | Three articles |
 | `/about`, `/contact`, `/privacy` | `About`, `Contact`, `Privacy` | Static pages. The contact form posts to `/api/contact` |
 | `/admin` | `Admin` (lazy-loaded) | The editor page. See [Editor guide](EDITOR-GUIDE.md) and [API reference](API.md) |
 | `/products/*` | redirect | Old URLs redirect to `/reviews` |
@@ -61,7 +60,7 @@ Each verdict gets a `computed` field from `computeVerdict()` (score, label, prel
 | `Notices` | `AffiliateDisclosure` and `TransparencyNote` (text from `lib/site.js`) |
 | `Refs` | Numbered source references that jump to the source list |
 | `Seo` | Title, description, canonical URL, Open Graph, Twitter card and JSON-LD for a page |
-| `Logo`, `ScrollToTop`, `BlogPostCard` | Small helpers |
+| `Logo`, `ScrollToTop` | Small helpers |
 
 ## Styling
 
@@ -77,7 +76,7 @@ Each verdict gets a `computed` field from `computeVerdict()` (score, label, prel
 - **Structured data (JSON-LD)**:
   - Home: `WebSite` and `Organization` (with social profiles as `sameAs`)
   - Verdict: `Review` of a `Product`, and a `BreadcrumbList`. `reviewRating` is only included when the score is not preliminary.
-  - Guides: `ItemList`. Blog: `Blog` / `BlogPosting`. Contact: `ContactPage`.
+  - Guides and Best pages: `ItemList`. Contact: `ContactPage`.
 - **Sitemap**: `scripts/generate-sitemap.cjs` lists static pages, category pages and every verdict (with `lastmod`).
 - **robots.txt**: allows everything except `/admin`. `/admin` and `/api` also send `X-Robots-Tag: noindex`.
 

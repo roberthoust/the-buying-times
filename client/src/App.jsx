@@ -14,12 +14,7 @@ import HowWeMakeVerdicts from './pages/HowWeMakeVerdicts';
 import PageNotFound from './pages/PageNotFound';
 
 import Guides from './pages/Guides';
-import GuidePage from './pages/guides/GuidePage';
 
-import Blog from './pages/Blog';
-import WhatMakesAGoodAirFryer from './pages/blog/WhatMakesAGoodAirFryer';
-import HowToChooseABlender from './pages/blog/HowToChooseABlender';
-import HowToChooseBestSSD from './pages/blog/HowToChooseBestSSD';
 
 import Contact from './pages/Contact';
 import About from './pages/About';
@@ -52,13 +47,7 @@ function App() {
             <Route path="/best/:slug" element={<Best />} />
             <Route path="/how-we-make-verdicts" element={<HowWeMakeVerdicts />} />
 
-            {/* Guides and blog posts (linked from the footer) */}
             <Route path="/guides" element={<Guides />} />
-            <Route path="/guides/:slug" element={<GuidePage />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/what-makes-a-good-air-fryer" element={<WhatMakesAGoodAirFryer />} />
-            <Route path="/blog/how-to-choose-a-blender" element={<HowToChooseABlender />} />
-            <Route path="/blog/how-to-choose-best-ssd" element={<HowToChooseBestSSD />} />
 
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
