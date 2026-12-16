@@ -1,0 +1,563 @@
+{
+  "slug": "audio-technica-ath-m50x",
+  "productName": "ATH-M50x",
+  "title": "ATH-M50x",
+  "headline": "Audio-Technica ATH-M50x review roundup: a lively, portable studio pair with comfort and pad wear caveats",
+  "brand": "Audio-Technica",
+  "category": "tech",
+  "subcategory": "headphones",
+  "image": "/images/reviews/audio-technica-ath-m50x/cover.jpg",
+  "imageAlt": "Audio-Technica ATH-M50x closed-back over-ear headphones with folding, swiveling earcups",
+  "amazon": {
+    "asin": "B00HVLUR86"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "The ATH-M50x is a well-built, foldable wired headphone with an engaging sound that suits recording and casual listening. Weak isolation, small earcups and peeling pads are the main trade-offs, and reviewers split on how neutral it really is.",
+    "bestFor": [
+      {
+        "text": "Home recording and tracking, where a closed-back, easy-to-carry pair is useful.",
+        "sources": [
+          "e4",
+          "e5",
+          "o3",
+          "o5",
+          "o4"
+        ]
+      },
+      {
+        "text": "Listeners who want a lively, punchy sound for music such as EDM.",
+        "sources": [
+          "e2",
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "People who want a portable, foldable wired pair with swiveling cups and detachable cables.",
+        "sources": [
+          "s1",
+          "e3",
+          "e5",
+          "o1"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You need strong isolation for travel, the office or loud sources like acoustic drums.",
+        "sources": [
+          "e1",
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "text": "You want a strictly neutral reference for mixing.",
+        "sources": [
+          "e2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You wear glasses or plan long sessions and dislike small, shallow earcups.",
+        "sources": [
+          "e4",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You want wireless, an in-line mic or on-cup controls.",
+        "sources": [
+          "e1",
+          "e2",
+          "o1"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Five expert reviews range from mixed (RTINGS) to highly recommended (The Audio Magazine). Most praise the build and design. Isolation is the most consistent weakness, and opinions on tuning and comfort differ.",
+    "points": [
+      {
+        "heading": "Sturdy, practical design",
+        "text": "RTINGS calls the build sturdy and comfortable. The Audio Magazine praises the folding design and detachable cables. SoundGuys likes the rotating earcups and the three included cables.",
+        "sources": [
+          "e1",
+          "e5",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Engaging sound, debated balance",
+        "text": "TechRadar finds the tuning lively, with brighter upper mids. It warns: \"Don't buy them expecting the totally neutral sound of a studio monitor.\" RTINGS measures a response that mostly follows its balanced target. What Hi-Fi? praises the detail, separation and smooth treble.",
+        "sources": [
+          "e2",
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Low distortion",
+        "text": "RTINGS measures low distortion. It also finds that bass output differs between channels and that head shape or hair can change the seal.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "heading": "Weak isolation and some leakage",
+        "text": "RTINGS reports poor isolation in the bass and mids and leakage at higher volumes. SoundGuys measures no isolation in the lows. The Audio Magazine advises against them where very high isolation is needed.",
+        "sources": [
+          "e1",
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "heading": "Proprietary cable connection",
+        "text": "TechRadar and SoundGuys both list the proprietary cable connection as a downside.",
+        "sources": [
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Limited uses beyond the desk",
+        "text": "RTINGS rates them poorly for sports and travel and calls them disappointing for office use. It finds them acceptable for wired gaming only with a separate mic. The headphones have no buttons or controls.",
+        "sources": [
+          "e1"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 77,
+    "positiveShare": 48,
+    "reliabilityDeductions": 3,
+    "summary": "Owner input comes from 77 opinions gathered from YouTube owner videos and comment sections, and only about half (48%) are positive. Owners largely like the sound and long life. The most common complaints are small earcups, clamping force and pads that peel over time.",
+    "praises": [
+      {
+        "text": "About 10 owners like the sound, calling it fun, punchy, warm or clear. Some prefer it to pricier rivals.",
+        "sources": [
+          "o1",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 10 owners report pairs lasting 5 to 10 years with unchanged sound. Only pads or headband covers needed replacing.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 8 owners use them for audio work such as recording vocals, guitar and drums, dialogue monitoring, DJing and writing music.",
+        "sources": [
+          "o3",
+          "o5",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 7 owners say cheap aftermarket pads fix comfort problems. Some say the pads also improve the seal or bass.",
+        "sources": [
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 6 owners value the foldable design, the detachable cables and how easy they are to drive from a phone or laptop.",
+        "sources": [
+          "o1",
+          "o4",
+          "o3"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "About 10 owners say the earcups are small and shallow. Ears press against the driver, causing pain after one to two hours.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Some owners (about 7) find the bass exaggerated or not ideal for mixing. One found the treble harsh on some songs.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 6 owners report strong clamping and thin headband padding, leading to soreness or headaches.",
+        "sources": [
+          "o3",
+          "o5",
+          "o4"
+        ]
+      },
+      {
+        "text": "A few owners find them heavy.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners who wear glasses find them especially uncomfortable.",
+        "sources": [
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "One owner notes there is no mic and the carry bag offers little protection.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "The most reported issue (about 13 owners) is peeling and flaking synthetic leather on the pads and headband. Some saw this within a month, many after a few years. One owner says Audio-Technica would not help just outside the warranty.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 8 owners report broken plastic hinges, yokes or fold-stop pieces. Timing ranges from months to years, and some saw it on more than one pair.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "One owner had a driver fail after about nine years of heavy use.",
+        "sources": [
+          "o5"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Neutrality and studio use",
+      "text": "TechRadar says they are tuned for impact and are not the best neutral home-studio pick. The Audio Magazine calls them a studio workhorse with a sensible tonal balance. RTINGS measures a response mostly following its balanced target.",
+      "sources": [
+        "e2",
+        "e5",
+        "e1"
+      ]
+    },
+    {
+      "topic": "How much bass",
+      "text": "What Hi-Fi? says the sound leans a little toward the low end. SoundGuys lists too little low end as a con. Several owners instead find the bass exaggerated. RTINGS notes that bass varies with the seal.",
+      "sources": [
+        "e3",
+        "e4",
+        "e1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Treble",
+      "text": "TechRadar hears a brighter upper-mid presentation. What Hi-Fi? finds the treble smooth even at high volume.",
+      "sources": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Comfort",
+      "text": "RTINGS lists comfort as a pro. SoundGuys cites heat build-up and discomfort with glasses. Many owners complain about small earcups and clamping force.",
+      "sources": [
+        "e1",
+        "e4",
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Overall rating",
+      "text": "The Audio Magazine scores them 8.5/10 from a subjective, unmeasured review. SoundGuys gives 6.6/10. TechRadar recommends them with reservations, and RTINGS is mixed.",
+      "sources": [
+        "e5",
+        "e4",
+        "e2",
+        "e1"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Type",
+      "value": "Closed-back dynamic",
+      "source": "s1"
+    },
+    {
+      "label": "Driver",
+      "value": "45 mm",
+      "source": "s1"
+    },
+    {
+      "label": "Frequency response",
+      "value": "15 - 28,000 Hz",
+      "source": "s1"
+    },
+    {
+      "label": "Sensitivity",
+      "value": "99 dB",
+      "source": "s1"
+    },
+    {
+      "label": "Impedance",
+      "value": "38 ohms",
+      "source": "s1"
+    },
+    {
+      "label": "Maximum input power",
+      "value": "1,600 mW at 1 kHz",
+      "source": "s1"
+    },
+    {
+      "label": "Weight",
+      "value": "285 g (10 oz), without cable",
+      "source": "s1"
+    },
+    {
+      "label": "Cables",
+      "value": "Three detachable: 1.2 m coiled, 3.0 m straight, 1.2 m straight",
+      "source": "s1"
+    },
+    {
+      "label": "Earcups",
+      "value": "90° swiveling, collapsible, fold flat",
+      "source": "s1"
+    },
+    {
+      "label": "Included",
+      "value": "Adapter and pouch",
+      "source": "s1"
+    },
+    {
+      "label": "Warranty",
+      "value": "Two-year limited",
+      "source": "s1"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Beyerdynamic DT 770 Pro",
+      "text": "A closed-back rival with similarly sturdy construction. Some prefer its build quality.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Audio-Technica ATH-M40x",
+      "text": "Very similar. RTINGS gives the M50x a slight edge for sturdiness and build.",
+      "sources": [
+        "e1",
+        "e4"
+      ]
+    },
+    {
+      "name": "Audio-Technica ATH-M50xBT",
+      "text": "The Bluetooth version. RTINGS calls it better for multi-purpose use, while the wired M50x suits studio work.",
+      "sources": [
+        "e1",
+        "e4"
+      ]
+    },
+    {
+      "name": "Sennheiser HD 280 Pro",
+      "text": "RTINGS finds the M50x better built and more comfortable, with spare cables included.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "AKG K701",
+      "text": "TechRadar suggests this open-back pair for a neutral home studio.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Sennheiser Momentum 2.0",
+      "text": "TechRadar describes it as darker, with better vocal shaping.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Sony MDR-7506",
+      "text": "The Audio Magazine mentions it as an engineer favorite.",
+      "sources": [
+        "e5"
+      ]
+    },
+    {
+      "name": "AKG K240",
+      "text": "The Audio Magazine compares it with the M50x in its review.",
+      "sources": [
+        "e5"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "RTINGS",
+      "title": "ATH-M50x review",
+      "url": "https://www.rtings.com/headphones/reviews/audio-technica/ath-m50x",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 6,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Mixed"
+      },
+      "author": "Sam Vafaei, Christopher Steward",
+      "published": "2023-12",
+      "quote": "The Audio-Technica ATH-M50x are disappointing for sports."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "ATH-M50x review",
+      "url": "https://www.techradar.com/reviews/audio-technica-ath-m50x",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 7,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends with reservations"
+      },
+      "author": "Andrew Williams",
+      "published": "2018-05-04",
+      "quote": "Don't buy them expecting the totally neutral sound of a studio monitor"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "What Hi-Fi?",
+      "title": "ATH-M50x review",
+      "url": "https://www.whathifi.com/audio-technica/ath-m50x/review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "What Hi-Fi?",
+      "published": "2014-12-11",
+      "quote": "these are a good pair of portable over-ears"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "ATH-M50x review",
+      "url": "https://www.soundguys.com/audio-technica-ath-m50x-592/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 6.6,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 6.6/10"
+      },
+      "author": "Jasper Lastoria",
+      "published": "2024-08-07",
+      "quote": "still a good choice for casual listening and recording audio"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "The Audio Magazine",
+      "title": "ATH-M50x review",
+      "url": "https://www.theaudiomagazine.com/audio-technica-ath-m50x-review/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8.5,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8.5/10"
+      },
+      "author": "Richard Alan Salz",
+      "published": "2026-11-07",
+      "quote": "A reliable, well-designed studio workhorse that you can purchase with confidence."
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Audio-Technica",
+      "title": "ATH-M50x",
+      "url": "https://www.audio-technica.com/en-us/ath-m50x",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: HarryWT Tech Lab",
+      "title": "Audio-Technica ATH-M50x Review: 18 Months Later! (Sound, Comfort & Upgrades) (Owner video)",
+      "url": "https://www.youtube.com/watch?v=C3-WTraAcAo",
+      "checked": "2026-12-16",
+      "published": "2026-02-08"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: ReadySitGeek",
+      "title": "6 Month Review: Audio-Technica ATH-M50xBT2 - SIMPLY ICONIC (Owner video)",
+      "url": "https://www.youtube.com/watch?v=6moGxlHBkzo",
+      "checked": "2026-12-16",
+      "published": "2023-05-13"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Audio University",
+      "title": "Audio-Technica ATH-M50x vs Beyerdynamic DT 770 Pro | Why I Decided To Switch... (27 owner comments)",
+      "url": "https://www.youtube.com/watch?v=hoAluLeJ6qM",
+      "checked": "2026-12-16",
+      "published": "2021-12-09"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Edward Smith",
+      "title": "Audio-Technica ATH-M50X VS Beyerdynamic DT770 Pro (Headphone Comparison) 2021 (16 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Rj4v-eDli0I",
+      "checked": "2026-12-16",
+      "published": "2021-06-07"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Austin Davis",
+      "title": "Audio-Technica ATH-M50X: Still the Best Budget Headphones? (32 owner comments)",
+      "url": "https://www.youtube.com/watch?v=PvkGHtUlOXg",
+      "checked": "2026-12-16",
+      "published": "2024-05-23"
+    }
+  ]
+}
