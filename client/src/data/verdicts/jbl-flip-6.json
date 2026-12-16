@@ -29,8 +29,7 @@
         "sources": [
           "e2",
           "e3",
-          "e5",
-          "e6"
+          "e5"
         ]
       },
       {
@@ -63,16 +62,9 @@
         ]
       },
       {
-        "text": "You need to fill a packed room. SoundGuys says it suits a patio party, and RTINGS says it doesn't get very loud.",
+        "text": "You need to fill a packed room. SoundGuys says it suits a patio party, not a packed room.",
         "sources": [
-          "e4",
-          "e6"
-        ]
-      },
-      {
-        "text": "You plan to watch a lot of video. RTINGS found a delay that causes lip-sync problems.",
-        "sources": [
-          "e6"
+          "e4"
         ]
       },
       {
@@ -86,15 +78,14 @@
     ]
   },
   "experts": {
-    "summary": "Five of six expert reviews recommend the Flip 6, two of them highly. What Hi-Fi gave it 5 out of 5, saying it \"continues to set the standard for the price.\" SoundGuys scored it 7.3 out of 10. RTINGS is mixed, mainly over battery life and loudness.",
+    "summary": "All five expert reviews recommend the Flip 6, two of them highly. What Hi-Fi gave it 5 out of 5, saying it \"continues to set the standard for the price.\" SoundGuys scored it 7.3 out of 10.",
     "points": [
       {
         "heading": "Balanced sound, harsh at maximum volume",
-        "text": "What Hi-Fi found it clearer and more precise than the Flip 5. TechRadar calls it well balanced and bassy, and RTINGS calls it neutral out of the box. Tom's Guide, TechRadar and What Hi-Fi all note the treble or percussion gets harsh at high volume. What Hi-Fi adds that it exposes poor recordings.",
+        "text": "What Hi-Fi found it clearer and more precise than the Flip 5. TechRadar calls it well balanced and bassy. Tom's Guide, TechRadar and What Hi-Fi all note the treble or percussion gets harsh at high volume. What Hi-Fi adds that it exposes poor recordings.",
         "sources": [
           "e2",
           "e3",
-          "e6",
           "e1",
           "e5"
         ]
@@ -114,16 +105,14 @@
           "e1",
           "e3",
           "e2",
-          "e4",
-          "e6"
+          "e4"
         ]
       },
       {
         "heading": "App EQ helps, but bass slider is weak",
-        "text": "What Hi-Fi and RTINGS like the app's EQ. What Hi-Fi found raising the bass slider did little, while mid and treble changes were easier to hear.",
+        "text": "What Hi-Fi likes the app's EQ, but found raising the bass slider did little, while mid and treble changes were easier to hear.",
         "sources": [
-          "e2",
-          "e6"
+          "e2"
         ]
       },
       {
@@ -251,12 +240,11 @@
   "disagreements": [
     {
       "topic": "Battery life",
-      "text": "TechRadar found JBL's 12-hour claim accurate, and Tom's Guide still showed about 3/4 charge after 5+ hours at low volume. SoundGuys measured 9 hours 25 minutes. RTINGS says \"battery life only lasts just under six hours.\" Owner reports also range from about 5 to about 20 hours depending on volume.",
+      "text": "TechRadar found JBL's 12-hour claim accurate, and Tom's Guide still showed about 3/4 charge after 5+ hours at low volume. SoundGuys measured 9 hours 25 minutes. Owner reports range from about 5 to about 20 hours depending on volume.",
       "sources": [
         "e3",
         "e1",
         "e4",
-        "e6",
         "e5",
         "o4",
         "o5"
@@ -264,20 +252,18 @@
     },
     {
       "topic": "Loudness",
-      "text": "Tom's Guide says it plays far louder than its size suggests. RTINGS says it doesn't get very loud. SoundGuys lands in between: enough for a patio party, not a packed room.",
+      "text": "Tom's Guide says it plays far louder than its size suggests. SoundGuys finds it loud enough for a patio party, not a packed room.",
       "sources": [
         "e1",
-        "e6",
         "e4"
       ]
     },
     {
       "topic": "Bass",
-      "text": "Tom's Guide calls the bass rich and What Hi-Fi calls it punchy for the size. RTINGS says it lacks deep bass, and two owners who came from the Flip 5 feel it has less bass.",
+      "text": "Tom's Guide calls the bass rich and What Hi-Fi calls it punchy for the size, but two owners who came from the Flip 5 feel it has less bass.",
       "sources": [
         "e1",
         "e2",
-        "e6",
         "o4",
         "o5"
       ]
@@ -389,8 +375,7 @@
       "text": "Bigger and less portable, but reviewers cite longer battery life, phone charging and deeper, slightly louder sound.",
       "sources": [
         "e2",
-        "e5",
-        "e6"
+        "e5"
       ]
     },
     {
@@ -514,21 +499,6 @@
       "author": "Ryan Waniata",
       "published": "2022-05-04",
       "quote": "rugged design, great sound, and breezy usability make it very tough to beat"
-    },
-    {
-      "id": "e6",
-      "type": "expert",
-      "outlet": "RTINGS",
-      "title": "JBL Flip 6 Review",
-      "url": "https://www.rtings.com/speaker/reviews/jbl/flip-6",
-      "checked": "2026-12-16",
-      "score": {
-        "value": 6,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Editor reading of the review: Mixed"
-      },
-      "quote": "battery life only lasts just under six hours"
     },
     {
       "id": "s1",
