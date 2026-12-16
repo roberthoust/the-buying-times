@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addToQueue, processQueue, removeFromQueue, validateItem } from '../pipeline/queue.js';
+import { STALE_MS, addToQueue, processQueue, removeFromQueue, validateItem } from '../pipeline/queue.js';
 import { memoryStore } from './fakes.js';
 
 function queueStore() {
@@ -55,6 +55,20 @@ test('queue: stops at the spending cap and marks failures', async () => {
   const second = await processQueue(store, run, { batch: 1 });
   assert.equal(second.results[0].ok, false);
   assert.equal((await store.getQueue()).find((x) => x.name === 'Product 2').status, 'failed');
+});
+
+test('queue: skips a product that would pass the cap, and re-queues items stuck as running', async () => {
+  const store = queueStore();
+  for (let i = 1; i <= 3; i++) await addToQueue(store, { name: `Product ${i}`, asin: `B00000000${i}` }, { now: new Date(Date.UTC(2026, 0, 1, 0, i)) });
+  // $3 per product with a $5 cap: the second would reach about $6, so it waits.
+  const { results } = await processQueue(store, async (p) => fakeDraft(p, 3), { batch: 3, maxUsd: 5 });
+  assert.equal(results.length, 1);
+
+  const q = await store.getQueue();
+  q[1] = { ...q[1], status: 'running', startedAt: new Date(Date.now() - STALE_MS - 60000).toISOString() };
+  await store.saveQueue(q);
+  const again = await processQueue(store, async (p) => fakeDraft(p, 1), { batch: 1 });
+  assert.equal(again.results[0].name, 'Product 2');
 });
 
 test('queue: remove', async () => {

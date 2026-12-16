@@ -70,6 +70,7 @@ function DraftView({ id, onChanged }) {
   const [json, setJson] = useState('');
   const [message, setMessage] = useState('');
   const [confirm, setConfirm] = useState(false);
+  const [useImage, setUseImage] = useState(true);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -145,6 +146,27 @@ function DraftView({ id, onChanged }) {
         )}
       </section>
 
+      <section>
+        <h3>Product photo</h3>
+        {draft.imageCandidate ? (
+          <>
+            <img className={styles.photo} src={`/api/admin/drafts?id=${encodeURIComponent(draft.id)}&image=1`} alt={`Suggested photo of ${v.productName}`} />
+            <p className={styles.hint}>
+              Official photo found on the manufacturer's site{draft.imageCandidate.pageUrl && <> (<a href={draft.imageCandidate.pageUrl} target="_blank" rel="noopener noreferrer">source page</a>)</>}.
+              Check that it shows this exact product. It will be credited as "{draft.imageCandidate.credit}".
+            </p>
+            {pending && (
+              <label className={styles.check}>
+                <input type="checkbox" checked={useImage} onChange={(e) => setUseImage(e.target.checked)} />
+                Use this photo
+              </label>
+            )}
+          </>
+        ) : (
+          <p className={styles.hint}>{draft.hasLocalImage ? 'This product already has a photo on the site.' : 'No official photo found. Add client/public/images/reviews/' + v.slug + '/cover.jpg before approving.'}</p>
+        )}
+      </section>
+
       {draft.notes?.length > 0 && (
         <section><h3>Pipeline notes</h3><ul>{draft.notes.map((n) => <li key={n}>{n}</li>)}</ul></section>
       )}
@@ -201,7 +223,7 @@ function DraftView({ id, onChanged }) {
               </label>
             )}
             <button type="button" className={styles.approve} disabled={busy || (errors.length > 0 && !confirm)}
-              onClick={() => act({ action: 'approve', confirmFactCheck: confirm }, 'Approved. The site will redeploy in a minute or two.')}>
+              onClick={() => act({ action: 'approve', confirmFactCheck: confirm, useImage: Boolean(draft.imageCandidate) && useImage }, 'Approved. The site will redeploy in a minute or two.')}>
               Approve and publish
             </button>
             <div className={styles.reject}>

@@ -19,13 +19,24 @@ if (!name) {
   console.error('Usage: npm run verdict -- "Product name" [--asin B0XXXXXXX] [--slug my-slug]');
   process.exit(1);
 }
+if (values.asin && !/^[A-Z0-9]{10}$/.test(values.asin)) {
+  console.error('--asin must be the 10-character code from the Amazon product page, e.g. B09GJVTRNZ.');
+  process.exit(1);
+}
 if (!process.env.ANTHROPIC_API_KEY) {
   console.error('ANTHROPIC_API_KEY is not set. Add it to client/.env (see .env.example).');
   process.exit(1);
 }
 
 const store = createStore();
-const draft = await runPipeline({ name, asin: values.asin, slug: values.slug }, { log: (m) => console.log(m) });
+let draft;
+try {
+  draft = await runPipeline({ name, asin: values.asin, slug: values.slug }, { log: (m) => console.log(m) });
+} catch (err) {
+  console.error(`\nStopped: ${err.message}`);
+  if (err.cost) console.error(`Spent before stopping: $${err.cost.totalUsd.toFixed(2)}`);
+  process.exit(1);
+}
 await store.saveDraft(draft);
 
 console.log(`\nDraft saved (${store.kind}): ${draft.id}`);

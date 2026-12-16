@@ -5,6 +5,7 @@ const usage = { input_tokens: 1000, output_tokens: 500, cache_read_input_tokens:
 export const RESEARCH = {
   productName: 'Acme Speaker 2',
   brand: 'Acme',
+  officialImage: { imageUrl: 'https://acme.test/press/speaker-2.jpg', pageUrl: 'https://acme.test/press' },
   category: 'tech',
   subcategory: 'speakers',
   expertReviews: [
@@ -77,11 +78,25 @@ export function fakeGemini() {
 const json = (data, status = 200) => ({ ok: status < 400, status, json: async () => data, text: async () => JSON.stringify(data) });
 const text = (body, status = 200) => ({ ok: status < 400, status, text: async () => body, json: async () => JSON.parse(body) });
 
-// Fake HTTP: robots.txt, YouTube Data API, and nothing else.
+// A real 800x600 JPEG, made once, for the fake manufacturer press image.
+let pressJpeg;
+async function pressImage() {
+  if (!pressJpeg) {
+    const { Jimp } = await import('jimp');
+    pressJpeg = await new Jimp({ width: 800, height: 600, color: 0x3366ccff }).getBuffer('image/jpeg');
+  }
+  return pressJpeg;
+}
+
+// Fake HTTP: robots.txt, YouTube Data API, the press image, and nothing else.
 export function fakeFetch({ commentsPerVideo = 12 } = {}) {
   return async (url) => {
     const u = new URL(url);
     if (u.pathname === '/robots.txt') return u.hostname === 'blocked.test' ? text('User-agent: *\nDisallow: /private/') : text('', 404);
+    if (u.hostname === 'acme.test' && u.pathname === '/press/speaker-2.jpg') {
+      const bytes = await pressImage();
+      return { ok: true, status: 200, headers: new Headers({ 'content-type': 'image/jpeg', 'content-length': String(bytes.length) }), arrayBuffer: async () => bytes };
+    }
     if (u.hostname === 'www.googleapis.com') {
       const kind = u.pathname.split('/').pop();
       if (kind === 'search') return json({ items: [{ id: { videoId: 'vid1' } }, { id: { videoId: 'vid2' } }] });
@@ -101,11 +116,24 @@ export function fakeFetch({ commentsPerVideo = 12 } = {}) {
 export function memoryStore() {
   const drafts = new Map();
   const published = new Map();
+  const draftImages = new Map();
+  const images = new Map();
   return {
     kind: 'memory',
     drafts,
     published,
-    async saveDraft(d) { drafts.set(d.id, structuredClone(d)); return d; },
+    images,
+    async saveDraft(input) {
+      const d = structuredClone(input);
+      if (d.imageCandidate?.base64) {
+        draftImages.set(d.id, Buffer.from(d.imageCandidate.base64, 'base64'));
+        delete d.imageCandidate.base64;
+      }
+      drafts.set(d.id, d);
+      return d;
+    },
+    async getDraftImage(id) { return draftImages.get(id) ?? null; },
+    async publishImage(slug, bytes) { images.set(slug, bytes); },
     async getDraft(id) { return structuredClone(drafts.get(id) ?? null); },
     async listDrafts() { return [...drafts.values()]; },
     async publishVerdict(v) { published.set(v.slug, structuredClone(v)); return { where: `memory/${v.slug}` }; },
