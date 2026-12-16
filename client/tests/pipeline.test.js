@@ -12,6 +12,7 @@ import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { parsePageCheck, reconcile } from '../pipeline/steps/scorecheck.js';
+import { keyWords, titleNamesProduct } from '../pipeline/owners.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
 
 const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
@@ -67,9 +68,10 @@ test('admin session: valid, expired, tampered, wrong secret', () => {
   assert.equal(readCookie({ headers: { cookie: 'a=1; bv_admin=abc.def' } }), 'abc.def');
 });
 
-test('gate: the published JBL example has too few owner opinions', () => {
+test('gate: the published JBL verdict is valid; with thin owner data it would not pass', () => {
   assert.deepEqual(verdictProblems(jbl, 'jbl-charge-5.json'), []);
-  const gate = gateFor(jbl);
+  // The live page changes as verdicts are rebuilt, so thin owner data is set here.
+  const gate = gateFor({ ...jbl, owners: { ...jbl.owners, opinionsCount: 9 } });
   assert.equal(gate.ready, false);
   assert.match(gate.reasons.join(' '), /owner opinions \(need 20\)/);
 });
@@ -364,4 +366,16 @@ test('photo quality: transparent backgrounds go on white, small images are refus
 
   const small = await new Jimp({ width: 600, height: 500, color: 0xffffffff }).getBuffer('image/png');
   assert.match((await get(small)).reason, /too small \(600x500\).*800px/);
+});
+
+test('owner videos: titles match on the words that name the product, not the shop title', () => {
+  const mac = keyWords('Apple MacBook Air 15-inch M4 (2025)');
+  assert.deepEqual(mac, ['apple', 'macbook', 'air', 'm4']);
+  assert.ok(titleNamesProduct('M4 MacBook Air 3 months later - honest review', mac));
+  assert.ok(!titleNamesProduct('iPad Air M2 long term review', mac));
+  const sony = keyWords('Sony WH-1000XM5');
+  assert.ok(titleNamesProduct('Sony WH1000XM5 after 1 year', sony));
+  assert.ok(titleNamesProduct('Sony WH-1000XM5 Two-Years Later Review', sony));
+  assert.ok(!titleNamesProduct('Sony WH-1000XM4 long term review', sony)); // a different model
+  assert.deepEqual(keyWords('Corsair M55 RGB Pro'), ['corsair', 'm55', 'rgb', 'pro']);
 });

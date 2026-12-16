@@ -1,18 +1,18 @@
 # Tests
 
-The project has **27 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **32 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 27 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 32 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
-| `tests/pipeline.test.js` | 18 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
-| `tests/queue.test.js` | 5 | The "To research" queue and its spending cap |
+| `tests/pipeline.test.js` | 23 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
+| `tests/queue.test.js` | 6 | The "To research" queue and its spending cap |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
 
 ---
@@ -37,8 +37,8 @@ The `/admin` session cookie is signed. This checks that a fresh session works, a
 ### The publish gate (quality rules)
 A verdict can't be published unless it has enough evidence behind it.
 
-**4. gate: the published JBL example has too few owner opinions**
-The JBL Charge 5 example page passes the format check but is marked *not ready*, because it has fewer than the 20 owner opinions the gate requires.
+**4. gate: the published JBL verdict is valid; with thin owner data it would not pass**
+The live JBL Charge 5 verdict passes every format check. With its owner count set to 9, the gate refuses it and says 20 owner opinions are needed. The count is set in the test because the live page changes when verdicts are rebuilt.
 
 **5. owner stats: only owner opinions count; share hidden below 20**
 Only comments classified as real owner opinions are counted, plus owner review videos. The "% positive" figure is hidden below 20 opinions, so a small sample is never shown as a percentage.
@@ -96,6 +96,21 @@ If the review page can't be read, the score becomes a fact-check error ("Expert 
 **27. score check: the printed text must contain the number; bad answers are not trusted**
 A score is only accepted if the text copied from the page contains it ("4.5 out of 5 stars" for 4.5/5; "8,6/10" also works). A number with no matching text, a page that didn't load, or a malformed answer all count as not verified.
 ---
+
+**28. review: a rebuilt verdict keeps the editor's first-hand notes and photo credit already on the site**
+The pipeline never writes first-hand notes. Approving a new draft for a page that's already live keeps that page's editor notes, photo credit and original publish date.
+
+**29. photo type: decided by the file itself when the server says octet-stream**
+A JPEG sent as a generic download is accepted, and a real WebP is accepted and saved as JPEG. An HTML page is refused whatever its label says, and so is a fake WebP.
+
+**30. owner videos: titles match on the words that name the product, not the shop title**
+"Apple MacBook Air 15-inch M4 (2025)" is reduced to apple, macbook, air, m4, so "M4 MacBook Air 3 months later" counts and "iPad Air M2" doesn't. Hyphens are ignored (WH-1000XM5 = WH1000XM5), and a different model (XM4) doesn't match.
+
+**31. queue: an optional slug rebuilds an existing page under its own address** (in `queue.test.js`)
+A queued product can name an existing page's address, so a rebuild keeps its URL, photo and editor notes. Bad slugs are refused.
+
+**32. photo quality: transparent backgrounds go on white, small images are refused, nothing is enlarged**
+A dark product on a see-through background comes out on white (JPEG would otherwise make it black), a 1000×800 image isn't enlarged, and a 600×500 image is refused because it's under 800px on the long side.
 
 ## Research queue (`queue.test.js`)
 
