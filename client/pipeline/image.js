@@ -1,7 +1,8 @@
 // Product photo for a verdict: the manufacturer's own official image (press
 // kit or product page), which brands publish for editorial use. It is only a
 // candidate: the editor sees it in /admin and decides whether to use it, and
-// the page credits the brand. Runs on the editor's Mac, never on Vercel.
+// the page credits the brand. Runs in the pipeline on the editor's Mac, and in
+// /admin when the editor pastes an image link (setDraftPhoto in review.js).
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

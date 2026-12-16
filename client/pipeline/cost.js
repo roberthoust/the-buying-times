@@ -37,6 +37,8 @@ export class CostLog {
       model,
       inputTokens: (usage?.input_tokens || 0) + (usage?.cache_read_input_tokens || 0) + (usage?.cache_creation_input_tokens || 0),
       outputTokens: usage?.output_tokens || 0,
+      cacheReadTokens: usage?.cache_read_input_tokens || 0,
+      cacheWriteTokens: usage?.cache_creation_input_tokens || 0,
       webSearches: usage?.server_tool_use?.web_search_requests || 0,
       usd: round4(claudeCost(model, usage)),
     });

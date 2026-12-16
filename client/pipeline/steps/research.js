@@ -50,7 +50,7 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
   ];
   const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
 
-1. Find 3 to 7 full expert reviews of this exact product from established publications (for example Tom's Guide, TechRadar, Wired, The Verge, RTINGS, What Hi-Fi?, CNET, Engadget, PCMag, Serious Eats). Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
+1. Find 3 to 6 full expert reviews of this exact product from established publications (for example Tom's Guide, TechRadar, Wired, The Verge, RTINGS, What Hi-Fi?, CNET, Engadget, PCMag, Serious Eats). Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
 2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
 3. Find the manufacturer's official spec page and note the key specs.
 4. Note any alternatives the reviews themselves suggest.

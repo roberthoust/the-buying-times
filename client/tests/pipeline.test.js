@@ -8,7 +8,7 @@ import { gateFor } from '../pipeline/gate.js';
 import { NotEnoughSources, ownerStatsFrom, runPipeline, slugify } from '../pipeline/run.js';
 import { promptJson } from '../pipeline/prompts.js';
 import { safeImageUrl } from '../pipeline/image.js';
-import { approveDraft, editDraft, rejectDraft } from '../pipeline/review.js';
+import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
@@ -93,10 +93,11 @@ test('pipeline end to end with fakes: valid draft, robots-blocked source dropped
   assert.equal(draft.gate.ready, true, draft.gate.reasons.join(' '));
   assert.ok(draft.cost.totalUsd > 0);
   assert.ok(draft.cost.entries.some((e) => e.provider === 'google'));
-  // Every Claude call uses Opus 5.5 with server-side fallback and an explicit effort.
+  // Every Claude call uses Opus 5.5 with server-side fallback, prompt caching and an explicit effort.
   for (const call of client.calls) {
     assert.equal(call.model, 'claude-opus-5-5');
     assert.equal(call.fallbacks, 'default');
+    assert.deepEqual(call.cache_control, { type: 'ephemeral' });
     assert.ok(call.output_config.effort);
   }
   // Research may never touch Amazon or Reddit.
@@ -190,4 +191,33 @@ test('link check reports broken links and skips robots-disallowed ones', async (
   ] }], { fetchImpl });
   assert.equal(report.linksChecked, 4);
   assert.deepEqual(report.broken.map((b) => b.sourceId), ['e2']);
+});
+
+test('photo link from the editor: checked like the pipeline photo, then approvable', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const made = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  const { imageCandidate, ...draft } = made; // as if the pipeline found no photo
+  assert.ok(imageCandidate);
+  const store = memoryStore();
+  await store.saveDraft(draft);
+  await assert.rejects(approveDraft(store, draft.id), /No product photo/);
+
+  const fetchImpl = fakeFetch();
+  await assert.rejects(setDraftPhoto(store, draft.id, '', { fetchImpl }), (err) => err.status === 400);
+  await assert.rejects(setDraftPhoto(store, draft.id, 'http://acme.test/press/speaker-2.jpg', { fetchImpl }), (err) => err.status === 422 && /not allowed/.test(err.message));
+  await assert.rejects(setDraftPhoto(store, draft.id, 'https://127.0.0.1/x.jpg', { fetchImpl }), /not allowed/);
+  await assert.rejects(setDraftPhoto(store, draft.id, 'https://acme.test/press/missing.jpg', { fetchImpl }), (err) => err.status === 422);
+  assert.equal(store.drafts.get(draft.id).imageCandidate, undefined); // failed links change nothing
+
+  const withPhoto = await setDraftPhoto(store, draft.id, 'https://acme.test/press/speaker-2.jpg', { pageUrl: 'https://acme.test/press', fetchImpl, now: new Date('2026-12-17T00:00:00Z') });
+  assert.equal(withPhoto.imageCandidate.addedBy, 'editor');
+  assert.equal(withPhoto.imageCandidate.credit, 'Image: Acme');
+  assert.equal(withPhoto.imageCandidate.pageUrl, 'https://acme.test/press');
+  assert.equal(withPhoto.imageCandidate.base64, undefined); // bytes stored apart from the JSON
+  assert.equal(withPhoto.photoSetAt, '2026-12-17T00:00:00.000Z');
+
+  const approved = await approveDraft(store, draft.id, { useImage: true });
+  assert.equal(approved.imageUsed, true);
+  assert.ok(store.images.get('acme-speaker-2').length > 1000);
+  await assert.rejects(setDraftPhoto(store, draft.id, 'https://acme.test/press/speaker-2.jpg', { fetchImpl }), /already approved/);
 });

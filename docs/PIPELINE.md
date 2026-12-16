@@ -14,7 +14,7 @@ Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude cal
 
 | # | Step | What happens | Model |
 | --- | --- | --- | --- |
-| 1 | Research | Finds 3 to 7 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and pages a site's robots.txt disallows are dropped. | Claude Opus 5.5 |
+| 1 | Research | Finds 3 to 6 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and pages a site's robots.txt disallows are dropped. | Claude Opus 5.5 |
 | 2 | Owner data | Runs at the same time as step 1. Finds long-term owner videos and their top comments through the YouTube Data API, writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
 | 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). | Claude Opus 5.5 |
 | 4 | Analysis | Groups praise, complaints, problems over time and where experts disagree. | Claude Opus 5.5 |
@@ -43,7 +43,7 @@ Every Claude and Gemini call is logged with its tokens and price (`client/pipeli
 
 The first real test run (December 2026, before the cost fixes) cost $4.03, and about $3 of that was the web-search research step. The fixes (medium effort for research, a smaller page-text limit, the early stop and a cheaper Gemini model) haven't been measured on a full run yet, so check the per-step costs on the next draft.
 
-Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (9), `fetchTokens` (12,000 per page), research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
+Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (7), `fetchTokens` (6,000 per page), automatic prompt caching on every Claude call, research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
 
 ## How the Claude calls work (`pipeline/claude.js`)
 

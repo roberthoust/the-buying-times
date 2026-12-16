@@ -18,8 +18,8 @@ export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit
 
 export const LIMITS = {
   maxSearches: 8,         // web searches per research run
-  maxFetches: 9,          // page fetches per research run (up to 7 reviews + spec page)
-  fetchTokens: 12000,     // most text kept from one fetched page; reviews fit, page clutter is cut
+  maxFetches: 7,          // page fetches per research run (up to 6 reviews + spec page)
+  fetchTokens: 6000,      // most text kept from one fetched page; a review's verdict, score, pros and cons come early
   youtubeVideos: 6,       // owner videos to read comments from
   commentsPerVideo: 100,  // top comments per video
   geminiVideos: 4,        // long-term owner videos to summarize with Gemini

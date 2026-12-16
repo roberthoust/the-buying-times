@@ -26,6 +26,13 @@ function checkStop(message, step) {
 // API retries it on its default fallback model instead of failing the run.
 const FALLBACK = { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
 
+// Automatic prompt caching: the API puts a cache point on the last block and
+// moves it forward. It matters most in research, where every search or fetch
+// round re-reads all the pages gathered so far; with caching on, the server
+// tools also cache after each tool result, so those re-reads are billed at
+// the cache-read price (5% of input) instead of full price.
+const CACHE = { cache_control: { type: 'ephemeral' } };
+
 // The model that actually answered (it differs from CLAUDE_MODEL after a fallback).
 const modelOf = (message) => message.model || CLAUDE_MODEL;
 
@@ -39,7 +46,7 @@ export async function runWithTools({ step, system, prompt, tools, effort = 'high
   let message;
   for (let attempt = 0; attempt <= maxResumes; attempt++) {
     message = await client.beta.messages
-      .stream({ model: CLAUDE_MODEL, max_tokens: maxTokens, system, tools, messages, output_config: { effort }, ...FALLBACK })
+      .stream({ model: CLAUDE_MODEL, max_tokens: maxTokens, system, tools, messages, output_config: { effort }, ...CACHE, ...FALLBACK })
       .finalMessage();
     costLog?.addClaude(step, modelOf(message), message.usage);
     allContent.push(...message.content);
@@ -56,6 +63,7 @@ export async function runStructured({ step, system, prompt, schema, effort = 'hi
   const message = await client.beta.messages
     .stream({
       ...FALLBACK,
+      ...CACHE,
       model: CLAUDE_MODEL,
       max_tokens: maxTokens,
       system,
