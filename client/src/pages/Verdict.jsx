@@ -94,8 +94,10 @@ export default function Verdict() {
       <section className={styles.verdictBox} aria-labelledby="verdict-heading">
         <div className={styles.verdictScore}>
           <ScoreBadge score={c.score} label={c.label} size="lg" />
-          <VerdictLabel label={c.label} />
-          {c.preliminary && <span className={styles.scoreBasis}>Expert score</span>}
+          <p className={styles.scoreCaption}>
+            <VerdictLabel label={c.label} />
+            {c.preliminary && <span className={styles.scoreBasis}>Expert score</span>}
+          </p>
         </div>
         <div className={styles.verdictBody}>
           <h2 id="verdict-heading">The Verdict</h2>
