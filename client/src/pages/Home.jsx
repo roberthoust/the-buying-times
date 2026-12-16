@@ -3,7 +3,7 @@ import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
 import { LogoMark } from '../components/Logo';
 import { getAllVerdicts } from '../lib/verdicts';
-import { CATEGORIES, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from '../lib/site';
+import { CATEGORIES, ORGANIZATION_LD, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from '../lib/site';
 import styles from './Home.module.css';
 
 export default function Home() {
@@ -15,7 +15,7 @@ export default function Home() {
       <Seo
         description={SITE_DESCRIPTION}
         path="/"
-        jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION }}
+        jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION }, ORGANIZATION_LD]}
       />
 
       <section className={styles.hero}>

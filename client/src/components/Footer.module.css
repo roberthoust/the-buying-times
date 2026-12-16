@@ -19,3 +19,6 @@
 .links a { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; }
 .links a:hover { color: var(--accent); }
 .small { margin: 0; color: var(--muted); font-size: 0.85rem; max-width: 640px; }
+.socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.75rem 0 0; }
+.socials a { color: var(--ink-soft); font-size: 0.9rem; text-decoration: none; }
+.socials a:hover { color: var(--accent); }
