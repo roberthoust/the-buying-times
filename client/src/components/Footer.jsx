@@ -24,6 +24,8 @@ export default function Footer() {
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/disclosure">Affiliate disclosure</Link>
         </nav>
       </div>
       <div className={styles.inner}>

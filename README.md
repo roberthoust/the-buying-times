@@ -123,3 +123,7 @@ Products to research go into a queue in `/admin`; `npm run schedule:install` set
 ## Deployment
 
 Deployed on Vercel with `client` as the project's root directory. Set `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_HOST`, and `CONTACT_TO` in the Vercel project's environment variables, plus the pipeline and admin variables listed in `client/.env.example` (`GITHUB_TOKEN`, `DRAFTS_REPO`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CRON_SECRET`). The AI keys are only needed where `npm run verdict` runs.
+
+## License
+
+All rights reserved. The code is public so it can be read and reviewed, but it may not be copied, reused or hosted without permission. See [LICENSE](LICENSE).
