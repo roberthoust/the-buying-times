@@ -4,6 +4,7 @@ import VerdictCard from '../components/VerdictCard';
 import { AffiliateDisclosure } from '../components/Notices';
 import { LogoMark } from '../components/Logo';
 import { getAllVerdicts } from '../lib/verdicts';
+import { getBestGuides } from '../lib/best';
 import { CATEGORIES, ORGANIZATION_LD, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from '../lib/site';
 import styles from './Home.module.css';
 
@@ -44,6 +45,23 @@ export default function Home() {
           {verdicts.slice(0, 6).map((v) => <VerdictCard key={v.slug} v={v} />)}
         </div>
       </section>
+
+      {getBestGuides().length > 0 && (
+        <section className="page">
+          <div className={styles.sectionHead}>
+            <h2>Best picks</h2>
+            <Link to="/guides">All guides</Link>
+          </div>
+          <div className={styles.categories}>
+            {getBestGuides().map((g) => (
+              <Link key={g.slug} to={`/best/${g.slug}`} className={styles.category}>
+                <strong>Best {g.name.toLowerCase()}</strong>
+                <span>{g.verdicts.length} ranked</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="page">
         <div className={styles.sectionHead}>

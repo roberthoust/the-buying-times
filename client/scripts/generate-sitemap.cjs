@@ -26,11 +26,23 @@ const comparisonRoutes = (fs.existsSync(comparisonDir) ? fs.readdirSync(comparis
   .filter((c) => live.has(c.a) && live.has(c.b))
   .map((c) => ({ loc: `/compare/${c.slug}`, lastmod: c.updated }));
 
+// "Best X" guides: every subcategory with at least 2 verdicts (src/lib/best.js).
+const perSub = {};
+for (const file of fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))) {
+  const v = JSON.parse(fs.readFileSync(path.join(verdictDir, file), 'utf-8'));
+  if (!v.subcategory) continue;
+  (perSub[v.subcategory] ||= []).push(v.updated || v.published);
+}
+const bestRoutes = Object.entries(perSub)
+  .filter(([, dates]) => dates.length >= 2)
+  .map(([sub, dates]) => ({ loc: `/best/${sub}`, lastmod: dates.sort().pop() }));
+
 const routes = [
   ...staticRoutes.map((loc) => ({ loc })),
   ...[...new Set(categoryRoutes)].map((loc) => ({ loc })),
   ...verdictRoutes,
   ...comparisonRoutes,
+  ...bestRoutes,
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

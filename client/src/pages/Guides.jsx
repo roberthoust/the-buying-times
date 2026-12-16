@@ -1,75 +1,45 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/Seo';
+import { getBestGuides } from '../lib/best';
+import { absoluteUrl } from '../lib/site';
 import styles from './Guides.module.css';
 
-const guideModules = import.meta.glob('/src/data/guides/*.json', { eager: true, import: 'default' });
-const guides = Object.values(guideModules).map((guide) => ({
-  title: guide.title,
-  description: guide.description,
-  slug: guide.slug,
-  url: `https://buyingverdict.com/guides/${guide.slug}`
-}));
-
-function Guides() {
-  const guideSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Product Guides – Buying Verdict",
-    "description": "Curated buying guides to help you discover top-rated products for productivity, comfort, and daily life.",
-    "url": "https://buyingverdict.com/guides",
-    "itemListElement": guides.map((guide, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "name": guide.title,
-      "url": guide.url
-    }))
-  };
-
+// /guides: the "Best X" guides, one per product type with enough verdicts.
+export default function Guides() {
+  const guides = getBestGuides();
   return (
-    <div className={styles.container}>
-      <Helmet>
-        <title>Product Buying Guides | Buying Verdict</title>
-        <meta
-          name="description"
-          content="Curated guides to help you find the best tech, home, and lifestyle products. Get expert recommendations on home offices, productivity gear, and more."
-        />
-        <link rel="canonical" href="https://buyingverdict.com/guides" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Product Buying Guides | Buying Verdict" />
-        <meta property="og:description" content="Curated guides for tech, home office, and lifestyle gear to help you buy smarter." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://buyingverdict.com/guides" />
-        <meta property="og:image" content="https://buyingverdict.com/images/og-default.png" />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Product Buying Guides | Buying Verdict" />
-        <meta name="twitter:description" content="Curated guides for home office, productivity, and lifestyle gear." />
-        <meta name="twitter:image" content="https://buyingverdict.com/images/og-default.png" />
-
-        {/* Structured Data */}
-        <script type="application/ld+json">{JSON.stringify(guideSchema)}</script>
-      </Helmet>
-
-      <h1 className={styles.pageTitle}>Product Guides</h1>
-      <p className={styles.intro}>
-        Explore curated setups designed to maximize comfort, productivity, and style—tailored to your lifestyle and goals.
-      </p>
-
-      <div className={styles.guideList}>
-        {guides.map((guide) => (
-          <div key={guide.slug} className={styles.guideCard}>
-            <h2 className={styles.guideTitle}>{guide.title}</h2>
-            <p className={styles.guideDescription}>{guide.description}</p>
-            <Link to={`/guides/${guide.slug}`} className={styles.readMore}>
-              View Guide →
+    <div className="page">
+      <Seo
+        title="Buying guides"
+        description="The best products in each category we cover, ranked by verdict score and built from expert reviews and owner opinions."
+        path="/guides"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Buying guides',
+          itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: `Best ${g.name.toLowerCase()}`, url: absoluteUrl(`/best/${g.slug}`) })),
+        }}
+      />
+      <header className={styles.head}>
+        <p className="eyebrow">Buying guides</p>
+        <h1>Best picks</h1>
+        <p className="muted">Every product we&apos;ve rated in a category, ranked by verdict score, with who each one is best for. A new guide appears once we&apos;ve rated two products of a kind.</p>
+      </header>
+      <ul className={styles.list}>
+        {guides.map((g) => (
+          <li key={g.slug}>
+            <Link to={`/best/${g.slug}`} className={styles.card}>
+              <span className={styles.thumbs}>
+                {g.verdicts.slice(0, 3).map((v) => v.image && <img key={v.slug} src={v.image} alt="" loading="lazy" width="64" height="64" />)}
+              </span>
+              <span>
+                <strong>The best {g.name.toLowerCase()}</strong>
+                <span className={styles.sub}>{g.verdicts.length} ranked · highest score: {g.verdicts[0].productName}</span>
+              </span>
             </Link>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
-
-export default Guides;

@@ -4,6 +4,7 @@ import styles from './NavBar.module.css';
 
 const links = [
   { to: '/reviews', label: 'Verdicts' },
+  { to: '/guides', label: 'Best picks' },
   { to: '/compare', label: 'Compare' },
   { to: '/how-we-make-verdicts', label: 'How it works' },
   { to: '/about', label: 'About' },

@@ -6,9 +6,9 @@
 
 ![Home page](docs/screenshots/home.jpg)
 
-| Verdict page | Compare | Phone |
-| --- | --- | --- |
-| ![Verdict page](docs/screenshots/verdict.jpg) | ![Compare page](docs/screenshots/compare.jpg) | ![Verdict page on a phone](docs/screenshots/mobile.jpg) |
+| Verdict page | Comparison article | Best picks | Phone |
+| --- | --- | --- | --- |
+| ![Verdict page](docs/screenshots/verdict.jpg) | ![Comparison article](docs/screenshots/compare.jpg) | ![Best headphones guide](docs/screenshots/best.jpg) | ![Verdict page on a phone](docs/screenshots/mobile.jpg) |
 
 ## What a verdict page shows
 
@@ -20,6 +20,11 @@
 6. Specs and alternatives
 7. Every source with the date it was checked, plus a link to the method
 8. The AI and editor transparency note
+
+## Built from the verdicts
+
+- **Comparison articles** (`/compare/<a>-vs-<b>`): `npm run compare` writes an "A vs B" article from two published verdicts in one Claude call (about $0.10). Every reason cites a source from the two verdicts, and code rejects any citation that doesn't exist. An editor approves each one in `/admin`.
+- **Best picks** (`/best/<type>`): every product type with two or more verdicts gets a ranked guide, built by code from the verdicts alone, so it updates itself as verdicts are published.
 
 ## Honesty rules
 
@@ -69,7 +74,7 @@ client/
     ├── data/legacy/         # Older reviews, hidden while they are rebuilt
     ├── lib/score.js         # The documented verdict score formula
     ├── lib/verdicts.js      # Loads verdicts and computes their scores
-    └── pages/               # Home, Verdict, VerdictsList, Compare, HowWeMakeVerdicts, ...
+    └── pages/               # Home, Verdict, VerdictsList, Compare, Best, Guides, HowWeMakeVerdicts, ...
 ```
 
 ## Running locally

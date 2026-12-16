@@ -14,7 +14,8 @@ All routes are defined in `client/src/App.jsx`.
 | `/category/:category` and `/category/:category/:subcategory` | `VerdictsList` | Verdicts in a category, e.g. `/category/tech/speakers` |
 | `/compare`, `/compare/:a-vs-:b` | `Compare` | `/compare` lists the published comparison articles; `/compare/<a>-vs-<b>` shows one (`ComparisonArticle`). The same pair written the other way round redirects to the article, and a pair with no article redirects to the list. Data: `src/data/comparisons/*.json` |
 | `/how-we-make-verdicts` | `HowWeMakeVerdicts` | The method, the score formula, the honesty rules and how the site makes money |
-| `/guides`, `/guides/:slug` | `Guides`, `GuidePage` | Buying guides from `src/data/guides/*.json` |
+| `/guides` | `Guides` | Lists the "Best X" guides |
+| `/best/:subcategory` | `Best` | Every verdict of one product type, ranked by score, with a quick-picks list, best for / skip if, and links to comparisons between them. Built by `src/lib/best.js` for any subcategory with at least 2 verdicts |
 | `/blog`, `/blog/...` | `Blog` and one component per post | Three articles |
 | `/about`, `/contact`, `/privacy` | `About`, `Contact`, `Privacy` | Static pages. The contact form posts to `/api/contact` |
 | `/admin` | `Admin` (lazy-loaded) | The editor page. See [Editor guide](EDITOR-GUIDE.md) and [API reference](API.md) |
