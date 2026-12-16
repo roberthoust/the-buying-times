@@ -285,6 +285,10 @@ test('score check: the printed text must contain the number; bad answers are not
   assert.equal(reconcile(review, page({ publishedScore: { value: 8, scale: 10 }, scoreText: '4 out of 5' })).check.status, 'unverified'); // number not printed
   assert.equal(reconcile(review, page({ publishedScore: { value: 8, scale: 10 }, scoreText: null })).check.status, 'unverified');
   assert.equal(reconcile(review, page({ pageLoaded: false })).check.status, 'unverified');
+  // Research had a score but the page text shows none (stars as images): keep it, flag it.
+  const starred = reconcile({ ...review, publishedScore: { value: 4.5, scale: 5 } }, page({}));
+  assert.equal(starred.check.status, 'unverified');
+  assert.deepEqual(starred.review.publishedScore, { value: 4.5, scale: 5 });
   assert.equal(reconcile(review, null).check.status, 'unverified');
   assert.equal(parsePageCheck('no json here'), null);
   assert.equal(parsePageCheck('{"pageLoaded": true, "publishedScore": {"value": 8, "scale": 0}}'), null); // invalid shape

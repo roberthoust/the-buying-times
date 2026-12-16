@@ -56,6 +56,14 @@ export function reconcile(review, page) {
   if (page.publishedScore && !numberIn(page.scoreText, page.publishedScore.value)) {
     return { review, check: { url: review.url, outlet: review.outlet, status: 'unverified', note: `The score ${page.publishedScore.value}/${page.publishedScore.scale} was not backed by the printed text "${page.scoreText || ''}".` } };
   }
+  // Star ratings are often images or page data that a text fetch doesn't
+  // show, so "no score in the page text" is not proof the outlet has none.
+  // The research score is kept, and the editor checks it.
+  if (review.publishedScore && !page.publishedScore) {
+    const was = `${review.publishedScore.value}/${review.publishedScore.scale}`;
+    return { review: { ...review, ...(page.published ? { published: page.published } : {}), ...(page.author && !review.author ? { author: page.author } : {}) },
+      check: { url: review.url, outlet: review.outlet, status: 'unverified', note: `Research found a published score of ${was}, but the page text shows none (star ratings are often images). Kept ${was}.` } };
+  }
   const changes = [];
   const updated = { ...review };
   if (!sameScore(review.publishedScore, page.publishedScore)) {
