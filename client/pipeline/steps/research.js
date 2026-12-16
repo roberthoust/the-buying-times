@@ -57,10 +57,15 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
   ];
   const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
 
+The name above may carry shop details such as a size or capacity. Reviewers often use the brand and model alone, or a model code (for example "Instant Pot Duo60" for the 6-quart Duo), so search with those names too, and count a review of the same model in another size only if the review says it covers this one.
+Spend your searches and fetches on expert reviews first (step 1 and 2). Use at most 2 fetches for the spec page and photo (steps 3 and 5), and do them last.
+
 1. Find 3 to 6 full expert reviews of this exact product from established publications. Good places to look, by product type:
    - tech, audio, TVs, computers: Tom's Guide, TechRadar, Engadget, What Hi-Fi?, SoundGuys, Tom's Hardware, Notebookcheck, Laptop Mag, TechGearLab
    - music and studio gear: MusicRadar, Sound On Sound, Production Expert
-   - kitchen and home: Food Network, TechGearLab, Tom's Guide, Consumer Reports
+   - kitchen and small appliances: The Kitchn, Taste of Home, Food Network, Reviewed (USA Today), BBC Good Food, TechGearLab, Tom's Guide, TechRadar, T3, Trusted Reviews, Apartment Therapy, NBC Select, Consumer Reports
+   - coffee and espresso: Homegrounds, Tom's Guide, TechRadar, T3, Trusted Reviews, Reviewed (USA Today)
+   - vacuums, air purifiers, humidifiers and cleaning: Vacuum Wars, TechGearLab, Tom's Guide, TechRadar, Reviewed (USA Today), Trusted Reviews, T3, Popular Science
    - bags and outdoor: OutdoorGearLab, Travel + Leisure
    ${NO_AI_OUTLETS.join(', ')} can't be used (they don't allow it); don't search for them. Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
    An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score. Deal and sale posts ("on sale for Black Friday", "best deals", "should you buy it in the sale") are not reviews either, even from a review site.
