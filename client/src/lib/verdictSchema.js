@@ -75,7 +75,9 @@ export function verdictProblems(data, fileName) {
       problems.push(`quote from ${s.outlet} is over ${MAX_QUOTE_WORDS} words`);
     }
   }
-  const firstPerson = /\b(I|I've|I'm|I'd|my|me|we tested|we tried|our testing|hands-on)\b/;
+  // "hands-on" only counts when it claims a test ("hands-on testing"), not
+  // when it describes buyers ("hands-on tinkerers may outgrow it").
+  const firstPerson = /\b(I|I've|I'm|I'd|my|me|we tested|we tried|our testing|hands-on (?:test|testing|tests|review|time|use|experience))\b/;
   const generated = [data.verdict.summary, data.experts.summary, data.owners.summary,
     ...data.experts.points.map((p) => p.text)].join(' ');
   if (firstPerson.test(generated)) problems.push('first-person or testing claim in AI-written text');

@@ -512,3 +512,12 @@ test('YouTube quota: searches are cached, stop once enough videos are found, and
   await assert.rejects(runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client, ai: fakeGemini(), fetchImpl: used }), /daily limit is used up/);
   assert.equal(client.calls.length, 0);
 });
+
+test('"hands-on" is only a testing claim when it says so', async () => {
+  const { verdictProblems } = await import('../src/lib/verdictSchema.js');
+  const fs = await import('node:fs');
+  const base = JSON.parse(fs.readFileSync(new URL('../src/data/verdicts/jbl-flip-6.json', import.meta.url)));
+  const withSummary = (summary) => ({ ...base, verdict: { ...base.verdict, summary } });
+  assert.ok(!verdictProblems(withSummary('Hands-on tinkerers may outgrow it.')).some((p) => p.includes('first-person')));
+  assert.ok(verdictProblems(withSummary('Our hands-on testing found it loud.')).some((p) => p.includes('first-person')));
+});
