@@ -689,10 +689,42 @@ function useQueue() {
   return { items, error, setError, load };
 }
 
+// What "Check reviews" found: the established outlets that reviewed this exact
+// model. Fewer than 3 means the full run would most likely stop.
+function ScoutResult({ result: r }) {
+  return (
+    <div className={r.ok ? styles.scoutOk : styles.scoutWarn} role="status">
+      <p>
+        <strong>{r.ok ? `Good to go: ${r.reviews.length} expert reviews found.` : `Only ${r.reviews.length} expert review${r.reviews.length === 1 ? '' : 's'} found (needs ${r.needed}). The research would most likely stop.`}</strong>
+      </p>
+      {r.reviews.length > 0 && (
+        <p className={styles.meta}>
+          {r.reviews.map((x, i) => <span key={x.url}>{i ? ', ' : ''}<a href={x.url} target="_blank" rel="noreferrer">{x.outlet}</a></span>)}
+        </p>
+      )}
+      {r.newerModel && <p>Newer model: <strong>{r.newerModel}</strong>. Try checking that instead.</p>}
+      {r.note && <p className={styles.meta}>{r.note}</p>}
+      <p className={styles.meta}>Search results only, so it can miss a review or two. Still check the Amazon page shows a price.</p>
+    </div>
+  );
+}
+
 function QueueTab({ queue }) {
   const { items, error, setError, load } = queue;
   const [name, setName] = useState('');
   const [asin, setAsin] = useState('');
+  const [check, setCheck] = useState(null); // { name, checking } or the scout result
+  const runCheck = async () => {
+    if (!name.trim()) return setError('Type a product name first.');
+    setError('');
+    setCheck({ name, checking: true });
+    try {
+      setCheck(await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ action: 'scout', name }) }));
+    } catch (err) {
+      setCheck(null);
+      setError(err.message);
+    }
+  };
   const add = async (e) => {
     e.preventDefault();
     setError('');
@@ -700,6 +732,7 @@ function QueueTab({ queue }) {
       await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name, asin }) });
       setName('');
       setAsin('');
+      setCheck(null);
       load();
     } catch (err) {
       setError(err.message);
@@ -718,8 +751,10 @@ function QueueTab({ queue }) {
         <form onSubmit={add} className={styles.queueForm}>
           <input type="text" placeholder="Product name, e.g. Sony WH-1000XM5" value={name} onChange={(e) => setName(e.target.value)} aria-label="Product name" required />
           <input type="text" placeholder="Amazon code (ASIN), e.g. B09XS7JWHH" value={asin} onChange={(e) => setAsin(e.target.value)} aria-label="Amazon ASIN" required />
-          <button type="submit" className={styles.primary}>Add</button>
+          <button type="button" className={styles.secondary} onClick={runCheck} disabled={check?.checking}>{check?.checking ? 'Checking…' : 'Check reviews'}</button>
+          <button type="submit" className={styles.primary}>{check && !check.checking && !check.ok && check.name === name ? 'Add anyway' : 'Add'}</button>
         </form>
+        {check && !check.checking && check.name === name && <ScoutResult result={check} />}
         <p className={styles.hint}>
           The ASIN is the 10 characters after /dp/ in the Amazon link.{' '}
           <AmazonCheck asin={asin}>Check this code on Amazon</AmazonCheck>
