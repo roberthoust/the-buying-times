@@ -1,5 +1,5 @@
 // /admin: the editor's review page. Nothing publishes without an approval here.
-// Layout: tabs (Ready for you / Live / Stopped / Research queue) with cards;
+// Layout: tabs (Ready for you / Live / Stopped / Research queue / Comparisons) with cards;
 // a card opens the draft page, which leads with a "before you publish"
 // checklist and one obvious action. Technical details sit under "Details".
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -7,6 +7,8 @@ import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
 import { BUCKETS, basisLine, bucketOf, photoFor, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
 import { editableItems } from '../lib/fixes.js';
+import ComparisonsTab from './admin/ComparisonsTab.jsx';
+import { useComparisons } from './admin/useComparisons.js';
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -814,6 +816,7 @@ function Admin() {
   const [selected, setSelected] = useState(null);
   const [error, setError] = useState('');
   const queue = useQueue();
+  const comparisons = useComparisons(signedIn);
 
   const refresh = useCallback(async () => {
     try {
@@ -845,6 +848,7 @@ function Admin() {
     live: drafts.filter((d) => bucketOf(d) === 'live').length,
     stopped: (queue.items || []).filter((q) => q.status === 'failed').length + drafts.filter((d) => bucketOf(d) === 'stopped').length,
     queue: (queue.items || []).filter((q) => q.status === 'queued' || q.status === 'running').length,
+    comparisons: (comparisons.items || []).filter((d) => d.status === 'pending').length,
   };
   const shown = drafts.filter((d) => bucketOf(d) === tab);
 
@@ -894,6 +898,7 @@ function Admin() {
               )}
               {tab === 'stopped' && <StoppedTab queue={queue} drafts={drafts.filter((d) => bucketOf(d) === 'stopped')} onChanged={refresh} />}
               {tab === 'queue' && <QueueTab queue={queue} />}
+              {tab === 'comparisons' && <ComparisonsTab comparisons={comparisons} />}
             </>
           )}
         </>

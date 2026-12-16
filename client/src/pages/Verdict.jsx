@@ -6,6 +6,7 @@ import CheckPriceButton from '../components/CheckPriceButton';
 import StickyPriceBar from '../components/StickyPriceBar';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement, redirectFor } from '../lib/verdicts';
+import { comparisonsFor, otherSide } from '../lib/comparisons';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
 import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd } from '../lib/site';
 import LegacyReview from './LegacyReview';
@@ -267,6 +268,16 @@ export default function Verdict() {
               </div>
             ))}
           </section>
+          {comparisonsFor(v.slug).length > 0 && (
+            <section className={styles.card} aria-labelledby="compared">
+              <h2 id="compared" className={styles.sideHeading}>Compared with</h2>
+              <ul className={styles.comparedList}>
+                {comparisonsFor(v.slug).map((c) => (
+                  <li key={c.slug}><Link to={`/compare/${c.slug}`}>{v.productName} vs {otherSide(c, v.slug).productName}</Link></li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className={styles.card}>
             <p className={styles.sideCtaTitle}>{v.productName}</p>
             <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="sidebar" small />

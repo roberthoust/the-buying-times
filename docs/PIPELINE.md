@@ -38,6 +38,12 @@ A draft can only be approved when all of these are true (`client/pipeline/gate.j
 
 If research finds fewer than 3 expert reviews, or classification finds fewer than 20 owner opinions, the run stops **before** the analysis, writing and fact-check steps and prints what it spent. A product that can't pass the gate never pays for those steps.
 
+## Comparison articles
+
+`npm run compare -- <slug-a> <slug-b>` writes an "A vs B" article from two **published** verdicts (`client/pipeline/compare.js`). It is one Claude Opus call with no web searches, because the verdicts already hold the research, so an article costs about $0.10 to $0.20. The first one (AirPods Pro 3 vs Sony WH-1000XM5) cost $0.11.
+
+The writer only sees the two verdicts' own claims, specs and sources. Every reason and round must cite sources as `a:e1` (source e1 of product A) or `b:o2`. Code checks every citation against the two verdicts (`client/src/lib/comparisonSchema.js`), and an article with a citation that doesn't exist can't be published. The draft waits in `/admin` under **Comparisons**. Approving it checks again against the verdicts live at that moment and commits `client/src/data/comparisons/<a>-vs-<b>.json`.
+
 ## Cost
 
 Every Claude and Gemini call is logged with its tokens and price (`client/pipeline/cost.js`). The total and per-step costs are saved on the draft and shown in `/admin`.

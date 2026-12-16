@@ -17,10 +17,20 @@ for (const file of fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))
   categoryRoutes.push(`/category/${v.category}`, `/category/${v.category}/${v.subcategory}`);
 }
 
+// Comparison articles, only while both of their verdicts are live.
+const comparisonDir = path.join(__dirname, '../src/data/comparisons');
+const live = new Set(verdictRoutes.map((r) => r.loc.slice('/reviews/'.length)));
+const comparisonRoutes = (fs.existsSync(comparisonDir) ? fs.readdirSync(comparisonDir) : [])
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(comparisonDir, f), 'utf-8')))
+  .filter((c) => live.has(c.a) && live.has(c.b))
+  .map((c) => ({ loc: `/compare/${c.slug}`, lastmod: c.updated }));
+
 const routes = [
   ...staticRoutes.map((loc) => ({ loc })),
   ...[...new Set(categoryRoutes)].map((loc) => ({ loc })),
   ...verdictRoutes,
+  ...comparisonRoutes,
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

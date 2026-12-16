@@ -12,6 +12,7 @@
     "check:verdicts": "node scripts/validateVerdicts.js",
     "prebuild": "node scripts/validateVerdicts.js",
     "verdict": "node scripts/verdict.js",
+    "compare": "node scripts/compare.js",
     "test": "node --test tests/*.test.js",
     "queue": "node scripts/runQueue.js",
     "recheck": "node scripts/recheck.js",

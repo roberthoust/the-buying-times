@@ -12,7 +12,7 @@ All routes are defined in `client/src/App.jsx`.
 | `/reviews` | `VerdictsList` | Every published verdict |
 | `/reviews/:slug` | `Verdict` | One verdict page (or a placeholder for an older review that is being rebuilt) |
 | `/category/:category` and `/category/:category/:subcategory` | `VerdictsList` | Verdicts in a category, e.g. `/category/tech/speakers` |
-| `/compare`, `/compare/:a-vs-:b` | `Compare` | Two products side by side. The pair is in the URL, e.g. `/compare/jbl-charge-5-vs-apple-macbook-air-m4-2025` |
+| `/compare`, `/compare/:a-vs-:b` | `Compare` | `/compare` lists the published comparison articles; `/compare/<a>-vs-<b>` shows one (`ComparisonArticle`). The same pair written the other way round redirects to the article, and a pair with no article redirects to the list. Data: `src/data/comparisons/*.json` |
 | `/how-we-make-verdicts` | `HowWeMakeVerdicts` | The method, the score formula, the honesty rules and how the site makes money |
 | `/guides`, `/guides/:slug` | `Guides`, `GuidePage` | Buying guides from `src/data/guides/*.json` |
 | `/blog`, `/blog/...` | `Blog` and one component per post | Three articles |
