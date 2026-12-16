@@ -200,6 +200,7 @@ function DraftView({ id, onChanged }) {
             <img className={styles.photo} src={`/api/admin/drafts?id=${encodeURIComponent(draft.id)}&image=1&v=${encodeURIComponent(draft.photoSetAt || '')}`} alt={`Suggested photo of ${v.productName}`} />
             <p className={styles.hint}>
               {draft.imageCandidate.addedBy === 'editor' ? 'Photo you added' : "Official photo found on the manufacturer's site"}{draft.imageCandidate.pageUrl && <> (<a href={draft.imageCandidate.pageUrl} target="_blank" rel="noopener noreferrer">source page</a>)</>}.
+              {draft.imageCandidate.width && <> {draft.imageCandidate.width}×{draft.imageCandidate.height} px.</>}
               Check that it shows this exact product. It will be credited as "{draft.imageCandidate.credit}".
             </p>
             {pending && (
