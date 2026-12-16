@@ -59,11 +59,21 @@ export function checklistFor(draft) {
   const issues = draft.factCheck?.issues || [];
   for (const i of issues.filter((x) => x.severity === 'error')) {
     const score = i.claim?.match(/^Expert score for (.+)$/);
+    if (!score) {
+      items.push({ kind: 'must', text: i.problem, where: i.where, link: null });
+      continue;
+    }
+    const link = i.problem.match(/https:\/\/\S+?(?=\s|$)/)?.[0] || null;
+    const rating = ratingToCheck(draft, score[1], link, i.problem);
     items.push({
       kind: 'must',
-      text: score ? `${score[1]}’s score couldn’t be confirmed on its review page. Open the review and check the score.` : `${i.problem}`,
-      where: score ? null : i.where,
-      link: score ? (i.problem.match(/https:\/\/\S+?(?=\s|$)/)?.[0] || null) : null,
+      outlet: score[1],
+      rating,
+      text: rating
+        ? `${score[1]}: check that the review gives it ${rating.text}. We use this score, but couldn’t read it from the page (star ratings are often pictures).`
+        : `${score[1]}: its review page couldn’t be checked. Open it and check whether it prints a score.`,
+      where: null,
+      link,
     });
   }
   for (const i of issues.filter((x) => x.severity === 'warning')) {
@@ -90,4 +100,39 @@ export function stoppedReason(error = '') {
 export function photoFor(draft) {
   if (draft.hasImageCandidate) return `/api/admin/drafts?id=${encodeURIComponent(draft.id)}&image=1&v=${encodeURIComponent(draft.photoSetAt || '')}`;
   return draft.image || null; // the site's photo; the card hides it if the file doesn't exist yet
+}
+
+// The score an editor is asked to confirm for one outlet: the one the draft
+// uses (from its sources), else the one named in the fact-check note.
+export function ratingToCheck(draft, outlet, link, problem = '') {
+  const experts = (draft.verdict?.sources || []).filter((x) => x.type === 'expert');
+  const src = experts.find((x) => link && x.url === link) || experts.find((x) => x.outlet === outlet);
+  let value = null;
+  let scale = null;
+  if (src?.score?.basis === 'published') ({ value, scale } = src.score);
+  if (value == null) {
+    const m = problem.match(/(?:published score of|Kept) (\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/);
+    if (m) [value, scale] = [Number(m[1]), Number(m[2])];
+  }
+  if (value == null) return null;
+  const stars = scale === 5 ? ` (${value} out of 5 stars)` : '';
+  return { value, scale, text: `${value}/${scale}${stars}`, short: `${value} / ${scale}` };
+}
+
+// For the list card: the ratings a pending draft asks the editor to confirm.
+export function ratingChecksFor(draft) {
+  if (draft.status !== 'pending') return [];
+  return checklistFor(draft).filter((i) => i.rating).map((i) => ({ outlet: i.outlet, short: `${i.rating.value}/${i.rating.scale}` }));
+}
+
+// A copy of the verdict with one expert's score set to what the editor read
+// on the review page. Found by its URL, else by outlet name.
+export function withExpertScore(verdict, { url, outlet }, value, scale) {
+  const experts = verdict.sources.filter((x) => x.type === 'expert');
+  const target = experts.find((x) => url && x.url === url) || experts.find((x) => x.outlet === outlet);
+  if (!target) throw new Error(`No expert source for ${outlet}`);
+  return {
+    ...verdict,
+    sources: verdict.sources.map((x) => (x === target ? { ...x, score: { value, scale, basis: 'published', label: `Published score: ${value}/${scale}` } } : x)),
+  };
 }

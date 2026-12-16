@@ -9,6 +9,7 @@
 import { isAdmin } from '../../pipeline/auth.js';
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../../pipeline/review.js';
 import { createStore } from '../../pipeline/store.js';
+import { ratingChecksFor } from '../../src/pages/admin/status.js';
 
 const summary = (d) => ({
   id: d.id,
@@ -18,6 +19,7 @@ const summary = (d) => ({
   slug: d.verdict.slug,
   gate: d.gate,
   factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length,
+  ratingChecks: ratingChecksFor(d),
   costUsd: d.cost?.totalUsd ?? null,
   // For the cards in /admin.
   brand: d.verdict.brand,

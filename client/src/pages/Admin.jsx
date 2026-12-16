@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
-import { BUCKETS, basisLine, bucketOf, checklistFor, photoFor, statusBadge, stoppedReason } from './admin/status.js';
+import { BUCKETS, basisLine, bucketOf, checklistFor, photoFor, statusBadge, stoppedReason, withExpertScore } from './admin/status.js';
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -72,6 +72,11 @@ function DraftCard({ d, onOpen }) {
         <h3>{d.productName}</h3>
         <ScorePill score={d.gate?.score} label={d.gate?.label} />
         <p className={styles.basis}>{basisLine(d.gate)}</p>
+        {d.ratingChecks?.length > 0 && (
+          <p className={styles.cardCheck}>
+            Check {d.ratingChecks.length === 1 ? '1 rating' : `${d.ratingChecks.length} ratings`}: {d.ratingChecks.map((r) => `${r.outlet} ${r.short}`).join(', ')}
+          </p>
+        )}
         <p className={styles.meta}>{d.status === 'approved' ? `Published ${day(d.approvedAt)}` : `Made ${day(d.createdAt)}`} · cost {money(d.costUsd)}</p>
       </div>
     </button>
@@ -80,7 +85,30 @@ function DraftCard({ d, onOpen }) {
 
 // ---------- Draft page ----------
 
-function Checklist({ items, ticks, setTick }) {
+// "The review shows a different score": fix that one expert score without
+// the JSON editor. The text and gate are checked again on save.
+function ChangeScore({ item, onSave }) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState(String(item.rating.value));
+  const [scale, setScale] = useState(String(item.rating.scale));
+  if (!open) return <button type="button" className={styles.linkButton} onClick={() => setOpen(true)}>The review shows a different score</button>;
+  const save = async (e) => {
+    e.preventDefault();
+    if (await onSave(Number(value), Number(scale))) setOpen(false);
+  };
+  return (
+    <form className={styles.changeScore} onSubmit={save}>
+      <span>{item.outlet} gives it</span>
+      <input type="number" step="0.1" min="0" value={value} onChange={(e) => setValue(e.target.value)} aria-label="Score" required />
+      <span>out of</span>
+      <input type="number" step="1" min="1" value={scale} onChange={(e) => setScale(e.target.value)} aria-label="Out of" required />
+      <button type="submit" className={styles.secondary}>Save score</button>
+      <button type="button" className={styles.quiet} onClick={() => setOpen(false)}>Cancel</button>
+    </form>
+  );
+}
+
+function Checklist({ items, ticks, setTick, onChangeScore }) {
   const blockers = items.filter((i) => i.kind === 'blocker');
   const musts = items.filter((i) => i.kind === 'must');
   const fyis = items.filter((i) => i.kind === 'fyi');
@@ -99,13 +127,20 @@ function Checklist({ items, ticks, setTick }) {
             <li key={n}>
               <label>
                 <input type="checkbox" checked={Boolean(ticks[n])} onChange={(e) => setTick(n, e.target.checked)} />
+                {i.rating && (
+                  <span className={styles.ratingBox} aria-label={`Rating to check: ${i.rating.text}`}>
+                    <small>Rating to check</small>
+                    <strong>{i.rating.short}</strong>
+                  </span>
+                )}
                 <span>
                   {i.text}
                   {i.link && <> <a href={i.link} target="_blank" rel="noopener noreferrer">Open the review</a></>}
                   {i.where && <span className={styles.where}> ({i.where})</span>}
-                  <em> Tick when you’ve checked it.</em>
+                  <em> Tick when you’ve checked it{i.rating ? ' and it matches.' : '.'}</em>
                 </span>
               </label>
+              {i.rating && onChangeScore && <ChangeScore item={i} onSave={(value, scale) => { setTick(n, false); return onChangeScore(i, value, scale); }} />}
             </li>
           ))}
         </ul>
@@ -222,6 +257,15 @@ function DraftPage({ id, onBack, onChanged }) {
     act({ action: 'edit', verdict }, 'Changes saved and checked again.');
   };
 
+  const changeScore = (item, value, scale) => {
+    if (!(value >= 0 && scale > 0 && value <= scale)) {
+      setMessage({ tone: 'bad', text: 'The score must be between 0 and the number it is out of.' });
+      return Promise.resolve(false);
+    }
+    const verdict = withExpertScore(v, { url: item.link, outlet: item.outlet }, value, scale);
+    return act({ action: 'edit', verdict }, `${item.outlet}’s score is now ${value}/${scale}. Tick it once it matches the review.`);
+  };
+
   const addPhoto = (e) => {
     e.preventDefault();
     act({ action: 'photo', imageUrl: photoUrl, pageUrl: photoPage }, 'Photo added. Check it below.').then((ok) => {
@@ -250,7 +294,7 @@ function DraftPage({ id, onBack, onChanged }) {
 
       {message && <p className={message.tone === 'good' ? styles.msgGood : styles.msgBad}>{message.text}</p>}
 
-      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} />}
+      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} />}
 
       {pending && (
         <div className={styles.actionBar}>
