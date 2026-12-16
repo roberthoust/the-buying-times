@@ -3,6 +3,7 @@ import Seo from '../components/Seo';
 import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import Refs from '../components/Refs';
 import CheckPriceButton from '../components/CheckPriceButton';
+import StickyPriceBar from '../components/StickyPriceBar';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate } from '../lib/verdicts';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
@@ -86,7 +87,7 @@ export default function Verdict() {
             {evidence} · Updated {formatDate(v.updated)}
           </p>
           <AffiliateDisclosure />
-          <CheckPriceButton amazon={v.amazon} />
+          <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="header" id="price-top" />
           <p className={styles.priceNote}>Prices change often, so we link to Amazon for the current price.</p>
         </div>
         <div className={styles.headImage}>
@@ -120,6 +121,9 @@ export default function Verdict() {
             </div>
           </div>
           <p className={styles.evidence}>{evidence}.</p>
+          <div className={styles.verdictCta}>
+            <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="verdict_box" label="See today's price on Amazon" />
+          </div>
           {c.preliminary && (
             <p className={styles.prelimNote}>
               Owner opinions are still coming in ({c.ownerCount} of the {MIN_OWNER_OPINIONS} we need), so this score is
@@ -191,6 +195,17 @@ export default function Verdict() {
             )}
           </section>
 
+          {/* After experts and owners: the natural moment to decide */}
+          {(v.amazon?.asin || v.amazon?.url) && (
+            <div className={styles.inlineCta}>
+              <div>
+                <strong>Made up your mind?</strong>
+                <span className="muted"> Amazon shows the current price, delivery date and return window.</span>
+              </div>
+              <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="after_owners" small />
+            </div>
+          )}
+
           {v.editorNotes && (
             <section className={`${styles.section} ${styles.editor}`} id="editor-notes" aria-labelledby="editor">
               <h2 id="editor">From our editor, who owns one</h2>
@@ -250,7 +265,8 @@ export default function Verdict() {
             ))}
           </section>
           <div className={styles.card}>
-            <CheckPriceButton amazon={v.amazon} small />
+            <p className={styles.sideCtaTitle}>{v.productName}</p>
+            <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="sidebar" small />
           </div>
         </aside>
       </div>
@@ -284,6 +300,7 @@ export default function Verdict() {
         <TransparencyNote />
         <AffiliateDisclosure />
       </footer>
+      <StickyPriceBar v={v} watchId="price-top" />
     </article>
   );
 }

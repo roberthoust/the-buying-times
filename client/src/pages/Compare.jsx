@@ -79,7 +79,7 @@ export default function Compare() {
                 {picked.map((v) => <p key={v.slug}>{v.specs.find((s) => s.label === label)?.value ?? '–'}</p>)}
               </Row>
             ))}
-            <Row label="">{picked.map((v) => <div key={v.slug}><CheckPriceButton amazon={v.amazon} small /></div>)}</Row>
+            <Row label="">{picked.map((v) => <div key={v.slug}><CheckPriceButton amazon={v.amazon} slug={v.slug} placement="compare" small /></div>)}</Row>
           </div>
           <p className="muted">Sources for every claim are on each product&apos;s verdict page.</p>
         </>
