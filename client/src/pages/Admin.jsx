@@ -123,6 +123,7 @@ function EditForm({ editable, sources, name, onSave, onCancel }) {
   };
   return (
     <form className={styles.editItem} onSubmit={save}>
+      {editable.now && <p className={styles.where}><strong>Now:</strong> {editable.now}</p>}
       <label>
         <span>{isSpec ? `Spec: ${editable.label}` : editable.label || 'Text'}</span>
         {isSpec
@@ -207,7 +208,7 @@ function FixItem({ item, sources, onFix, onMerge }) {
         </div>
       )}
       {item.editable && !editing && <button type="button" className={styles.linkButton} onClick={() => setEditing(true)}>Edit {isSpec ? 'this spec' : 'this sentence'} yourself</button>}
-      {item.editable && editing && <EditForm editable={item.editable} sources={sources} name={`fix-${item.index}`} onSave={async (change) => { if (await onFix(change)) setEditing(false); }} onCancel={() => setEditing(false)} />}
+      {item.editable && editing && <EditForm editable={item.editStart || item.editable} sources={sources} name={`fix-${item.index}`} onSave={async (change) => { if (await onFix(change)) setEditing(false); }} onCancel={() => setEditing(false)} />}
     </div>
   );
 }

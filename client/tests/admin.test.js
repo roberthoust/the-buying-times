@@ -188,6 +188,8 @@ test('fixes: one page listed as review and specs is merged automatically, and th
   const items = checklistFor(await store.getDraft('b1')).filter((i) => i.kind === 'must');
   assert.ok(items[0].merge);
   assert.deepEqual(items[1].fix, { before: '24 h (ANC on); SoundGuys measured 27 h 37 min', after: '24 hours (ANC on)', sources: ['e2'] });
+  // "Edit yourself" starts from the suggested fix, with the current text shown as "Now:".
+  assert.deepEqual(items[1].editStart, { path: 'specs[0]', kind: 'spec', label: 'Battery', text: '24 hours (ANC on)', sources: ['e2'], now: '24 h (ANC on); SoundGuys measured 27 h 37 min' });
   const merged = await mergeSources(store, 'b1');
   const left = checklistFor(merged).filter((i) => i.kind === 'must');
   assert.equal(left.length, 1);

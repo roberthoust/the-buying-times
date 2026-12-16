@@ -68,6 +68,8 @@ export function checklistFor(draft) {
         kind: 'must', index, text: i.problem, where: i.where, link: null,
         ...(editable ? { editable } : {}),
         ...(editable && i.fix ? { fix: { before: editable.text, after: i.fix.text, sources: i.fix.sources } } : {}),
+        // The edit form starts from the suggested fix when there is one, so the editor only tweaks it.
+        ...(editable ? { editStart: i.fix ? { ...editable, text: i.fix.text, sources: i.fix.sources, now: editable.text } : editable } : {}),
         ...(answeredByMerge(i, dups) ? { merge: dups } : {}),
       });
       return;
