@@ -1,11 +1,22 @@
 // Settings for the verdict pipeline. Prices are USD per million tokens,
 // checked 2026-12-16 on the Claude and Gemini pricing pages.
-export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+// Two models: a cheap one reads (finds and notes the reviews, sorts the YouTube
+// comments) and the strongest one writes (analysis, the page, the fact-check).
+// CLAUDE_MODEL still works as an override for the writing model.
+export const READ_MODEL = process.env.READ_MODEL || 'claude-haiku-5-5';
+export const WRITE_MODEL = process.env.WRITE_MODEL || process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+export const CLAUDE_MODEL = WRITE_MODEL;
 export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 
 export const PRICES = {
   'claude-opus-5-5': { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
   'claude-sonnet-5-5': { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
+  // Haiku 5.5 has two rate cards, chosen by the length of each prompt.
+  'claude-haiku-5-5': {
+    input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01,
+    longPromptTokens: 100_000,
+    long: { input: 0.5, output: 2.5, cacheWrite: 0.625, cacheRead: 0.05 },
+  },
   webSearchPerThousand: 10,
   // Google no longer gives new API keys access to gemini-2.5-flash.
   'gemini-3.1-flash-lite': { input: 0.25, output: 1.5 },

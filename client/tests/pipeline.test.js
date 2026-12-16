@@ -33,6 +33,17 @@ test('cost: Opus 5.5 prices plus web searches', () => {
   assert.equal(log.summary().totalUsd, 0.0268);
 });
 
+test('cost: Haiku 5.5 short and long prompt rates, cache reads', () => {
+  const round = (n) => Math.round(n * 10000) / 10000;
+  // One 50K-token prompt: short rate.
+  assert.equal(round(claudeCost('claude-haiku-5-5', { input_tokens: 50_000, output_tokens: 10_000 })), 0.005 + 0.005);
+  // One 200K-token prompt: long rate for input and output.
+  assert.equal(round(claudeCost('claude-haiku-5-5', { input_tokens: 200_000, output_tokens: 10_000 })), 0.1 + 0.025);
+  // 1M tokens over 1 + 8 searches + 7 fetches = 16 rounds of about 62K: short rate.
+  const usage = { input_tokens: 100_000, cache_read_input_tokens: 800_000, cache_creation_input_tokens: 100_000, output_tokens: 10_000, server_tool_use: { web_search_requests: 8, web_fetch_requests: 7 } };
+  assert.equal(round(claudeCost('claude-haiku-5-5', usage)), round(0.01 + 0.008 + 0.0125 + 0.005 + 0.08));
+});
+
 test('robots.txt: longest rule wins, Claude agents and * both count', () => {
   const groups = parseRobots('User-agent: *\nDisallow: /private/\nAllow: /private/ok\n\nUser-agent: ClaudeBot\nDisallow: /no-claude');
   assert.equal(isAllowed(groups, '/review'), true);
@@ -91,12 +102,18 @@ test('pipeline end to end with fakes: valid draft, robots-blocked source dropped
   assert.equal(draft.verdict.owners.reliabilityDeductions, 1);
   assert.equal(draft.verdict.amazon.asin, 'B000TEST01');
   assert.equal(draft.gate.ready, true, draft.gate.reasons.join(' '));
+  assert.equal(draft.model, 'claude-haiku-5-5 reads, claude-opus-5-5 writes');
+  assert.ok(draft.cost.entries.some((e) => e.model === 'claude-haiku-5-5' && e.step === 'research-search'));
   assert.ok(draft.cost.totalUsd > 0);
   assert.ok(draft.cost.entries.some((e) => e.provider === 'google'));
-  // Every Claude call uses Opus 5.5 with server-side fallback, prompt caching and an explicit effort.
+  // Haiku reads (research, comment sorting) with no fallback (it has none);
+  // Opus writes (analysis, writer, fact-check) with server-side fallback.
+  // Every call uses prompt caching and an explicit effort.
+  const reading = /^(You research products|Turn research notes|You classify YouTube comments)/;
   for (const call of client.calls) {
-    assert.equal(call.model, 'claude-opus-5-5');
-    assert.equal(call.fallbacks, 'default');
+    const reads = reading.test(call.system);
+    assert.equal(call.model, reads ? 'claude-haiku-5-5' : 'claude-opus-5-5', call.system.slice(0, 40));
+    assert.equal(call.fallbacks, reads ? undefined : 'default');
     assert.deepEqual(call.cache_control, { type: 'ephemeral' });
     assert.ok(call.output_config.effort);
   }

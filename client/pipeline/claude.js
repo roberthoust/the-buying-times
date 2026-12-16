@@ -3,7 +3,7 @@
 // for refusals and truncation before its result is used.
 import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
-import { CLAUDE_MODEL } from './config.js';
+import { WRITE_MODEL } from './config.js';
 
 let sharedClient;
 export function getClient() {
@@ -24,7 +24,10 @@ function checkStop(message, step) {
 
 // Server-side fallback: if Opus declines a request for a policy reason, the
 // API retries it on its default fallback model instead of failing the run.
+// Haiku 5.5 has no server-side fallback, so its requests don't ask for one
+// (a decline still stops the step with a clear error, in checkStop).
 const FALLBACK = { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' };
+const fallbackFor = (model) => (model.startsWith('claude-haiku') ? {} : FALLBACK);
 
 // Automatic prompt caching: the API puts a cache point on the last block and
 // moves it forward. It matters most in research, where every search or fetch
@@ -33,22 +36,22 @@ const FALLBACK = { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'defau
 // the cache-read price (5% of input) instead of full price.
 const CACHE = { cache_control: { type: 'ephemeral' } };
 
-// The model that actually answered (it differs from CLAUDE_MODEL after a fallback).
-const modelOf = (message) => message.model || CLAUDE_MODEL;
+// The model that actually answered (it differs from the requested one after a fallback).
+const modelOf = (message, model) => message.model || model;
 
 const textOf = (content) => content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
 
 // A call that may use server tools (web search / fetch). Handles pause_turn by
 // sending the paused turn back unchanged, up to maxResumes times.
-export async function runWithTools({ step, system, prompt, tools, effort = 'high', maxTokens = 32000, costLog, client = getClient(), maxResumes = 4 }) {
+export async function runWithTools({ step, system, prompt, tools, model = WRITE_MODEL, effort = 'high', maxTokens = 32000, costLog, client = getClient(), maxResumes = 4 }) {
   const messages = [{ role: 'user', content: prompt }];
   const allContent = [];
   let message;
   for (let attempt = 0; attempt <= maxResumes; attempt++) {
     message = await client.beta.messages
-      .stream({ model: CLAUDE_MODEL, max_tokens: maxTokens, system, tools, messages, output_config: { effort }, ...CACHE, ...FALLBACK })
+      .stream({ model, max_tokens: maxTokens, system, tools, messages, output_config: { effort }, ...CACHE, ...fallbackFor(model) })
       .finalMessage();
-    costLog?.addClaude(step, modelOf(message), message.usage);
+    costLog?.addClaude(step, modelOf(message, model), message.usage);
     allContent.push(...message.content);
     if (message.stop_reason !== 'pause_turn') break;
     messages.push({ role: 'assistant', content: message.content });
@@ -59,19 +62,19 @@ export async function runWithTools({ step, system, prompt, tools, effort = 'high
 }
 
 // A call that must return JSON matching a Zod schema (structured outputs).
-export async function runStructured({ step, system, prompt, schema, effort = 'high', maxTokens = 32000, costLog, client = getClient() }) {
+export async function runStructured({ step, system, prompt, schema, model = WRITE_MODEL, effort = 'high', maxTokens = 32000, costLog, client = getClient() }) {
   const message = await client.beta.messages
     .stream({
-      ...FALLBACK,
+      ...fallbackFor(model),
       ...CACHE,
-      model: CLAUDE_MODEL,
+      model,
       max_tokens: maxTokens,
       system,
       messages: [{ role: 'user', content: prompt }],
       output_config: { effort, format: betaZodOutputFormat(schema) },
     })
     .finalMessage();
-  costLog?.addClaude(step, modelOf(message), message.usage);
+  costLog?.addClaude(step, modelOf(message, model), message.usage);
   checkStop(message, step);
   if (!message.parsed_output) throw new Error(`${step}: Claude's answer did not match the expected format`);
   return message.parsed_output;

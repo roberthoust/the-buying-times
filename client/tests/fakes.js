@@ -27,7 +27,7 @@ export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [] } = {}) 
     if (sys.startsWith('Turn research notes')) return { parsed: RESEARCH };
     if (sys.startsWith('You classify YouTube comments')) {
       const ids = [...params.messages[0].content.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
-      return { parsed: { comments: ids.map((id) => ({ id, isOwnerOpinion: ownerOpinionIds.includes(id), sentiment: 'positive' })) } };
+      return { parsed: { ownerOpinions: ids.filter((id) => ownerOpinionIds.includes(id)).map((id) => ({ id, sentiment: 'positive' })).concat([{ id: 'made-up-id', sentiment: 'positive' }]) } };
     }
     if (sys.startsWith('You analyze reviews')) {
       return { parsed: { ownerPraises: [{ point: 'Battery lasts', commentIds: ownerOpinionIds.slice(0, 2), videoIds: [] }], ownerComplaints: [], ownerProblemsOverTime: [], reliabilityConcern: 'minor', expertAgreements: [], expertDisagreements: [] } };
@@ -56,7 +56,7 @@ export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [] } = {}) 
         stream(params) {
           calls.push(params);
           const a = answer(params);
-          return { finalMessage: async () => ({ model: 'claude-opus-5-5', stop_reason: 'end_turn', usage, content: a.content || [], parsed_output: a.parsed }) };
+          return { finalMessage: async () => ({ model: params.model, stop_reason: 'end_turn', usage, content: a.content || [], parsed_output: a.parsed }) };
         },
       },
     },

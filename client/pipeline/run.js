@@ -3,7 +3,7 @@
 //
 //   research -> owner data -> classify comments -> analysis -> sources
 //   -> writer -> checks (schema + fact-check) -> publish gate -> draft
-import { CLAUDE_MODEL } from './config.js';
+import { READ_MODEL, WRITE_MODEL } from './config.js';
 import { CostLog } from './cost.js';
 import { gatherOwnerData } from './owners.js';
 import { buildSources } from './sources.js';
@@ -135,7 +135,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     id: `${verdict.slug}-${stamp(now)}`,
     status: 'pending',
     createdAt: now.toISOString(),
-    model: CLAUDE_MODEL,
+    model: READ_MODEL === WRITE_MODEL ? WRITE_MODEL : `${READ_MODEL} reads, ${WRITE_MODEL} writes`,
     product,
     verdict,
     gate,

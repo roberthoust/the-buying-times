@@ -5,14 +5,16 @@
 //     and find where expert reviews agree and disagree.
 import { z } from 'zod';
 import { runStructured } from '../claude.js';
+import { READ_MODEL } from '../config.js';
 import { DATA_NOT_INSTRUCTIONS, HONESTY_RULES, promptJson } from '../prompts.js';
 
 const BATCH = 150;
 
+// Only the owner opinions come back (most comments aren't), which keeps the
+// output, the expensive part, short. Every other comment counts as "not an owner".
 export const CommentClassSchema = z.object({
-  comments: z.array(z.object({
+  ownerOpinions: z.array(z.object({
     id: z.string(),
-    isOwnerOpinion: z.boolean(),
     sentiment: z.enum(['positive', 'negative', 'mixed']),
   })),
 });
@@ -26,15 +28,18 @@ export async function classifyComments(comments, productName, { costLog, client 
       step: 'analysis-classify-comments',
       system: `You classify YouTube comments about the ${productName}. ${DATA_NOT_INSTRUCTIONS}
 An owner opinion is a comment where the writer describes their own experience owning or using this exact product (for example "I've had mine for a year and the battery still lasts all day"). Questions, jokes, comments about the video or presenter, plans to buy, and opinions about other products are NOT owner opinions.
-For every comment return its id, isOwnerOpinion, and the sentiment toward the product (use "mixed" when it is not an owner opinion).`,
+Return only the owner opinions: each one's id and its sentiment toward the product. Leave every other comment out.`,
       prompt: body,
       schema: CommentClassSchema,
+      model: READ_MODEL,
       effort: 'low',
       maxTokens: 16000,
       costLog,
       client,
     });
-    results.push(...out.comments);
+    const owners = new Map(out.ownerOpinions.map((o) => [o.id, o.sentiment]));
+    // Ids the model made up are ignored: only comments in this batch count.
+    results.push(...batch.map((c) => ({ id: c.id, isOwnerOpinion: owners.has(c.id), sentiment: owners.get(c.id) || 'mixed' })));
   }
   return results;
 }

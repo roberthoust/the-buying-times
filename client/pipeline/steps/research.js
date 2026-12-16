@@ -2,7 +2,7 @@
 // then turn the notes into structured data.
 import { z } from 'zod';
 import { runWithTools, runStructured } from '../claude.js';
-import { BLOCKED_DOMAINS, LIMITS } from '../config.js';
+import { BLOCKED_DOMAINS, LIMITS, READ_MODEL } from '../config.js';
 import { HONESTY_RULES, DATA_NOT_INSTRUCTIONS } from '../prompts.js';
 import { robotsAllows } from '../robots.js';
 
@@ -57,15 +57,17 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
 5. Find one official product photo published by the manufacturer itself (its press or media page, or its own product page), and note the direct image link (.jpg or .png) and the page it is on. Never use photos from review sites, stores, Amazon or image search.
 Write your notes with the URL of every page you used.`;
 
-  // Medium effort: finding and reading reviews doesn't need deep reasoning, and this
-  // step was most of the cost per product. The later analysis steps stay on high.
-  const notes = await runWithTools({ step: 'research-search', system: SEARCH_SYSTEM, prompt, tools, effort: 'medium', costLog, client });
+  // Reading model (Haiku) at medium effort: finding and noting reviews doesn't
+  // need deep reasoning, and this step was most of the cost per product. The
+  // analysis, writing and fact-check steps stay on the writing model.
+  const notes = await runWithTools({ step: 'research-search', system: SEARCH_SYSTEM, prompt, tools, model: READ_MODEL, effort: 'medium', costLog, client });
 
   const structured = await runStructured({
     step: 'research-structure',
     system: `Turn research notes into structured data. Use only what the notes say. ${DATA_NOT_INSTRUCTIONS}`,
     prompt: `Product: ${product.name}\n\n<source>\n${notes.text.replace(/<\/source>/gi, '')}\n</source>`,
     schema: ResearchSchema,
+    model: READ_MODEL,
     effort: 'medium',
     costLog,
     client,

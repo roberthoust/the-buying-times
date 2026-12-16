@@ -71,7 +71,7 @@ client/
 
 | Service | Used for | Where the key lives |
 | --- | --- | --- |
-| Anthropic (Claude Opus 5.5) | research, analysis, writing, fact-check | editor's Mac only |
+| Anthropic (Claude Haiku 5.5 reads, Claude Opus 5.5 writes) | research and comment sorting (Haiku); analysis, writing, fact-check (Opus) | editor's Mac only |
 | Google Gemini | notes on long-term owner videos | editor's Mac only |
 | YouTube Data API v3 | owner videos and comments | editor's Mac only |
 | Best Buy API (optional) | star rating as context | editor's Mac only |
