@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
-import { dropExpertScore, editItem, editLive, fixItem, mergeSources, requestRecheck } from '../pipeline/review.js';
+import { dropExpertScore, editItem, editLive, fixItem, mergeSources, requestRecheck, decideItems } from '../pipeline/review.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -19,7 +19,7 @@ export function adminMock(dir) {
     id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
     factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length, costUsd: d.cost?.totalUsd ?? null,
     brand: d.verdict.brand, headline: d.verdict.headline || null, image: d.verdict.image || null,
-    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null, supersededBy: d.supersededBy || null, editOf: d.editOf || null, ratingChecks: ratingChecksFor(d),
+    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null, supersededBy: d.supersededBy || null, editOf: d.editOf || null, ratingChecks: ratingChecksFor(d), stoppedReason: d.stoppedReason || null, stoppedAt: d.stoppedAt || null, product: d.product || null,
   });
   const json = (res, code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
   const readBody = (req) => new Promise((ok) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => ok(b ? JSON.parse(b) : {})); });
@@ -61,6 +61,7 @@ export function adminMock(dir) {
               if (b.action === 'editItem') return json(res, 200, await editItem(store, b.id, b));
               if (b.action === 'fixItem') return json(res, 200, await fixItem(store, b.id, b));
               if (b.action === 'mergeSources') return json(res, 200, await mergeSources(store, b.id));
+              if (b.action === 'decide') return json(res, 200, await decideItems(store, b.id, b.decisions));
               if (b.action === 'recheck') return json(res, 200, await requestRecheck(store, b.id));
             } catch (err) {
               return json(res, err.status || 500, { error: err.message });

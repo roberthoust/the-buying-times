@@ -58,13 +58,13 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
   const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
 
 1. Find 3 to 6 full expert reviews of this exact product from established publications. Good places to look, by product type:
-   - tech, audio, TVs, computers: Tom's Guide, TechRadar, RTINGS, Engadget, What Hi-Fi?, SoundGuys, Tom's Hardware, Notebookcheck, Laptop Mag, TechGearLab
+   - tech, audio, TVs, computers: Tom's Guide, TechRadar, Engadget, What Hi-Fi?, SoundGuys, Tom's Hardware, Notebookcheck, Laptop Mag, TechGearLab
    - music and studio gear: MusicRadar, Sound On Sound, Production Expert
    - kitchen and home: Food Network, TechGearLab, Tom's Guide, Consumer Reports
    - bags and outdoor: OutdoorGearLab, Travel + Leisure
    ${NO_AI_OUTLETS.join(', ')} can't be used (they don't allow it); don't search for them. Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
    An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score. Deal and sale posts ("on sale for Black Friday", "best deals", "should you buy it in the sale") are not reviews either, even from a review site.
-   A published score is the outlet's one overall score for the product. If the outlet only rates separate uses or features (as RTINGS does: one score per use, no overall score), give no published score and say whether the review recommends it.
+   A published score is the outlet's one overall score for the product. If the outlet only rates separate uses or features (one score per use, no overall score), give no published score and say whether the review recommends it.
 2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
 3. Find the manufacturer's official spec page and note the key specs.
 4. Note any alternatives the reviews themselves suggest.

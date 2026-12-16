@@ -18,7 +18,9 @@ const store = createStore();
 const id = process.argv[2];
 if (id) {
   const r = await recheckDraft(store, id);
-  console.log(`Re-checked ${id}: $${r.costUsd.toFixed(2)}, ${r.autoFixed} fixed automatically, ${r.draft.factCheck.issues.filter((i) => i.severity === 'error').length} left to check.`);
+  console.log(r.stopped
+    ? `Re-checked ${id}: $${r.costUsd.toFixed(2)}. Stopped: ${r.stopped}`
+    : `Re-checked ${id}: $${r.costUsd.toFixed(2)}, ${r.autoFixed} fixed, ${r.removed} removed (couldn’t confirm), ${r.draft.factCheck.issues.filter((i) => i.severity === 'error').length} expert scores left for the editor.`);
 } else {
   const { results, spentUsd } = await processRechecks(store, { maxUsd: Number(process.env.RECHECK_MAX_USD || 2), log: console.log });
   if (!results.length) console.log('No drafts are waiting for a re-check.');

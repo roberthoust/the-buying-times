@@ -13,7 +13,7 @@ import { writeVerdict } from './steps/writer.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { checkScores, scoreCheckIssues } from './steps/scorecheck.js';
 import { autoFix } from './review.js';
-import { applyWordingFixes } from './autofix.js';
+import { settleChecks } from './autofix.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 import { gateFor } from './gate.js';
@@ -152,8 +152,10 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   const fixed = autoFix(verdict, factCheck);
   verdict = fixed.verdict;
   factCheck.issues = fixed.issues;
-  // Wording fixes a second check agrees with are applied without a tick.
-  const worded = await applyWordingFixes({ verdict, issues: factCheck.issues, research, analysis }, { costLog, client });
+  // Wording fixes a second check agrees with are applied; whatever still can't
+  // be confirmed is removed. The editor never has to read a review.
+  const worded = await settleChecks({ verdict, issues: factCheck.issues, research, analysis }, { costLog, client });
+  if (worded.stopped) throw new NotEnoughSources(`Stopped after checking: ${worded.stopped}`, costLog.summary());
   verdict = worded.verdict;
   factCheck.issues = worded.issues;
   const gate = gateFor(verdict, { problems, factCheck });

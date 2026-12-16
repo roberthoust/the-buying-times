@@ -27,11 +27,22 @@ Each draft shows:
 - **Product photo**, with its credit and source page
 - The full verdict, which you can edit
 
-### What the fact-check does for you
+### The draft page
 
-- **Wording fixed automatically.** When a sentence says more than its sources (or cites the wrong one), the fact-check writes a corrected sentence, and a second check re-reads the sources. If both agree, the fix is made with nothing to tick, and it's listed under "fixed automatically" (before → after, and why). Scores, spec numbers and paywalled or summary-site reviews are never changed automatically.
-- **Each item left to check explains itself:** the section and the sentence as it is now, why it was flagged, what each cited source actually says on that point (supports / contradicts / doesn't say, with at most one short quote), the suggested fix if there is one, and a recommendation.
-- **Re-check this draft** (about $0.15–0.25) runs the fact-check and the automatic fixes again, for drafts made before these features. Your Mac runs it at its next scheduled run, or right away with `npm run recheck`.
+You never have to read a review. The checks do that:
+- **Fixed automatically:** a sentence or spec that says more than its sources is corrected when a second, separate check re-reads the sources and agrees.
+- **Removed automatically:** anything no readable source confirms (paywalled or unreadable pages) is taken off the page.
+- **Stopped:** if removing would empty a required section (Best for, Skip if, What experts say), or leave fewer than 3 expert reviews used, the draft goes to the **Stopped** tab with a one-line reason instead of to you. Rebuild it or dismiss it there.
+
+What's left is one box, **What you need to do**, with only real decisions:
+- **Expert scores** we couldn't read on the review page: keep it, use how the review sounds, or don't use it. The recommended choice is already picked, with a one-line reason; "Why?" shows the details.
+- **The product photo:** use the one found, or add another.
+
+Then one green **Publish** button: it saves your choices and puts the page live in about 2 minutes. Everything handled automatically is one folded line ("✓ 22 things were checked and handled automatically. Show"). The visitor preview and the extra tools (change a sentence, expert scores, re-check) are folded below.
+
+**Re-check this draft** (in More tools, about $0.15–0.45) runs the fact-check and these rules again on an older draft. Your Mac runs it at its next scheduled run, or right away with `npm run recheck`.
+
+**RTINGS is no longer used** for research: its reviews are members-only, so their claims can't be checked.
 
 ### Checklist before approving
 

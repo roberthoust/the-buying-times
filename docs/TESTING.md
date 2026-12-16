@@ -1,6 +1,6 @@
 # Tests
 
-The project has **54 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **57 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
@@ -194,16 +194,19 @@ One open copy per product; only sentence and spec paths can be edited; approving
 **48. research: deal posts are not reviews, and per-feature scores (RTINGS) are not an overall score**
 A "goes on sale for Cyber Monday" post is dropped; real review URLs are kept. In /admin, "use the review's wording" turns a score into an editor reading that still counts.
 
-## Automatic wording fixes and re-checks (`autofix.test.js`)
+## The editor never reads a review (`autofix.test.js`)
 
-**49. auto-fix: a wording fix the second check agrees with is applied; doubts, numbers and specs stay with the editor**
-Also checks that /admin shows each remaining item's section, sentence, what each source says, and a recommendation.
+**49. auto-fix: fixes a second check agrees with are applied, the unconfirmed is removed, nothing is left to read**
 
-**50. auto-fix: only wording or source items with a usable fix are candidates**
-Not scores, spec rows, unknown sources, older items without a kind, or two fixes for one sentence.
+**50. auto-fix: a doubted fix is removed instead; emptying a required section (or an unfixable summary) stops the draft**
 
-**51. re-check: asked for in /admin, run on the Mac**
-Replaces the fact-check's items, keeps the editor's actions, adds the cost, and re-reads the pages for older drafts.
+**51. auto-fix: which items are fix candidates** (sentences, spec rows and summaries; never scores)
+
+**52. research: RTINGS is not used**
+
+**53. draft page: only scores are decisions, each with a recommended choice; the choices are applied together**
+
+**54. re-check: settles items, keeps the editor's actions, adds the cost, and can stop a draft**
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 

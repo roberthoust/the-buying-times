@@ -5,7 +5,7 @@
 import { CostLog } from './cost.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { fetchPageHtml } from './steps/scorecheck.js';
-import { applyWordingFixes } from './autofix.js';
+import { settleChecks } from './autofix.js';
 import { autoFix } from './review.js';
 import { gateFor } from './gate.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
@@ -38,7 +38,7 @@ export async function evidenceFromPages(verdict, { fetchImpl = fetch } = {}) {
 
 // Editor actions and the score check's own items are kept; the fact-check's
 // earlier items are replaced by the new ones.
-const KEEP = /^(Auto-fixed|Edited by the editor|Suggested fix applied|Printed score not used|Score not shown)/;
+const KEEP = /^(Auto-fixed|Removed: couldn’t confirm|Edited by the editor|Suggested fix applied|Printed score not used|Score not shown|Confirmed by the editor)/;
 const kept = (issues = []) => issues.filter((i) => /^Expert score for /.test(i.claim || '') || (i.severity === 'warning' && KEEP.test(i.problem || '')));
 
 export async function recheckDraft(store, id, { client, fetchImpl = fetch, now = new Date() } = {}) {
@@ -49,7 +49,7 @@ export async function recheckDraft(store, id, { client, fetchImpl = fetch, now =
   const evidence = draft.evidence || (await evidenceFromPages(draft.verdict, { fetchImpl }));
   const fc = await runFactCheck({ draft: draft.verdict, research: evidence.research, analysis: evidence.analysis }, { costLog, client });
   const merged = autoFix(draft.verdict, { issues: [...kept(draft.factCheck?.issues), ...fc.issues] });
-  const worded = await applyWordingFixes({ verdict: merged.verdict, issues: merged.issues, research: evidence.research, analysis: evidence.analysis }, { costLog, client });
+  const worded = await settleChecks({ verdict: merged.verdict, issues: merged.issues, research: evidence.research, analysis: evidence.analysis }, { costLog, client });
   const factCheck = { ...draft.factCheck, overall: fc.overall, issues: worded.issues };
   const problems = verdictProblems(worded.verdict);
   const spent = costLog.summary();
@@ -59,6 +59,8 @@ export async function recheckDraft(store, id, { client, fetchImpl = fetch, now =
   const { recheckRequestedAt: _asked, ...rest } = draft;
   const updated = {
     ...rest,
+    // Can't be settled without the editor reading reviews: it stops instead.
+    ...(worded.stopped ? { status: 'stopped', stoppedReason: worded.stopped, stoppedAt: now.toISOString() } : {}),
     verdict: worded.verdict,
     factCheck,
     problems,
@@ -69,7 +71,7 @@ export async function recheckDraft(store, id, { client, fetchImpl = fetch, now =
     recheckCostUsd: spent.totalUsd,
   };
   await store.saveDraft(updated);
-  return { draft: updated, costUsd: spent.totalUsd, autoFixed: worded.autoFixed };
+  return { draft: updated, costUsd: spent.totalUsd, autoFixed: worded.autoFixed, removed: worded.removed, stopped: worded.stopped };
 }
 
 // The editor's Mac runs the re-checks asked for in /admin, oldest first,
@@ -84,8 +86,8 @@ export async function processRechecks(store, { maxUsd = 2, log = () => {}, ...op
     try {
       const r = await recheckDraft(store, d.id, options);
       spent += r.costUsd;
-      results.push({ ok: true, id: d.id, costUsd: r.costUsd, autoFixed: r.autoFixed });
-      log(`Re-checked ${d.id}: $${r.costUsd.toFixed(2)}, ${r.autoFixed} auto-fixed`);
+      results.push({ ok: true, id: d.id, costUsd: r.costUsd, autoFixed: r.autoFixed, removed: r.removed, stopped: r.stopped || null });
+      log(r.stopped ? `Re-checked ${d.id}: $${r.costUsd.toFixed(2)}. Stopped: ${r.stopped}` : `Re-checked ${d.id}: $${r.costUsd.toFixed(2)}, ${r.autoFixed} fixed, ${r.removed} removed`);
     } catch (err) {
       results.push({ ok: false, id: d.id, error: err.message });
       log(`Re-check failed for ${d.id}: ${err.message}`);

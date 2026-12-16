@@ -39,7 +39,10 @@ export const NO_AI_OUTLETS = [
 // uses them. The score check also drops any other page that turns out to be
 // a summary (see steps/scorecheck.js).
 export const AGGREGATOR_SITES = ['hifirated.com', 'versus.com', 'kagoo.com', 'kagoo.co.uk', 'reviewmeta.com', 'slant.co'];
-export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS, ...AGGREGATOR_SITES];
+// Reviews the editor can't open (members-only), so nothing they say can be
+// checked. The editor chose to stop using RTINGS on 2026-12-16.
+export const PAYWALLED_SITES = ['rtings.com'];
+export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS, ...AGGREGATOR_SITES, ...PAYWALLED_SITES];
 
 export const LIMITS = {
   maxSearches: 8,         // web searches per research run

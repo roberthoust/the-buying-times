@@ -127,6 +127,61 @@ export async function requestRecheck(store, id, { now = new Date() } = {}) {
   return updated;
 }
 
+// The editor's choices on the draft page, applied together:
+//   { index, choice: 'keep' }                   -> the item is fine as it is (a score: it matches the review)
+//   { index, choice: 'fix' }                    -> use the suggested fix
+//   { index, choice: 'remove' }                 -> take that line off the page
+//   { index, choice: 'wording', recommendation }-> a score: use the review's wording instead
+//   { index, choice: 'drop' }                   -> a score: don't use it
+export async function decideItems(store, id, decisions = []) {
+  if (!Array.isArray(decisions) || !decisions.length) throw Object.assign(new Error('Nothing to apply.'), { status: 400 });
+  const draft = await pendingDraft(store, id);
+  const issues = draft.factCheck?.issues || [];
+  // Scores go through dropExpertScore, which saves on its own; do those last.
+  const scoreDrops = [];
+  let verdict = draft.verdict;
+  const next = [...issues];
+  const removals = [];
+  for (const d of decisions) {
+    const issue = issues[d.index];
+    if (!issue || issue.severity !== 'error') throw Object.assign(new Error('A choice points at an item that is no longer open. Reload the page.'), { status: 409 });
+    const score = issue.claim?.match(/^Expert score for (.+)$/);
+    if (d.choice === 'keep') {
+      next[d.index] = note(issue.claim, `${score ? 'Confirmed' : 'Kept'} by the editor: ${issue.problem}`);
+    } else if (d.choice === 'fix') {
+      const path = itemPath(issue.where);
+      if (!path || !issue.fix) throw Object.assign(new Error('There is no suggested fix for this item.'), { status: 400 });
+      try {
+        verdict = withItem(verdict, path, issue.fix);
+      } catch (err) {
+        throw Object.assign(err, { status: 400 });
+      }
+      next[d.index] = note(issue.claim, `Suggested fix applied (${path}): ${issue.problem}`);
+    } else if (d.choice === 'remove') {
+      const path = itemPath(issue.where);
+      if (!path) throw Object.assign(new Error('This item isn’t one line, so it can’t be removed.'), { status: 400 });
+      removals.push({ path, n: Number(path.match(/\[(\d+)\]$/)[1]) });
+      next[d.index] = note(issue.claim, `Removed by the editor (${path}): ${issue.problem}`);
+    } else if ((d.choice === 'wording' || d.choice === 'drop') && score) {
+      scoreDrops.push({ outlet: score[1], recommendation: d.choice === 'wording' ? d.recommendation || 'recommends' : null });
+    } else {
+      throw Object.assign(new Error(`Unknown choice: ${d.choice}`), { status: 400 });
+    }
+  }
+  if (removals.length) {
+    verdict = structuredClone(verdict);
+    const seen = new Set();
+    for (const { path, n } of removals.sort((a, b) => b.n - a.n)) {
+      if (seen.has(path)) continue;
+      seen.add(path);
+      path.replace(/\[\d+\]$/, '').split('.').reduce((o, k) => o?.[k], verdict)?.splice(n, 1);
+    }
+  }
+  let updated = await saveChecked(store, draft, verdict, next);
+  for (const s of scoreDrops) updated = await dropExpertScore(store, id, s);
+  return updated;
+}
+
 const today = (now) => now.toISOString().slice(0, 10);
 
 // "Can't check this score": the editor couldn't confirm an expert's score
@@ -245,7 +300,7 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
 export async function rejectDraft(store, id, { reason = '', now = new Date() } = {}) {
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
-  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  if (!['pending', 'stopped'].includes(draft.status)) throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
   const rejected = { ...draft, status: 'rejected', rejectedAt: now.toISOString(), rejectReason: String(reason).slice(0, 500) };
   await store.saveDraft(rejected);
   return rejected;
