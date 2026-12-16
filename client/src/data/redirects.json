@@ -1,0 +1,13 @@
+{
+  "_about": "Old review addresses. 'retired' products are gone for good and point to their category (also a 301 in vercel.json). 'replacedBy' points to the newer model's verdict: until that verdict is live the old page says it is being replaced; once it is live, add the same 301 to vercel.json (a test checks this).",
+  "retired": {
+    "dell-latitude-5420": "/category/tech/laptops",
+    "tozo-e2-wireless-earbuds": "/category/tech/headphones"
+  },
+  "replacedBy": {
+    "bose-quietcomfort-35-ii": "bose-quietcomfort-ultra-headphones",
+    "samsung-t5-2tb": "samsung-t7-portable-ssd",
+    "msi-optix-g27c2": "aoc-q27g3xmn",
+    "tcl-55r646": "tcl-qm7k-55"
+  }
+}
