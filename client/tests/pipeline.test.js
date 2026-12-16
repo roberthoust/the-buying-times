@@ -7,7 +7,7 @@ import { makeSession, passwordMatches, readCookie, sessionValid } from '../pipel
 import { gateFor } from '../pipeline/gate.js';
 import { NotEnoughSources, ownerStatsFrom, runPipeline, slugify } from '../pipeline/run.js';
 import { promptJson } from '../pipeline/prompts.js';
-import { safeImageUrl } from '../pipeline/image.js';
+import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.js';
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
@@ -238,4 +238,24 @@ test('photo link from the editor: checked like the pipeline photo, then approvab
   assert.equal(approved.imageUsed, true);
   assert.ok(store.images.get('acme-speaker-2').length > 1000);
   await assert.rejects(setDraftPhoto(store, draft.id, 'https://acme.test/press/speaker-2.jpg', { fetchImpl }), /already approved/);
+});
+
+test('photo type: decided by the file itself when the server says octet-stream', async () => {
+  const jpeg = await new (await import('jimp')).Jimp({ width: 800, height: 600, color: 0x3366ccff }).getBuffer('image/jpeg');
+  const serve = (bytes, type) => async (url) => (new URL(url).pathname === '/robots.txt'
+    ? { ok: false, status: 404, headers: new Headers(), text: async () => '' }
+    : { ok: true, status: 200, headers: new Headers({ 'content-type': type, 'content-length': String(bytes.length) }), arrayBuffer: async () => bytes });
+  const get = (bytes, type) => fetchOfficialImage({ imageUrl: 'https://img.brand.test/p.jpg' }, { fetchImpl: serve(bytes, type), brand: 'Sony' });
+
+  assert.equal(sniffImage(jpeg), 'image/jpeg');
+  const ok = await get(jpeg, 'application/octet-stream');
+  assert.equal(ok.reason, null);
+  assert.equal(ok.image.credit, 'Image: Sony');
+
+  const html = Buffer.from('<!doctype html><html><body>not an image</body></html>');
+  assert.match((await get(html, 'application/octet-stream')).reason, /not a JPEG or PNG/);
+  assert.match((await get(html, 'image/jpeg')).reason, /not a JPEG or PNG/); // a wrong label doesn't fool it
+  assert.match((await get(html, 'text/html')).reason, /Not a JPEG or PNG \(text\/html\)/);
+  const webp = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 '), Buffer.alloc(32)]);
+  assert.match((await get(webp, 'application/octet-stream')).reason, /WebP/);
 });

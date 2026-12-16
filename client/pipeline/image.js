@@ -12,6 +12,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_DOWNLOAD = 15 * 1024 * 1024; // press images can be large; we shrink them
 const MAX_SIDE = 1200;
 const TYPES = ['image/jpeg', 'image/png'];
+const GENERIC_TYPES = ['', 'application/octet-stream', 'binary/octet-stream'];
+
+// What the file really is, from its first bytes (its "magic number").
+export function sniffImage(bytes) {
+  if (bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  if (bytes.length > 8 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png';
+  return null;
+}
+const isWebp = (bytes) => bytes.length > 12 && bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP';
 
 export const hasLocalImage = (slug) => existsSync(path.join(ROOT, 'public', 'images', 'reviews', slug, 'cover.jpg'));
 
@@ -40,12 +49,16 @@ export async function fetchOfficialImage(candidate, { fetchImpl = fetch, brand }
   if (!(await robotsAllows(imageUrl, fetchImpl).catch(() => true))) return { image: null, reason: `robots.txt does not allow ${imageUrl}` };
   try {
     const res = await fetchImpl(imageUrl, { redirect: 'follow', signal: AbortSignal.timeout(20000) });
-    const type = (res.headers.get('content-type') || '').split(';')[0].trim();
+    const type = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
     if (!res.ok) return { image: null, reason: `Image download failed (${res.status}).` };
-    if (!TYPES.includes(type)) return { image: null, reason: `Not a JPEG or PNG (${type || 'unknown type'}).` };
+    // Some image servers (Sony's, for one) label photos as a generic download
+    // ("application/octet-stream"); for those the file's own first bytes decide.
+    if (!TYPES.includes(type) && !GENERIC_TYPES.includes(type)) return { image: null, reason: `Not a JPEG or PNG (${type}).` };
     if (Number(res.headers.get('content-length') || 0) > MAX_DOWNLOAD) return { image: null, reason: 'Image file is too large.' };
     const bytes = Buffer.from(await res.arrayBuffer());
     if (bytes.length > MAX_DOWNLOAD) return { image: null, reason: 'Image file is too large.' };
+    const kind = sniffImage(bytes);
+    if (!kind) return { image: null, reason: isWebp(bytes) ? 'The image is WebP, which is not supported. Use a .jpg or .png link, or save it as JPEG.' : 'The file is not a JPEG or PNG image.' };
     const { Jimp } = await import('jimp'); // decoding also proves it is a real image
     const img = await Jimp.read(bytes);
     if (img.width < 400 || img.height < 300) return { image: null, reason: `Image is too small (${img.width}x${img.height}).` };
