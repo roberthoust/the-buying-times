@@ -20,6 +20,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
     "@google/genai": "^3.10.0",
+    "@jimp/core": "^2.3.1",
+    "@jimp/wasm-webp": "^2.3.1",
     "nodemailer": "^10.6.7",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

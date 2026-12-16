@@ -56,7 +56,7 @@ Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (7), `fetchTo
 
 ## Product photos
 
-Research suggests the manufacturer's official product image. The pipeline downloads it only from public https sites that allow it in robots.txt. It accepts real JPEG or PNG files up to 15 MB (decoding with Jimp proves the file is an image), rejects images smaller than 400x300, shrinks them to fit within 1200x1200, re-encodes them as JPEG, and saves the photo next to the draft. The editor sees it in `/admin` and chooses whether to use it. Approved photos are credited ("Image: Brand"). Research is told to use only the manufacturer's own pages, never review sites, stores, Amazon or image search, and Amazon can't be fetched at all. A missing photo never stops a draft.
+Research suggests the manufacturer's official product image. The pipeline downloads it only from public https sites that allow it in robots.txt. It accepts real JPEG, PNG or WebP files up to 15 MB, judged by the file's own first bytes when a server labels it as a generic download (decoding with Jimp, plus its official WebP plugin, proves the file is an image), rejects images smaller than 400x300, shrinks them to fit within 1200x1200, re-encodes them as JPEG, and saves the photo next to the draft. The editor sees it in `/admin` and chooses whether to use it. Approved photos are credited ("Image: Brand"). Research is told to use only the manufacturer's own pages, never review sites, stores, Amazon or image search, and Amazon can't be fetched at all. A missing photo never stops a draft.
 
 ## Content rules the pipeline follows
 
