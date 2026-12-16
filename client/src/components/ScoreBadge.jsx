@@ -2,12 +2,11 @@ import styles from './ScoreBadge.module.css';
 
 const tone = { Buy: styles.buy, Consider: styles.consider, Skip: styles.skip };
 
-export function VerdictLabel({ label, preliminary }) {
+export function VerdictLabel({ label }) {
   if (!label) return null;
   return (
     <span className={`${styles.label} ${tone[label] || ''}`}>
       {label}
-      {preliminary && <span className={styles.prelim}> · preliminary</span>}
     </span>
   );
 }

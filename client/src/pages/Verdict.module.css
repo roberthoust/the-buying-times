@@ -30,7 +30,8 @@
   box-shadow: var(--shadow);
   background: #fff;
 }
-.verdictScore { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.verdictScore { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; min-width: 120px; }
+.scoreCaption { display: flex; flex-direction: column; gap: 0.2rem; margin: 0; padding-top: 0.5rem; border-top: 1px solid var(--rule); width: 100%; }
 .verdictBody h2 { margin-bottom: 0.5rem; }
 .verdictLine { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.45; }
 .fitGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0; }
@@ -39,7 +40,8 @@
 .plusList li::marker { content: '+  '; color: var(--buy); font-weight: 700; }
 .minusList li::marker { content: '–  '; color: var(--skip); font-weight: 700; }
 .evidence { font-weight: 600; margin: 0.5rem 0 0; }
-.prelimNote { font-size: 0.9rem; color: var(--ink-soft); background: var(--consider-soft); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.75rem 0 0; }
+.prelimNote { font-size: 0.875rem; color: var(--muted); margin: 0.35rem 0 0; }
+.scoreBasis { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; align-items: start; }
 .section { margin-bottom: 3rem; }
@@ -82,6 +84,7 @@
   .header { grid-template-columns: 1fr; gap: 1.25rem; }
   .headImage { order: -1; }
   .verdictBox { grid-template-columns: 1fr; padding: 1.25rem; gap: 1rem; }
-  .verdictScore { flex-direction: row; justify-content: flex-start; }
+  .verdictScore { flex-direction: row; align-items: center; gap: 1rem; }
+  .scoreCaption { border-top: 0; border-left: 1px solid var(--rule); padding: 0 0 0 1rem; width: auto; }
   .fitGrid { grid-template-columns: 1fr; gap: 0.5rem; }
 }

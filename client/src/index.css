@@ -8,9 +8,13 @@
   --muted: #6b7280;
   --rule: #e5e7eb;
   --surface: #ffffff;
-  --surface-tint: #f8faf9;
-  --accent: #0f5c4d;
-  --accent-soft: #e6f2ef;
+  --surface-tint: #f6f8fb;
+  /* Brand: deep navy (trust, competence). Accent: one clear blue for links and buttons. */
+  --brand: #1e3a8a;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eef3fe;
+  /* Green, amber and red are reserved for Buy, Consider and Skip only. */
 
   --buy: #15803d;
   --buy-soft: #e8f5ec;
@@ -87,4 +91,4 @@ button, input, select, textarea { font: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 /* Older blog and guide styles use these names */
-:root { --bg: #ffffff; --text: var(--ink); --border: var(--rule); --accent-hover: #0b4a3e; }
+:root { --bg: #ffffff; --text: var(--ink); --border: var(--rule); }

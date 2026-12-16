@@ -1,34 +1,28 @@
+/* Simple score: a plain number, no colored bubble. */
 .badge {
   display: inline-flex;
   align-items: baseline;
-  justify-content: center;
-  border-radius: 999px;
-  color: #fff;
+  font-family: var(--font-serif);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: var(--muted);
+  color: var(--brand);
+  line-height: 1;
   flex-shrink: 0;
 }
-.sm { width: 52px; height: 52px; align-items: center; font-size: 1.05rem; }
-.md { width: 76px; height: 76px; align-items: center; font-size: 1.6rem; }
-.lg { width: 104px; height: 104px; align-items: center; font-size: 2.3rem; }
-.of { font-size: 0.42em; font-weight: 600; opacity: 0.85; margin-left: 1px; }
-.sm .of { display: none; }
-.buy { background: var(--buy); }
-.consider { background: var(--consider); }
-.skip { background: var(--skip); }
-.none { background: var(--rule); color: var(--muted); }
+.sm { font-size: 1.25rem; }
+.md { font-size: 1.8rem; }
+.lg { font-size: 3rem; }
+.of { font-size: 0.4em; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.none { color: var(--muted); }
 
 .label {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  color: var(--ink-soft);
 }
-.label.buy { background: var(--buy-soft); color: var(--buy); }
-.label.consider { background: var(--consider-soft); color: var(--consider); }
-.label.skip { background: var(--skip-soft); color: var(--skip); }
-.prelim { font-weight: 600; text-transform: none; letter-spacing: 0; }
+.label.buy { color: var(--buy); }
+.label.consider { color: var(--consider); }
+.label.skip { color: var(--skip); }

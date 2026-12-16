@@ -64,7 +64,7 @@ export default function Compare() {
               {picked.map((v) => (
                 <div key={v.slug} className={styles.scoreCell}>
                   <ScoreBadge score={v.computed.score} label={v.computed.label} size="sm" />
-                  <VerdictLabel label={v.computed.label} preliminary={v.computed.preliminary} />
+                  <VerdictLabel label={v.computed.label} />
                 </div>
               ))}
             </Row>

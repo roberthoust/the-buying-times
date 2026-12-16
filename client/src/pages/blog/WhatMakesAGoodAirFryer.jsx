@@ -6,7 +6,7 @@ function WhatMakesAGoodAirFryer() {
   const blogUrl = 'https://buyingverdict.com/blog/what-makes-a-good-air-fryer';
   const blogTitle = 'What Makes a Good Air Fryer?';
   const description = 'Explore key features to look for in an air fryer—from size to performance. See why the Ninja AF101 is our top choice for 2025.';
-  const image = 'https://buyingverdict.com/images/ninja-af101-air-fryer.jpg'; // replace with actual image if available
+  const image = 'https://buyingverdict.com/images/og-default.png';
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -53,9 +53,9 @@ function WhatMakesAGoodAirFryer() {
 
       <p>
         Air fryers have exploded in popularity—and for good reason. The right model can bring
-        crispy, golden meals to your table with little oil and minimal mess. After reviewing
-        several top contenders, I found the <Link to="/reviews/ninja-af101-air-fryer">Ninja AF101 Air Fryer</Link> to be the most
-        balanced for performance, ease of use, and value—especially for smaller households.
+        crispy, golden meals to your table with little oil and minimal mess. Our editor owns
+        and uses the <Link to="/reviews/ninja-af101-air-fryer">Ninja AF101 Air Fryer</Link> and finds it a good balance of
+        performance, ease of use and value, especially for smaller households.
       </p>
 
       <h2>Key Features to Consider</h2>
@@ -76,7 +76,7 @@ function WhatMakesAGoodAirFryer() {
       <h2>Our Recommendation</h2>
       <p>
         The <Link to="/reviews/ninja-af101-air-fryer">Ninja AF101 Air Fryer</Link> delivers consistent results with a compact footprint
-        and intuitive digital controls. Read our full review to learn why it's one of the best air fryers you can buy in 2025.
+        and intuitive digital controls. It is the one our editor uses at home.
       </p>
 
       <div className={styles.backLink}>

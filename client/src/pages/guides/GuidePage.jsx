@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './GuidePage.module.css';
+import { AffiliateDisclosure } from '../../components/Notices';
 
 const guides = import.meta.glob('/src/data/guides/*.json', { eager: true, import: 'default' });
 
@@ -82,9 +83,11 @@ export default function GuidePage() {
       ) : null}
       <p className={styles.intro}>{guide.intro}</p>
 
+      <AffiliateDisclosure />
+
       {/* Above-the-fold CTA */}
       <div className={styles.topCta}>
-        <a href={guide.items[0].affiliateUrl} target="_blank" rel="noopener noreferrer" className={styles.buyButton}>
+        <a href={guide.items[0].affiliateUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.buyButton}>
           Check today’s top pick on Amazon
         </a>
       </div>
@@ -98,7 +101,7 @@ export default function GuidePage() {
               <p className={styles.blurb}>{it.blurb}</p>
               {it.tags?.length ? <div className={styles.tags}>{it.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}</div> : null}
               <div className={styles.actions}>
-                <a href={it.affiliateUrl} target="_blank" rel="noopener noreferrer" className={styles.buyButton}>
+                <a href={it.affiliateUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.buyButton}>
                   Check price on Amazon
                 </a>
               </div>
@@ -111,7 +114,7 @@ export default function GuidePage() {
 
       {/* Bottom CTA */}
       <div className={styles.bottomCta}>
-        <a href={guide.items[0].affiliateUrl} target="_blank" rel="noopener noreferrer" className={styles.buyButton}>
+        <a href={guide.items[0].affiliateUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.buyButton}>
           View top pick on Amazon
         </a>
       </div>
