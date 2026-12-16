@@ -1,0 +1,558 @@
+{
+  "slug": "corsair-m55-rgb-pro",
+  "productName": "Corsair M55 RGB Pro",
+  "title": "Corsair M55 RGB Pro",
+  "headline": "Corsair M55 RGB Pro: a cheap, light, truly ambidextrous mouse with a few rough edges",
+  "brand": "Corsair",
+  "category": "tech",
+  "subcategory": "mice",
+  "image": "/images/reviews/corsair-m55-rgb-pro/cover.jpg",
+  "imageAlt": "Corsair M55 RGB Pro wired gaming mouse with a symmetrical shape and thumb buttons on both sides",
+  "amazon": {
+    "asin": "B07QZHSTLC"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "The M55 RGB Pro is a low-cost wired mouse that critics like for its symmetrical, left-hand-friendly design, comfort and solid performance. Reviewers note misclick-prone right thumb buttons and clunky software, and a few owners report sensor and durability issues.",
+    "bestFor": [
+      {
+        "text": "Left-handed players who want thumb buttons on both sides and left- or right-handed button modes.",
+        "sources": [
+          "e1",
+          "s1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Buyers on a budget. It cost about $40 at launch.",
+        "sources": [
+          "e3",
+          "s1",
+          "e2"
+        ]
+      },
+      {
+        "text": "Players who like a light mouse with a smooth glide.",
+        "sources": [
+          "e2",
+          "e3",
+          "s1"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You rest your fingers on the right side. Tom's Guide found the right thumb buttons easy to click by accident.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "You want the fastest, most specialized mouse for one genre. GamesRadar says it is not the fastest, and Tom's Guide says it does not excel in any single genre.",
+        "sources": [
+          "e3",
+          "e1"
+        ]
+      },
+      {
+        "text": "You prefer a heavier mouse. Tom's Hardware warns the light weight can cause overshooting at first.",
+        "sources": [
+          "e2"
+        ]
+      },
+      {
+        "text": "You need deep macro tools. Tom's Hardware found iCUE hard to navigate, with macros recorded one at a time.",
+        "sources": [
+          "e2"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Three expert reviews from 2019 all recommend the M55 RGB Pro, two of them with reservations. They agree on its ambidextrous design, comfort, light weight and low price, but differ on how fast it is and how good Corsair's iCUE software is.",
+    "points": [
+      {
+        "heading": "Built for both hands",
+        "text": "All three reviews praise the symmetrical design. Tom's Guide highlights left-handed, right-handed and all-buttons modes in iCUE and says left-handed gamers can buy it with confidence.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Comfortable and precise",
+        "text": "Tom's Guide calls the grip comfortable. GamesRadar calls it comfortable and precise, with a smooth glide.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Good in fast games",
+        "text": "Tom's Hardware says the sensor stayed true during fast flicks and calls it \"a great budget mouse for twitch shooters.\"",
+        "sources": [
+          "e2"
+        ]
+      },
+      {
+        "heading": "Easy DPI changes",
+        "text": "Tom's Guide describes DPI switching as effortless. It tested the mouse in both a strategy game and a shooter.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "heading": "Right thumb buttons and grips",
+        "text": "Tom's Guide found the right-side thumb buttons easy to press by accident. GamesRadar did not like the rubber side grips.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Software is mixed",
+        "text": "Tom's Hardware finds the iCUE interface hard to navigate and dislikes recording macros one by one.",
+        "sources": [
+          "e2"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 26,
+    "positiveShare": 58,
+    "reliabilityDeductions": 3,
+    "summary": "Owner data is limited: 26 opinions drawn from six YouTube videos and their comments, with about 58% positive. Comfort, value and the left-handed design get the most praise. The most common complaints, each from a few owners, concern the sensor feel and the side buttons. Most durability reports come from single owners.",
+    "praises": [
+      {
+        "text": "Four owners describe the shape as comfortable and easy to grip, including one with big hands using a claw grip.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Three left-handed owners value the symmetrical design, buttons on both sides and the easy click swap in software.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners see it as good value and quality for the money.",
+        "sources": [
+          "o1",
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners say it held up well, over periods from three months to one or two years.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners find the side buttons useful for video editing and 3D/CAD work.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners like the customizable DPI button and presets.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners call the look elegant and the glide smooth and fast.",
+        "sources": [
+          "o2",
+          "o5"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Three owners criticize the sensor, saying it can feel sluggish, has a high lift-off distance, and reportedly spun out in a tilt/slam test.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners are confused or let down by the side buttons. One says left and right side buttons mirror each other for in-game binds, and others report the right-side buttons not working.",
+        "sources": [
+          "o2",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners find the cable stiff or poor.",
+        "sources": [
+          "o1",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners report startup trouble: the mouse sometimes failed to turn on, and one saw random disconnects and PC freezes at boot.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "Two owners say the fit or weight was wrong for them. One with big hands found it uncomfortable and another found it too heavy.",
+        "sources": [
+          "o5",
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner says the scroll wheel sometimes registers the wrong direction.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One owner's mouse developed double-clicking after about two years.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner says the scroll wheel became buggy and the sensor less responsive over a year.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner's mouse broke within a month of moderate daily use.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners report the mouse intermittently failing to power on or disconnecting at PC startup.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Speed in fast games",
+      "text": "Tom's Hardware rates it highly for twitch shooters. GamesRadar says it is not the fastest mouse available, and Tom's Guide says it does not excel in any one genre. Three owners also criticize the sensor feel.",
+      "sources": [
+        "e2",
+        "e3",
+        "e1",
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "topic": "iCUE software",
+      "text": "Tom's Guide finds iCUE's handedness modes useful. Tom's Hardware finds the interface hard to navigate and macro setup tedious.",
+      "sources": [
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "topic": "Light weight",
+      "text": "GamesRadar treats the light weight as a plus. Tom's Hardware also likes it but warns it can cause overshooting at first. One owner found it too heavy.",
+      "sources": [
+        "e3",
+        "e2",
+        "o3"
+      ]
+    },
+    {
+      "topic": "Comfort for big hands",
+      "text": "One owner with big hands found it comfortable with a claw grip, while another with big hands found it uncomfortable.",
+      "sources": [
+        "o1",
+        "o2",
+        "o5"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Connectivity",
+      "value": "Wired, USB 2.0 Type-A",
+      "source": "s1"
+    },
+    {
+      "label": "Sensor",
+      "value": "PixArt PAW3327 optical",
+      "source": "s1"
+    },
+    {
+      "label": "Resolution",
+      "value": "200–12,400 DPI in 100 DPI steps",
+      "source": "s1"
+    },
+    {
+      "label": "Tracking speed",
+      "value": "Up to 220 IPS",
+      "source": "s1"
+    },
+    {
+      "label": "Acceleration",
+      "value": "Up to 30 G",
+      "source": "s1"
+    },
+    {
+      "label": "Report rate",
+      "value": "1000 Hz",
+      "source": "s1"
+    },
+    {
+      "label": "Buttons",
+      "value": "8",
+      "source": "s1"
+    },
+    {
+      "label": "DPI presets",
+      "value": "Five, customizable",
+      "source": "s1"
+    },
+    {
+      "label": "Onboard profiles",
+      "value": "1",
+      "source": "s1"
+    },
+    {
+      "label": "RGB lighting",
+      "value": "2-zone",
+      "source": "s1"
+    },
+    {
+      "label": "Feet",
+      "value": "Large PTFE",
+      "source": "s1"
+    },
+    {
+      "label": "Cable",
+      "value": "1.8 m braided",
+      "source": "s1"
+    },
+    {
+      "label": "Dimensions",
+      "value": "124.4 × 57.25 × 40 mm",
+      "source": "s1"
+    },
+    {
+      "label": "Weight",
+      "value": "86 g without cable",
+      "source": "s1"
+    },
+    {
+      "label": "Warranty",
+      "value": "Two years",
+      "source": "s1"
+    },
+    {
+      "label": "Launch price",
+      "value": "About $40 at launch",
+      "source": "s1"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "SteelSeries Rival 110",
+      "text": "Tom's Hardware notes a similar design at a lower price, but its extra buttons are on one side only.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Roccat Kova Aimo",
+      "text": "Suggested as an alternative by Tom's Guide.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "SteelSeries Sensei 310",
+      "text": "Suggested as an alternative by Tom's Guide.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Logitech G502",
+      "text": "Tom's Hardware points to it for buyers who want a heavier mouse.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Razer Naga Trinity",
+      "text": "Another heavier option Tom's Hardware mentions for those who dislike a light mouse.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Corsair Dark Core RGB Pro",
+      "text": "A pricier Corsair mouse. GamesRadar says the M55 is in some ways second only to it.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Corsair M55 RGB Pro Review: Elegant, Inexpensive and Ambidextrous",
+      "url": "https://www.tomsguide.com/us/corsair-m55-rgb-pro,review-6570.html",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Marshall Honorof",
+      "published": "2019-06-13",
+      "quote": "Left-handed gamers can purchase the Corsair M55 RGB Pro with confidence."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Tom's Hardware",
+      "title": "Corsair M55 RGB Pro Review: Speedy Budget Gaming Mouse",
+      "url": "https://www.tomshardware.com/reviews/corsair-m55-rgb-pro-gaming-mouse,6195.html",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 7,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends with reservations"
+      },
+      "author": "Matthew Hanson",
+      "published": "2019-08-10",
+      "quote": "The Corsair M55 RGB Pro is a great budget mouse for twitch shooters."
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "GamesRadar",
+      "title": "Corsair M55 RGB Pro review: 'Chic, ambidextrous, and user-friendly'",
+      "url": "https://www.gamesradar.com/corsair-m55-rgb-pro-review/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Benjamin Abbott",
+      "published": "2019-06-19",
+      "quote": "Chic, ambidextrous, and user-friendly"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Corsair",
+      "title": "Corsair expands its lineup of performance gaming mice with the new NIGHTSWORD RGB and M55 RGB PRO (press release, 13 June 2019)",
+      "url": "https://www.corsair.com/newsroom/press-release/corsair-expands-its-lineup-of-performance-gaming-mice-with-the-new-nightsword-rgb-and-m55-rgb-pro",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: SORROWANGIE",
+      "title": "Corsair M55 RGB Pro Long Term Review (1 Year Usage) (Owner video and 3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=_xU2h4L9On0",
+      "checked": "2026-12-16",
+      "published": "2022-06-04"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Hardline Nexus",
+      "title": "Corsair M55 RGB Pro Gaming Mouse Review (11 owner comments)",
+      "url": "https://www.youtube.com/watch?v=ySDdtxc_-2o",
+      "checked": "2026-12-16",
+      "published": "2019-06-13"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: SeaJet",
+      "title": "Corsair M55 RGB PRO Review (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=5uYDUWrDRzM",
+      "checked": "2026-12-16",
+      "published": "2019-06-25"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: We Do Tech",
+      "title": "Affordable + Lightweight = Awesomeness - Corsair M55 Pro Review (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Jseuy4Ara3o",
+      "checked": "2026-12-16",
+      "published": "2019-08-12"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: technowarriorstv",
+      "title": "Corsair M55 RGB pro gaming mouse video Review (3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=AyS-8fYY4zw",
+      "checked": "2026-12-16",
+      "published": "2019-11-19"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Gamers Honey",
+      "title": "Corsair M55 RGB Pro Review... Its AMAZING! (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=8GSsbaIsspw",
+      "checked": "2026-12-16",
+      "published": "2021-03-01"
+    }
+  ],
+  "editorNotes": {
+    "author": "Buying Verdict editor",
+    "intro": "Our editor owns this mouse and wrote these notes from more than two years of use.",
+    "sections": [
+      {
+        "heading": "A Comfortable and Adaptable Everyday Mouse",
+        "text": "The Corsair M55 RGB Pro is designed with versatility at its core. Its true ambidextrous shape, featuring mirrored thumb buttons on both sides, makes it a rare gem for left-handed users without compromising comfort for right-handed folks. The contoured body feels natural in the hand and supports various grip styles, whether you're a fingertip, claw, or palm gripper. Its matte finish also helps resist sweat during long work or gaming sessions, a small but welcome touch that adds to its day-to-day usability."
+      },
+      {
+        "heading": "Solid Performance with Room to Customize",
+        "text": "Under the hood, the M55 packs a 12,400 DPI optical sensor, which may not match the ultra-high-end models, but performs more than capably for casual to intermediate gaming and productivity tasks. Tracking is smooth and responsive, even on less-than-ideal surfaces. Corsair's iCUE software allows for precise tuning of DPI steps, polling rate, and RGB zones — though some users might find the software interface less intuitive at first. Once configured, you can save your settings directly to the onboard memory, making it easy to move between systems without reprogramming."
+      },
+      {
+        "heading": "Long-Term Use and Durability Concerns",
+        "text": "While the M55 impresses initially, its long-term durability isn’t flawless. Over time, the mouse wheel may become less tactile and the primary switches can develop a slightly mushy feel — particularly after a year or more of heavy use. Still, the mouse has held up well in general usage scenarios for over two years in our experience. This makes it a solid performer in the budget-to-mid-range category, especially for users who don’t abuse their gear or need esports-level precision."
+      },
+      {
+        "heading": "A Fair Tradeoff for the Price",
+        "text": "The biggest compromise is the lack of wireless connectivity. For some, the wired connection ensures lower latency and peace of mind during intense moments, but for others, it's a tether that feels outdated in 2025. That said, you’re getting excellent reliability, ambidextrous ergonomics, RGB customization, and decent performance — all for a very reasonable price point."
+      },
+      {
+        "heading": "Final Thoughts",
+        "text": "If you’re after a well-rounded wired mouse that feels comfortable no matter your dominant hand, the Corsair M55 RGB Pro is a smart buy. It won’t blow you away with cutting-edge tech, but it nails the fundamentals and offers enough customization to make it feel like yours. Just keep expectations in check for long-term switch durability, and you’ll likely be pleasantly surprised by how far your dollar stretches here."
+      }
+    ]
+  }
+}
