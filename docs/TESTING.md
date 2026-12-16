@@ -1,13 +1,13 @@
 # Tests
 
-The project has **33 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **37 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 33 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 37 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
@@ -115,6 +115,9 @@ A dark product on a see-through background comes out on white (JPEG would otherw
 **33. research: sites that disallow Claude are blocked up front and not suggested**
 Review sites whose robots.txt disallows Claude (CNET, Wired, Serious Eats and others) are in the search and fetch blocklist, and the research prompt lists them as unusable while pointing at sites that allow it (RTINGS and others).
 
+**34. score check: star ratings drawn as images are read from the page's data**
+A Tom's Guide-style page shows its 4/5 only as a star image, but states it in its review data (schema.org JSON-LD). The check reads that, so the score is confirmed instead of sent to the editor. Microdata and a star image's label ("4.5 out of 5 stars") also count. Readers' ratings (aggregateRating), pages that rate several products, and broken data never count. The page is fetched only where robots.txt allows.
+
 ## Research queue (`queue.test.js`)
 
 The queue holds products waiting for a draft, and runs them on a schedule with a spending cap.
@@ -149,6 +152,18 @@ The fourth message from the same address within 10 minutes is refused with `429 
 
 **22. admin sign-in: short passwords refused, attempts limited**
 The admin login won't work if the configured password is too short. A correct login sets a secure cookie (`HttpOnly; Secure; SameSite=Strict`). After 5 attempts from one address within 15 minutes, the next is refused with `429`, which slows down password guessing.
+
+## Editor page (`admin.test.js`)
+
+The editor page turns draft data into plain words. These check that mapping (`src/pages/admin/status.js`).
+
+**35. admin: drafts land in the right tab, and an approved draft never says it can't be published**
+
+**36. admin: the checklist puts problems in plain words** (an unconfirmed expert score becomes a tick box with a link to the review; a short evidence count says exactly how many were found and needed)
+
+**37. admin: stopped runs and photos** (why a run stopped, in one line; which photo a card shows)
+
+To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 
 ---
 

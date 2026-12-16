@@ -11,7 +11,7 @@ import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-import { parsePageCheck, reconcile } from '../pipeline/steps/scorecheck.js';
+import { fetchPageHtml, parsePageCheck, reconcile, structuredScore, withPageData } from '../pipeline/steps/scorecheck.js';
 import { keyWords, titleNamesProduct } from '../pipeline/owners.js';
 import { BLOCKED_DOMAINS, NO_AI_OUTLETS } from '../pipeline/config.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
@@ -394,4 +394,47 @@ test('research: sites that disallow Claude are blocked up front and not suggeste
   assert.match(prompt, /RTINGS/);
   assert.match(prompt, /cnet\.com.*can't be used/);
   assert.doesNotMatch(prompt, /for example[^.]*Wired/);
+});
+
+// A review page that draws its stars as images: the text shows no score, but
+// the page states it as data. Shaped like a real Tom's Guide review page.
+const TOMS_LIKE = `<html><head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Review","name":"Corsair M55 RGB Pro review",
+"itemReviewed":{"@type":"Product","name":"Corsair M55 RGB Pro","aggregateRating":{"@type":"AggregateRating","ratingValue":"3.2","bestRating":"5"}},
+"reviewRating":{"@type":"Rating","ratingValue":"4","bestRating":"5","worstRating":"1"},"author":{"@type":"Person","name":"A Reviewer"}}</script>
+</head><body><div class="verdict"><span class="rating"><img src="/stars-4.svg" alt=""></span><p>Our verdict ...</p></div></body></html>`;
+
+test('score check reads star ratings the page states as data, never readers’ ratings', async () => {
+  assert.deepEqual(structuredScore(TOMS_LIKE).publishedScore, { value: 4, scale: 5 }); // not the 3.2 aggregate
+  // JSON-LD inside @graph, microdata, and an accessible label on the star image
+  assert.deepEqual(structuredScore('<script type="application/ld+json">{"@graph":[{"@type":"WebPage"},{"@type":["Review"],"reviewRating":{"ratingValue":8.5,"bestRating":10}}]}</script>').publishedScore, { value: 8.5, scale: 10 });
+  assert.deepEqual(structuredScore('<div itemprop="reviewRating" itemscope><meta itemprop="ratingValue" content="3.5"><meta itemprop="bestRating" content="5"></div>').publishedScore, { value: 3.5, scale: 5 });
+  assert.deepEqual(structuredScore('<span class="stars" aria-label="Rating: 4.5 out of 5 stars"></span>').publishedScore, { value: 4.5, scale: 5 });
+  // Only readers' ratings, several products (a best-of list), or nothing: no score
+  assert.equal(structuredScore('<script type="application/ld+json">{"@type":"Product","aggregateRating":{"ratingValue":"4.6","bestRating":"5"}}</script>'), null);
+  assert.equal(structuredScore('<img alt="4 out of 5 stars"><img alt="3 out of 5 stars">'), null);
+  assert.equal(structuredScore('<p>Great mouse, 9 out of 10 people agree</p>'), null);
+  assert.equal(structuredScore('<script type="application/ld+json">{broken</script>'), null);
+
+  // The Corsair case: research said 4/5 from Tom's Guide; the page text showed none.
+  const review = { outlet: "Tom's Guide", url: 'https://www.tomsguide.com/x', publishedScore: { value: 4, scale: 5 }, recommendation: 'recommends' };
+  const textOnly = { pageLoaded: true, publishedScore: null, scoreText: null, recommendation: 'recommends', published: null, author: null };
+  assert.equal(reconcile(review, textOnly).check.status, 'unverified');
+  const checked = reconcile(review, withPageData(textOnly, TOMS_LIKE));
+  assert.equal(checked.check.status, 'verified');
+  assert.match(checked.check.scoreText, /^4 out of 5 \(from the page’s review data\)$/);
+  // The data disagrees with research: the page wins and the editor is told.
+  const corrected = reconcile({ ...review, publishedScore: { value: 3, scale: 5 } }, withPageData(textOnly, TOMS_LIKE));
+  assert.equal(corrected.check.status, 'corrected');
+  assert.deepEqual(corrected.review.publishedScore, { value: 4, scale: 5 });
+  // A score the page text did show is never replaced by page data.
+  const shown = { ...textOnly, publishedScore: { value: 8, scale: 10 }, scoreText: '8/10' };
+  assert.equal(withPageData(shown, TOMS_LIKE), shown);
+
+  // The page is fetched only where robots.txt allows, and failures are quiet.
+  const page = (status, body, type = 'text/html') => ({ ok: status < 400, status, headers: new Headers({ 'content-type': type }), text: async () => body });
+  const site = (robots) => async (url) => (new URL(url).pathname === '/robots.txt' ? page(200, robots, 'text/plain') : page(200, TOMS_LIKE));
+  assert.equal(await fetchPageHtml('https://open.test/x', { fetchImpl: site('') }), TOMS_LIKE);
+  assert.equal(await fetchPageHtml('https://closed.test/x', { fetchImpl: site('User-agent: *\nDisallow: /') }), null);
+  assert.equal(await fetchPageHtml('https://offline.test/x', { fetchImpl: async () => { throw new Error('offline'); } }), null);
 });
