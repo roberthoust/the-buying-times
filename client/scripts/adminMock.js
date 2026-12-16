@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
-import { dropExpertScore, fixItem, mergeSources } from '../pipeline/review.js';
+import { dropExpertScore, editItem, editLive, fixItem, mergeSources } from '../pipeline/review.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -19,7 +19,7 @@ export function adminMock(dir) {
     id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
     factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length, costUsd: d.cost?.totalUsd ?? null,
     brand: d.verdict.brand, headline: d.verdict.headline || null, image: d.verdict.image || null,
-    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null, ratingChecks: ratingChecksFor(d),
+    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null, supersededBy: d.supersededBy || null, editOf: d.editOf || null, ratingChecks: ratingChecksFor(d),
   });
   const json = (res, code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
   const readBody = (req) => new Promise((ok) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => ok(b ? JSON.parse(b) : {})); });
@@ -51,11 +51,14 @@ export function adminMock(dir) {
             const d = drafts.get(b.id);
             if (!d) return json(res, 404, { error: 'Draft not found' });
             if (b.action === 'approve') Object.assign(d, { status: 'approved', approvedAt: new Date().toISOString(), gate: { ...d.gate, ready: true, reasons: [] } });
+            if (b.action === 'approve' && d.editOf && drafts.get(d.editOf)) drafts.get(d.editOf).supersededBy = d.id;
             if (b.action === 'reject') Object.assign(d, { status: 'rejected' });
             if (b.action === 'edit') d.verdict = b.verdict;
-            const store = { getDraft: async () => d, saveDraft: async (x) => { drafts.set(x.id, x); } };
+            const store = { getDraft: async (x) => drafts.get(x), saveDraft: async (x) => { drafts.set(x.id, structuredClone(x)); }, listDrafts: async () => [...drafts.values()], getPublished: async () => null };
             try {
               if (b.action === 'dropScore') return json(res, 200, await dropExpertScore(store, b.id, { url: b.url, outlet: b.outlet }));
+              if (b.action === 'editLive') return json(res, 200, await editLive(store, b.id));
+              if (b.action === 'editItem') return json(res, 200, await editItem(store, b.id, b));
               if (b.action === 'fixItem') return json(res, 200, await fixItem(store, b.id, b));
               if (b.action === 'mergeSources') return json(res, 200, await mergeSources(store, b.id));
             } catch (err) {

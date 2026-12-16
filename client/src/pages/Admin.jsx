@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
 import { BUCKETS, basisLine, bucketOf, checklistFor, photoFor, statusBadge, stoppedReason, withExpertScore } from './admin/status.js';
+import { editableItems } from '../lib/fixes.js';
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -87,11 +88,11 @@ function DraftCard({ d, onOpen }) {
 
 // "The review shows a different score": fix that one expert score without
 // the JSON editor. The text and gate are checked again on save.
-function ChangeScore({ item, onSave }) {
+function ChangeScore({ item, onSave, label = 'The review shows a different score' }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(String(item.rating.value));
   const [scale, setScale] = useState(String(item.rating.scale));
-  if (!open) return <button type="button" className={styles.linkButton} onClick={() => setOpen(true)}>The review shows a different score</button>;
+  if (!open) return <button type="button" className={styles.linkButton} onClick={() => setOpen(true)}>{label}</button>;
   const save = async (e) => {
     e.preventDefault();
     if (await onSave(Number(value), Number(scale))) setOpen(false);
@@ -110,20 +111,80 @@ function ChangeScore({ item, onSave }) {
 
 const sourceName = (s) => `${s.outlet} (${s.type === 'expert' ? 'review' : s.type === 'spec' ? 'specs' : 'owners'}, ${s.id})`;
 
+// One sentence (or spec row) and the sources behind it, as a small form.
+function EditForm({ editable, sources, name, onSave, onCancel }) {
+  const [text, setText] = useState(editable.text || '');
+  const [picked, setPicked] = useState(editable.sources || []);
+  const isSpec = editable.kind === 'spec';
+  const toggle = (id) => setPicked((p) => (isSpec ? [id] : p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const save = (e) => {
+    e.preventDefault();
+    onSave({ text, sources: picked });
+  };
+  return (
+    <form className={styles.editItem} onSubmit={save}>
+      <label>
+        <span>{isSpec ? `Spec: ${editable.label}` : editable.label || 'Text'}</span>
+        {isSpec
+          ? <input value={text} onChange={(e) => setText(e.target.value)} required />
+          : <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} required />}
+      </label>
+      <fieldset>
+        <legend>{isSpec ? 'Source' : 'Sources that support it'}</legend>
+        {sources.filter((s) => !isSpec || s.type !== 'owner').map((s) => (
+          <label key={s.id} className={styles.sourcePick}>
+            <input type={isSpec ? 'radio' : 'checkbox'} name={name} checked={picked.includes(s.id)} onChange={() => toggle(s.id)} />
+            {sourceName(s)}
+          </label>
+        ))}
+      </fieldset>
+      <div className={styles.editButtons}>
+        <button type="submit" className={styles.secondary}>Save</button>
+        <button type="button" className={styles.quiet} onClick={onCancel}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+// Every sentence and spec row of the page, each with its own Edit button.
+function EditAnyPart({ verdict, onSave }) {
+  const [open, setOpen] = useState(null);
+  const byId = Object.fromEntries(verdict.sources.map((s) => [s.id, s]));
+  const items = editableItems(verdict);
+  return (
+    <details className={styles.details}>
+      <summary>Change any sentence or spec</summary>
+      <p className={styles.hint}>Click Edit next to any line to change its wording or its sources. Everything is checked again when you save.</p>
+      {[...new Set(items.map((i) => i.section))].map((section) => (
+        <div key={section}>
+          <h4>{section}</h4>
+          <ul className={styles.editList}>
+            {items.filter((i) => i.section === section).map((i) => (
+              <li key={i.path}>
+                {open === i.path ? (
+                  <EditForm editable={i} sources={verdict.sources} name={`edit-${i.path}`} onSave={async (change) => { if (await onSave(i.path, change)) setOpen(null); }} onCancel={() => setOpen(null)} />
+                ) : (
+                  <>
+                    <span>{i.kind === 'spec' ? <><strong>{i.label}:</strong> {i.text}</> : <>{i.label && <strong>{i.label}. </strong>}{i.text}</>} <span className={styles.where}>({i.sources.map((id) => byId[id]?.outlet || id).join(', ')})</span></span>
+                    <button type="button" className={styles.linkButton} onClick={() => setOpen(i.path)}>Edit</button>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  );
+}
+
 // Fixing a fact-check item without the JSON editor: apply the suggested fix
 // (shown as before → after), or edit just that sentence and its sources.
 function FixItem({ item, sources, onFix, onMerge }) {
   const [editing, setEditing] = useState(false);
-  const [text, setText] = useState(item.editable?.text || '');
-  const [picked, setPicked] = useState(item.editable?.sources || []);
   const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
   const names = (ids) => ids.map((id) => (byId[id] ? sourceName(byId[id]) : id)).join(', ');
   const isSpec = item.editable?.kind === 'spec';
-  const toggle = (id) => setPicked((p) => (isSpec ? [id] : p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
-  const save = async (e) => {
-    e.preventDefault();
-    if (await onFix({ text, sources: picked })) setEditing(false);
-  };
   return (
     <div className={styles.fixBox}>
       {item.merge && (
@@ -146,38 +207,16 @@ function FixItem({ item, sources, onFix, onMerge }) {
         </div>
       )}
       {item.editable && !editing && <button type="button" className={styles.linkButton} onClick={() => setEditing(true)}>Edit {isSpec ? 'this spec' : 'this sentence'} yourself</button>}
-      {item.editable && editing && (
-        <form className={styles.editItem} onSubmit={save}>
-          <label>
-            <span>{isSpec ? `Spec: ${item.editable.label}` : item.editable.label || 'Text'}</span>
-            {isSpec
-              ? <input value={text} onChange={(e) => setText(e.target.value)} required />
-              : <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} required />}
-          </label>
-          <fieldset>
-            <legend>{isSpec ? 'Source' : 'Sources that support it'}</legend>
-            {sources.filter((s) => !isSpec || s.type !== 'owner').map((s) => (
-              <label key={s.id} className={styles.sourcePick}>
-                <input type={isSpec ? 'radio' : 'checkbox'} name={`src-${item.index}`} checked={picked.includes(s.id)} onChange={() => toggle(s.id)} />
-                {sourceName(s)}
-              </label>
-            ))}
-          </fieldset>
-          <div className={styles.editButtons}>
-            <button type="submit" className={styles.secondary}>Save this fix</button>
-            <button type="button" className={styles.quiet} onClick={() => setEditing(false)}>Cancel</button>
-          </div>
-        </form>
-      )}
+      {item.editable && editing && <EditForm editable={item.editable} sources={sources} name={`fix-${item.index}`} onSave={async (change) => { if (await onFix(change)) setEditing(false); }} onCancel={() => setEditing(false)} />}
     </div>
   );
 }
 
 // "Can't check this score": for a paywalled review, or one that prints no
 // score. The review stays listed, but its score isn't shown or counted.
-function CantCheck({ item, onDrop }) {
+function CantCheck({ item, onDrop, label = 'I can’t check this score' }) {
   const [asking, setAsking] = useState(false);
-  if (!asking) return <button type="button" className={styles.linkButton} onClick={() => setAsking(true)}>I can’t check this score</button>;
+  if (!asking) return <button type="button" className={styles.linkButton} onClick={() => setAsking(true)}>{label}</button>;
   return (
     <div className={styles.changeScore}>
       <span>Don’t show or count {item.outlet}’s score? The review stays in the source list. If fewer than 3 scored reviews are left, the draft can’t be published.</span>
@@ -248,7 +287,7 @@ function Claims({ title, items }) {
 
 const CHECK_TEXT = { verified: 'Matches the review page', corrected: 'Corrected from the review page', unverified: 'Not confirmed: check it' };
 
-function ExpertScores({ sources = [], checks = [] }) {
+function ExpertScores({ sources = [], checks = [], onChangeScore, onDropScore }) {
   const experts = sources.filter((s) => s.type === 'expert');
   if (!experts.length) return null;
   const checkFor = (url) => checks.find((c) => c.url === url);
@@ -257,7 +296,7 @@ function ExpertScores({ sources = [], checks = [] }) {
       <h2>Expert scores</h2>
       <p className={styles.hint}>Half of the score comes from these. “Estimated” means the outlet printed no score, so it was read from the review’s wording.</p>
       <table className={styles.scores}>
-        <thead><tr><th>Outlet</th><th>Score</th><th>Where it came from</th><th>Check</th></tr></thead>
+        <thead><tr><th>Outlet</th><th>Score</th><th>Where it came from</th><th>Check</th>{onChangeScore && <th>Change</th>}</tr></thead>
         <tbody>
           {experts.map((s) => {
             const c = checkFor(s.url);
@@ -267,6 +306,12 @@ function ExpertScores({ sources = [], checks = [] }) {
                 <td>{s.score ? `${s.score.value}/${s.score.scale}` : '—'}</td>
                 <td>{s.score?.basis === 'published' ? 'Printed by the outlet' : 'Estimated'}</td>
                 <td>{c ? CHECK_TEXT[c.status] : '—'}</td>
+                {onChangeScore && (
+                  <td className={styles.scoreActions}>
+                    {s.score && <ChangeScore item={{ outlet: s.outlet, rating: { value: s.score.value, scale: s.score.scale } }} label="Change" onSave={(value, scale) => onChangeScore({ outlet: s.outlet, link: s.url }, value, scale)} />}
+                    {s.score && <CantCheck item={{ outlet: s.outlet }} label="Don’t use" onDrop={() => onDropScore({ outlet: s.outlet, link: s.url })} />}
+                  </td>
+                )}
               </tr>
             );
           })}
@@ -276,7 +321,7 @@ function ExpertScores({ sources = [], checks = [] }) {
   );
 }
 
-function DraftPage({ id, onBack, onChanged }) {
+function DraftPage({ id, onBack, onChanged, onOpen }) {
   const [draft, setDraft] = useState(null);
   const [json, setJson] = useState('');
   const [message, setMessage] = useState(null);
@@ -348,6 +393,19 @@ function DraftPage({ id, onBack, onChanged }) {
     return act({ action: 'edit', verdict }, `${item.outlet}’s score is now ${value}/${scale}. Tick it once it matches the review.`);
   };
 
+  const editAnyItem = (path, change) => act({ action: 'editItem', path, ...change }, 'Saved and checked again.');
+  const editLivePage = async () => {
+    setBusy(true);
+    try {
+      const d = await api('/api/admin/drafts', { method: 'POST', body: JSON.stringify({ id, action: 'editLive' }) });
+      onChanged();
+      onOpen(d.id);
+    } catch (err) {
+      setMessage({ tone: 'bad', text: err.message });
+    } finally {
+      setBusy(false);
+    }
+  };
   const fixItem = (item, change) => act({ action: 'fixItem', index: item.index, ...change }, change.suggested ? 'Suggested fix applied and checked again.' : 'Your fix is saved and checked again.');
   const mergeSources = () => act({ action: 'mergeSources' }, 'Fixed: the duplicate source now points at the review.');
   const dropScore = (item) => act({ action: 'dropScore', url: item.link, outlet: item.outlet }, `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
@@ -374,7 +432,13 @@ function DraftPage({ id, onBack, onChanged }) {
           {v.headline && <p className={styles.headline}>{v.headline}</p>}
           <ScorePill score={draft.gate?.score} label={draft.gate?.label} />
           <p className={styles.basis}>{basisLine(draft.gate)}</p>
-          {draft.status === 'approved' && <p><a href={`/reviews/${v.slug}`} target="_blank" rel="noopener noreferrer">See it on the site →</a></p>}
+          {draft.status === 'approved' && (
+            <p className={styles.liveActions}>
+              <a href={`/reviews/${v.slug}`} target="_blank" rel="noopener noreferrer">See it on the site →</a>
+              <button type="button" className={styles.secondary} disabled={busy} onClick={editLivePage}>Edit the live page</button>
+            </p>
+          )}
+          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change what you need below, then Approve to update the live page. Reject to drop the changes.</p>}
         </div>
       </header>
 
@@ -422,7 +486,9 @@ function DraftPage({ id, onBack, onChanged }) {
         </div>
       </section>
 
-      <ExpertScores sources={v.sources} checks={draft.scoreChecks} />
+      {pending && <EditAnyPart verdict={v} onSave={editAnyItem} />}
+
+      <ExpertScores sources={v.sources} checks={draft.scoreChecks} onChangeScore={pending ? changeScore : null} onDropScore={pending ? dropScore : null} />
 
       <section className={styles.section}>
         <h2>Photo</h2>
@@ -657,7 +723,7 @@ function Admin() {
           {error && <p className={styles.error}>{error}</p>}
 
           {selected ? (
-            <DraftPage key={selected} id={selected} onBack={() => setSelected(null)} onChanged={refresh} />
+            <DraftPage key={selected} id={selected} onBack={() => setSelected(null)} onChanged={refresh} onOpen={setSelected} />
           ) : (
             <>
               <nav className={styles.tabs} aria-label="Sections">

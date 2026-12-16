@@ -80,3 +80,16 @@ export function mergeDuplicateSources(verdict) {
 
 // A fact-check item that the duplicate-source fix answers: it names both ids.
 export const answeredByMerge = (issue, dups) => dups.some((d) => new RegExp(`\\b${d.from}\\b`).test(issue.problem) && new RegExp(`\\b${d.to}\\b`).test(issue.problem));
+
+// Every sentence and spec row an editor can change, in page order.
+const SECTIONS = [
+  ['verdict.bestFor', 'Best for'], ['verdict.skipIf', 'Skip if'], ['experts.points', 'What experts say'],
+  ['owners.praises', 'Owners like'], ['owners.complaints', 'Owners complain about'], ['owners.problemsOverTime', 'Problems over time'],
+  ['disagreements', 'Where sources disagree'], ['specs', 'Specs'], ['alternatives', 'Alternatives'],
+];
+export function editableItems(verdict) {
+  return SECTIONS.flatMap(([list, section]) => {
+    const arr = list.split('.').reduce((o, k) => (o ? o[k] : undefined), verdict) || [];
+    return arr.map((_, i) => ({ section, ...editableItem(verdict, `${list}[${i}]`) }));
+  });
+}

@@ -204,3 +204,43 @@ test('fixes: one page listed as review and specs is merged automatically, and th
   assert.deepEqual(hand.verdict.specs[0], { label: 'Battery', value: '24 hours (ANC on)', source: 'e4' });
   assert.match(hand.factCheck.issues[0].problem, /^Edited by the editor \(specs\[0\]\)/);
 });
+
+test('edit live page: copies what is live into a draft, any line can be edited, and approving updates the same page', async () => {
+  const { approveDraft, editItem, editLive } = await import('../pipeline/review.js');
+  const { editableItems } = await import('../src/lib/fixes.js');
+  const { memoryStore } = await import('./fakes.js');
+  const expert = (id, outlet, value) => ({ id, type: 'expert', outlet, url: `https://${id}.example/r`, title: 'R', checked: '2026-12-01', score: { value, scale: 10, basis: 'published', label: `Published score: ${value}/10` } });
+  const live = {
+    slug: 'acme-cans', productName: 'Acme Cans', title: 'Acme Cans', brand: 'Acme', category: 'tech', subcategory: 'headphones', image: '/images/reviews/acme-cans/cover.jpg', amazon: { asin: 'B000TEST01' }, published: '2026-12-01', updated: '2026-12-01', editorNotes: 'My own notes.',
+    verdict: { summary: 'Good.', bestFor: [{ text: 'Trains.', sources: ['e1'] }], skipIf: [] },
+    experts: { summary: 'Liked.', points: [] },
+    owners: { opinionsCount: 30, positiveShare: 80, reliabilityDeductions: 0, summary: 'Fine.', praises: [], complaints: [], problemsOverTime: [] },
+    disagreements: [], specs: [{ label: 'Battery', value: '24 h', source: 'e1' }], alternatives: [],
+    sources: [expert('e1', 'A', 8), expert('e2', 'B', 7), expert('e3', 'C', 9)],
+  };
+  const store = memoryStore();
+  await store.saveDraft({ id: 'acme-cans-1', status: 'approved', verdict: live, factCheck: { issues: [] }, gate: { ready: true } });
+  store.published.set('acme-cans', structuredClone(live));
+
+  const copy = await editLive(store, 'acme-cans-1', { now: new Date('2026-12-16T08:00:00Z') });
+  assert.equal(copy.status, 'pending');
+  assert.equal(copy.editOf, 'acme-cans-1');
+  assert.equal(copy.verdict.slug, 'acme-cans');
+  assert.equal((await editLive(store, 'acme-cans-1')).id, copy.id); // one open edit per product
+  await assert.rejects(editLive(store, copy.id), /Only a published verdict/);
+
+  assert.deepEqual(editableItems(copy.verdict).map((i) => i.path), ['verdict.bestFor[0]', 'specs[0]']);
+  const edited = await editItem(store, copy.id, { path: 'specs[0]', text: '24 hours (ANC on)', sources: ['e2'] });
+  assert.deepEqual(edited.verdict.specs[0], { label: 'Battery', value: '24 hours (ANC on)', source: 'e2' });
+  await assert.rejects(editItem(store, copy.id, { path: 'sources[0]', text: 'x', sources: ['e1'] }), /can’t be edited here/);
+
+  const done = await approveDraft(store, copy.id, { now: new Date('2026-12-16T09:00:00Z') });
+  const page = store.published.get('acme-cans');
+  assert.equal(page.specs[0].value, '24 hours (ANC on)');
+  assert.equal(page.published, '2026-12-01'); // keeps the first publish date
+  assert.equal(page.updated, '2026-12-16');
+  assert.equal(page.editorNotes, 'My own notes.');
+  assert.equal(done.status, 'approved');
+  assert.equal((await store.getDraft('acme-cans-1')).supersededBy, copy.id);
+  assert.equal(bucketOf(await store.getDraft('acme-cans-1')), 'replaced'); // the Live tab shows only the newest
+});
