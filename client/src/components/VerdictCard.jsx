@@ -12,7 +12,7 @@ export default function VerdictCard({ v }) {
       <div className={styles.body}>
         <div className={styles.top}>
           <ScoreBadge score={c.score} label={c.label} size="sm" />
-          <VerdictLabel label={c.label} preliminary={c.preliminary} />
+          <VerdictLabel label={c.label} />
         </div>
         <h3 className={styles.title}>{v.productName}</h3>
         <p className={styles.summary}>{v.verdict.summary}</p>

@@ -6,7 +6,7 @@ function HowToChooseABlender() {
   const blogUrl = 'https://buyingverdict.com/blog/how-to-choose-a-blender';
   const blogTitle = 'How to Choose a Blender';
   const description = 'Learn what to look for when choosing a blender. Discover why the Ninja SS151 TWISTi Blender is one of our top picks for 2025.';
-  const image = 'https://buyingverdict.com/images/ninja-ss151-blender.jpg'; // Replace with your actual blog image if available
+  const image = 'https://buyingverdict.com/images/og-default.png';
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -53,9 +53,9 @@ function HowToChooseABlender() {
 
       <p>
         Choosing the right blender can transform your kitchen experience. Whether you're making
-        smoothies, soups, sauces, or nut butters, the right tool makes a big difference. After hands-on testing,
-        the <Link to="/reviews/ninja-ss151-blender">Ninja SS151 TWISTi Blender</Link> stood out for its power,
-        smart features, and value—ideal for most home cooks.
+        smoothies, soups, sauces, or nut butters, the right tool makes a big difference. Our editor owns
+        and uses the <Link to="/reviews/ninja-ss151-blender">Ninja SS151 TWISTi Blender</Link> and likes it for its power,
+        smart features and value, which suit most home cooks.
       </p>
 
       <h2>Important Factors to Consider</h2>
@@ -75,8 +75,8 @@ function HowToChooseABlender() {
 
       <h2>Recommended Pick</h2>
       <p>
-        See our full review of the <Link to="/reviews/ninja-ss151-blender">Ninja SS151 TWISTi Blender</Link>
-        — a high-powered, budget-friendly blender that handles everything from frozen fruit to creamy spreads.
+        Our pick is the <Link to="/reviews/ninja-ss151-blender">Ninja SS151 TWISTi Blender</Link>,
+        a high-powered, budget-friendly blender that handles everything from frozen fruit to creamy spreads.
       </p>
 
       <div className={styles.backLink}>

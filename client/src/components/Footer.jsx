@@ -14,6 +14,8 @@ export default function Footer() {
         <nav aria-label="Footer" className={styles.links}>
           <Link to="/reviews">All verdicts</Link>
           <Link to="/compare">Compare</Link>
+          <Link to="/guides">Guides</Link>
+          <Link to="/blog">Blog</Link>
           <Link to="/how-we-make-verdicts">How we make verdicts</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>

@@ -53,8 +53,7 @@ function App() {
             <Route path="/compare/:pair" element={<Compare />} />
             <Route path="/how-we-make-verdicts" element={<HowWeMakeVerdicts />} />
 
-            {/* Guides and blog posts stay reachable but are hidden from the menus
-                until they are rewritten under the new honesty rules. */}
+            {/* Guides and blog posts (linked from the footer) */}
             <Route path="/guides" element={<Guides />} />
             <Route path="/guides/:slug" element={<GuidePage />} />
             <Route path="/blog" element={<Blog />} />

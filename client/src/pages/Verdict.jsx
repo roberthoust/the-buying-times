@@ -5,7 +5,7 @@ import Refs from '../components/Refs';
 import CheckPriceButton from '../components/CheckPriceButton';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate } from '../lib/verdicts';
-import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../lib/score';
+import { MIN_OWNER_OPINIONS } from '../lib/score';
 import { CATEGORIES, SITE_NAME, absoluteUrl } from '../lib/site';
 import LegacyReview from './LegacyReview';
 import PageNotFound from './PageNotFound';
@@ -94,7 +94,8 @@ export default function Verdict() {
       <section className={styles.verdictBox} aria-labelledby="verdict-heading">
         <div className={styles.verdictScore}>
           <ScoreBadge score={c.score} label={c.label} size="lg" />
-          <VerdictLabel label={c.label} preliminary={c.preliminary} />
+          <VerdictLabel label={c.label} />
+          {c.preliminary && <span className={styles.scoreBasis}>Expert score</span>}
         </div>
         <div className={styles.verdictBody}>
           <h2 id="verdict-heading">The Verdict</h2>
@@ -112,8 +113,8 @@ export default function Verdict() {
           <p className={styles.evidence}>{evidence}.</p>
           {c.preliminary && (
             <p className={styles.prelimNote}>
-              Preliminary score: it uses expert reviews only. A full verdict needs at least {MIN_EXPERTS} expert reviews and{' '}
-              {MIN_OWNER_OPINIONS} owner opinions; this product has {c.ownerCount} so far.{' '}
+              Owner opinions are still coming in ({c.ownerCount} of the {MIN_OWNER_OPINIONS} we need), so this score is
+              based on expert reviews for now.{' '}
               <Link to="/how-we-make-verdicts#score">How the score works</Link>
             </p>
           )}

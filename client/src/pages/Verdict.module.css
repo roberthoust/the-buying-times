@@ -39,7 +39,8 @@
 .plusList li::marker { content: '+  '; color: var(--buy); font-weight: 700; }
 .minusList li::marker { content: '–  '; color: var(--skip); font-weight: 700; }
 .evidence { font-weight: 600; margin: 0.5rem 0 0; }
-.prelimNote { font-size: 0.9rem; color: var(--ink-soft); background: var(--consider-soft); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.75rem 0 0; }
+.prelimNote { font-size: 0.875rem; color: var(--muted); margin: 0.35rem 0 0; }
+.scoreBasis { font-size: 0.75rem; color: var(--muted); }
 
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; align-items: start; }
 .section { margin-bottom: 3rem; }

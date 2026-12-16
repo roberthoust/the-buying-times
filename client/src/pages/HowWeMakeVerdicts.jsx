@@ -41,7 +41,7 @@ export default function HowWeMakeVerdicts() {
       </p>
       <p>
         A full verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions. Until a product
-        has both, its score is marked <em>preliminary</em> and uses expert reviews only. Star-rating counts from stores are
+        has both, its score uses expert reviews only and the page says so. Star-rating counts from stores are
         shown for context but do not count as owner opinions.
       </p>
 
