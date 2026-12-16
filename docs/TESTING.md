@@ -1,0 +1,137 @@
+# Tests
+
+The project has **22 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+
+```bash
+cd client
+npm test
+```
+
+All 22 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+
+| File | Tests | What it covers |
+| --- | --- | --- |
+| `tests/pipeline.test.js` | 13 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
+| `tests/queue.test.js` | 5 | The "To research" queue and its spending cap |
+| `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
+
+---
+
+## Pipeline, review and safety (`pipeline.test.js`)
+
+### Cost tracking
+**1. cost: Opus 5.5 prices plus web searches**
+Every run logs what it spent. This checks the price math for Claude (input tokens, output tokens, web searches) and Gemini, that the cost log adds entries up correctly, and that an unknown model is priced like the main model, never as free. That way a run can't look cheaper than it was.
+
+### Respecting websites
+**2. robots.txt: longest rule wins, Claude agents and \* both count**
+The pipeline only uses pages a site allows. This checks the robots.txt parser: the most specific rule wins (`Allow: /private/ok` beats `Disallow: /private/`), and rules for Claude's crawler and for all crawlers (`*`) both apply.
+
+**13. link check reports broken links and skips robots-disallowed ones**
+The link checker for published verdicts reports a dead source link (404), retries with GET when a site refuses HEAD requests, and doesn't fetch pages that robots.txt blocks.
+
+### Admin sign-in
+**3. admin session: valid, expired, tampered, wrong secret**
+The `/admin` session cookie is signed. This checks that a fresh session works, and that a session is refused once it expires (after 8 hours), if anyone edits it, or if it was signed with a different secret. It also checks that a too-short secret is refused, password comparison, and reading the cookie from a request.
+
+### The publish gate (quality rules)
+A verdict can't be published unless it has enough evidence behind it.
+
+**4. gate: the published JBL example has too few owner opinions**
+The JBL Charge 5 example page passes the format check but is marked *not ready*, because it has fewer than the 20 owner opinions the gate requires.
+
+**5. owner stats: only owner opinions count; share hidden below 20**
+Only comments classified as real owner opinions are counted, plus owner review videos. The "% positive" figure is hidden below 20 opinions, so a small sample is never shown as a percentage.
+
+**9. gate: a draft with thin owner data cannot be approved**
+If an editor cuts a draft down to 3 owner opinions, approving it fails with a clear error and nothing is published.
+
+### The pipeline end to end
+**7. pipeline end to end with fakes: valid draft, robots-blocked source dropped, cost logged**
+Runs the whole pipeline (research, owner data, analysis, writing, fact-check) on a made-up product, "Acme Speaker 2". It checks that:
+- the draft is valid, pending review, and ready for the gate
+- a source blocked by robots.txt is dropped, and the draft notes that it was
+- owner opinions and reliability problems are counted correctly
+- the cost is logged, including the Gemini step
+- every Claude call uses the configured model, with a fallback and an explicit effort level
+- research never searches Amazon or Reddit
+
+**8. pipeline: thin owner data stops before the writing steps and reports what it spent**
+If there isn't enough owner data, the run stops early, before the expensive writing step, and the error reports what was already spent.
+
+**6. slugify**
+Product names become clean URLs: `MacBook Air 15-inch (M4, 2025)` becomes `macbook-air-15-inch-m4-2025`.
+
+### Security of content
+**10. safety: only https links (or #sections) are allowed, and prompt data cannot close a tag**
+Links like `javascript:alert(1)` or plain `http://` are rejected in sources and Amazon links. Text pulled from websites is escaped before it goes into a prompt, so a page can't break out of its section and slip instructions to the AI (prompt injection).
+
+**11. photo links: only public https hosts**
+Product photo URLs must be public https addresses. The test rejects `http://`, `localhost`, private network addresses (`192.168.x.x`, `[::1]`), URLs with a username and password, unusual ports and `file://` paths, so the server can't be tricked into fetching internal resources (SSRF).
+
+### Editor review
+**12. review: fact-check errors block until the editor confirms; approve publishes; reject**
+This walks through the `/admin` review flow:
+- a fact-check error blocks approval until the editor confirms it
+- approval also needs a product photo
+- an edit that adds first-person claims ("I tested it…") is flagged and blocks approval, since the site never claims to have tested a product
+- once fixed, approving publishes the verdict with the editor's text, the photo and its credit, and the approval date
+- an approved draft can't be rejected, and a different draft can be rejected with a reason
+
+---
+
+## Research queue (`queue.test.js`)
+
+The queue holds products waiting for a draft, and runs them on a schedule with a spending cap.
+
+**14. queue: validates name and ASIN, rejects duplicates**
+A bad Amazon ASIN is refused, names and ASINs are cleaned up (trimmed, upper-case), and a product that's already queued can't be added twice.
+
+**15. queue: runs oldest first, up to the batch size, and records results**
+Products run in the order they were added, only as many as the batch size allows, and each one is marked done with its draft saved.
+
+**16. queue: stops at the spending cap and marks failures**
+Once a run passes the dollar cap, the rest wait for next time. A product whose run fails (for example a YouTube API error) is marked *failed* instead of retrying forever.
+
+**17. queue: skips a product that would pass the cap, and re-queues items stuck as running**
+A product isn't started if it would push spending over the cap. A product left as *running* by a crash goes back in the queue after a timeout.
+
+**18. queue: remove**
+A product can be removed from the queue, and removing it twice gives a clear error.
+
+---
+
+## Security (`security.test.js`)
+
+**19. rate limiter allows up to the limit per key, then resets after the window**
+The shared rate limiter allows a set number of requests per visitor, blocks the next one, counts each visitor separately, and resets after the time window. It also reads the visitor's real IP from the proxy header.
+
+**20. contact form: honeypot and too-fast submissions are dropped quietly**
+Bots that fill the hidden "website" field, or submit faster than a person could type, get a normal "success" reply, but no email is sent. That way they don't learn they were caught.
+
+**21. contact form: 3 messages per 10 minutes per IP**
+The fourth message from the same address within 10 minutes is refused with `429 Too Many Requests`.
+
+**22. admin sign-in: short passwords refused, attempts limited**
+The admin login won't work if the configured password is too short. A correct login sets a secure cookie (`HttpOnly; Secure; SameSite=Strict`). After 5 attempts from one address within 15 minutes, the next is refused with `429`, which slows down password guessing.
+
+---
+
+## Fakes
+
+`tests/fakes.js` replaces every outside service so the tests are fast, free and give the same result every time:
+
+- **`fakeClaude`**: recognizes each pipeline step by its prompt and returns a fixed answer. Tests can choose which comments count as owner opinions and which fact-check issues come back.
+- **`fakeGemini`**: returns fixed notes for owner videos.
+- **`fakeFetch`**: stands in for YouTube, robots.txt files and the manufacturer's press image (a real 800×600 JPEG made with Jimp), including one site (`blocked.test`) whose robots.txt blocks the pipeline.
+- **`memoryStore`**: stands in for the private drafts repo and the site repo. It records what would be committed: drafts, published verdicts and photos.
+
+Claude's fake answers include token counts, so the cost logging is tested too.
+
+## Other checks
+
+- `npm run lint`: ESLint over the whole client.
+- `npm run check:verdicts`: checks every published verdict file for required fields, claims tied to listed sources and short quotes. It also runs automatically before every build.
+- `npm run build`: builds the site and prerenders every page, so a broken page fails the build.
+
+Run `npx eslint .`, `npm test` and `npm run build` (in `client/`) before opening a pull request.

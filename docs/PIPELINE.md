@@ -1,0 +1,78 @@
+# AI verdict pipeline
+
+The pipeline turns a product name and Amazon ASIN into a **draft** verdict. It never publishes anything. An editor approves every verdict in `/admin`.
+
+```bash
+cd client
+npm run verdict -- "Product name" --asin B0XXXXXXXX   # one product
+npm run queue                                          # next products in the /admin queue
+```
+
+Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude calls), `client/pipeline/config.js` (models, prices, limits).
+
+## Steps
+
+| # | Step | What happens | Model |
+| --- | --- | --- | --- |
+| 1 | Research | Finds 3 to 7 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and pages a site's robots.txt disallows are dropped. | Claude Opus 5.5 |
+| 2 | Owner data | Runs at the same time as step 1. Finds long-term owner videos and their top comments through the YouTube Data API, writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
+| 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). | Claude Opus 5.5 |
+| 4 | Analysis | Groups praise, complaints, problems over time and where experts disagree. | Claude Opus 5.5 |
+| 5 | Writer | Writes the page. Every claim is tied to a source id, with at most one short quote per source. | Claude Opus 5.5 |
+| 6 | Checks and photo | Schema and honesty checks, a separate fact-check pass, and the photo download, all at the same time. | Claude Opus 5.5 |
+
+The draft is then saved with its **publish gate** result, the fact-check issues, notes, and the token cost of every step.
+
+## The publish gate
+
+A draft can only be approved when all of these are true (`client/pipeline/gate.js`):
+
+- at least **3 expert reviews** with scores
+- at least **20 owner opinions**
+- no format problems in the verdict file
+- no fact-check errors, unless the editor confirmed them
+- an Amazon ASIN or link, so there is a buy button
+
+### Early stop
+
+If research finds fewer than 3 expert reviews, or classification finds fewer than 20 owner opinions, the run stops **before** the analysis, writing and fact-check steps and prints what it spent. A product that can't pass the gate never pays for those steps.
+
+## Cost
+
+Every Claude and Gemini call is logged with its tokens and price (`client/pipeline/cost.js`). The total and per-step costs are saved on the draft and shown in `/admin`.
+
+The first real test run (December 2026, before the cost fixes) cost $4.03, and about $3 of that was the web-search research step. The fixes (medium effort for research, a smaller page-text limit, the early stop and a cheaper Gemini model) haven't been measured on a full run yet, so check the per-step costs on the next draft.
+
+Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (9), `fetchTokens` (12,000 per page), research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
+
+## How the Claude calls work (`pipeline/claude.js`)
+
+- **Model**: `claude-opus-5-5` by default (`CLAUDE_MODEL` overrides it).
+- **Server-side fallback**: if Opus declines a request for a policy reason, the API retries it on its default fallback model. The cost log records the model that actually answered.
+- **Structured outputs**: steps that need JSON pass a Zod schema, and the answer is parsed and validated.
+- Every call is **streamed** and checked for refusals and `max_tokens` truncation. Long web-search turns that pause are resumed up to 4 times.
+- **Effort per step**: research medium, comment classification low, analysis, writing and fact-check high.
+- **Sources are numbered by code** (`pipeline/sources.js`): `e1…` experts, `s1…` spec pages, `o1…` one per owner YouTube video. Experts without a published score get an editor-scale score from their recommendation (highly recommends 9, recommends 8, with reservations 7, mixed 6, does not recommend 3).
+
+## Product photos
+
+Research suggests the manufacturer's official product image. The pipeline downloads it only from public https sites that allow it in robots.txt. It accepts real JPEG or PNG files up to 15 MB (decoding with Jimp proves the file is an image), rejects images smaller than 400x300, shrinks them to fit within 1200x1200, re-encodes them as JPEG, and saves the photo next to the draft. The editor sees it in `/admin` and chooses whether to use it. Approved photos are credited ("Image: Brand"). Research is told to use only the manufacturer's own pages, never review sites, stores, Amazon or image search, and Amazon can't be fetched at all. A missing photo never stops a draft.
+
+## Content rules the pipeline follows
+
+- Never claims anyone tested or owned a product. First-hand notes come only from the editor and are labeled as theirs.
+- Summarizes; never copies review text. At most one short quote per source, with credit.
+- Uses official APIs and allowed pages only. Respects robots.txt. Never scrapes Amazon.
+- Every page lists its sources and carries the AI and editor transparency note.
+- Text from web pages is passed to Claude as data inside tags that it can't close, so a page can't give the model instructions.
+
+## When a run fails
+
+| Message | What it means |
+| --- | --- |
+| `Only N expert reviews found` / `Only N owner opinions found` | Not enough sources for the gate. Try a more popular product or a later date. |
+| `Product photo: ...` note on the draft | No usable official photo. Approve without one only if the product already has an image. |
+| `Gemini summarized none of N videos` note on the draft | Usually a setup problem. Check `GEMINI_API_KEY`, and set `GEMINI_MODEL` in `client/.env` to a model your key can use (new keys can't use some older models). |
+| `--asin must be the 10-character code from the Amazon product page` | The ASIN must be 10 capital letters or numbers, from the Amazon link after `/dp/`. |
+| `ANTHROPIC_API_KEY is not set` | Add it to `client/.env`. |
+| `Claude declined this request` / `cut off at max_tokens` | Claude refused (even after the server-side fallback) or ran out of room. The run stops instead of saving a broken draft. |
