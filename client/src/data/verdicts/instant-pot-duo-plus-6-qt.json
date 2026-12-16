@@ -1,0 +1,483 @@
+{
+  "slug": "instant-pot-duo-plus-6-qt",
+  "productName": "Instant Pot Duo Plus 6 qt",
+  "title": "Instant Pot Duo Plus 6 qt",
+  "headline": "Instant Pot Duo Plus 6 qt: versatile and quiet, but rice and pressure issues get mixed reports",
+  "brand": "Instant Pot",
+  "category": "kitchen",
+  "subcategory": "pressure-cookers",
+  "image": "/images/reviews/instant-pot-duo-plus-6-qt/cover.jpg",
+  "imageAlt": "Gray Instant Pot Duo Plus 6-quart electric multi-cooker",
+  "amazon": {
+    "asin": "B01NBKTPTS"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "All three expert reviews recommend the Duo Plus as a versatile, fairly easy multi-cooker with a quieter steam release. Rice results are mixed, and owner comments are split, with many reports of units stuck on 'Preheating'.",
+    "bestFor": [
+      {
+        "text": "People who want one appliance for pressure cooking, slow cooking, sauté, rice, yogurt, sous vide and more.",
+        "sources": [
+          "s1",
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "text": "Anyone bothered by loud steam release. Reviewers measured about 72 to 75 dB, and Tom's Guide measured nearly 85 dB on the Rio.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "text": "Beginners who want simple controls. TechGearLab and TechRadar both call it intuitive.",
+        "sources": [
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "text": "Cooks who want dishwasher cleanup. The lid and inner pot are top-rack dishwasher safe.",
+        "sources": [
+          "s1",
+          "e1"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want precise sous vide. Tom's Guide found no temperature adjustment, and its custard stayed runny.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "You want handles on the inner pot.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "You need more than high and low pressure. There is no medium setting.",
+        "sources": [
+          "e2"
+        ]
+      },
+      {
+        "text": "You want air frying. TechRadar points to the Duo Crisp instead.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "text": "You expect perfect rice on the default setting. Two of three reviewers found it mushy or sticky.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Three expert reviews all recommend it: Tom's Guide scores it 4/5, TechGearLab 86/100 and TechRadar 4/5. TechGearLab and TechRadar reviewed it in 2021. Tom's Guide reviewed the later Whisper-Quiet version in 2024. They praise its range and quiet venting, but split on rice, cleaning and how easy the settings are.",
+    "points": [
+      {
+        "heading": "Quieter steam release",
+        "text": "Tom's Guide measured steam release at about 75 dB, versus nearly 85 dB for the Instant Pot Rio. TechRadar measured about 72 dB and lists the safer release as a pro.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Solid everyday cooking",
+        "text": "Ribs were tender after about 23 minutes. Soup took seven minutes on pressure. Chickpeas on the slow-cook beans setting were done after about 6.5 hours. TechRadar says it \"cooks just as well as any other Instant Pot.\"",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Rice is hit and miss",
+        "text": "Tom's Guide got mushy rice at the 12-minute default. TechGearLab found it a bit sticky. TechRadar found it not too sticky, but the whole cycle took about 39 minutes.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Some weak results",
+        "text": "Sous vide custard stayed runny after an overnight chill. In TechRadar's test, top broccoli was cooked but florets underneath stayed undercooked after a one-minute cycle.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Controls",
+        "text": "Pressure is high or low only. Sauté has three heat levels. Delay start and keep warm are included. Tom's Guide says the settings take some trial and error.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Smaller gripes",
+        "text": "TechRadar says the top of the lid gets very hot and notes fewer presets than some models. Tom's Guide notes no handles on the inner pot.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 72,
+    "positiveShare": 47,
+    "reliabilityDeductions": 1,
+    "summary": "This is based on 72 owner opinions from YouTube comments, and about 47% are positive. Nearly all come from two videos (o1 and o2). The other three videos add only 1 to 4 comments each. Feeling is mixed. Many like the versatility and new lid, but the biggest single theme is units that will not reach pressure.",
+    "praises": [
+      {
+        "text": "Five owners report good first cooks, including brown rice, chicken with vegetables, hard-boiled eggs and a whole chicken.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Four owners value its versatility and flexible settings. Some say they use it nearly daily.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners like the redesigned lid, including the safer release area and slots that hold the lid upright while stirring.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners upgrading from older Instant Pots are pleased with it. One values the status display that older models lack.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Twelve owners say it gets stuck on 'Preheating' and never reaches pressure. Some see steam leaks or get C7 or burn errors. At least one traced it to a setup error: a tab left under the vent cover.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Five owners find pressure cooking intimidating. Steam and valve noises made some think the unit was broken.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Three owners are frustrated by burn notices, especially with tomato-based and creamy dishes.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Four owners comment that the inner pot still spins on some updated units. One of them actually prefers a spinning pot for stirring.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Three owners had trouble opening the lid after cooking, including units that would not release pressure after an error.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners find some controls confusing, such as setting time manually or the screen showing 'Ready' instead of off.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners note there is no dedicated steam button and are unsure how to steam vegetables.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "A few owners mention a float valve that is hard to reassemble, failed yogurt batches, or low-contrast button lettering.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One owner of an all-black whisper-quiet unit says the pressure knob has lifted several times during cooking, releasing steam and liquid.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One owner says that after about two years of good use, the lid would not open after cooking lentil soup, possibly due to overfilling.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One owner says the display stays on 'Do not open lid' even after pressure is fully released.",
+        "sources": [
+          "o2"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Rice results",
+      "text": "Tom's Guide found rice mushy and TechGearLab found it a bit sticky. TechRadar found it not too sticky but slow, at about 39 minutes in total.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Ease of cleaning",
+      "text": "Tom's Guide lists easy dishwasher cleanup as a pro. TechGearLab says the lid and pot can be hard to clean and scores cleaning 7/10.",
+      "sources": [
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "topic": "How easy the settings are",
+      "text": "TechGearLab gives user-friendliness 10/10 and TechRadar calls it intuitive. Tom's Guide says settings need trial and error, and three owners find some controls confusing.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "o2"
+      ]
+    },
+    {
+      "topic": "Steaming",
+      "text": "TechRadar's 2021 review lists no steam function as a con. The maker lists steam as one of nine functions, and Tom's Guide steamed butternut squash on the later Whisper-Quiet version. Three owners of updated units say there is no dedicated steam button.",
+      "sources": [
+        "e3",
+        "s1",
+        "e1",
+        "o1"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Capacity",
+      "value": "6 quarts",
+      "source": "s1"
+    },
+    {
+      "label": "Functions",
+      "value": "9: pressure cook, slow cook, steam, sauté, sous vide, rice, yogurt, cake, keep warm",
+      "source": "s1"
+    },
+    {
+      "label": "Presets",
+      "value": "25 recipe presets with step-by-step messages",
+      "source": "s1"
+    },
+    {
+      "label": "Pressure levels",
+      "value": "High and low only",
+      "source": "e2"
+    },
+    {
+      "label": "Steam release",
+      "value": "WhisperQuiet, one-touch button",
+      "source": "s1"
+    },
+    {
+      "label": "Inner pot",
+      "value": "18/8 stainless steel, tri-ply anti-spin bottom",
+      "source": "s1"
+    },
+    {
+      "label": "Power",
+      "value": "1000 W, 120 V, 60 Hz",
+      "source": "s1"
+    },
+    {
+      "label": "Accessories",
+      "value": "Steam rack with handles, two extra sealing rings",
+      "source": "s1"
+    },
+    {
+      "label": "Dishwasher safe",
+      "value": "Lid and inner pot, top rack",
+      "source": "s1"
+    },
+    {
+      "label": "Weight",
+      "value": "11.5 lb (US model)",
+      "source": "e3"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year limited",
+      "source": "s1"
+    },
+    {
+      "label": "Launch price",
+      "value": "About $119.99 at launch",
+      "source": "e3"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Instant Pot Rio",
+      "text": "Tom's Guide suggests it as a cheaper choice for basic pressure cooking, though its steam release was louder in testing.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Breville Fast Slow Pro",
+      "text": "TechGearLab points to it for more features and better cooking performance if budget is not tight.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Instant Pot Duo Evo Plus",
+      "text": "TechRadar names it as a similar model with more presets.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Instant Pot Duo Crisp",
+      "text": "TechRadar suggests it for anyone who wants air frying too.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Instant Pot Duo Plus with Whisper-Quiet review: One appliance for all your cooking needs",
+      "url": "https://www.tomsguide.com/home/home-appliances/instant-pot-duo-plus-whisper-quiet-multi-cooker-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Erin Bashford",
+      "published": "2024-09-19",
+      "quote": "While you need a bit of trial and error, these settings are a welcome addition."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Instant Pot Duo Plus 6 Quart Review",
+      "url": "https://www.techgearlab.com/reviews/kitchen/pressure-cooker/instant-pot-duo-plus-6-quart",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 86,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 86/100"
+      },
+      "author": "Hayley Thomas",
+      "published": "2021-08-24",
+      "quote": "upgraded valve control leaves us with little to complain about."
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Instant Pot Duo Plus review: An affordable and easy to use multi-cooker",
+      "url": "https://www.techradar.com/reviews/instant-pot-duo-plus",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Helen McCue",
+      "published": "2021-11-01",
+      "quote": "cooks just as well as any other Instant Pot we've tested."
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Instant Pot",
+      "title": "Instant Pot Duo Plus 6QT Multi-Use Pressure Cooker WhisperQuiet",
+      "url": "https://instantpot.com/products/instant-pot-duo-plus-6qt-multi-use-pressure-cooker-whisper-quiet",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Pressure Luck Cooking",
+      "title": "Review: How To Use Your UPGRADED Instant Pot Duo Plus (39 owner comments)",
+      "url": "https://www.youtube.com/watch?v=yTGpN1_N6b0",
+      "checked": "2026-12-16",
+      "published": "2021-04-11"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Pressure Cooking Today | Instant Pot Recipes",
+      "title": "How To Use The Whisper Quiet Instant Pot Duo Plus | Review and Demo (27 owner comments)",
+      "url": "https://www.youtube.com/watch?v=7w_KHNs8IUM",
+      "checked": "2026-12-16",
+      "published": "2022-11-13"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Instant Pot®",
+      "title": "Instant Pot Duo Plus: Capabilities (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=YPfggwCqfVE",
+      "checked": "2026-12-16",
+      "published": "2021-07-23"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Cooking and Calm",
+      "title": "Is the Instant Pot Duo Plus Whisper Quiet a good fit for you? (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=lUD9yHYkuxQ",
+      "checked": "2026-12-16",
+      "published": "2025-09-19"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Home Kitchen Outdoor Products Arena",
+      "title": "Instant Pot Duo Plus 6 Qt Review – 9-in-1 Cooker That Can Do Almost Everything! #pot (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=F4oLucdDClc",
+      "checked": "2026-12-16",
+      "published": "2026-09-21"
+    }
+  ],
+  "imageCredit": "Image: Instant Pot"
+}
