@@ -32,6 +32,10 @@ export const PRICES = {
 export const NO_AI_OUTLETS = [
   'cnet.com', 'pcmag.com', 'theverge.com', 'wired.com', 'seriouseats.com', 'goodhousekeeping.com',
   'nytimes.com', 'zdnet.com', 'digitaltrends.com', 'pcworld.com',
+  // Kitchen and home outlets whose robots.txt disallows Claude (checked 2026-12-16).
+  'foodandwine.com', 'epicurious.com', 'allrecipes.com', 'bonappetit.com', 'simplyrecipes.com', 'bhg.com',
+  'thespruceeats.com', 'thespruce.com', 'marthastewart.com', 'housebeautiful.com', 'delish.com', 'realsimple.com',
+  'bestproducts.com', 'coffeegeek.com', 'businessinsider.com', 'forbes.com', 'cnn.com',
 ];
 // Sites that average or summarize other people's reviews instead of testing
 // the product themselves (HiFiRated's "4.5 / 5" was the average of four
