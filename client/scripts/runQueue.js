@@ -6,6 +6,7 @@
 import { runPipeline } from '../pipeline/run.js';
 import { createStore } from '../pipeline/store.js';
 import { processQueue } from '../pipeline/queue.js';
+import { processRechecks } from '../pipeline/recheck.js';
 
 try {
   process.loadEnvFile?.(new URL('../.env', import.meta.url));
@@ -25,12 +26,14 @@ if (missing.length) {
 
 const batch = Number(process.env.QUEUE_BATCH || 2);
 const maxUsd = Number(process.env.QUEUE_MAX_USD || 5);
-const { results, spentUsd } = await processQueue(createStore(), runPipeline, { batch, maxUsd, log });
+// Re-checks asked for in /admin go first: they are cheap and someone is waiting.
+const rechecks = await processRechecks(createStore(), { maxUsd: Math.min(2, maxUsd), log });
+const { results, spentUsd } = await processQueue(createStore(), runPipeline, { batch, maxUsd: maxUsd - rechecks.spentUsd, log });
 
-if (!results.length) log('Queue is empty. Nothing to do.');
+if (!results.length && !rechecks.results.length) log('Queue is empty. Nothing to do.');
 for (const r of results) {
   log(r.ok
     ? `Draft ready: ${r.name} -> ${r.draftId} ($${r.costUsd.toFixed(2)}, ${r.gateReady ? 'meets the publish gate' : 'does not meet the publish gate yet'})`
     : r.waiting ? `Waiting: ${r.name}: ${r.error}` : `Failed: ${r.name}: ${r.error}`);
 }
-log(`Run finished. Spent $${spentUsd.toFixed(2)}.`);
+log(`Run finished. Spent $${(spentUsd + rechecks.spentUsd).toFixed(2)}.`);

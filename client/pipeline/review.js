@@ -117,6 +117,16 @@ export async function fixItem(store, id, { index, text, sources, suggested = fal
   return saveChecked(store, draft, verdict, issues);
 }
 
+// "Re-check this draft": marks it; the editor's Mac runs the fact-check again
+// (pipeline/recheck.js), because the API keys live there, not on the site.
+export async function requestRecheck(store, id, { now = new Date() } = {}) {
+  const draft = await pendingDraft(store, id);
+  if (draft.recheckRequestedAt) return draft;
+  const updated = { ...draft, recheckRequestedAt: now.toISOString() };
+  await store.saveDraft(updated);
+  return updated;
+}
+
 const today = (now) => now.toISOString().slice(0, 10);
 
 // "Can't check this score": the editor couldn't confirm an expert's score

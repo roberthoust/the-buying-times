@@ -87,6 +87,12 @@ const SECTIONS = [
   ['owners.praises', 'Owners like'], ['owners.complaints', 'Owners complain about'], ['owners.problemsOverTime', 'Problems over time'],
   ['disagreements', 'Where sources disagree'], ['specs', 'Specs'], ['alternatives', 'Alternatives'],
 ];
+// The page section a path is in, e.g. verdict.bestFor[0] -> "Best for".
+export function sectionOf(path) {
+  const list = String(path || '').replace(/\[\d+\]$/, '');
+  return SECTIONS.find(([l]) => l === list)?.[1] || null;
+}
+
 export function editableItems(verdict) {
   return SECTIONS.flatMap(([list, section]) => {
     const arr = list.split('.').reduce((o, k) => (o ? o[k] : undefined), verdict) || [];

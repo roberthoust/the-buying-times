@@ -29,7 +29,7 @@ const pageAnswer = (url) => {
   return { pageLoaded: true, publishedScore: s, scoreText: s ? `${s.value}/${s.scale}` : null, recommendation: r.recommendation, published: r.published, author: r.author };
 };
 
-export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePages = {} } = {}) {
+export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePages = {}, verifyResults = null } = {}) {
   const calls = [];
   const answer = (params) => {
     const sys = params.system;
@@ -62,6 +62,10 @@ export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePa
       };
     }
     if (sys.startsWith('You fact-check')) return { parsed: { issues: factCheckIssues, overall: 'Looks fine.' } };
+    if (sys.startsWith('You check corrected sentences')) {
+      const fixes = JSON.parse(params.messages[0].content.match(/Corrected items: (\[.*?\])\n/s)[1]);
+      return { parsed: { results: fixes.map((f) => verifyResults?.[f.path] || { path: f.path, supported: true, why: 'The cited sources say this.' }) } };
+    }
     throw new Error(`fake Claude: unknown step: ${sys.slice(0, 40)}`);
   };
   const client = {

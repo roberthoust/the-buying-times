@@ -27,6 +27,12 @@ Each draft shows:
 - **Product photo**, with its credit and source page
 - The full verdict, which you can edit
 
+### What the fact-check does for you
+
+- **Wording fixed automatically.** When a sentence says more than its sources (or cites the wrong one), the fact-check writes a corrected sentence, and a second check re-reads the sources. If both agree, the fix is made with nothing to tick, and it's listed under "fixed automatically" (before → after, and why). Scores, spec numbers and paywalled or summary-site reviews are never changed automatically.
+- **Each item left to check explains itself:** the section and the sentence as it is now, why it was flagged, what each cited source actually says on that point (supports / contradicts / doesn't say, with at most one short quote), the suggested fix if there is one, and a recommendation.
+- **Re-check this draft** (about $0.15–0.25) runs the fact-check and the automatic fixes again, for drafts made before these features. Your Mac runs it at its next scheduled run, or right away with `npm run recheck`.
+
 ### Checklist before approving
 
 - Does the summary match the sources? Open a few source links.

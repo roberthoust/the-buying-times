@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
-import { dropExpertScore, editItem, editLive, fixItem, mergeSources } from '../pipeline/review.js';
+import { dropExpertScore, editItem, editLive, fixItem, mergeSources, requestRecheck } from '../pipeline/review.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -61,6 +61,7 @@ export function adminMock(dir) {
               if (b.action === 'editItem') return json(res, 200, await editItem(store, b.id, b));
               if (b.action === 'fixItem') return json(res, 200, await fixItem(store, b.id, b));
               if (b.action === 'mergeSources') return json(res, 200, await mergeSources(store, b.id));
+              if (b.action === 'recheck') return json(res, 200, await requestRecheck(store, b.id));
             } catch (err) {
               return json(res, err.status || 500, { error: err.message });
             }
