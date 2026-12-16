@@ -6,9 +6,10 @@ import CheckPriceButton from '../components/CheckPriceButton';
 import StickyPriceBar from '../components/StickyPriceBar';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement, redirectFor } from '../lib/verdicts';
+import { bestGuideFor } from '../lib/best';
 import { comparisonsFor, otherSide } from '../lib/comparisons';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
-import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd } from '../lib/site';
+import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd, subcategoryName } from '../lib/site';
 import LegacyReview from './LegacyReview';
 import PageNotFound from './PageNotFound';
 import styles from './Verdict.module.css';
@@ -43,7 +44,7 @@ export default function Verdict() {
   const index = Object.fromEntries(v.sources.map((s, i) => [s.id, i + 1]));
   const expertScores = Object.fromEntries(c.experts.map((e) => [e.id, e.value]));
   const cat = CATEGORIES[v.category];
-  const subName = cat?.subcategories?.[v.subcategory];
+  const subName = cat ? subcategoryName(v.category, v.subcategory) : null;
   const path = `/reviews/${v.slug}`;
   const evidence = `Based on ${plural(c.expertCount, 'expert review', 'expert reviews')} and ${plural(c.ownerCount, 'owner opinion', 'owner opinions')}`;
   const description = `${v.productName} verdict: ${v.verdict.summary}`.slice(0, 300);
@@ -268,6 +269,15 @@ export default function Verdict() {
               </div>
             ))}
           </section>
+          {bestGuideFor(v) && (
+            <section className={styles.card} aria-labelledby="best">
+              <h2 id="best" className={styles.sideHeading}>How it ranks</h2>
+              <p className={styles.rankLine}>
+                #{bestGuideFor(v).verdicts.findIndex((x) => x.slug === v.slug) + 1} of {bestGuideFor(v).verdicts.length} in{' '}
+                <Link to={`/best/${bestGuideFor(v).slug}`}>the best {bestGuideFor(v).name.toLowerCase()}</Link>
+              </p>
+            </section>
+          )}
           {comparisonsFor(v.slug).length > 0 && (
             <section className={styles.card} aria-labelledby="compared">
               <h2 id="compared" className={styles.sideHeading}>Compared with</h2>

@@ -18,6 +18,8 @@ export const CATEGORIES = {
       laptops: 'Laptops',
       speakers: 'Speakers',
       headphones: 'Headphones',
+      earbuds: 'Earbuds',
+      'e-readers': 'E-readers',
       monitors: 'Monitors',
       keyboards: 'Keyboards',
       mice: 'Mice',
@@ -37,6 +39,16 @@ export const SOCIALS = [
   { name: 'YouTube', url: 'https://www.youtube.com/@buyingverdict' },
 ];
 export const SOCIAL_PROFILES = SOCIALS.map((s) => s.url);
+
+// Display name of a subcategory. A subcategory the pipeline invents that isn't
+// listed above still gets a readable name, so its pages never 404.
+export function subcategoryName(category, subcategory) {
+  const listed = CATEGORIES[category]?.subcategories?.[subcategory];
+  if (listed) return listed;
+  if (!subcategory) return null;
+  const words = subcategory.replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
 
 export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 

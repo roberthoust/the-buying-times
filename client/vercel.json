@@ -24,6 +24,21 @@
       "source": "/reviews/msi-optix-g27c2",
       "destination": "/reviews/aoc-q27g3xmn",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:path+",
+      "destination": "/guides",
+      "permanent": true
     }
   ],
   "rewrites": [

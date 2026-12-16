@@ -4,3 +4,5 @@
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chipActive { background: var(--accent); border-color: var(--accent); color: #fff; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+.bestLink { margin: 0 0 1rem; font-weight: 500; }

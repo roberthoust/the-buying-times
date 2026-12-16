@@ -3,7 +3,8 @@ import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
 import { AffiliateDisclosure } from '../components/Notices';
 import { getAllVerdicts, getVerdictsIn } from '../lib/verdicts';
-import { CATEGORIES } from '../lib/site';
+import { getBestGuide } from '../lib/best';
+import { CATEGORIES, subcategoryName } from '../lib/site';
 import PageNotFound from './PageNotFound';
 import styles from './VerdictsList.module.css';
 
@@ -12,10 +13,10 @@ export default function VerdictsList() {
   const { category, subcategory } = useParams();
   const cat = category ? CATEGORIES[category] : null;
   if (category && !cat) return <PageNotFound />;
-  const subName = subcategory ? cat.subcategories?.[subcategory] : null;
-  if (subcategory && !subName) return <PageNotFound />;
-
   const verdicts = category ? getVerdictsIn(category, subcategory) : getAllVerdicts();
+  const listed = subcategory && cat.subcategories?.[subcategory];
+  if (subcategory && !listed && !verdicts.length) return <PageNotFound />;
+  const subName = subcategory ? subcategoryName(category, subcategory) : null;
   const heading = subName || cat?.name || 'All verdicts';
   const path = category ? `/category/${category}${subcategory ? `/${subcategory}` : ''}` : '/reviews';
 
@@ -40,6 +41,9 @@ export default function VerdictsList() {
           </div>
         )}
       </header>
+      {subcategory && getBestGuide(subcategory) && (
+        <p className={styles.bestLink}>Not sure which to get? See <Link to={`/best/${subcategory}`}>the best {subName.toLowerCase()}, ranked</Link>.</p>
+      )}
       {verdicts.length ? (
         <>
         <AffiliateDisclosure />
