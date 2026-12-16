@@ -292,3 +292,19 @@ test('score check: the printed text must contain the number; bad answers are not
   // A European decimal comma still matches.
   assert.equal(reconcile(review, page({ publishedScore: { value: 8.6, scale: 10 }, scoreText: '8,6/10' })).check.status, 'corrected');
 });
+
+test('review: a rebuilt verdict keeps the editor\'s first-hand notes and photo credit already on the site', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  assert.equal(draft.verdict.editorNotes, undefined); // the pipeline never writes first-hand notes
+  const store = memoryStore();
+  const editorNotes = { author: 'Buying Verdict editor', intro: 'Our editor owns this speaker.', sections: [{ heading: 'Three years in', text: 'Still works.' }] };
+  await store.publishVerdict({ ...draft.verdict, published: '2025-01-01', editorNotes, imageCredit: 'Image: Acme' });
+  await store.saveDraft(draft);
+  const approved = await approveDraft(store, draft.id, {});
+  const live = await store.getPublished(draft.verdict.slug);
+  assert.deepEqual(live.editorNotes, editorNotes);
+  assert.equal(live.imageCredit, 'Image: Acme');
+  assert.equal(live.published, '2025-01-01');
+  assert.equal(approved.status, 'approved');
+});
