@@ -4,6 +4,18 @@
       "NPM_CONFIG_LEGACY_PEER_DEPS": "true"
     }
   },
+  "redirects": [
+    {
+      "source": "/reviews/dell-latitude-5420",
+      "destination": "/category/tech/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/tozo-e2-wireless-earbuds",
+      "destination": "/category/tech/headphones",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

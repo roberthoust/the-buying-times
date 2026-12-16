@@ -1,11 +1,11 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import Refs from '../components/Refs';
 import CheckPriceButton from '../components/CheckPriceButton';
 import StickyPriceBar from '../components/StickyPriceBar';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
-import { getVerdict, getLegacyTitle, formatDate } from '../lib/verdicts';
+import { getVerdict, getLegacyTitle, formatDate, pendingReplacement, redirectFor } from '../lib/verdicts';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
 import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd } from '../lib/site';
 import LegacyReview from './LegacyReview';
@@ -31,8 +31,10 @@ export default function Verdict() {
   const { slug } = useParams();
   const v = getVerdict(slug);
   if (!v) {
+    const to = redirectFor(slug);
+    if (to) return <Navigate to={to} replace />;
     const legacyTitle = getLegacyTitle(slug);
-    return legacyTitle ? <LegacyReview title={legacyTitle} slug={slug} /> : <PageNotFound />;
+    return legacyTitle ? <LegacyReview title={legacyTitle} slug={slug} replacing={pendingReplacement(slug)} /> : <PageNotFound />;
   }
 
   const c = v.computed;

@@ -1,4 +1,5 @@
 import { computeVerdict } from './score';
+import redirects from '../data/redirects.json';
 
 const files = import.meta.glob('../data/verdicts/*.json', { eager: true, import: 'default' });
 
@@ -17,6 +18,17 @@ const legacyTitles = Object.fromEntries(
   Object.values(legacyFiles).map((r) => [r.slug ?? r.id, r.title])
 );
 export const getLegacyTitle = (slug) => legacyTitles[slug];
+
+// Old addresses of retired or replaced products (src/data/redirects.json).
+// vercel.json sends them on with a 301; this is the fallback inside the app,
+// for links followed without a page load.
+export function redirectFor(slug) {
+  if (redirects.retired[slug]) return redirects.retired[slug];
+  const next = redirects.replacedBy[slug];
+  return next && getVerdict(next) ? `/reviews/${next}` : null;
+}
+// The newer model an old review is being replaced by, while its verdict isn't live yet.
+export const pendingReplacement = (slug) => (redirects.replacedBy[slug] && !getVerdict(redirects.replacedBy[slug]) ? redirects.replacedBy[slug] : null);
 
 export function formatDate(iso) {
   if (!iso) return '';
