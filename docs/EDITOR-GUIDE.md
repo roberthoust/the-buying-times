@@ -20,7 +20,8 @@ Each draft shows:
 
 - **Gate:** ready, or the reasons it isn't (too few sources, format problems, fact-check errors)
 - **Counts, score and label**: expert reviews, owner opinions and the score calculated from the sources
-- **Fact-check issues**, marked as errors or warnings
+- **Fact-check issues**, marked as errors or warnings. Expert scores the score check corrected are warnings; scores it couldn't check are errors (open the review and check the score before ticking that you checked it)
+- **Expert scores**: every expert's score, whether the outlet published it or it was estimated from the review text, and whether it matched the review page
 - **Notes**, such as sources dropped by robots.txt, or Gemini or photo problems
 - **Cost**, in total and per step
 - **Product photo**, with its credit and source page

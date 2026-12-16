@@ -19,10 +19,25 @@ export const RESEARCH = {
 };
 
 // Answers each pipeline step by recognizing its system prompt.
-export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [] } = {}) {
+// What each review page "says" in the score check: by default exactly what the
+// research notes say. Pass scorePages { url: answer } to change one; an answer
+// can be an object (sent as JSON text) or a raw string.
+const pageAnswer = (url) => {
+  const r = RESEARCH.expertReviews.find((x) => x.url === url);
+  if (!r) return { pageLoaded: false, publishedScore: null, scoreText: null, recommendation: 'mixed', published: null, author: null };
+  const s = r.publishedScore;
+  return { pageLoaded: true, publishedScore: s, scoreText: s ? `${s.value}/${s.scale}` : null, recommendation: r.recommendation, published: r.published, author: r.author };
+};
+
+export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePages = {} } = {}) {
   const calls = [];
   const answer = (params) => {
     const sys = params.system;
+    if (sys.startsWith('You check one expert product review')) {
+      const url = params.messages[0].content.match(/Review page: (\S+)/)[1];
+      const a = url in scorePages ? scorePages[url] : pageAnswer(url);
+      return { content: [{ type: 'text', text: typeof a === 'string' ? a : `Here is what I found:\n${JSON.stringify(a)}` }], parsed: null };
+    }
     if (params.tools) return { content: [{ type: 'text', text: 'Notes with URLs...' }], parsed: null };
     if (sys.startsWith('Turn research notes')) return { parsed: RESEARCH };
     if (sys.startsWith('You classify YouTube comments')) {
