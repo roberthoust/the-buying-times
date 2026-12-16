@@ -25,7 +25,15 @@ export const PRICES = {
 
 // Sites the research step may never search or fetch.
 // Amazon: its policies forbid scraping. Reddit: commercial use needs an agreement.
-export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com'];
+// Review sites whose robots.txt disallows Claude's agents (checked 2026-12-16).
+// Their reviews were always dropped after research had spent searches and
+// fetches on them, which left many products with fewer than 3 experts. They
+// are now blocked up front. Re-check now and then: npm run check-robots.
+export const NO_AI_OUTLETS = [
+  'cnet.com', 'pcmag.com', 'theverge.com', 'wired.com', 'seriouseats.com', 'goodhousekeeping.com',
+  'nytimes.com', 'zdnet.com', 'digitaltrends.com', 'pcworld.com',
+];
+export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS];
 
 export const LIMITS = {
   maxSearches: 8,         // web searches per research run

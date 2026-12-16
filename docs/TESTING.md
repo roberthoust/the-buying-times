@@ -1,17 +1,17 @@
 # Tests
 
-The project has **32 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **33 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 32 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 33 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
-| `tests/pipeline.test.js` | 23 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
+| `tests/pipeline.test.js` | 24 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
 | `tests/queue.test.js` | 6 | The "To research" queue and its spending cap |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
 
@@ -111,6 +111,9 @@ A queued product can name an existing page's address, so a rebuild keeps its URL
 
 **32. photo quality: transparent backgrounds go on white, small images are refused, nothing is enlarged**
 A dark product on a see-through background comes out on white (JPEG would otherwise make it black), a 1000×800 image isn't enlarged, and a 600×500 image is refused because it's under 800px on the long side.
+
+**33. research: sites that disallow Claude are blocked up front and not suggested**
+Review sites whose robots.txt disallows Claude (CNET, Wired, Serious Eats and others) are in the search and fetch blocklist, and the research prompt lists them as unusable while pointing at sites that allow it (RTINGS and others).
 
 ## Research queue (`queue.test.js`)
 

@@ -13,6 +13,7 @@ import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { parsePageCheck, reconcile } from '../pipeline/steps/scorecheck.js';
 import { keyWords, titleNamesProduct } from '../pipeline/owners.js';
+import { BLOCKED_DOMAINS, NO_AI_OUTLETS } from '../pipeline/config.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
 
 const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
@@ -276,7 +277,10 @@ test('score check: a page that cannot be checked blocks approval until the edito
   const store = memoryStore();
   await store.saveDraft(draft);
   await assert.rejects(approveDraft(store, draft.id, { useImage: true }), /fact-check error/);
-  assert.equal((await approveDraft(store, draft.id, { useImage: true, confirmFactCheck: true })).status, 'approved');
+  const approved = await approveDraft(store, draft.id, { useImage: true, confirmFactCheck: true });
+  assert.equal(approved.status, 'approved');
+  assert.equal(approved.gate.ready, true); // saved as approved, not the old "not publishable" state
+  assert.equal((await store.getDraft(draft.id)).gate.ready, true);
 });
 
 test('score check: the printed text must contain the number; bad answers are not trusted', () => {
@@ -378,4 +382,16 @@ test('owner videos: titles match on the words that name the product, not the sho
   assert.ok(titleNamesProduct('Sony WH-1000XM5 Two-Years Later Review', sony));
   assert.ok(!titleNamesProduct('Sony WH-1000XM4 long term review', sony)); // a different model
   assert.deepEqual(keyWords('Corsair M55 RGB Pro'), ['corsair', 'm55', 'rgb', 'pro']);
+});
+
+test('research: sites that disallow Claude are blocked up front and not suggested', async () => {
+  for (const d of ['cnet.com', 'wired.com', 'seriouseats.com', 'theverge.com']) assert.ok(NO_AI_OUTLETS.includes(d) && BLOCKED_DOMAINS.includes(d), d);
+  const client = fakeClaude({ ownerOpinionIds: [] });
+  await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client, ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') }).catch(() => {});
+  const search = client.calls.find((c) => c.system.startsWith('You research products'));
+  for (const tool of search.tools) assert.ok(tool.blocked_domains.includes('cnet.com'), tool.name);
+  const prompt = search.messages[0].content;
+  assert.match(prompt, /RTINGS/);
+  assert.match(prompt, /cnet\.com.*can't be used/);
+  assert.doesNotMatch(prompt, /for example[^.]*Wired/);
 });

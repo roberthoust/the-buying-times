@@ -72,7 +72,9 @@ function ExpertScores({ sources = [], checks = [] }) {
   );
 }
 
-function Gate({ gate }) {
+function Gate({ gate, status }) {
+  if (status === 'approved') return <div className={styles.ready}><strong>Approved and published</strong></div>;
+  if (status === 'rejected') return <div className={styles.notReady}><strong>Rejected</strong></div>;
   if (!gate) return null;
   return (
     <div className={gate.ready ? styles.ready : styles.notReady}>
@@ -170,7 +172,7 @@ function DraftView({ id, onChanged }) {
         {v.headline && <p className={styles.headline}>{v.headline}</p>}
       </header>
 
-      <Gate gate={draft.gate} />
+      <Gate gate={draft.gate} status={draft.status} />
       {message && <p className={styles.message}>{message}</p>}
 
       {draft.problems?.length > 0 && (

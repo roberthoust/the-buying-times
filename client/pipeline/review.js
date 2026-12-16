@@ -67,7 +67,9 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
     verdict.imageCredit = draft.imageCandidate.credit;
   }
   const result = await store.publishVerdict(verdict);
-  const approved = { ...draft, verdict, status: 'approved', approvedAt: now.toISOString(), factCheckConfirmed: confirmFactCheck, imageUsed: Boolean(photo), publishedTo: result.where };
+  // Save the gate as it was when approved (fact-check errors confirmed), so
+  // /admin doesn't keep showing the pre-approval "not publishable" state.
+  const approved = { ...draft, verdict, gate, status: 'approved', approvedAt: now.toISOString(), factCheckConfirmed: confirmFactCheck, imageUsed: Boolean(photo), publishedTo: result.where };
   await store.saveDraft(approved);
   return approved;
 }
