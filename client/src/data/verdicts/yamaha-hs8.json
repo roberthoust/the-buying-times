@@ -1,0 +1,527 @@
+{
+  "slug": "yamaha-hs8",
+  "productName": "Yamaha HS8 Studio Monitor",
+  "title": "Yamaha HS8 Studio Monitor",
+  "headline": "Yamaha HS8: Accurate Mixing Monitor That Needs a Treated Room",
+  "brand": "Yamaha",
+  "category": "tech",
+  "subcategory": "speakers",
+  "image": "/images/reviews/yamaha-hs8/cover.jpg",
+  "imageAlt": "Yamaha HS8 8-inch powered studio monitor, front view",
+  "amazon": {
+    "asin": "B08BGC6DRY"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "Most reviewers rate the HS8 as an honest, revealing mixing monitor, but several say it needs a fairly large, treated room to work well. Its tonal balance, top-end brightness and value as a primary reference are disputed.",
+    "bestFor": [
+      {
+        "text": "Mixing and recording in a properly treated room of decent size. One reviewer suggests 150 sq ft or more; another suggests at least 25 to 30 square metres.",
+        "sources": [
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "text": "Producers who want an analytical sound that exposes mix problems rather than flattering them.",
+        "sources": [
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "A fixed studio setup with an audio interface and sensible placement.",
+        "sources": [
+          "e2"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "Your room is small or untreated. Reviewers say the HS8 excites room modes there, and its rear port needs careful placement.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "You want a warm, enjoyable listening speaker. One review says it is not one, and that it can be tiring over long sessions.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "text": "You want DSP, an app or automatic room correction. The HS8 has only analogue switches.",
+        "sources": [
+          "e2",
+          "e6"
+        ]
+      },
+      {
+        "text": "You need something portable. One reviewer calls the speakers heavy and unsuited to mobile setups.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "You are sensitive to bright highs. One reviewer hears overhyped highs, another a slight squeak, and three owners call the sound too bright or sharp.",
+        "sources": [
+          "e1",
+          "e5",
+          "o1"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Six expert reviews range from highly positive to recommending with reservations. They broadly agree that mixes translate well and that the room matters a lot. They split on tonal balance, bass quality, loud-volume distortion and value.",
+    "points": [
+      {
+        "heading": "Mixes tend to translate",
+        "text": "Sonicmetric reports that a mix that sounds good on the HS8 tends to sound good elsewhere. MusicProductionWiki says its forward midrange exposes mix problems. Perfectacoustic calls it suitable for professional mixing and recording.",
+        "sources": [
+          "e4",
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "heading": "The room makes or breaks it",
+        "text": "Recordcase says the HS8 excites room modes strongly in small or untreated rooms. It adds that the Room Control switch helps with a broad bass boost but does not fix pronounced modes. MusicProductionWiki says the HS8 needs acoustic treatment, and Sonicmetric says its size may be too much for very small rooms.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Tonal balance is debated",
+        "text": "Higher Hz describes a V-shaped curve with overhyped highs and scooped mids. vAudioArchitect calls the HS8 impressively neutral for the money. Citing Audio Science Review data, it reports about 2.3 dB of deviation through the midrange and a port-related resonance near 300 Hz.",
+        "sources": [
+          "e1",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Loud levels have limits",
+        "text": "Recordcase reports rising distortion at very high levels, especially in the bass. vAudioArchitect cites data showing distortion well controlled at 86 dB but unacceptable by 96 dB. Higher Hz heard no hiss or distortion at the loud levels it tested.",
+        "sources": [
+          "e2",
+          "e6",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Basic controls only",
+        "text": "The HS8 has a level control, a high trim switch and a room control switch. Reviewers note it has no automatic calibration, app, parametric EQ or DSP.",
+        "sources": [
+          "s2",
+          "e2",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Solid build",
+        "text": "Sonicmetric reports a solid build with no rattles or flimsy plastic parts, and MusicProductionWiki calls the build robust.",
+        "sources": [
+          "e4",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 37,
+    "positiveShare": 65,
+    "reliabilityDeductions": 1,
+    "summary": "Owner data is limited. It comes from 37 opinions in the comments of five YouTube videos, and most come from one video. About 65% are positive. Long-term problem reports come from a single owner, so they are anecdotes, not trends.",
+    "praises": [
+      {
+        "text": "Seven owners describe the sound as punchy, clean, honest or present, and some call it amazing.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners rate the HS8 above pricier speakers. One prefers it to a KEF LS50W2, citing fuller bass and less hollow mids.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Three owners with roughly two or more years of use say they remain happy.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Three owners find the low end ample or like pairing the HS8 with a subwoofer.",
+        "sources": [
+          "o3",
+          "o1"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Three owners find the HS8 too bright, sharp or metallic. One says it takes time to learn how mixes will translate.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Three owners stress that room treatment and careful placement, including distance from the wall, are needed.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One former owner says the HS8 lacks low end and replaced it with Kali IN-8s.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One commenter finds the sound too focused on the midrange and prefers Focal Evo 65s.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One owner reports the tweeter making a distortion-like noise at certain frequencies within two years.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "The same owner reports a rattle from the rear of the cabinet during loud bass. Tightening the screws did not fix it, but pressing on the rear metal plate stops it.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Tonal balance",
+      "text": "Higher Hz hears overhyped highs and scooped mids, and Perfectacoustic notes a slight squeak in the highs. MusicProductionWiki praises a flat response with a forward midrange, and vAudioArchitect calls the HS8 impressively neutral for the money.",
+      "sources": [
+        "e1",
+        "e5",
+        "e3",
+        "e6"
+      ]
+    },
+    {
+      "topic": "Value and role as a primary reference",
+      "text": "Higher Hz advises against using the HS8 as a primary reference and says better options exist at a similar price. Perfectacoustic calls it unbeatable in its price range. MusicProductionWiki ranks it among the best at its price for treated rooms.",
+      "sources": [
+        "e1",
+        "e5",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Bass quality",
+      "text": "Recordcase finds the bass powerful but not artificially boosted, and Sonicmetric praises the low end. Perfectacoustic says the lowest bass sounds a little spongy. Owners also split: three find the low end ample, while one says it lacks bass.",
+      "sources": [
+        "e2",
+        "e4",
+        "e5",
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "topic": "Distortion at high volume",
+      "text": "Higher Hz heard no distortion at its loud test levels. Recordcase reports distortion rising at very high levels. vAudioArchitect, citing Audio Science Review data, says distortion becomes unacceptable by 96 dB.",
+      "sources": [
+        "e1",
+        "e2",
+        "e6"
+      ]
+    },
+    {
+      "topic": "Adding a subwoofer",
+      "text": "Perfectacoustic suggests a subwoofer for deeper bass and serious work. vAudioArchitect reports a tonality score rising from 5.7 to 7.4 with one. Recordcase cautions that a subwoofer does not automatically improve accuracy.",
+      "sources": [
+        "e5",
+        "e6",
+        "e2"
+      ]
+    },
+    {
+      "topic": "Frequency response and weight figures",
+      "text": "MusicProductionWiki lists 38 Hz to 30 kHz at ±3 dB and 12.8 kg per speaker. Yamaha states 38 Hz to 30 kHz at -10 dB, 47 Hz to 24 kHz at -3 dB, and 10.2 kg. vAudioArchitect cites a -3 dB point around 44 Hz.",
+      "sources": [
+        "e3",
+        "s1",
+        "e2",
+        "e6"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Frequency response",
+      "value": "38 Hz to 30 kHz at -10 dB; 47 Hz to 24 kHz at -3 dB",
+      "source": "s1"
+    },
+    {
+      "label": "Woofer",
+      "value": "8-inch cone",
+      "source": "s1"
+    },
+    {
+      "label": "Tweeter",
+      "value": "1-inch dome",
+      "source": "s1"
+    },
+    {
+      "label": "Crossover",
+      "value": "2 kHz",
+      "source": "s1"
+    },
+    {
+      "label": "Amplification",
+      "value": "120 W bi-amp (75 W low frequency, 45 W high frequency)",
+      "source": "s1"
+    },
+    {
+      "label": "Inputs",
+      "value": "Balanced XLR and PHONE",
+      "source": "s1"
+    },
+    {
+      "label": "Net weight",
+      "value": "10.2 kg (22.5 lb)",
+      "source": "s1"
+    },
+    {
+      "label": "Dimensions",
+      "value": "250 × 390 × 334 mm",
+      "source": "s1"
+    },
+    {
+      "label": "Power consumption",
+      "value": "60 W",
+      "source": "s1"
+    },
+    {
+      "label": "Level control",
+      "value": "+4 dB centre click",
+      "source": "s2"
+    },
+    {
+      "label": "High trim switch",
+      "value": "±2 dB",
+      "source": "s2"
+    },
+    {
+      "label": "Room control switch",
+      "value": "0, -2 and -4 dB below 500 Hz",
+      "source": "s2"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Yamaha HS5",
+      "text": "MusicProductionWiki suggests it as a safer pick for small, untreated rooms.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Yamaha HS7",
+      "text": "Recordcase suggests it for small rooms where the speakers must sit close to the walls.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "KRK Rokit 8 G5",
+      "text": "MusicProductionWiki points to it for a warmer, more musical sound.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Kali IN-8",
+      "text": "One former HS8 owner says it lacks low end and switched to the Kali IN-8.",
+      "sources": [
+        "o1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Higher Hz",
+      "title": "Yamaha HS8 review: Great as secondary reference monitors.",
+      "url": "https://higherhz.org/reviews/equipment/yamaha-hs8/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Brandon Schock",
+      "published": "2026-02-12"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Recordcase.de",
+      "title": "Yamaha HS8 Review.",
+      "url": "https://www.recordcase.de/en/yamaha-hs8-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.94,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.94/5"
+      },
+      "author": "Johann Söllner",
+      "published": "2026-11-13"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "MusicProductionWiki",
+      "title": "Yamaha Hs8 Review.",
+      "url": "https://musicproductionwiki.com/articles/yamaha-hs8-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8.5,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8.5/10"
+      },
+      "author": "Music Production Wiki Team",
+      "published": "2026-05-01"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Sonicmetric",
+      "title": "Yamaha HS8 8-Inch Studio Monitor Review.",
+      "url": "https://sonicmetric.com/yamaha-hs8-8-inch-studio-monitor-review-the-gold-standard-for-honest-audio-production/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "NotahEuthymia",
+      "published": "2026-02-08"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "Perfectacoustic",
+      "title": "We tested the Yamaha HS8 active studio monitor!",
+      "url": "https://perfectacoustic.co.uk/yamaha-hs8/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Róbert Polgár",
+      "published": "2020-10-16"
+    },
+    {
+      "id": "e6",
+      "type": "expert",
+      "outlet": "vAudioArchitect",
+      "title": "No-BS Yamaha HS8 Review.",
+      "url": "https://vaudioarchitect.au/no-bs-yamaha-hs8-review-studio-monitors-in-the-lounge-room",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 7,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends with reservations"
+      },
+      "published": "2026-07-13"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Yamaha USA",
+      "title": "HS series spec table",
+      "url": "https://usa.yamaha.com/products/proaudio/speakers/hs_series/specs.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "s2",
+      "type": "spec",
+      "outlet": "Yamaha Malaysia",
+      "title": "HS series controls",
+      "url": "https://my.yamaha.com/en/business/audio/products/speakers/hs-series/specs.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "s3",
+      "type": "spec",
+      "outlet": "Yamaha USA",
+      "title": "HS series overview",
+      "url": "https://usa.yamaha.com/products/proaudio/speakers/hs_series/index.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Edward Smith",
+      "title": "These Studio Monitors are UNBEATABLE!!! - Yamaha HS8 Review (24 owner comments)",
+      "url": "https://www.youtube.com/watch?v=J4ZutN6N_es",
+      "checked": "2026-12-16",
+      "published": "2022-01-20"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Brandon Taylor",
+      "title": "Yamaha HS8 Studio Monitor Review! Why Did I Wait So Long? (6 owner comments)",
+      "url": "https://www.youtube.com/watch?v=IWDpRHxkDtQ",
+      "checked": "2026-12-16",
+      "published": "2018-03-01"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Justin Young",
+      "title": "Sound Test: Yamaha HS8 vs HS5 Studio Monitor Comparison - Multi-track Sound Test (Wow!) (3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=l4i-YV0K_as",
+      "checked": "2026-12-16",
+      "published": "2023-06-27"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Travis Rigney",
+      "title": "Yamaha HS8 Studio Monitor Repair // Travis Rigney (3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=gMcMuphJEus",
+      "checked": "2026-12-16",
+      "published": "2020-04-07"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: FPL reviews",
+      "title": "YAMAHA HS8 Studio Monitor, What I actually think about the hs8 speaker (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=X9uyjq5sLeg",
+      "checked": "2026-12-16",
+      "published": "2025-01-31"
+    }
+  ]
+}
