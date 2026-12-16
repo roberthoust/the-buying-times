@@ -1,0 +1,5 @@
+.prose { padding-top: 2.5rem; }
+.prose h2 { margin-top: 2.25rem; }
+.prose li { margin-bottom: 0.5rem; }
+.lead { font-size: 1.15rem; color: var(--ink-soft); }
+.formula { background: var(--surface-tint); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; white-space: pre-wrap; font-size: 0.95rem; }

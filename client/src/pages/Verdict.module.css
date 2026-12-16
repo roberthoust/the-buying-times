@@ -1,0 +1,87 @@
+.article { padding-top: 2rem; }
+.header {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.headText h1 { margin-bottom: 0.5rem; }
+.meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+.priceNote { color: var(--muted); font-size: 0.8rem; margin: 0.6rem 0 0; }
+.headImage {
+  background: var(--surface-tint);
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.headImage img { width: 100%; height: 100%; object-fit: contain; padding: 1.5rem; }
+
+.verdictBox {
+  margin: 2rem 0 3rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+.verdictScore { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
+.verdictBody h2 { margin-bottom: 0.5rem; }
+.verdictLine { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.45; }
+.fitGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0; }
+.fitList, .plusList, .minusList { margin: 0; padding-left: 1.1rem; }
+.fitList li, .plusList li, .minusList li { margin-bottom: 0.35rem; }
+.plusList li::marker { content: '+  '; color: var(--buy); font-weight: 700; }
+.minusList li::marker { content: '–  '; color: var(--skip); font-weight: 700; }
+.evidence { font-weight: 600; margin: 0.5rem 0 0; }
+.prelimNote { font-size: 0.9rem; color: var(--ink-soft); background: var(--consider-soft); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.75rem 0 0; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 3rem; align-items: start; }
+.section { margin-bottom: 3rem; }
+.point { margin-bottom: 1.25rem; }
+.point h3 { font-size: 1.05rem; font-family: var(--font-sans); }
+.editor { background: var(--accent-soft); border-radius: var(--radius); padding: 1.5rem; }
+
+.ownerStats { display: flex; gap: 1rem; margin: 1rem 0; }
+.ownerStats div { flex: 1; border: 1px solid var(--rule); border-radius: 10px; padding: 0.75rem 1rem; }
+.ownerStats strong { display: block; font-size: 1.6rem; font-family: var(--font-serif); }
+.ownerStats span { color: var(--muted); font-size: 0.85rem; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 1rem; }
+.table th, .table td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.side { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 90px; }
+.card { border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.25rem; background: #fff; }
+.sideHeading { font-size: 1.15rem; margin-bottom: 0.75rem; }
+.specs { margin: 0; }
+.specs div { display: grid; grid-template-columns: 42% 1fr; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px solid var(--rule); font-size: 0.88rem; }
+.specs div:last-child { border-bottom: 0; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; }
+.alt h3 { font-size: 1rem; font-family: var(--font-sans); margin-bottom: 0.25rem; }
+.alt p { font-size: 0.9rem; color: var(--ink-soft); }
+
+.sources { padding-left: 1.4rem; font-size: 0.92rem; }
+.sources li { margin-bottom: 0.6rem; scroll-margin-top: 100px; }
+.sources li:target { background: var(--accent-soft); border-radius: 4px; }
+.quote { display: block; color: var(--ink-soft); font-style: italic; margin-top: 0.15rem; }
+.pageFooter { display: flex; flex-direction: column; gap: 0.75rem; }
+
+@media (max-width: 900px) {
+  .columns { grid-template-columns: 1fr; gap: 0; }
+  .side { position: static; margin-bottom: 3rem; }
+}
+@media (max-width: 720px) {
+  .header { grid-template-columns: 1fr; gap: 1.25rem; }
+  .headImage { order: -1; }
+  .verdictBox { grid-template-columns: 1fr; padding: 1.25rem; gap: 1rem; }
+  .verdictScore { flex-direction: row; justify-content: flex-start; }
+  .fitGrid { grid-template-columns: 1fr; gap: 0.5rem; }
+}

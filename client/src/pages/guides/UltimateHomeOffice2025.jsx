@@ -14,20 +14,20 @@ function UltimateHomeOffice2025() {
         "@type": "ItemList",
         "name": "Ultimate Home Office Guide: 2025",
         "description": "A curated setup of top-rated tech and office gear for productivity, ergonomics, and clean workspace design in 2025.",
-        "url": "https://thebuyingtimes.vercel.app/guides/ultimate-home-office-2025",
+        "url": "https://buyingverdict.com/guides/ultimate-home-office-2025",
         "itemListElement": [
           {
             "@type": "Product",
             "position": 1,
             "name": "Apple MacBook Air M4 (2025)",
-            "url": "https://thebuyingtimes.vercel.app/reviews/apple-macbook-air-m4-2025",
-            "image": "https://thebuyingtimes.vercel.app/images/Apple-2025-MacBook-Air-Laptop.jpg",
+            "url": "https://buyingverdict.com/reviews/apple-macbook-air-m4-2025",
+            "image": "https://buyingverdict.com/images/Apple-2025-MacBook-Air-Laptop.jpg",
             "description": "The latest MacBook Air with the M4 chip, designed for professionals seeking performance and portability.",
             "brand": { "@type": "Brand", "name": "Apple" },
             "review": {
               "@type": "Review",
               "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-              "author": { "@type": "Organization", "name": "Buying Times" }
+              "author": { "@type": "Organization", "name": "Buying Verdict" }
             },
             "offers": {
               "@type": "Offer",
@@ -41,14 +41,14 @@ function UltimateHomeOffice2025() {
             "@type": "Product",
             "position": 2,
             "name": "Samsung T5 Portable SSD 2TB",
-            "url": "https://thebuyingtimes.vercel.app/reviews/samsung-t5-2tb",
-            "image": "https://thebuyingtimes.vercel.app/images/Samsung-T5-SSD.jpg",
+            "url": "https://buyingverdict.com/reviews/samsung-t5-2tb",
+            "image": "https://buyingverdict.com/images/Samsung-T5-SSD.jpg",
             "description": "A compact and reliable portable SSD with USB-C, perfect for fast backups and creative workflows.",
             "brand": { "@type": "Brand", "name": "Samsung" },
             "review": {
               "@type": "Review",
               "reviewRating": { "@type": "Rating", "ratingValue": "4.5", "bestRating": "5" },
-              "author": { "@type": "Organization", "name": "Buying Times" }
+              "author": { "@type": "Organization", "name": "Buying Verdict" }
             },
             "offers": {
               "@type": "Offer",
@@ -63,7 +63,7 @@ function UltimateHomeOffice2025() {
             "position": 3,
             "name": "Bose QuietComfort Wireless Headphones",
             "url": "https://amzn.to/44QH9Pt",
-            "image": "https://thebuyingtimes.vercel.app/images/bose-quietcomfort-bluetooth-headphones.jpg",
+            "image": "https://buyingverdict.com/images/bose-quietcomfort-bluetooth-headphones.jpg",
             "description": "Noise-canceling Bluetooth headphones with all-day comfort and top-tier audio quality.",
             "brand": { "@type": "Brand", "name": "Bose" },
             "offers": {
@@ -79,7 +79,7 @@ function UltimateHomeOffice2025() {
             "position": 4,
             "name": "Steelcase Series 1 Office Chair",
             "url": "https://amzn.to/45Yy8VK",
-            "image": "https://thebuyingtimes.vercel.app/images/steelcase-series-1-chair.jpg",
+            "image": "https://buyingverdict.com/images/steelcase-series-1-chair.jpg",
             "description": "An ergonomic, adjustable office chair designed for extended comfort and support.",
             "brand": { "@type": "Brand", "name": "Steelcase" },
             "offers": {
@@ -95,7 +95,7 @@ function UltimateHomeOffice2025() {
             "position": 5,
             "name": "SHW 55-Inch L-Shaped Standing Desk",
             "url": "https://amzn.to/405vA4k",
-            "image": "https://thebuyingtimes.vercel.app/images/shw-l-shaped-desk.jpg",
+            "image": "https://buyingverdict.com/images/shw-l-shaped-desk.jpg",
             "description": "Electric height-adjustable L-shaped desk with programmable presets and sturdy construction.",
             "brand": { "@type": "Brand", "name": "SHW" },
             "offers": {
@@ -111,21 +111,21 @@ function UltimateHomeOffice2025() {
     }
   ]}
 >
-  <title>Ultimate Home Office Setup 2025 | The Buying Times</title>
+  <title>Ultimate Home Office Setup 2025 | Buying Verdict</title>
   <meta
     name="description"
     content="Discover the best gear for a modern home office in 2025. Our curated guide features top-rated laptops, headphones, chairs, desks, and storage—all selected to boost your productivity and style."
   />
-  <meta property="og:title" content="Ultimate Home Office Setup 2025 | The Buying Times" />
+  <meta property="og:title" content="Ultimate Home Office Setup 2025 | Buying Verdict" />
   <meta property="og:description" content="Discover the top home office gear of 2025, including the latest MacBook, electric standing desk, ergonomic chair, headphones, and storage options." />
-  <meta property="og:url" content="https://thebuyingtimes.vercel.app/guides/ultimate-home-office-2025" />
+  <meta property="og:url" content="https://buyingverdict.com/guides/ultimate-home-office-2025" />
   <meta property="og:type" content="article" />
-  <meta property="og:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
+  <meta property="og:image" content="https://buyingverdict.com/images/og-default.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ultimate Home Office Setup 2025 | The Buying Times" />
+  <meta name="twitter:title" content="Ultimate Home Office Setup 2025 | Buying Verdict" />
   <meta name="twitter:description" content="Explore top-rated home office gear, including MacBooks, standing desks, ergonomic chairs, and noise-canceling headphones." />
-  <meta name="twitter:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
-  <link rel="canonical" href="https://thebuyingtimes.vercel.app/guides/ultimate-home-office-2025" />
+  <meta name="twitter:image" content="https://buyingverdict.com/images/og-default.png" />
+  <link rel="canonical" href="https://buyingverdict.com/guides/ultimate-home-office-2025" />
 </Helmet>
 
       <h1 className={styles.title}>Ultimate Home Office Guide: 2025</h1>

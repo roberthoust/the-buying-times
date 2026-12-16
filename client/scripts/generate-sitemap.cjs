@@ -1,51 +1,36 @@
+// Builds public/sitemap.xml from the published verdicts and static pages.
 const fs = require('fs');
 const path = require('path');
 
-const baseUrl = 'https://thebuyingtimes.vercel.app';
+const baseUrl = 'https://buyingverdict.com';
+const verdictDir = path.join(__dirname, '../src/data/verdicts');
 
-const staticRoutes = [
-  '/',
-  '/reviews',
-  '/blog',
-  '/guides',
-  '/about',
-  '/contact',
-  '/privacy'
-];
+const staticRoutes = ['/', '/reviews', '/compare', '/how-we-make-verdicts', '/about', '/contact', '/privacy'];
+const categoryRoutes = [];
+const verdictRoutes = [];
 
-// These could eventually come from a JSON file
-const blogSlugs = [
-  'how-to-choose-a-blender',
-  'how-to-choose-best-ssd',
-  'what-makes-a-good-air-fryer'
-];
-
-const guideSlugs = [
-  'ultimate-home-office-2025'
-];
-
-// Load dynamic reviews
-const reviewsPath = path.join(__dirname, '../src/data/reviews.json');
-let reviewRoutes = [];
-try {
-  const reviews = JSON.parse(fs.readFileSync(reviewsPath, 'utf-8'));
-  reviewRoutes = reviews.map((r) => `/reviews/${r.id}`);
-} catch (err) {
-  console.error('❌ Failed to read reviews.json:', err.message);
+for (const file of fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))) {
+  const v = JSON.parse(fs.readFileSync(path.join(verdictDir, file), 'utf-8'));
+  verdictRoutes.push({ loc: `/reviews/${v.slug}`, lastmod: v.updated });
+  categoryRoutes.push(`/category/${v.category}`, `/category/${v.category}/${v.subcategory}`);
 }
 
-const blogRoutes = blogSlugs.map((slug) => `/blog/${slug}`);
-const guideRoutes = guideSlugs.map((slug) => `/guides/${slug}`);
+const routes = [
+  ...staticRoutes.map((loc) => ({ loc })),
+  ...[...new Set(categoryRoutes)].map((loc) => ({ loc })),
+  ...verdictRoutes,
+];
 
-const allRoutes = [...staticRoutes, ...reviewRoutes, ...blogRoutes, ...guideRoutes];
-
-const xml = `<?xml version='1.0' encoding='utf-8'?>
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allRoutes
-  .map((route) => `  <url><loc>${baseUrl}${route}</loc></url>`)
+${routes
+  .map((r) => `  <url><loc>${baseUrl}${r.loc}</loc>${r.lastmod ? `<lastmod>${r.lastmod}</lastmod>` : ''}</url>`)
   .join('\n')}
-</urlset>`;
+</urlset>
+`;
 
-const outPath = path.join(__dirname, '../public/sitemap.xml');
-fs.writeFileSync(outPath, xml, 'utf-8');
-console.log('✅  sitemap.xml generated at public/sitemap.xml');
+for (const out of ['../public/sitemap.xml', '../dist/sitemap.xml']) {
+  const target = path.join(__dirname, out);
+  if (fs.existsSync(path.dirname(target))) fs.writeFileSync(target, xml, 'utf-8');
+}
+console.log(`sitemap.xml: ${routes.length} URLs`);

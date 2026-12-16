@@ -1,37 +1,32 @@
-import { Helmet } from 'react-helmet-async';
-import styles from './About.module.css';
+import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+import styles from './Prose.module.css';
 
-function About() {
+export default function About() {
   return (
-    <div className={styles.container}>
-      <Helmet>
-        <title>About | Buying Times</title>
-        <meta
-          name="description"
-          content="Buying Times is a trusted resource for honest product reviews and curated guides, helping shoppers make smarter purchasing decisions with confidence."
-        />
-        <link rel="canonical" href="https://thebuyingtimes.vercel.app/about" />
-      </Helmet>
-
-      <h1 className={styles.title}>About Buying Times</h1>
-
-      <p className={styles.paragraph}>
-        <strong>Buying Times</strong> is an independent review site focused on helping people find the right products through honest insights, curated comparisons, and practical advice.
+    <article className={`page reading ${styles.prose}`}>
+      <Seo
+        title="About"
+        description="Buying Verdict sums up what expert reviewers and real owners say about a product, with every source linked."
+        path="/about"
+      />
+      <p className="eyebrow">About</p>
+      <h1>About Buying Verdict</h1>
+      <p className={styles.lead}>Every review, one verdict.</p>
+      <p>
+        Buying a product usually means reading a dozen reviews and a hundred owner comments. Buying Verdict does that
+        reading for you: it brings together what professional reviewers and real owners say, shows where they agree and
+        where they do not, and links every source so you can check.
       </p>
-
-      <p className={styles.paragraph}>
-        We specialize in tech, kitchen, home, and lifestyle gear—highlighting only what’s worth your time and money. Each review and guide is carefully written to cut through marketing fluff and deliver real, useful information.
+      <p>
+        Verdicts are drafted with AI from the listed sources and checked by an editor before they go live. When our editor
+        owns a product, the page includes their first-hand notes, clearly labeled. We do not pretend to have tested anything
+        we have not.
       </p>
-
-      <p className={styles.paragraph}>
-        Whether you're upgrading your workspace, choosing your next appliance, or picking the perfect gift, our goal is to help you buy smarter—not just more.
+      <p>
+        Read <Link to="/how-we-make-verdicts">how we make verdicts</Link> for the full method and the score formula, or{' '}
+        <Link to="/contact">contact us</Link> with feedback.
       </p>
-
-      <p className={styles.paragraph}>
-        Explore our <strong>Product Reviews</strong>, check out detailed <strong>Buying Guides</strong>, and browse the <strong>Blog</strong> for helpful tips and explainers. Got feedback? Head over to our <strong>Contact</strong> page—we’d love to hear from you.
-      </p>
-    </div>
+    </article>
   );
 }
-
-export default About;

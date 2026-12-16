@@ -1,32 +1,15 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thebuyingtimes.vercel.app/</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/blog</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/guides</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/about</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/contact</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/privacy</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/yamaha-hs8</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/yamaha-hs8-subwoofer</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/tcl-55r646</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/corsair-m55-rgb-pro</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/durgod-k310-corona</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/logitech-mk335-combo</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/samsung-t5-2tb</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/apple-macbook-air-m4-2025</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/dell-latitude-5420</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/brother-hl-l2405w</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/msi-optix-g27c2</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/north-face-jester-backpack</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/jansport-superbreak</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/ninja-af101-air-fryer</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/ninja-ss151-blender</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/bose-quietcomfort-35-ii</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/audio-technica-ath-m50x</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/reviews/tozo-e2-wireless-earbuds</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/blog/how-to-choose-a-blender</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/blog/how-to-choose-best-ssd</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/blog/what-makes-a-good-air-fryer</loc></url>
-  <url><loc>https://thebuyingtimes.vercel.app/guides/ultimate-home-office-2025</loc></url>
+  <url><loc>https://buyingverdict.com/</loc></url>
+  <url><loc>https://buyingverdict.com/reviews</loc></url>
+  <url><loc>https://buyingverdict.com/compare</loc></url>
+  <url><loc>https://buyingverdict.com/how-we-make-verdicts</loc></url>
+  <url><loc>https://buyingverdict.com/about</loc></url>
+  <url><loc>https://buyingverdict.com/contact</loc></url>
+  <url><loc>https://buyingverdict.com/privacy</loc></url>
+  <url><loc>https://buyingverdict.com/category/tech</loc></url>
+  <url><loc>https://buyingverdict.com/category/tech/laptops</loc></url>
+  <url><loc>https://buyingverdict.com/category/tech/speakers</loc></url>
+  <url><loc>https://buyingverdict.com/reviews/apple-macbook-air-m4-2025</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://buyingverdict.com/reviews/jbl-charge-5</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

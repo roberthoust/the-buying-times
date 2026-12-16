@@ -27,30 +27,30 @@ function Blog() {
   return (
     <div className={styles.container}>
       <Helmet>
-        <title>Blog | Buying Tips & Product Guides | The Buying Times</title>
+        <title>Blog | Buying Tips & Product Guides | Buying Verdict</title>
         <meta
           name="description"
           content="Explore buying guides, product comparisons, and expert tips to help you choose the best tech, kitchen, and lifestyle gear. Updated regularly."
         />
-        <link rel="canonical" href="https://thebuyingtimes.vercel.app/blog" />
+        <link rel="canonical" href="https://buyingverdict.com/blog" />
 
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Blog",
-            "name": "The Buying Times Blog",
+            "name": "Buying Verdict Blog",
             "description": "Product buying guides, comparisons, and lifestyle tips.",
-            "url": "https://thebuyingtimes.vercel.app/blog",
+            "url": "https://buyingverdict.com/blog",
             "blogPost": posts.map((post, index) => ({
               "@type": "BlogPosting",
               "headline": post.title,
-              "url": `https://thebuyingtimes.vercel.app/blog/${post.slug}`,
+              "url": `https://buyingverdict.com/blog/${post.slug}`,
               "datePublished": "2025-07-01",
               "description": post.summary,
               "position": index + 1,
               "author": {
                 "@type": "Organization",
-                "name": "Buying Times"
+                "name": "Buying Verdict"
               }
             }))
           })}

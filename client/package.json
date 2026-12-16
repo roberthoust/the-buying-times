@@ -1,5 +1,5 @@
 {
-  "name": "client",
+  "name": "buying-verdict",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,9 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "new:review": "node scripts/newReview.js",
-    "check:reviews": "node scripts/validateReviews.js",
-    "postbuild": "node scripts/generate-sitemap.cjs"
+    "postbuild": "node scripts/generate-sitemap.cjs",
+    "check:verdicts": "node scripts/validateVerdicts.js",
+    "prebuild": "node scripts/validateVerdicts.js"
   },
   "dependencies": {
     "jimp": "^1.6.0",
@@ -32,7 +32,7 @@
     "globals": "^16.2.0",
     "vite": "^7.0.0"
   },
-  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "description": "Buying Verdict: AI-assisted product verdicts built from expert and owner reviews, with sources.",
   "main": "eslint.config.js",
   "keywords": [],
   "author": "",

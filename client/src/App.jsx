@@ -5,9 +5,10 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 
 import Home from './pages/Home';
-import ReviewsList from './pages/ReviewsList';
-import ReviewDetail from './pages/ReviewDetail';
-import CategoryPage from './pages/CategoryPage';
+import VerdictsList from './pages/VerdictsList';
+import Verdict from './pages/Verdict';
+import Compare from './pages/Compare';
+import HowWeMakeVerdicts from './pages/HowWeMakeVerdicts';
 import PageNotFound from './pages/PageNotFound';
 
 import Guides from './pages/Guides';
@@ -21,7 +22,6 @@ import HowToChooseBestSSD from './pages/blog/HowToChooseBestSSD';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
-
 function App() {
   return (
     <>
@@ -42,17 +42,21 @@ function App() {
         <ScrollToTop />
         <NavBar />
 
-        <div style={{ paddingTop: '2rem' }}>
+        <main>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/reviews" element={<ReviewsList />} />
-            <Route path="/reviews/:slug" element={<ReviewDetail />} />
-            <Route path="/reviews/:category" element={<CategoryPage />} />
-            <Route path="/reviews/:category/:subcategory" element={<CategoryPage />} />
+            <Route path="/reviews" element={<VerdictsList />} />
+            <Route path="/reviews/:slug" element={<Verdict />} />
+            <Route path="/category/:category" element={<VerdictsList />} />
+            <Route path="/category/:category/:subcategory" element={<VerdictsList />} />
+            <Route path="/compare" element={<Compare />} />
+            <Route path="/compare/:pair" element={<Compare />} />
+            <Route path="/how-we-make-verdicts" element={<HowWeMakeVerdicts />} />
 
+            {/* Guides and blog posts stay reachable but are hidden from the menus
+                until they are rewritten under the new honesty rules. */}
             <Route path="/guides" element={<Guides />} />
             <Route path="/guides/:slug" element={<GuidePage />} />
-
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/what-makes-a-good-air-fryer" element={<WhatMakesAGoodAirFryer />} />
             <Route path="/blog/how-to-choose-a-blender" element={<HowToChooseABlender />} />
@@ -62,13 +66,10 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
 
-            {/* Redirect old /products URLs to /reviews */}
             <Route path="/products/*" element={<Navigate to="/reviews" replace />} />
-
-            {/* 404 fallback route */}
             <Route path="*" element={<PageNotFound />} />
           </Routes>
-        </div>
+        </main>
 
         <Footer />
       </Router>

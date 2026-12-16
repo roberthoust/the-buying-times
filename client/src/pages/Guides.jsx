@@ -7,16 +7,16 @@ const guides = Object.values(guideModules).map((guide) => ({
   title: guide.title,
   description: guide.description,
   slug: guide.slug,
-  url: `https://thebuyingtimes.vercel.app/guides/${guide.slug}`
+  url: `https://buyingverdict.com/guides/${guide.slug}`
 }));
 
 function Guides() {
   const guideSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Product Guides – The Buying Times",
+    "name": "Product Guides – Buying Verdict",
     "description": "Curated buying guides to help you discover top-rated products for productivity, comfort, and daily life.",
-    "url": "https://thebuyingtimes.vercel.app/guides",
+    "url": "https://buyingverdict.com/guides",
     "itemListElement": guides.map((guide, index) => ({
       "@type": "ListItem",
       "position": index + 1,
@@ -28,25 +28,25 @@ function Guides() {
   return (
     <div className={styles.container}>
       <Helmet>
-        <title>Product Buying Guides | The Buying Times</title>
+        <title>Product Buying Guides | Buying Verdict</title>
         <meta
           name="description"
           content="Curated guides to help you find the best tech, home, and lifestyle products. Get expert recommendations on home offices, productivity gear, and more."
         />
-        <link rel="canonical" href="https://thebuyingtimes.vercel.app/guides" />
+        <link rel="canonical" href="https://buyingverdict.com/guides" />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Product Buying Guides | The Buying Times" />
+        <meta property="og:title" content="Product Buying Guides | Buying Verdict" />
         <meta property="og:description" content="Curated guides for tech, home office, and lifestyle gear to help you buy smarter." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://thebuyingtimes.vercel.app/guides" />
-        <meta property="og:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
+        <meta property="og:url" content="https://buyingverdict.com/guides" />
+        <meta property="og:image" content="https://buyingverdict.com/images/og-default.png" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Product Buying Guides | The Buying Times" />
+        <meta name="twitter:title" content="Product Buying Guides | Buying Verdict" />
         <meta name="twitter:description" content="Curated guides for home office, productivity, and lifestyle gear." />
-        <meta name="twitter:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
+        <meta name="twitter:image" content="https://buyingverdict.com/images/og-default.png" />
 
         {/* Structured Data */}
         <script type="application/ld+json">{JSON.stringify(guideSchema)}</script>

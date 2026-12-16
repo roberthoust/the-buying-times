@@ -1,0 +1,34 @@
+.badge {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+.sm { width: 52px; height: 52px; align-items: center; font-size: 1.05rem; }
+.md { width: 76px; height: 76px; align-items: center; font-size: 1.6rem; }
+.lg { width: 104px; height: 104px; align-items: center; font-size: 2.3rem; }
+.of { font-size: 0.42em; font-weight: 600; opacity: 0.85; margin-left: 1px; }
+.sm .of { display: none; }
+.buy { background: var(--buy); }
+.consider { background: var(--consider); }
+.skip { background: var(--skip); }
+.none { background: var(--rule); color: var(--muted); }
+
+.label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+.label.buy { background: var(--buy-soft); color: var(--buy); }
+.label.consider { background: var(--consider-soft); color: var(--consider); }
+.label.skip { background: var(--skip-soft); color: var(--skip); }
+.prelim { font-weight: 600; text-transform: none; letter-spacing: 0; }

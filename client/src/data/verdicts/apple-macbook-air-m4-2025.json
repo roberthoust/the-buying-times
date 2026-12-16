@@ -1,0 +1,370 @@
+{
+  "slug": "apple-macbook-air-m4-2025",
+  "productName": "MacBook Air 15-inch (M4, 2025)",
+  "title": "Apple MacBook Air 15-inch with M4 Chip (2025)",
+  "brand": "Apple",
+  "category": "tech",
+  "subcategory": "laptops",
+  "image": "/images/reviews/apple-macbook-air-m4-2025/cover.jpg",
+  "imageAlt": "Apple MacBook Air 15-inch with M4 chip",
+  "amazon": {
+    "url": "https://amzn.to/4leQ7fc"
+  },
+  "published": "2026-12-15",
+  "updated": "2026-12-15",
+  "verdict": {
+    "summary": "An easy recommendation for a big-screen everyday laptop: all five expert reviews praise its speed, battery life and silent design, and the knocks are ports, a 60Hz screen and costly upgrades.",
+    "bestFor": [
+      {
+        "text": "Anyone who wants a quiet, light 15-inch laptop",
+        "sources": [
+          "m2",
+          "m4"
+        ]
+      },
+      {
+        "text": "Long days away from a charger",
+        "sources": [
+          "m1",
+          "m3",
+          "m6"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You already own an M2 or M3 MacBook Air",
+        "sources": [
+          "m2",
+          "m3"
+        ]
+      },
+      {
+        "text": "You need HDMI, an SD card slot or more than two USB-C ports",
+        "sources": [
+          "m1",
+          "m5",
+          "m6",
+          "o1"
+        ]
+      },
+      {
+        "text": "You want a high refresh rate screen for smooth scrolling or games",
+        "sources": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Five expert reviews, four with an Editor's Choice award, call the 15-inch M4 Air one of the best laptops to buy, mostly because Apple cut the starting price by $100.",
+    "points": [
+      {
+        "heading": "Performance",
+        "text": "Every review calls the M4 fast for everyday and creative work, and it stays silent because it has no fan.",
+        "sources": [
+          "m1",
+          "m2",
+          "m3",
+          "m4",
+          "m5"
+        ]
+      },
+      {
+        "heading": "Battery",
+        "text": "Battery life is a strength in every review. Engadget's video test ran 18 hours 23 minutes on the 15-inch model; Tom's Guide measured 15 hours 14 minutes.",
+        "sources": [
+          "m1",
+          "m3",
+          "m5"
+        ]
+      },
+      {
+        "heading": "Display, camera and speakers",
+        "text": "Reviewers praise the bright 15.3-inch display, the new 12MP Center Stage webcam and the six-speaker sound system.",
+        "sources": [
+          "m3",
+          "m4",
+          "m5",
+          "m6"
+        ]
+      },
+      {
+        "heading": "Price",
+        "text": "It starts at $1,199, $100 less than the M3 model. Tom's Hardware and Laptop Mag say memory and storage upgrades get expensive.",
+        "sources": [
+          "m3",
+          "m4",
+          "m5"
+        ]
+      },
+      {
+        "heading": "Weak spots",
+        "text": "Engadget wants more ports and a faster than 60Hz screen, TechRadar notes there is no Wi-Fi 7, and Tom's Hardware points out the display notch still has no Face ID.",
+        "sources": [
+          "m1",
+          "m2",
+          "m4"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 1,
+    "positiveShare": null,
+    "summary": "Owner data is still limited: so far it comes from our editor, who owns this laptop. The full owner summary arrives once we have at least 20 owner opinions.",
+    "praises": [
+      {
+        "text": "Handles multitasking and heavy apps silently, with no fan",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Around 15 hours of real-world battery life",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "No SD card slot or HDMI port, so a dongle or hub is needed",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": []
+  },
+  "disagreements": [
+    {
+      "topic": "Battery life",
+      "text": "Engadget's video playback test beat Apple's 18-hour video rating, while Tom's Guide and our editor see about 15 hours in mixed use, in line with Apple's 15-hour web browsing rating.",
+      "sources": [
+        "m1",
+        "m3",
+        "m6",
+        "o1"
+      ]
+    },
+    {
+      "topic": "Worth upgrading?",
+      "text": "Laptop Mag calls it a worthwhile upgrade thanks to the new chip, webcam and lower price. TechRadar and Tom's Guide say M2 and M3 owners have little reason to switch.",
+      "sources": [
+        "m5",
+        "m2",
+        "m3"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Chip",
+      "value": "Apple M4, 10-core CPU, 10-core GPU",
+      "source": "m6"
+    },
+    {
+      "label": "Display",
+      "value": "15.3-inch Liquid Retina, 2880 x 1864, 500 nits",
+      "source": "m6"
+    },
+    {
+      "label": "Memory",
+      "value": "16GB, up to 32GB",
+      "source": "m6"
+    },
+    {
+      "label": "Storage",
+      "value": "256GB, up to 2TB",
+      "source": "m6"
+    },
+    {
+      "label": "Ports",
+      "value": "MagSafe 3, two Thunderbolt 4 (USB-C), 3.5 mm headphone jack",
+      "source": "m6"
+    },
+    {
+      "label": "Rated battery",
+      "value": "Up to 18 hours video, 15 hours web",
+      "source": "m6"
+    },
+    {
+      "label": "Weight",
+      "value": "3.3 lb (1.51 kg)",
+      "source": "m6"
+    },
+    {
+      "label": "Camera",
+      "value": "12MP Center Stage",
+      "source": "m6"
+    },
+    {
+      "label": "Speakers",
+      "value": "Six speakers with force-cancelling woofers",
+      "source": "m6"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "MacBook Air 13-inch (M4)",
+      "text": "The same M4 chip in a smaller 13.6-inch body with four speakers, starting at $999.",
+      "sources": [
+        "m1",
+        "m7"
+      ]
+    },
+    {
+      "name": "MacBook Air 15-inch (M3)",
+      "text": "TechRadar and Tom's Guide say the M3 model is close enough that its owners need not upgrade, so a discounted one can still make sense.",
+      "sources": [
+        "m2",
+        "m3"
+      ]
+    }
+  ],
+  "editorNotes": {
+    "author": "Buying Verdict editor",
+    "intro": "Our editor owns this laptop and wrote these notes from using it.",
+    "sections": [
+      {
+        "heading": "A Big Leap in Fanless Performance",
+        "text": "The 2025 MacBook Air features Apple's latest M4 chip built on an advanced 3nm architecture. It delivers a noticeable bump in speed and efficiency, handling multitasking, 4K editing, and app-heavy workflows with ease—all in complete silence thanks to its fanless design. This is the most powerful Air yet."
+      },
+      {
+        "heading": "Retina Display: More Room to Create",
+        "text": "The 15.3-inch Liquid Retina display sports a 2880x1864 resolution with True Tone and P3 wide color. Whether you're editing photos, streaming video, or reading text, the visuals are razor-sharp, bright (up to 500 nits), and color-accurate. The extra screen real estate makes multitasking more comfortable compared to the 13-inch model."
+      },
+      {
+        "heading": "Sound That Fills the Room",
+        "text": "Despite its slim build, the six-speaker sound system surprises with rich, full audio. Spatial Audio with Dolby Atmos support makes it an immersive option for media consumption and Zoom calls alike. Few ultraportables come close to this audio experience."
+      },
+      {
+        "heading": "Battery That Lasts All Day",
+        "text": "With up to 18 hours of battery life for video playback or around 15 hours of real-world usage, the MacBook Air is a dependable companion for on-the-go work. The MagSafe charger keeps both USB-C ports free for accessories when docked."
+      },
+      {
+        "heading": "Design & Build: Thin, Light, and Refined",
+        "text": "Weighing just 3.3 pounds and measuring under half an inch thick, the Air remains one of the most portable laptops on the market. The aluminum unibody design feels premium and is available in multiple finishes, including Midnight and Starlight. Touch ID remains quick and reliable, though Face ID is still absent."
+      },
+      {
+        "heading": "Connectivity Limitations",
+        "text": "The two Thunderbolt 4 ports offer fast I/O and support for external displays, but the lack of an SD card reader or HDMI port limits out-of-the-box usability for creatives and power users. Expect to carry a dongle or hub for anything beyond the basics."
+      },
+      {
+        "heading": "Final Verdict",
+        "text": "The MacBook Air M4 (2025) is Apple’s best fanless laptop to date. It blends impressive performance, top-tier battery life, and a stunning display into a silent, lightweight package. While it’s not for those needing serious I/O or post-purchase flexibility, it’s perfect for students, professionals, and creatives seeking a quiet, capable everyday machine with premium flair."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "m1",
+      "type": "expert",
+      "outlet": "Engadget",
+      "title": "Apple MacBook Air M4 13-inch and 15-inch review: Minimal upgrades at a much better price",
+      "url": "https://www.engadget.com/computing/laptops/apple-macbook-air-m4-13-inch-and-15-inch-review-minimal-upgrades-at-a-much-better-price-130002570.html",
+      "author": "Devindra Hardawar",
+      "published": "2025-03-11",
+      "checked": "2026-12-15",
+      "quote": "a no-brainer purchase if you're looking for a new ultraportable",
+      "score": {
+        "value": 92,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score 92/100"
+      }
+    },
+    {
+      "id": "m2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Apple MacBook Air 15-inch (M4) review",
+      "url": "https://www.techradar.com/computing/macbooks/apple-macbook-air-15-inch-m4-review",
+      "author": "Matt Hanson",
+      "published": "2025-03-12",
+      "checked": "2026-12-15",
+      "quote": "The best 15-inch laptop you can buy",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score 4.5/5"
+      }
+    },
+    {
+      "id": "m3",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "15-inch M4 MacBook Air review",
+      "url": "https://www.tomsguide.com/computing/macbooks/macbook-air-15-inch-m4-review",
+      "author": "Tony Polanco",
+      "published": "2025-03-12",
+      "checked": "2026-12-15",
+      "quote": "one of the finest laptops out there",
+      "score": {
+        "value": 9.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Highly recommends"
+      }
+    },
+    {
+      "id": "m4",
+      "type": "expert",
+      "outlet": "Tom's Hardware",
+      "title": "MacBook Air (M4, 2025) review: Blue skies ahead",
+      "url": "https://www.tomshardware.com/laptops/macbooks/macbook-air-m4-2025-review",
+      "author": "Andrew E. Freedman",
+      "published": "2025-03-11",
+      "checked": "2026-12-15",
+      "score": {
+        "value": 9.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Highly recommends"
+      }
+    },
+    {
+      "id": "m5",
+      "type": "expert",
+      "outlet": "Laptop Mag",
+      "title": "Apple MacBook Air 15-inch (M4) review",
+      "url": "https://www.laptopmag.com/laptops/macbooks/apple-macbook-air-15-inch-m4-review",
+      "author": "Sean Riley",
+      "published": "2025-03-11",
+      "checked": "2026-12-15",
+      "score": {
+        "value": 9.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Highly recommends"
+      }
+    },
+    {
+      "id": "m6",
+      "type": "spec",
+      "outlet": "Apple",
+      "title": "MacBook Air (15-inch, M4, 2025) tech specs",
+      "url": "https://support.apple.com/en-gw/122210",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "m7",
+      "type": "spec",
+      "outlet": "Apple",
+      "title": "MacBook Air (13-inch, M4, 2025) tech specs",
+      "url": "https://support.apple.com/en-au/122209",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "Buying Verdict editor",
+      "title": "Owner notes",
+      "url": "#editor-notes",
+      "author": "Buying Verdict editor",
+      "checked": "2026-12-15"
+    }
+  ]
+}
