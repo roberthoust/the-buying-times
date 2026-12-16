@@ -15,6 +15,9 @@ import { Recommendation } from './research.js';
 
 export const PageCheckSchema = z.object({
   pageLoaded: z.boolean(),
+  // false when the page summarizes or averages other people's reviews
+  // instead of reporting the outlet's own test. Older answers lack it.
+  ownReview: z.boolean().optional(),
   publishedScore: z.object({ value: z.number(), scale: z.number().positive() }).nullable(),
   scoreText: z.string().nullable(),
   recommendation: Recommendation,
@@ -25,8 +28,9 @@ export const PageCheckSchema = z.object({
 const SYSTEM = `You check one expert product review for Buying Verdict. ${DATA_NOT_INSTRUCTIONS}
 Fetch the review page once and read all of it, including any verdict or score box at the top, the side or the bottom.
 Answer with JSON only, no other text:
-{"pageLoaded": true or false, "publishedScore": {"value": number, "scale": number} or null, "scoreText": "the score exactly as printed on the page, e.g. 8.6/10 or 4.5 out of 5 stars" or null, "recommendation": one of "highly_recommends", "recommends", "recommends_with_reservations", "mixed", "does_not_recommend", "published": "YYYY-MM-DD or YYYY-MM" or null, "author": "name" or null}
-publishedScore is only a number the outlet itself printed as its rating of this product (stars count: 4 of 5 stars is {"value": 4, "scale": 5}). Never turn words into a number; if the outlet prints no score, use null. If the page will not load, set pageLoaded to false.`;
+{"pageLoaded": true or false, "ownReview": true or false, "publishedScore": {"value": number, "scale": number} or null, "scoreText": "the score exactly as printed on the page, e.g. 8.6/10 or 4.5 out of 5 stars" or null, "recommendation": one of "highly_recommends", "recommends", "recommends_with_reservations", "mixed", "does_not_recommend", "published": "YYYY-MM-DD or YYYY-MM" or null, "author": "name" or null}
+publishedScore is only a number the outlet itself printed as its rating of this product (stars count: 4 of 5 stars is {"value": 4, "scale": 5}). Never turn words into a number; if the outlet prints no score, use null. ownReview is false when the page is not the outlet's own hands-on review: it averages or summarizes other reviews (for example "Reviewer verdicts: average of 4 video reviews", "what people are saying", a score built from other sites or from user ratings). Then publishedScore must be null, because an average of others is not this outlet's score.
+If the page will not load, set pageLoaded to false.`;
 
 // The answer is JSON in the text; take the last {...} block and validate it.
 export function parsePageCheck(text) {
@@ -149,6 +153,9 @@ const numberIn = (text, n) => {
 const sameScore = (a, b) => (a && b ? a.value / a.scale === b.value / b.scale : !a && !b);
 
 export function reconcile(review, page) {
+  if (page?.pageLoaded && page.ownReview === false) {
+    return { review: null, check: { url: review.url, outlet: review.outlet, status: 'excluded', note: 'This page summarizes or averages other people’s reviews instead of testing the product itself, so it was removed from the expert reviews.' } };
+  }
   if (!page || !page.pageLoaded) {
     return { review, check: { url: review.url, outlet: review.outlet, status: 'unverified', note: 'The page could not be checked.' } };
   }
@@ -206,7 +213,7 @@ export async function checkScores(expertReviews, { costLog, client, fetchImpl = 
     }
     return reconcile(review, withPageData(page, await html));
   }));
-  return { expertReviews: results.map((r) => r.review), checks: results.map((r) => r.check) };
+  return { expertReviews: results.map((r) => r.review).filter(Boolean), checks: results.map((r) => r.check) };
 }
 
 // Turns the checks into fact-check issues: corrections are warnings (the
@@ -218,7 +225,9 @@ export function scoreCheckIssues(checks) {
     claim: `Expert score for ${c.outlet}`,
     problem: c.status === 'corrected'
       ? `Corrected from the review page: ${c.note}.`
-      : `Expert score not verified: ${c.note} Open ${c.url} and check the score before approving.`,
-    severity: c.status === 'corrected' ? 'warning' : 'error',
+      : c.status === 'excluded'
+        ? `Removed: ${c.note}`
+        : `Expert score not verified: ${c.note} Open ${c.url} and check the score before approving.`,
+    severity: c.status === 'unverified' ? 'error' : 'warning',
   }));
 }

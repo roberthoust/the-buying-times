@@ -50,3 +50,9 @@ test('admin: stopped runs and photos', () => {
   assert.equal(photoFor({ id: 'a-1', image: '/images/reviews/a/cover.jpg', hasLocalImage: true }), '/images/reviews/a/cover.jpg');
   assert.equal(photoFor({ id: 'a-1' }), null);
 });
+
+test('admin: a run stopped after removing summary pages reads plainly', () => {
+  assert.equal(stoppedReason('Only 2 expert reviews left after removing pages that only summarize other reviews (need 3). Stopped before writing to save money.'), 'Found 2 of the 3 expert reviews needed. Big review sites may not cover it.');
+  const items = checklistFor({ status: 'pending', hasLocalImage: true, gate: { ready: true, reasons: [] }, factCheck: { issues: [{ severity: 'warning', where: 'sources (HiFiRated)', claim: 'Expert score for HiFiRated', problem: 'Removed: This page summarizes or averages other people’s reviews instead of testing the product itself, so it was removed from the expert reviews.' }] } });
+  assert.match(items[0].text, /^HiFiRated: removed\. This page summarizes/);
+});

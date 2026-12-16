@@ -113,6 +113,12 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     owners.comments.length ? classifyComments(owners.comments, product.name, { costLog, client }) : [],
   ]);
   research.expertReviews = scored.expertReviews;
+  if (research.expertReviews.length < MIN_EXPERTS) {
+    throw new NotEnoughSources(
+      `Only ${research.expertReviews.length} expert reviews left after removing pages that only summarize other reviews (need ${MIN_EXPERTS}). Stopped before writing to save money.`,
+      costLog.summary(),
+    );
+  }
   const ownerStats = ownerStatsFrom({ comments: owners.comments, classes, videoNotes: owners.videoNotes, bestBuy: owners.bestBuy });
   if (ownerStats.count < MIN_OWNER_OPINIONS) {
     throw new NotEnoughSources(

@@ -1,13 +1,13 @@
 # Tests
 
-The project has **37 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **39 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 37 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 39 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
@@ -118,6 +118,9 @@ Review sites whose robots.txt disallows Claude (CNET, Wired, Serious Eats and ot
 **34. score check: star ratings drawn as images are read from the page's data**
 A Tom's Guide-style page shows its 4/5 only as a star image, but states it in its review data (schema.org JSON-LD). The check reads that, so the score is confirmed instead of sent to the editor. Microdata and a star image's label ("4.5 out of 5 stars") also count. Readers' ratings (aggregateRating), pages that rate several products, and broken data never count. The page is fetched only where robots.txt allows.
 
+**38. expert reviews: pages that average other people's reviews are never used**
+Known aggregators (HiFiRated, whose "4.5 / 5" was the average of four YouTube reviews) are blocked from research. Any other page the score check finds is a summary is removed from the expert reviews, the editor is told, and if fewer than 3 experts are left the run stops before the writing steps.
+
 ## Research queue (`queue.test.js`)
 
 The queue holds products waiting for a draft, and runs them on a schedule with a spending cap.
@@ -162,6 +165,8 @@ The editor page turns draft data into plain words. These check that mapping (`sr
 **36. admin: the checklist puts problems in plain words** (an unconfirmed expert score becomes a tick box with a link to the review; a short evidence count says exactly how many were found and needed)
 
 **37. admin: stopped runs and photos** (why a run stopped, in one line; which photo a card shows)
+
+**39. admin: a run stopped after removing summary pages reads plainly**
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 
