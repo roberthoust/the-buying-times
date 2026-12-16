@@ -1,0 +1,565 @@
+{
+  "slug": "dyson-v15-detect-cordless-vacuum",
+  "productName": "Dyson V15 Detect Cordless Vacuum",
+  "title": "Dyson V15 Detect Cordless Vacuum",
+  "headline": "Dyson V15 Detect review roundup: huge suction, but heavy and hard to push on carpet",
+  "brand": "Dyson",
+  "category": "home",
+  "subcategory": "vacuums",
+  "image": "/images/reviews/dyson-v15-detect-cordless-vacuum/cover.jpg",
+  "imageAlt": "Dyson V15 Detect cordless stick vacuum with its laser-lit hard-floor head",
+  "amazon": {
+    "asin": "B0GXX8KQY7"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "Experts agree the V15 Detect has class-leading suction and a genuinely useful dust-revealing laser. Weight, the hold-down trigger, a stiff carpet head and some owner reports of parts wearing out are the main trade-offs.",
+    "bestFor": [
+      {
+        "text": "Homes with carpet where deep cleaning matters most. It earned a perfect score in Vacuum Wars' sand carpet test, and TechGearLab measured nearly three times its group's average suction.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "text": "People with hard floors who want to see fine dust. The laser head is praised by experts and by 16 owners.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Larger homes. TechRadar measured about an hour of Eco runtime, and 8 owners say one charge often covers a whole house.",
+        "sources": [
+          "e3",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Anyone who wants a swappable battery and a full set of tools for stairs, furniture and bedding.",
+        "sources": [
+          "e2",
+          "o1",
+          "o3",
+          "o5"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You have joint pain or tire easily. The trigger must be held down the whole time, a con for experts and 4 owners.",
+        "sources": [
+          "e1",
+          "e3",
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "You want a light vacuum. TechRadar calls it heavy, especially in handheld mode. It weighs about 6.8 lb.",
+        "sources": [
+          "e3",
+          "e2"
+        ]
+      },
+      {
+        "text": "You have hand-woven or delicate rugs. TechHive warns the power heads can damage them, and 4 owners say the head stalls on or sucks up rugs.",
+        "sources": [
+          "e4",
+          "o1",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "You need a fast recharge. TechRadar's charge took four to five hours.",
+        "sources": [
+          "e3"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "All four expert sources recommend the V15 Detect, two of them highly. TechGearLab gave it an Editors' Choice award and TechRadar scored it 4.5 out of 5, calling it \"an outstanding vacuum, and well worth considering.\" Praise centers on suction and the laser head. Complaints center on weight, the trigger, carpet drag and price. TechHive's review was only partly verified.",
+    "points": [
+      {
+        "heading": "Suction leads the field",
+        "text": "TechGearLab measured nearly three times the group average suction. Vacuum Wars recorded 124 inches of water sealed suction and a perfect 100 in its sand carpet test. TechRadar saw fine dust, crumbs and cereal picked up in one slow pass, even in Eco mode.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "The laser shows hidden dust",
+        "text": "TechGearLab, TechRadar and Vacuum Wars all list the laser-lit hard-floor head as a pro. Vacuum Wars adds that it may seem gimmicky at first.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Hard to push on carpet",
+        "text": "TechGearLab and Vacuum Wars both say strong suction makes the head harder to push on carpet. Vacuum Wars says this is worst with the front gate fully closed on max power.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Trigger and weight",
+        "text": "TechGearLab says holding the trigger can cause fatigue. TechRadar prefers a one-press switch and calls the vacuum heavy, especially as a handheld.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Runtime is long, recharge is slow",
+        "text": "TechRadar measured 59 and nearly 61 minutes on two units, about 18 minutes in Boost, and four to five hours to charge. Boost measured 81 decibels.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "heading": "Strong tool kit",
+        "text": "Vacuum Wars calls the attachment set excellent and was impressed by the motorized hair screw tool. TechHive praises easy handheld conversion and the LCD display.",
+        "sources": [
+          "e2",
+          "e4"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 129,
+    "positiveShare": 58,
+    "reliabilityDeductions": 3,
+    "summary": "There are 129 owner opinions across six YouTube videos and their comments, and 58% are positive. Owners mostly love the laser, suction and battery life. The most common complaints are a stiff carpet head and the hold-down trigger. A smaller group reports parts wearing out or units failing over time.",
+    "praises": [
+      {
+        "text": "The laser is the most praised feature, mentioned by 16 owners. Several expected a gimmick but found it useful.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "8 owners describe strong suction that pulls surprising amounts of dirt and sand from carpet. Some say it beats their older V11 or other cordless vacuums.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "8 owners say battery life often covers a whole house. Some report no battery decline after one to five years.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "6 owners praise the attachments and handheld use, plus easy-to-clean filter and parts.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "5 long-term owners report years of trouble-free use with suction intact.",
+        "sources": [
+          "o1",
+          "o2",
+          "o5"
+        ]
+      },
+      {
+        "text": "5 owners say it made them enjoy vacuuming and do it more often.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "4 owners say the motorized head is hard to push on carpet and rugs, can stall, and can suck up throw rugs. Opening the head's gate helps some.",
+        "sources": [
+          "o1",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "4 owners find the hold-down trigger tiring or hard with joint pain, and some want an on/off switch.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "3 buyers expected an extra battery or tool holder that was not in their box. One noted there is no printed manual.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "2 owners say the fluffy hard-floor head leaves debris along baseboards.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "2 owners say parts like the wand feel cheap and plasticky.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "2 owners say runtime drops sharply on carpet in Auto mode. One got around 20 minutes.",
+        "sources": [
+          "o5"
+        ]
+      },
+      {
+        "text": "2 owners found the price hard to justify, even though they liked the vacuum.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "3 owners say the dustbin seal came loose. One says it happened within six months of light use, another after five years.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "3 owners report worn floor-head bearings, broken wheels or a locked-up head. One found replacements out of stock after the warranty ended.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "3 owners report early failures or software faults that led to replacements. One is on a third unit.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "2 owners say their units cut out despite a full charge. One also reports the LCD button and auto-detect failing.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "One owner reports suction loss after about 18 months. Another got a persistent 'airway blocked' error at 16 months with no blockage found.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "2 owners mention clogs at the filter that need regular cleaning. One new unit showed a clean-filter warning out of the box.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Battery",
+      "text": "TechGearLab gives the battery a low 5.1 sub-score. Vacuum Wars calls battery efficiency above average, and TechRadar measured about an hour but notes a slow four-to-five-hour recharge. Owners lean positive, with 8 praising whole-house runtime, but 2 say Auto mode on carpet drains it fast.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Ergonomics and weight",
+      "text": "TechHive praises an excellent ergonomic design, but its review was only partly verified. TechRadar calls the vacuum heavy, especially in handheld mode.",
+      "sources": [
+        "e4",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Is the laser a gimmick?",
+      "text": "TechGearLab and TechRadar treat the laser as a clear strength. Vacuum Wars says it may seem gimmicky at first but still lists it as a pro. Many owners report the same shift from doubt to liking it.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Suction rating",
+      "text": "TechRadar lists 240 air watts max suction. TechHive cites 230 air watts.",
+      "sources": [
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Long-term durability",
+      "text": "5 owners report years of trouble-free use. Others report bin seals coming loose, worn head wheels, cut-outs and early failures. Expert reviews do not cover long-term reliability.",
+      "sources": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Max suction",
+      "value": "240 AW (TechHive cites 230 AW)",
+      "source": "e3"
+    },
+    {
+      "label": "Cyclones",
+      "value": "14",
+      "source": "e3"
+    },
+    {
+      "label": "Bin capacity",
+      "value": "0.77 L (Vacuum Wars lists 0.76 L)",
+      "source": "e3"
+    },
+    {
+      "label": "Runtime",
+      "value": "Up to 60 minutes in Eco",
+      "source": "e3"
+    },
+    {
+      "label": "Boost runtime",
+      "value": "18 minutes",
+      "source": "e3"
+    },
+    {
+      "label": "Charge time",
+      "value": "About 4.5 hours",
+      "source": "e3"
+    },
+    {
+      "label": "Weight",
+      "value": "About 6.8 lb",
+      "source": "e2"
+    },
+    {
+      "label": "Heads",
+      "value": "Fluffy Optic (laser) and Digital Motorbar",
+      "source": "e2"
+    },
+    {
+      "label": "Sealed suction (measured)",
+      "value": "124 inches of water",
+      "source": "e2"
+    },
+    {
+      "label": "Warranty",
+      "value": "2 years",
+      "source": "e2"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dyson V11",
+      "text": "The older model. TechHive says the V15 has about 24% more suction. Vacuum Wars found sealed suction matched the V11 Outsize, with the V15 slightly ahead elsewhere.",
+      "sources": [
+        "e2",
+        "e4"
+      ]
+    },
+    {
+      "name": "Dyson V12 Detect Slim",
+      "text": "Launched alongside the V15 Detect as a non-flagship model.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Dyson Gen5detect",
+      "text": "The V15's successor, which TechRadar describes as even heavier.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Shark PowerDetect Cordless",
+      "text": "Listed in TechGearLab's comparison table as a similar product.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Levoit LVAC-300",
+      "text": "Also listed in TechGearLab's comparison table as a similar product.",
+      "sources": [
+        "e1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Dyson V15 Detect Review",
+      "url": "https://www.techgearlab.com/reviews/floor-cleaning/cordless-stick-vacuum/dyson-v15-detect",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 77,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 77/100"
+      },
+      "author": "Rachael Lamore",
+      "published": "2024-11-28",
+      "quote": "It delivered nearly three times the average suction power of the group."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Vacuum Wars",
+      "title": "Dyson V15 Detect Cordless Vacuum Review: Flagship Performance Tested",
+      "url": "https://vacuumwars.com/dyson-v15-detect-review/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Christopher White",
+      "published": "2023-05-09",
+      "quote": "we were very impressed with the V15 Detect."
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Dyson V15 Detect cordless vacuum review",
+      "url": "https://www.techradar.com/reviews/dyson-v15-detect-absolute",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Sharmishta Sarkar",
+      "published": "2024-08-02",
+      "quote": "it's an outstanding vacuum, and well worth considering."
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "TechHive",
+      "title": "Dyson V15 Detect review: This convertible stick vac doesn't miss a thing",
+      "url": "https://www.techhive.com/article/579557/dyson-v15-detect-review.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Clean My Space",
+      "title": "A Two-Year Review of the Dyson V15 Detect: Melissa Maker's Honest Take (Owner video and 32 owner comments)",
+      "url": "https://www.youtube.com/watch?v=UfTmTMKKVfU",
+      "checked": "2026-12-16",
+      "published": "2023-07-28"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Cordless Vacuum Guide",
+      "title": "Dyson V15 Detect: 5 Years Later — Was It Worth $700? (Owner video and 2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Gb323dTfX78",
+      "checked": "2026-12-16",
+      "published": "2026-05-07"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Vacuum Wars",
+      "title": "Dyson V15 Detect REVIEW - WOW (20 owner comments)",
+      "url": "https://www.youtube.com/watch?v=7B3pfS6fqHo",
+      "checked": "2026-12-16",
+      "published": "2021-04-02"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: The Last Honest Influencer ",
+      "title": "Dyson V15 vacuum EXPOSED (46 owner comments)",
+      "url": "https://www.youtube.com/watch?v=WpKDgIPI_nk",
+      "checked": "2026-12-16",
+      "published": "2024-08-06"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Vac Tech",
+      "title": "Dyson V15 Detect Vacuum Review Demo & Maintenance Tips (23 owner comments)",
+      "url": "https://www.youtube.com/watch?v=-CdK2T4F_ko",
+      "checked": "2026-12-16",
+      "published": "2021-05-17"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Misty Kingma | The Helpful Mama",
+      "title": "I tested EVERY single Dyson cordless vacuum! (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=QTc7TmVap-4",
+      "checked": "2026-12-16",
+      "published": "2023-02-02"
+    }
+  ],
+  "imageCredit": "Image: Dyson"
+}
