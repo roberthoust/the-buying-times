@@ -49,8 +49,8 @@ export const PAYWALLED_SITES = ['rtings.com'];
 export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS, ...AGGREGATOR_SITES, ...PAYWALLED_SITES];
 
 export const LIMITS = {
-  maxSearches: 8,         // web searches per research run
-  maxFetches: 7,          // page fetches per research run (up to 6 reviews + spec page)
+  maxSearches: 12,        // web searches per research run (kitchen and home need more, since many sites block AI)
+  maxFetches: 9,          // page fetches per research run (up to 6 reviews, spec page, photo page)
   scoreCheckTokens: 12000, // one review page in the score check (the score box can be at the bottom)
   fetchTokens: 6000,      // most text kept from one fetched page; a review's verdict, score, pros and cons come early
   youtubeVideos: 6,       // owner videos to read comments from
