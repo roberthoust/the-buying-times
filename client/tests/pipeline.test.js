@@ -11,6 +11,7 @@ import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
+import { parsePageCheck, reconcile } from '../pipeline/steps/scorecheck.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
 
 const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
@@ -111,11 +112,15 @@ test('pipeline end to end with fakes: valid draft, robots-blocked source dropped
   // Only the call with server tools (research) caches: one-shot calls never re-read.
   // Every call sets an explicit effort.
   const reading = /^(You research products|Turn research notes|You classify YouTube comments)/;
+  // Each expert review that survived robots.txt gets an Opus score check (3 here).
+  assert.equal(client.calls.filter((c) => c.system.startsWith('You check one expert product review')).length, 3);
+  assert.deepEqual(draft.scoreChecks.map((c) => c.status), ['verified', 'verified', 'verified']);
   for (const call of client.calls) {
     const reads = reading.test(call.system);
     assert.equal(call.model, reads ? 'claude-haiku-5-5' : 'claude-opus-5-5', call.system.slice(0, 40));
     assert.equal(call.fallbacks, reads ? undefined : 'default');
     assert.deepEqual(call.cache_control, call.tools ? { type: 'ephemeral' } : undefined);
+    if (call.system.startsWith('You check one expert product review')) assert.deepEqual(call.tools.map((t) => [t.name, t.max_uses]), [['web_fetch', 1]]);
     assert.ok(call.output_config.effort);
   }
   // Research may never touch Amazon or Reddit.
@@ -238,6 +243,74 @@ test('photo link from the editor: checked like the pipeline photo, then approvab
   assert.equal(approved.imageUsed, true);
   assert.ok(store.images.get('acme-speaker-2').length > 1000);
   await assert.rejects(setDraftPhoto(store, draft.id, 'https://acme.test/press/speaker-2.jpg', { fetchImpl }), /already approved/);
+});
+
+test('score check: a missed published score is corrected from the page, and the editor is told', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  // Like SoundGuys in the XM5 run: the notes said "mixed" with no score; the page prints 8.6/10.
+  const scorePages = {
+    'https://reviews-b.test/acme': { pageLoaded: true, publishedScore: { value: 8.6, scale: 10 }, scoreText: 'Score: 8.6/10', recommendation: 'recommends', published: '2026-11-25', author: 'Sam Doe' },
+  };
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds, scorePages }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  const b = draft.verdict.sources.find((s) => s.outlet === 'Reviews B');
+  assert.deepEqual(b.score, { value: 8.6, scale: 10, basis: 'published', label: 'Published score: 8.6/10' });
+  assert.equal(b.author, 'Sam Doe');
+  const check = draft.scoreChecks.find((c) => c.outlet === 'Reviews B');
+  assert.equal(check.status, 'corrected');
+  assert.match(check.note, /no published score.*8\.6\/10/);
+  const issue = draft.factCheck.issues.find((i) => i.claim === 'Expert score for Reviews B');
+  assert.equal(issue.severity, 'warning'); // corrected from the page: shown, not blocking
+  assert.equal(draft.gate.ready, true, draft.gate.reasons.join(' '));
+});
+
+test('score check: a page that cannot be checked blocks approval until the editor confirms', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const scorePages = { 'https://reviews-c.test/acme': 'Sorry, the page would not load.' };
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds, scorePages }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  const issue = draft.factCheck.issues.find((i) => i.claim === 'Expert score for Reviews C');
+  assert.equal(issue.severity, 'error');
+  assert.match(issue.problem, /Expert score not verified/);
+  assert.equal(draft.gate.ready, false);
+  const store = memoryStore();
+  await store.saveDraft(draft);
+  await assert.rejects(approveDraft(store, draft.id, { useImage: true }), /fact-check error/);
+  assert.equal((await approveDraft(store, draft.id, { useImage: true, confirmFactCheck: true })).status, 'approved');
+});
+
+test('score check: the printed text must contain the number; bad answers are not trusted', () => {
+  const review = { url: 'https://r.test/x', outlet: 'R', recommendation: 'mixed', publishedScore: null, published: null, author: null };
+  const page = (o) => ({ pageLoaded: true, publishedScore: null, scoreText: null, recommendation: 'mixed', published: null, author: null, ...o });
+  assert.equal(reconcile(review, page({})).check.status, 'verified');
+  assert.equal(reconcile(review, page({ publishedScore: { value: 4.5, scale: 5 }, scoreText: '4.5 out of 5 stars' })).check.status, 'corrected');
+  assert.equal(reconcile(review, page({ publishedScore: { value: 8, scale: 10 }, scoreText: '4 out of 5' })).check.status, 'unverified'); // number not printed
+  assert.equal(reconcile(review, page({ publishedScore: { value: 8, scale: 10 }, scoreText: null })).check.status, 'unverified');
+  assert.equal(reconcile(review, page({ pageLoaded: false })).check.status, 'unverified');
+  // Research had a score but the page text shows none (stars as images): keep it, flag it.
+  const starred = reconcile({ ...review, publishedScore: { value: 4.5, scale: 5 } }, page({}));
+  assert.equal(starred.check.status, 'unverified');
+  assert.deepEqual(starred.review.publishedScore, { value: 4.5, scale: 5 });
+  assert.equal(reconcile(review, null).check.status, 'unverified');
+  assert.equal(parsePageCheck('no json here'), null);
+  assert.equal(parsePageCheck('{"pageLoaded": true, "publishedScore": {"value": 8, "scale": 0}}'), null); // invalid shape
+  assert.equal(parsePageCheck('Found it: {"pageLoaded": true, "publishedScore": null, "scoreText": null, "recommendation": "recommends", "published": null, "author": null}').recommendation, 'recommends');
+  // A European decimal comma still matches.
+  assert.equal(reconcile(review, page({ publishedScore: { value: 8.6, scale: 10 }, scoreText: '8,6/10' })).check.status, 'corrected');
+});
+
+test('review: a rebuilt verdict keeps the editor\'s first-hand notes and photo credit already on the site', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  assert.equal(draft.verdict.editorNotes, undefined); // the pipeline never writes first-hand notes
+  const store = memoryStore();
+  const editorNotes = { author: 'Buying Verdict editor', intro: 'Our editor owns this speaker.', sections: [{ heading: 'Three years in', text: 'Still works.' }] };
+  await store.publishVerdict({ ...draft.verdict, published: '2025-01-01', editorNotes, imageCredit: 'Image: Acme' });
+  await store.saveDraft(draft);
+  const approved = await approveDraft(store, draft.id, {});
+  const live = await store.getPublished(draft.verdict.slug);
+  assert.deepEqual(live.editorNotes, editorNotes);
+  assert.equal(live.imageCredit, 'Image: Acme');
+  assert.equal(live.published, '2025-01-01');
+  assert.equal(approved.status, 'approved');
 });
 
 test('photo type: decided by the file itself when the server says octet-stream', async () => {

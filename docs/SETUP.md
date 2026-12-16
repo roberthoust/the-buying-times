@@ -25,7 +25,7 @@ Copy `client/.env.example` to `client/.env` and fill it in. `client/.env` is in 
 | `ANTHROPIC_API_KEY` | Mac | Claude key, from platform.claude.com > Settings > API keys |
 | `GEMINI_API_KEY` | Mac | Gemini key, from Google AI Studio |
 | `READ_MODEL` | Mac (optional) | Model for research and comment sorting (default `claude-haiku-5-5`) |
-| `WRITE_MODEL` | Mac (optional) | Model for analysis, writing and fact-check (default `claude-opus-5-5`; `CLAUDE_MODEL` also works) |
+| `WRITE_MODEL` | Mac (optional) | Model for the score check, analysis, writing and fact-check (default `claude-opus-5-5`; `CLAUDE_MODEL` also works) |
 | `GEMINI_MODEL` | Mac (optional) | Override the Gemini model (default `gemini-3.1-flash-lite`) |
 | `YOUTUBE_API_KEY` | Mac | Google Cloud API key limited to YouTube Data API v3 |
 | `BESTBUY_API_KEY` | Mac (optional) | Best Buy star rating, shown as context only |

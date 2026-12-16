@@ -41,6 +41,37 @@ function SignIn({ onSignedIn }) {
   );
 }
 
+// Every expert score with where it came from, so estimates stand out. The
+// score check (Opus re-reading each review page) says whether it matched.
+const CHECK_TEXT = { verified: 'matches the review page', corrected: 'corrected from the review page', unverified: 'NOT verified: check it' };
+
+function ExpertScores({ sources = [], checks = [] }) {
+  const experts = sources.filter((s) => s.type === 'expert');
+  if (!experts.length) return null;
+  const checkFor = (url) => checks.find((c) => c.url === url);
+  return (
+    <section>
+      <h3>Expert scores</h3>
+      <table className={styles.scores}>
+        <thead><tr><th>Outlet</th><th>Score</th><th>From</th><th>Check</th></tr></thead>
+        <tbody>
+          {experts.map((s) => {
+            const c = checkFor(s.url);
+            return (
+              <tr key={s.id} className={c?.status === 'unverified' ? styles.issueError : undefined}>
+                <td><a href={s.url} target="_blank" rel="noopener noreferrer">{s.outlet}</a></td>
+                <td>{s.score ? `${s.score.value}/${s.score.scale}` : '—'}</td>
+                <td>{s.score?.basis === 'published' ? 'published by the outlet' : 'estimated from the review text'}</td>
+                <td>{c ? CHECK_TEXT[c.status] : 'not checked (older draft)'}{c?.note ? ` (${c.note})` : ''}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
 function Gate({ gate }) {
   if (!gate) return null;
   return (
@@ -159,6 +190,8 @@ function DraftView({ id, onChanged }) {
           </ul>
         )}
       </section>
+
+      <ExpertScores sources={v.sources} checks={draft.scoreChecks} />
 
       <section>
         <h3>Product photo</h3>

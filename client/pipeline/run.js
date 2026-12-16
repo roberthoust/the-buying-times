@@ -11,6 +11,7 @@ import { research as runResearch } from './steps/research.js';
 import { analyze, classifyComments } from './steps/analysis.js';
 import { writeVerdict } from './steps/writer.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
+import { checkScores, scoreCheckIssues } from './steps/scorecheck.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 import { gateFor } from './gate.js';
@@ -104,8 +105,14 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     );
   }
 
-  log(`3/6 Classifying ${owners.comments.length} comments...`);
-  const classes = owners.comments.length ? await classifyComments(owners.comments, product.name, { costLog, client }) : [];
+  // The score check (Opus re-reads each expert review for its score) and the
+  // comment sorting don't depend on each other, so they run at the same time.
+  log(`3/6 Checking expert scores and classifying ${owners.comments.length} comments...`);
+  const [scored, classes] = await Promise.all([
+    checkScores(research.expertReviews, { costLog, client }),
+    owners.comments.length ? classifyComments(owners.comments, product.name, { costLog, client }) : [],
+  ]);
+  research.expertReviews = scored.expertReviews;
   const ownerStats = ownerStatsFrom({ comments: owners.comments, classes, videoNotes: owners.videoNotes, bestBuy: owners.bestBuy });
   if (ownerStats.count < MIN_OWNER_OPINIONS) {
     throw new NotEnoughSources(
@@ -129,6 +136,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     runFactCheck({ draft: verdict, research, analysis }, { costLog, client }),
     localImage ? { image: null, reason: null } : fetchOfficialImage(research.officialImage, { fetchImpl, brand: research.brand }),
   ]);
+  factCheck.issues = [...scoreCheckIssues(scored.checks), ...factCheck.issues];
   const gate = gateFor(verdict, { problems, factCheck });
 
   return {
@@ -141,6 +149,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     gate,
     problems,
     factCheck,
+    scoreChecks: scored.checks,
     hasLocalImage: localImage,
     // The photo bytes are saved next to the draft (see store.saveDraft); the editor decides in /admin.
     ...(photo.image ? { imageCandidate: photo.image } : {}),

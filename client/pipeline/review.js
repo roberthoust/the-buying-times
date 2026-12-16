@@ -50,6 +50,11 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
 
   const existing = await store.getPublished(draft.verdict.slug);
   const verdict = { ...draft.verdict, published: existing?.published || today(now), updated: today(now) };
+  // The editor's own first-hand notes are never written by the pipeline, so a
+  // rebuilt verdict keeps the ones already on the site (and the photo credit,
+  // unless a new photo replaces it below).
+  if (existing?.editorNotes && !verdict.editorNotes) verdict.editorNotes = existing.editorNotes;
+  if (existing?.imageCredit && !verdict.imageCredit) verdict.imageCredit = existing.imageCredit;
 
   // A verdict needs a photo: the site's existing one, or the official image the editor accepted.
   const photo = useImage && draft.imageCandidate ? await store.getDraftImage(id) : null;

@@ -1,17 +1,17 @@
 # Tests
 
-The project has **22 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **27 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 22 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 27 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
-| `tests/pipeline.test.js` | 13 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
+| `tests/pipeline.test.js` | 18 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
 | `tests/queue.test.js` | 5 | The "To research" queue and its spending cap |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
 
@@ -78,6 +78,23 @@ This walks through the `/admin` review flow:
 - once fixed, approving publishes the verdict with the editor's text, the photo and its credit, and the approval date
 - an approved draft can't be rejected, and a different draft can be rejected with a reason
 
+
+### Added later (numbered after the original 22)
+
+**23. cost: Haiku 5.5 short and long prompt rates, cache reads**
+Haiku 5.5 is billed at its higher rate when an average prompt is over 100K tokens, and cache reads and writes are priced separately.
+
+**24. photo link from the editor: checked like the pipeline photo, then approvable**
+The /admin "Add photo" link runs the same checks as the pipeline photo (public https host, robots.txt, a real image of usable size), is refused on drafts that aren't pending, and is saved as the editor's photo.
+
+**25. score check: a missed published score is corrected from the page, and the editor is told**
+Like SoundGuys in the first Haiku run: the research notes say "mixed" with no score, but the review page prints 8.6/10. The verdict uses 8.6/10 (marked as published), and the editor gets a warning saying what changed. It doesn't block approval.
+
+**26. score check: a page that cannot be checked blocks approval until the editor confirms**
+If the review page can't be read, the score becomes a fact-check error ("Expert score not verified"). Approval is refused until the editor ticks that they checked it.
+
+**27. score check: the printed text must contain the number; bad answers are not trusted**
+A score is only accepted if the text copied from the page contains it ("4.5 out of 5 stars" for 4.5/5; "8,6/10" also works). A number with no matching text, a page that didn't load, or a malformed answer all count as not verified.
 ---
 
 ## Research queue (`queue.test.js`)
@@ -121,7 +138,7 @@ The admin login won't work if the configured password is too short. A correct lo
 
 `tests/fakes.js` replaces every outside service so the tests are fast, free and give the same result every time:
 
-- **`fakeClaude`**: recognizes each pipeline step by its prompt and returns a fixed answer. Tests can choose which comments count as owner opinions and which fact-check issues come back.
+- **`fakeClaude`**: recognizes each pipeline step by its prompt and returns a fixed answer. Tests can choose which comments count as owner opinions, which fact-check issues come back, and what each review page "says" in the score check (by default, exactly what the research notes say).
 - **`fakeGemini`**: returns fixed notes for owner videos.
 - **`fakeFetch`**: stands in for YouTube, robots.txt files and the manufacturer's press image (a real 800×600 JPEG made with Jimp), including one site (`blocked.test`) whose robots.txt blocks the pipeline.
 - **`memoryStore`**: stands in for the private drafts repo and the site repo. It records what would be committed: drafts, published verdicts and photos.

@@ -78,3 +78,9 @@ test('queue: remove', async () => {
   assert.equal((await store.getQueue()).length, 0);
   await assert.rejects(removeFromQueue(store, item.id), /Not in the queue/);
 });
+
+test('queue: an optional slug rebuilds an existing page under its own address', async () => {
+  assert.equal(validateItem({ name: 'JBL Charge 5', asin: 'B08X4YMTPM', slug: 'jbl-charge-5' }).slug, 'jbl-charge-5');
+  assert.equal(validateItem({ name: 'JBL Charge 5', asin: 'B08X4YMTPM' }).slug, undefined);
+  assert.throws(() => validateItem({ name: 'JBL Charge 5', asin: 'B08X4YMTPM', slug: '../main' }), /Slug/);
+});

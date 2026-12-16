@@ -16,6 +16,7 @@ Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude cal
 | --- | --- | --- | --- |
 | 1 | Research | Finds 3 to 6 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and pages a site's robots.txt disallows are dropped. | Claude Haiku 5.5 |
 | 2 | Owner data | Runs at the same time as step 1. Finds long-term owner videos and their top comments through the YouTube Data API, writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
+| 3 | Score check | Runs at the same time as step 3's comment sorting. For each expert review, opens that one page and copies the published score exactly as printed ("8.6/10", "4.5 out of 5 stars"), whether the reviewer recommends it, the date and the author. Where the page and the research notes disagree, the page wins and the editor gets a warning. A score that can't be checked becomes a fact-check error, and so does a research score the page text doesn't show (star ratings are often images); that score is kept for the editor to check. The printed text must contain the number, or the score isn't trusted. | Claude Opus 5.5 |
 | 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). Only the owner opinions come back, which keeps the output short. | Claude Haiku 5.5 |
 | 4 | Analysis | Groups praise, complaints, problems over time and where experts disagree. | Claude Opus 5.5 |
 | 5 | Writer | Writes the page. Every claim is tied to a source id, with at most one short quote per source. | Claude Opus 5.5 |
@@ -47,11 +48,11 @@ Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (7), `fetchTo
 
 ## How the Claude calls work (`pipeline/claude.js`)
 
-- **Models**: Claude Haiku 5.5 reads (research and comment sorting) and Claude Opus 5.5 writes (analysis, writer, fact-check). `READ_MODEL` and `WRITE_MODEL` override them; `CLAUDE_MODEL` still overrides the writing model.
+- **Models**: Claude Haiku 5.5 reads (research and comment sorting) and Claude Opus 5.5 writes (score check, analysis, writer, fact-check). Expert scores set half the verdict, so they are re-checked by Opus on the review page itself rather than taken from Haiku's notes (in the first Haiku run, Haiku missed SoundGuys' printed 8.6/10 and recorded "mixed"). `READ_MODEL` and `WRITE_MODEL` override them; `CLAUDE_MODEL` still overrides the writing model.
 - **Server-side fallback**: if Opus declines a request for a policy reason, the API retries it on its default fallback model. Haiku 5.5 has no server-side fallback, so a Haiku decline stops the run with a clear error. The cost log records the model that actually answered, and prices Haiku's long-prompt rate (over 100K tokens per prompt) when it applies.
 - **Structured outputs**: steps that need JSON pass a Zod schema, and the answer is parsed and validated.
 - Every call is **streamed** and checked for refusals and `max_tokens` truncation. Long web-search turns that pause are resumed up to 4 times.
-- **Effort per step**: research medium, comment classification low, analysis, writing and fact-check high.
+- **Effort per step**: score check low (one page, four questions), research medium, comment classification low, analysis, writing and fact-check high.
 - **Sources are numbered by code** (`pipeline/sources.js`): `e1…` experts, `s1…` spec pages, `o1…` one per owner YouTube video. Experts without a published score get an editor-scale score from their recommendation (highly recommends 9, recommends 8, with reservations 7, mixed 6, does not recommend 3).
 
 ## Product photos
