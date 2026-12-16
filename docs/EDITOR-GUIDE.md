@@ -38,7 +38,7 @@ Each draft shows:
 
 | Action | What happens |
 | --- | --- |
-| **Add photo** | Paste the link of the manufacturer's own product image (.jpg or .png), and optionally the page it's on. The server downloads it with the same checks as the pipeline's photo: public https host only, robots.txt, a real JPEG or PNG at least 400×300, shrunk to fit 1200×1200. It replaces the draft's suggested photo; you still tick "Use this photo" when approving. |
+| **Add photo** | Paste the link of the manufacturer's own product image (.jpg, .png or .webp), and optionally the page it's on. The server downloads it with the same checks as the pipeline's photo: public https host only, robots.txt, a real JPEG, PNG or WebP at least 400×300, shrunk to fit 1200×1200. It replaces the draft's suggested photo; you still tick "Use this photo" when approving. |
 | **Edit** | Saves your changes to the verdict JSON. The schema, honesty checks and gate run again right away. The slug can't change. |
 | **Approve** | Allowed only when the gate is ready. If there are fact-check errors, you must tick that you checked them. With "Use this photo", the photo is published first. Then the verdict is committed to `main` and the site redeploys in about a minute. |
 | **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |
