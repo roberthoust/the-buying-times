@@ -48,7 +48,6 @@
       {
         "text": "You need strong isolation for travel, the office or loud sources like acoustic drums.",
         "sources": [
-          "e1",
           "e4",
           "e5"
         ]
@@ -73,7 +72,6 @@
       {
         "text": "You want wireless, an in-line mic or on-cup controls.",
         "sources": [
-          "e1",
           "e2",
           "o1"
         ]
@@ -81,38 +79,28 @@
     ]
   },
   "experts": {
-    "summary": "Five expert reviews range from mixed (RTINGS) to highly recommended (The Audio Magazine). Most praise the build and design. Isolation is the most consistent weakness, and opinions on tuning and comfort differ.",
+    "summary": "Four expert reviews range from 6.6/10 (SoundGuys) to 8.5/10 (The Audio Magazine). Most praise the build and design. Isolation is the most consistent weakness, and opinions on tuning and comfort differ.",
     "points": [
       {
         "heading": "Sturdy, practical design",
-        "text": "RTINGS calls the build sturdy and comfortable. The Audio Magazine praises the folding design and detachable cables. SoundGuys likes the rotating earcups and the three included cables.",
+        "text": "The Audio Magazine praises the folding design and detachable cables. SoundGuys likes the rotating earcups and the three included cables.",
         "sources": [
-          "e1",
           "e5",
           "e4"
         ]
       },
       {
         "heading": "Engaging sound, debated balance",
-        "text": "TechRadar finds the tuning lively, with brighter upper mids. It warns: \"Don't buy them expecting the totally neutral sound of a studio monitor.\" RTINGS measures a response that mostly follows its balanced target. What Hi-Fi? praises the detail, separation and smooth treble.",
+        "text": "TechRadar finds the tuning lively, with brighter upper mids. It warns: \"Don't buy them expecting the totally neutral sound of a studio monitor.\" What Hi-Fi? praises the detail, separation and smooth treble.",
         "sources": [
           "e2",
-          "e1",
           "e3"
         ]
       },
       {
-        "heading": "Low distortion",
-        "text": "RTINGS measures low distortion. It also finds that bass output differs between channels and that head shape or hair can change the seal.",
-        "sources": [
-          "e1"
-        ]
-      },
-      {
         "heading": "Weak isolation and some leakage",
-        "text": "RTINGS reports poor isolation in the bass and mids and leakage at higher volumes. SoundGuys measures no isolation in the lows. The Audio Magazine advises against them where very high isolation is needed.",
+        "text": "SoundGuys measures no isolation in the lows. The Audio Magazine advises against them where very high isolation is needed.",
         "sources": [
-          "e1",
           "e4",
           "e5"
         ]
@@ -123,13 +111,6 @@
         "sources": [
           "e2",
           "e4"
-        ]
-      },
-      {
-        "heading": "Limited uses beyond the desk",
-        "text": "RTINGS rates them poorly for sports and travel and calls them disappointing for office use. It finds them acceptable for wired gaming only with a separate mic. The headphones have no buttons or controls.",
-        "sources": [
-          "e1"
         ]
       }
     ]
@@ -255,20 +236,18 @@
   "disagreements": [
     {
       "topic": "Neutrality and studio use",
-      "text": "TechRadar says they are tuned for impact and are not the best neutral home-studio pick. The Audio Magazine calls them a studio workhorse with a sensible tonal balance. RTINGS measures a response mostly following its balanced target.",
+      "text": "TechRadar says they are tuned for impact and are not the best neutral home-studio pick. The Audio Magazine calls them a studio workhorse with a sensible tonal balance.",
       "sources": [
         "e2",
-        "e5",
-        "e1"
+        "e5"
       ]
     },
     {
       "topic": "How much bass",
-      "text": "What Hi-Fi? says the sound leans a little toward the low end. SoundGuys lists too little low end as a con. Several owners instead find the bass exaggerated. RTINGS notes that bass varies with the seal.",
+      "text": "What Hi-Fi? says the sound leans a little toward the low end. SoundGuys lists too little low end as a con. Several owners instead find the bass exaggerated.",
       "sources": [
         "e3",
         "e4",
-        "e1",
         "o4",
         "o5"
       ]
@@ -282,24 +261,12 @@
       ]
     },
     {
-      "topic": "Comfort",
-      "text": "RTINGS lists comfort as a pro. SoundGuys cites heat build-up and discomfort with glasses. Many owners complain about small earcups and clamping force.",
-      "sources": [
-        "e1",
-        "e4",
-        "o1",
-        "o3",
-        "o5"
-      ]
-    },
-    {
       "topic": "Overall rating",
-      "text": "The Audio Magazine scores them 8.5/10 from a subjective, unmeasured review. SoundGuys gives 6.6/10. TechRadar recommends them with reservations, and RTINGS is mixed.",
+      "text": "The Audio Magazine scores them 8.5/10 from a subjective, unmeasured review. SoundGuys gives 6.6/10. TechRadar recommends them with reservations.",
       "sources": [
         "e5",
         "e4",
-        "e2",
-        "e1"
+        "e2"
       ]
     }
   ],
@@ -362,36 +329,6 @@
   ],
   "alternatives": [
     {
-      "name": "Beyerdynamic DT 770 Pro",
-      "text": "A closed-back rival with similarly sturdy construction. Some prefer its build quality.",
-      "sources": [
-        "e1"
-      ]
-    },
-    {
-      "name": "Audio-Technica ATH-M40x",
-      "text": "Very similar. RTINGS gives the M50x a slight edge for sturdiness and build.",
-      "sources": [
-        "e1",
-        "e4"
-      ]
-    },
-    {
-      "name": "Audio-Technica ATH-M50xBT",
-      "text": "The Bluetooth version. RTINGS calls it better for multi-purpose use, while the wired M50x suits studio work.",
-      "sources": [
-        "e1",
-        "e4"
-      ]
-    },
-    {
-      "name": "Sennheiser HD 280 Pro",
-      "text": "RTINGS finds the M50x better built and more comfortable, with spare cables included.",
-      "sources": [
-        "e1"
-      ]
-    },
-    {
       "name": "AKG K701",
       "text": "TechRadar suggests this open-back pair for a neutral home studio.",
       "sources": [
@@ -421,23 +358,6 @@
     }
   ],
   "sources": [
-    {
-      "id": "e1",
-      "type": "expert",
-      "outlet": "RTINGS",
-      "title": "ATH-M50x review",
-      "url": "https://www.rtings.com/headphones/reviews/audio-technica/ath-m50x",
-      "checked": "2026-12-16",
-      "score": {
-        "value": 6,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Editor reading of the review: Mixed"
-      },
-      "author": "Sam Vafaei, Christopher Steward",
-      "published": "2023-12",
-      "quote": "The Audio-Technica ATH-M50x are disappointing for sports."
-    },
     {
       "id": "e2",
       "type": "expert",
