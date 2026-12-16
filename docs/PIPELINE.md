@@ -14,9 +14,9 @@ Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude cal
 
 | # | Step | What happens | Model |
 | --- | --- | --- | --- |
-| 1 | Research | Finds 3 to 7 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and pages a site's robots.txt disallows are dropped. | Claude Opus 5.5 |
+| 1 | Research | Finds 3 to 6 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and pages a site's robots.txt disallows are dropped. | Claude Haiku 5.5 |
 | 2 | Owner data | Runs at the same time as step 1. Finds long-term owner videos and their top comments through the YouTube Data API, writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
-| 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). | Claude Opus 5.5 |
+| 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). Only the owner opinions come back, which keeps the output short. | Claude Haiku 5.5 |
 | 4 | Analysis | Groups praise, complaints, problems over time and where experts disagree. | Claude Opus 5.5 |
 | 5 | Writer | Writes the page. Every claim is tied to a source id, with at most one short quote per source. | Claude Opus 5.5 |
 | 6 | Checks and photo | Schema and honesty checks, a separate fact-check pass, and the photo download, all at the same time. | Claude Opus 5.5 |
@@ -43,12 +43,12 @@ Every Claude and Gemini call is logged with its tokens and price (`client/pipeli
 
 The first real test run (December 2026, before the cost fixes) cost $4.03, and about $3 of that was the web-search research step. The fixes (medium effort for research, a smaller page-text limit, the early stop and a cheaper Gemini model) haven't been measured on a full run yet, so check the per-step costs on the next draft.
 
-Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (9), `fetchTokens` (12,000 per page), research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
+Main cost controls in `config.js`: `maxSearches` (8), `maxFetches` (7), `fetchTokens` (6,000 per page), prompt caching on the research call (its search and fetch rounds re-read everything gathered so far), research at medium effort, and the early stop. A queue run also stops at `QUEUE_MAX_USD`.
 
 ## How the Claude calls work (`pipeline/claude.js`)
 
-- **Model**: `claude-opus-5-5` by default (`CLAUDE_MODEL` overrides it).
-- **Server-side fallback**: if Opus declines a request for a policy reason, the API retries it on its default fallback model. The cost log records the model that actually answered.
+- **Models**: Claude Haiku 5.5 reads (research and comment sorting) and Claude Opus 5.5 writes (analysis, writer, fact-check). `READ_MODEL` and `WRITE_MODEL` override them; `CLAUDE_MODEL` still overrides the writing model.
+- **Server-side fallback**: if Opus declines a request for a policy reason, the API retries it on its default fallback model. Haiku 5.5 has no server-side fallback, so a Haiku decline stops the run with a clear error. The cost log records the model that actually answered, and prices Haiku's long-prompt rate (over 100K tokens per prompt) when it applies.
 - **Structured outputs**: steps that need JSON pass a Zod schema, and the answer is parsed and validated.
 - Every call is **streamed** and checked for refusals and `max_tokens` truncation. Long web-search turns that pause are resumed up to 4 times.
 - **Effort per step**: research medium, comment classification low, analysis, writing and fact-check high.

@@ -71,6 +71,8 @@ function DraftView({ id, onChanged }) {
   const [message, setMessage] = useState('');
   const [confirm, setConfirm] = useState(false);
   const [useImage, setUseImage] = useState(true);
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [photoPage, setPhotoPage] = useState('');
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -93,8 +95,10 @@ function DraftView({ id, onChanged }) {
       setJson(JSON.stringify(d.verdict, null, 2));
       setMessage(done);
       onChanged();
+      return true;
     } catch (err) {
       setMessage(err.message);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -109,6 +113,16 @@ function DraftView({ id, onChanged }) {
       return;
     }
     act({ action: 'edit', verdict }, 'Changes saved.');
+  };
+
+  const addPhoto = (e) => {
+    e.preventDefault();
+    act({ action: 'photo', imageUrl: photoUrl, pageUrl: photoPage }, 'Photo added. Check the preview, then tick "Use this photo".').then((ok) => {
+      if (!ok) return;
+      setPhotoUrl('');
+      setPhotoPage('');
+      setUseImage(true);
+    });
   };
 
   if (!draft) return <p>{message || 'Loading draft...'}</p>;
@@ -150,9 +164,9 @@ function DraftView({ id, onChanged }) {
         <h3>Product photo</h3>
         {draft.imageCandidate ? (
           <>
-            <img className={styles.photo} src={`/api/admin/drafts?id=${encodeURIComponent(draft.id)}&image=1`} alt={`Suggested photo of ${v.productName}`} />
+            <img className={styles.photo} src={`/api/admin/drafts?id=${encodeURIComponent(draft.id)}&image=1&v=${encodeURIComponent(draft.photoSetAt || '')}`} alt={`Suggested photo of ${v.productName}`} />
             <p className={styles.hint}>
-              Official photo found on the manufacturer's site{draft.imageCandidate.pageUrl && <> (<a href={draft.imageCandidate.pageUrl} target="_blank" rel="noopener noreferrer">source page</a>)</>}.
+              {draft.imageCandidate.addedBy === 'editor' ? 'Photo you added' : "Official photo found on the manufacturer's site"}{draft.imageCandidate.pageUrl && <> (<a href={draft.imageCandidate.pageUrl} target="_blank" rel="noopener noreferrer">source page</a>)</>}.
               Check that it shows this exact product. It will be credited as "{draft.imageCandidate.credit}".
             </p>
             {pending && (
@@ -163,7 +177,15 @@ function DraftView({ id, onChanged }) {
             )}
           </>
         ) : (
-          <p className={styles.hint}>{draft.hasLocalImage ? 'This product already has a photo on the site.' : 'No official photo found. Add client/public/images/reviews/' + v.slug + '/cover.jpg before approving.'}</p>
+          <p className={styles.hint}>{draft.hasLocalImage ? 'This product already has a photo on the site.' : 'No official photo found. Paste the link of the manufacturer\'s official product image below.'}</p>
+        )}
+        {pending && (
+          <form className={styles.photoForm} onSubmit={addPhoto}>
+            <label htmlFor="photo-url">{draft.imageCandidate ? 'Use a different photo' : 'Photo link'}: the manufacturer's own image (.jpg or .png), not a store or review site</label>
+            <input id="photo-url" type="url" placeholder="https://www.brand.com/.../product.jpg" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} required />
+            <input type="url" placeholder="Page it is on (optional, shown as the source)" value={photoPage} onChange={(e) => setPhotoPage(e.target.value)} aria-label="Page the photo is on" />
+            <button type="submit" disabled={busy}>Add photo</button>
+          </form>
         )}
       </section>
 

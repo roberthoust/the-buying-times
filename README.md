@@ -48,7 +48,7 @@
 
 - **Frontend:** React 19, React Router 7, Vite, CSS Modules, react-helmet-async
 - **Backend:** Node.js serverless functions on Vercel (`client/api/`), Nodemailer with Zoho Mail for the contact form
-- **AI pipeline:** Claude Opus 5.5 (Anthropic SDK) with web search and fetch, Gemini for owner-video notes, YouTube Data API v3
+- **AI pipeline:** Claude Haiku 5.5 for reading and Claude Opus 5.5 for writing (Anthropic SDK) with web search and fetch, Gemini for owner-video notes, YouTube Data API v3
 - **SEO:** every page prerendered to static HTML, JSON-LD structured data, generated sitemap
 - **Data:** one JSON file per verdict in `client/src/data/verdicts/`, validated with Zod before every build
 
@@ -106,7 +106,7 @@ npx vercel dev
 
 `npm run verdict` runs on the editor's computer (a full run takes several minutes) and saves a **draft**. Nothing is published until the editor approves it at `/admin`.
 
-1. **Research** (Claude Opus 5.5 with web search and fetch): 3 to 7 expert reviews and the official spec page. Amazon and Reddit are blocked, and any page a site's robots.txt disallows is dropped.
+1. **Research** (Claude Haiku 5.5 with web search and fetch): 3 to 6 expert reviews and the official spec page. Amazon and Reddit are blocked, and any page a site's robots.txt disallows is dropped.
 2. **Owner data** (official APIs only): long-term owner videos and their comments from the YouTube Data API, Gemini notes on what the owner says in each video, and the Best Buy star rating as context.
 3. **Analysis**: classify which comments are real owner opinions, then group praises, complaints, problems over time, and where experts disagree.
 4. **Writer**: the verdict page, with every claim tied to source ids.

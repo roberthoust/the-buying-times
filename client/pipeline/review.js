@@ -1,6 +1,7 @@
 // Editor actions on a draft. Used by the /admin API.
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { gateFor } from './gate.js';
+import { fetchOfficialImage } from './image.js';
 
 const today = (now) => now.toISOString().slice(0, 10);
 
@@ -16,6 +17,23 @@ export async function editDraft(store, id, verdict) {
   const updated = { ...draft, verdict, problems, gate: gateFor(verdict, { problems, factCheck: draft.factCheck }), editedAt: new Date().toISOString() };
   await store.saveDraft(updated);
   return updated;
+}
+
+// The editor pastes the link of the manufacturer's official product image
+// (for when the pipeline found none, or found the wrong one). It goes through
+// the same checks as the pipeline's own photo: public https host, robots.txt,
+// a real JPEG or PNG of a sensible size, shrunk to web size. It becomes the
+// draft's photo candidate; "Use this photo" on approve still decides.
+export async function setDraftPhoto(store, id, imageUrl, { pageUrl = null, fetchImpl = fetch, now = new Date() } = {}) {
+  if (typeof imageUrl !== 'string' || !imageUrl.trim()) throw Object.assign(new Error('Paste the link of the image.'), { status: 400 });
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  const page = typeof pageUrl === 'string' && /^https:\/\//.test(pageUrl.trim()) ? pageUrl.trim() : null;
+  const { image, reason } = await fetchOfficialImage({ imageUrl: imageUrl.trim(), pageUrl: page }, { fetchImpl, brand: draft.verdict.brand });
+  if (!image) throw Object.assign(new Error(reason), { status: 422 });
+  const saved = await store.saveDraft({ ...draft, imageCandidate: { ...image, addedBy: 'editor' }, photoSetAt: now.toISOString() });
+  return saved;
 }
 
 // Publish a draft. Blocked unless the gate is met. Fact-check errors only

@@ -38,13 +38,14 @@ Each draft shows:
 
 | Action | What happens |
 | --- | --- |
+| **Add photo** | Paste the link of the manufacturer's own product image (.jpg or .png), and optionally the page it's on. The server downloads it with the same checks as the pipeline's photo: public https host only, robots.txt, a real JPEG or PNG at least 400×300, shrunk to fit 1200×1200. It replaces the draft's suggested photo; you still tick "Use this photo" when approving. |
 | **Edit** | Saves your changes to the verdict JSON. The schema, honesty checks and gate run again right away. The slug can't change. |
 | **Approve** | Allowed only when the gate is ready. If there are fact-check errors, you must tick that you checked them. With "Use this photo", the photo is published first. Then the verdict is committed to `main` and the site redeploys in about a minute. |
 | **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |
 
 Only a *pending* draft can be edited, approved or rejected. Re-approving a product that's already live keeps its original publish date and sets the update date to today. Every rule here is enforced on the server (`pipeline/review.js`), not only by the buttons.
 
-A new product can't be approved without a photo unless it already has one on the site.
+A new product can't be approved without a photo unless it already has one on the site. If the pipeline found none, use **Add photo**.
 
 ## Unpublishing
 

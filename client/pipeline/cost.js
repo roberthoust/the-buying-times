@@ -6,9 +6,10 @@ const round4 = (n) => Math.round(n * 10000) / 10000;
 
 export function claudeCost(model, usage) {
   // Unknown model (for example a fallback model): price it like the main model.
-  const p = PRICES[model] || PRICES[CLAUDE_MODEL];
-  if (!p || !usage) return 0;
+  const base = PRICES[model] || PRICES[CLAUDE_MODEL];
+  if (!base || !usage) return 0;
   const searches = usage.server_tool_use?.web_search_requests || 0;
+  const p = longPrompt(base, usage) ? { ...base, ...base.long } : base;
   return (
     perMillion(usage.input_tokens, p.input) +
     perMillion(usage.output_tokens, p.output) +
@@ -16,6 +17,16 @@ export function claudeCost(model, usage) {
     perMillion(usage.cache_read_input_tokens, p.cacheRead) +
     (searches / 1000) * PRICES.webSearchPerThousand
   );
+}
+
+// Models with a long-prompt rate card (Haiku 5.5) charge it when one prompt is
+// over the limit. A call that used server tools ran one prompt per search or
+// fetch round, and usage only gives their total, so it uses the average.
+function longPrompt(p, usage) {
+  if (!p.long) return false;
+  const total = (usage.input_tokens || 0) + (usage.cache_read_input_tokens || 0) + (usage.cache_creation_input_tokens || 0);
+  const rounds = 1 + (usage.server_tool_use?.web_search_requests || 0) + (usage.server_tool_use?.web_fetch_requests || 0);
+  return total / rounds > p.longPromptTokens;
 }
 
 export function geminiCost(model, usageMetadata) {
@@ -37,6 +48,8 @@ export class CostLog {
       model,
       inputTokens: (usage?.input_tokens || 0) + (usage?.cache_read_input_tokens || 0) + (usage?.cache_creation_input_tokens || 0),
       outputTokens: usage?.output_tokens || 0,
+      cacheReadTokens: usage?.cache_read_input_tokens || 0,
+      cacheWriteTokens: usage?.cache_creation_input_tokens || 0,
       webSearches: usage?.server_tool_use?.web_search_requests || 0,
       usd: round4(claudeCost(model, usage)),
     });
