@@ -1,0 +1,634 @@
+{
+  "slug": "apple-airpods-pro-3",
+  "productName": "Apple AirPods Pro 3",
+  "title": "Apple AirPods Pro 3",
+  "headline": "AirPods Pro 3: Better noise cancelling and heart rate, but fit and long-term ANC split owners",
+  "brand": "Apple",
+  "category": "tech",
+  "subcategory": "earbuds",
+  "image": "/images/reviews/apple-airpods-pro-3/cover.jpg",
+  "imageAlt": "Apple AirPods Pro 3 white wireless earbuds next to their charging case",
+  "amazon": {
+    "asin": "B0FQFB8FMG"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "Experts broadly rate the AirPods Pro 3 as top-tier earbuds for iPhone users, with stronger noise cancelling, better sound and a surprisingly accurate heart rate sensor. Owners are more mixed: many love the ANC and battery, but a sizable group struggles with the new tips and fit, and some report ANC weakening over time.",
+    "bestFor": [
+      {
+        "text": "iPhone users who want strong noise cancelling for commutes and flights.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "text": "People who want workout heart rate tracking without wearing a watch.",
+        "sources": [
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "text": "Listeners who could use hearing-assistance features, since Apple lists an FDA-authorized Hearing Aid feature and Hearing Test.",
+        "sources": [
+          "s1",
+          "e2"
+        ]
+      },
+      {
+        "text": "People who want longer earbud battery life than the Pro 2.",
+        "sources": [
+          "e4",
+          "s1"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You use Android. Reviewers note there is no proper Android support or configuration app.",
+        "sources": [
+          "e2",
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "text": "You want a full, adjustable EQ.",
+        "sources": [
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "text": "You love the AirPods Pro 2 sound. SoundGuys warns Pro 2 owners may not like the changes.",
+        "sources": [
+          "e2"
+        ]
+      },
+      {
+        "text": "You need heart rate broadcast to gym equipment or other apps over standard Bluetooth, which Powerbeats Pro 2 can do.",
+        "sources": [
+          "e5"
+        ]
+      },
+      {
+        "text": "You run on roads and rely on hearing traffic; DCRainmaker calls road-traffic awareness poor.",
+        "sources": [
+          "e5"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "All five expert reviews recommend the AirPods Pro 3. What Hi-Fi gives it 5/5, TechGearLab 85/100 and SoundGuys 7.8/10 with an Editor's Choice label. Praise centers on noise cancelling, sound and the heart rate sensor. Common gripes are missing Android support, no EQ, and some fit and connection quirks.",
+    "points": [
+      {
+        "heading": "Noise cancelling",
+        "text": "SoundGuys scores ANC 9.0/10 and measured outside noise cut by an average of 90%. What Hi-Fi found it removed more mid and low frequency noise on a flight. DCRainmaker is cooler, calling it pretty good and noting wind noise from some directions.",
+        "sources": [
+          "e2",
+          "e1",
+          "e5"
+        ]
+      },
+      {
+        "heading": "Sound quality",
+        "text": "What Hi-Fi calls the sound more powerful, dynamic and spacious, and sums the buds up as a \"well-balanced, enjoyable and intuitive pair of premium wireless earbuds.\" TechGearLab says the lows lack real depth and that Bose's QuietComfort Ultra (Gen 2) still leads on sound.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Heart rate sensor",
+        "text": "DCRainmaker praises \"mind-bogglingly good heart rate accuracy,\" and Tom's Guide found it close to an Apple Watch during workouts. SoundGuys found it fine on walks and light jogs but less reliable in vigorous exercise.",
+        "sources": [
+          "e5",
+          "e4",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Fit and comfort",
+        "text": "What Hi-Fi and TechGearLab praise the lightweight, comfortable fit. SoundGuys says fit is improved but stability issues are not fully solved, and TechGearLab notes the stems can catch on clothing.",
+        "sources": [
+          "e1",
+          "e3",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Battery life",
+        "text": "Tom's Guide and TechGearLab list battery life as a strength. SoundGuys gives it a middling 7.2/10. Apple rates up to 8 hours with ANC and up to 24 hours with the case.",
+        "sources": [
+          "e4",
+          "e3",
+          "e2",
+          "s1"
+        ]
+      },
+      {
+        "heading": "Ecosystem limits",
+        "text": "Reviewers flag weak Android support, no EQ, and Live Translation that still needs work. SoundGuys also notes some connection issues.",
+        "sources": [
+          "e2",
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "heading": "Upgrade size",
+        "text": "Tom's Guide calls it \"a huge upgrade on the AirPods Pro 2.\" What Hi-Fi sees it as more evolution than revolution.",
+        "sources": [
+          "e4",
+          "e1"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 200,
+    "positiveShare": 57,
+    "reliabilityDeductions": 3,
+    "summary": "Owner data is fairly broad: about 200 owner opinions from six long-term YouTube videos and their comments, with roughly 57% positive. Noise cancelling, battery life and sound get the most praise. The biggest complaints are tip pressure and poor fit for some ears, a faster-draining case, and, over time, reports of ANC weakening.",
+    "praises": [
+      {
+        "text": "Noise cancelling is the most praised feature, mentioned by about 22 owners. Many call it a clear step up from earlier AirPods, and some say it replaced their over-ear headphones.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 15 owners describe the sound as excellent, often pointing to stronger bass than earlier models.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 13 owners whose earlier AirPods Pro fell out say the Pro 3 stays in much better, including during workouts.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 12 owners say the earbuds last longer per charge than the Pro 2, with some getting a full workday or night of sleep.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 10 owners find the Pro 3 more comfortable than the Pro 2. Around 6 say early ear soreness faded after one to two weeks.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 10 owners praise transparency and hearing-assistance features, including some with hearing loss who use them as hearing aids.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 9 owners find the heart rate sensor useful, especially those who skip a watch or remove it for lifting.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 6 owners rate the mics and call quality highly, especially with Voice Isolation on.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 5 owners like precision finding and the case speaker for locating lost buds.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "About 15 owners say the new shape does not fit them, with buds working loose or failing fit tests even after trying every tip. Several went back to the Pro 2.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 14 owners report the foam-hybrid tips press on the ear canal. A few returned or gave away their pair over pain.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 12 owners prefer the Pro 2 tuning, calling the Pro 3 brighter or more compressed, and miss a proper EQ.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 10 owners say the charging case drains noticeably faster than the Pro 2 case.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 7 owners find ANC only modestly better than the Pro 2, or weaker than over-ear headphones.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 6 owners report unwanted noises such as hiss in transparency mode, static, chirps or a high-pitched hum.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "A few owners (about 3) say the case scratches easily and is slippery.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "The most repeated long-term issue, from about 19 owners in two videos' comments, is ANC weakening or sounding hollow after weeks, sometimes in one bud. Some fixed it with updates, cleaning or replacements; a few did not.",
+        "sources": [
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "About 5 owners report Bluetooth issues, such as dropouts while walking or trouble connecting to a MacBook.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "About 4 owners say one bud sometimes fails to charge or connect in the case.",
+        "sources": [
+          "o1",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "Two owners notice intermittent left/right balance drift.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "On the positive side, about 3 owners say firmware updates improved bass, vocals and ANC since launch.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Heart rate accuracy in hard workouts",
+      "text": "Tom's Guide and DCRainmaker found the sensor very accurate. SoundGuys says it struggled during vigorous exercise.",
+      "sources": [
+        "e4",
+        "e5",
+        "e2"
+      ]
+    },
+    {
+      "topic": "How big an upgrade it is",
+      "text": "Tom's Guide calls it a huge upgrade over the Pro 2. What Hi-Fi calls it more evolution than revolution, and SoundGuys warns Pro 2 fans may dislike the sound changes.",
+      "sources": [
+        "e4",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "topic": "Bass and overall sound",
+      "text": "What Hi-Fi praises a powerful, spacious sound, and many owners like the stronger bass. TechGearLab says the lows lack depth, and about 12 owners prefer the Pro 2 tuning.",
+      "sources": [
+        "e1",
+        "e3",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Fit",
+      "text": "Experts mostly praise comfort, and about 13 owners say the buds stay in better. SoundGuys says fit stability is not fully solved, and about 15 owners say the new shape does not fit them.",
+      "sources": [
+        "e1",
+        "e3",
+        "e2",
+        "o1",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Noise cancelling strength",
+      "text": "SoundGuys and What Hi-Fi rate ANC highly. DCRainmaker calls it only pretty good, and some owners report it weakening over time.",
+      "sources": [
+        "e2",
+        "e1",
+        "e5",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "topic": "Call quality score",
+      "text": "TechGearLab lists clear calls as a pro but shows two conflicting call-quality figures (9.6/10 and 6.3/10) on the same page.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Chip",
+      "value": "Apple H2 in earbuds; second-generation UWB chip in the case",
+      "source": "s1"
+    },
+    {
+      "label": "Battery",
+      "value": "Up to 8 hours with ANC; 6.5 hours with heart rate sensing; up to 24 hours with case",
+      "source": "s1"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IP57",
+      "source": "s1"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3",
+      "source": "s1"
+    },
+    {
+      "label": "Weight",
+      "value": "5.55 g per earbud; case 43.99 g",
+      "source": "s1"
+    },
+    {
+      "label": "Ear tips",
+      "value": "Five sizes (XXS to L)",
+      "source": "s1"
+    },
+    {
+      "label": "Key features",
+      "value": "Heart rate sensor, Hearing Test, FDA-authorized Hearing Aid, Live Translation, Adaptive EQ, Personalized Spatial Audio",
+      "source": "s1"
+    },
+    {
+      "label": "Launch price",
+      "value": "About $249 at launch",
+      "source": "e5"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bose QuietComfort Ultra (Gen 2)",
+      "text": "TechGearLab says it still leads the AirPods Pro 3 on overall sound and soundstage.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Powerbeats Pro 2",
+      "text": "DCRainmaker notes it can broadcast heart rate over standard Bluetooth profiles, which the AirPods Pro 3 cannot.",
+      "sources": [
+        "e5"
+      ]
+    },
+    {
+      "name": "AirPods Pro 2",
+      "text": "SoundGuys warns Pro 2 users may not like the Pro 3 sound changes, and several owners with fit or tip problems went back to the Pro 2.",
+      "sources": [
+        "e2",
+        "o1",
+        "o3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "What Hi-Fi?",
+      "title": "Apple AirPods Pro 3 review: improved sound and ANC performance, with ample features and an intuitive user experience",
+      "url": "https://www.whathifi.com/headphones/apple-airpods-pro-3",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "author": "Ketan Bharadia",
+      "published": "2026-01-13",
+      "quote": "well-balanced, enjoyable and intuitive pair of premium wireless earbuds"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "Apple AirPods Pro 3 review: Close to perfect",
+      "url": "https://www.soundguys.com/apple-airpods-pro-3-review-close-to-perfect-144636/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 7.8,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 7.8/10"
+      },
+      "author": "Harley Maranan",
+      "published": "2025-09-24",
+      "quote": "the lack of proper support for Android devices"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Apple AirPods Pro 3 Review",
+      "url": "https://www.techgearlab.com/reviews/audio/wireless-earbuds/apple-airpods-pro-3",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 85,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 85/100"
+      },
+      "author": "Rachael Lamore",
+      "published": "2025-11-25",
+      "quote": "the Pro 3 stands out as one of the best all-around earbuds we've ever tested."
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "I wore the AirPods Pro 3 to every workout for a week — here's my honest review",
+      "url": "https://www.tomsguide.com/audio/airpods/i-wore-the-airpods-pro-3-to-every-workout-for-a-week-heres-my-honest-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Jane McGuire",
+      "published": "2025-10-01",
+      "quote": "a huge upgrade on the AirPods Pro 2"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "DCRainmaker",
+      "title": "Apple AirPods Pro 3 with Heart Rate: Sports & Fitness Review",
+      "url": "https://www.dcrainmaker.com/2025/09/airpods-pro-3-in-depth-sports-fitness-review.html",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Ray Maker (DC Rainmaker)",
+      "published": "2025-09-15",
+      "quote": "mind-bogglingly good heart rate accuracy"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Apple",
+      "title": "AirPods Pro 3 Tech Specs",
+      "url": "https://www.apple.com/airpods-pro/specs/",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: zollotech",
+      "title": "AirPods Pro 3 Over 5 Months Later - What I Noticed! (Owner video and 67 owner comments)",
+      "url": "https://www.youtube.com/watch?v=V4UUaXLm700",
+      "checked": "2026-12-16",
+      "published": "2026-02-20"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "AirPods Pro 3 Review - 6 Months Later (Owner video and 52 owner comments)",
+      "url": "https://www.youtube.com/watch?v=JeIKquUHjs0",
+      "checked": "2026-12-16",
+      "published": "2026-04-11"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: 9to5Mac",
+      "title": "AirPods Pro 3 vs Pro 2 One Year Later… It’s Not Even Close (Owner video and 26 owner comments)",
+      "url": "https://www.youtube.com/watch?v=DEXgPom3wXQ",
+      "checked": "2026-12-16",
+      "published": "2026-10-06"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Jon Adams ",
+      "title": "I Regretted Buying The AirPods Pro 3… Until THIS Happened (Owner video and 16 owner comments)",
+      "url": "https://www.youtube.com/watch?v=p9QAlakkoRQ",
+      "checked": "2026-12-16",
+      "published": "2026-01-05"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: AppleInsider",
+      "title": "AirPods Pro 3 6-Months Later! Honest Long-Term Review! (31 owner comments)",
+      "url": "https://www.youtube.com/watch?v=5uFCY-14j94",
+      "checked": "2026-12-16",
+      "published": "2026-02-19"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Arthur Winer",
+      "title": "AirPods Pro 3 — The Untold Truth After 1 Year of Use (Long-term Review) (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Im5kzH8tfpI",
+      "checked": "2026-12-16",
+      "published": "2026-08-28"
+    }
+  ],
+  "imageCredit": "Image: Apple"
+}
