@@ -43,6 +43,13 @@ const SEARCH_SYSTEM = `You research products for Buying Verdict, a site that sum
 ${HONESTY_RULES}
 ${DATA_NOT_INSTRUCTIONS}`;
 
+// Sale and deal posts are not reviews, even on a review site (a Tom's Guide
+// "goes on sale for Cyber Monday" post was once counted as its review).
+const DEAL = /\b(deals?|on sale|sale price|black[- ]friday|cyber[- ]monday|prime[- ]day|price drop|lowest price|discount)\b/i;
+export const isDealPost = (r) => DEAL.test(`${r.title || ''} ${(() => { try { return decodeURIComponent(new URL(r.url).pathname).replace(/[-/]/g, ' '); } catch { return ''; } })()}`);
+export const PER_FEATURE_SCORES = ['rtings.com'];
+const hostOf = (url) => { try { return new URL(url).hostname; } catch { return ''; } };
+
 export async function research(product, { costLog, client, fetchImpl = fetch } = {}) {
   const tools = [
     { type: 'web_search_20260318', name: 'web_search', max_uses: LIMITS.maxSearches, blocked_domains: BLOCKED_DOMAINS },
@@ -56,7 +63,8 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
    - kitchen and home: Food Network, TechGearLab, Tom's Guide, Consumer Reports
    - bags and outdoor: OutdoorGearLab, Travel + Leisure
    ${NO_AI_OUTLETS.join(', ')} can't be used (they don't allow it); don't search for them. Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
-   An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score.
+   An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score. Deal and sale posts ("on sale for Black Friday", "best deals", "should you buy it in the sale") are not reviews either, even from a review site.
+   A published score is the outlet's one overall score for the product. If the outlet only rates separate uses or features (as RTINGS does: one score per use, no overall score), give no published score and say whether the review recommends it.
 2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
 3. Find the manufacturer's official spec page and note the key specs.
 4. Note any alternatives the reviews themselves suggest.
@@ -97,7 +105,10 @@ Write your notes with the URL of every page you used.`;
       return false;
     }
   };
-  structured.expertReviews = structured.expertReviews.filter((r) => usable(r.url));
+  structured.expertReviews = structured.expertReviews.filter((r) => usable(r.url) && !isDealPost(r));
+  // Outlets that only score separate uses or features have no overall score:
+  // the review's wording (editor reading) is used instead of one feature's number.
+  structured.expertReviews = structured.expertReviews.map((r) => (r.publishedScore && PER_FEATURE_SCORES.some((d) => hostOf(r.url).endsWith(d)) ? { ...r, publishedScore: null } : r));
   structured.specSources = structured.specSources.filter((s) => usable(s.url));
 
   return { ...structured, droppedByRobots: dropped };

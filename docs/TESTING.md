@@ -1,13 +1,13 @@
 # Tests
 
-The project has **50 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **51 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 50 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 51 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
@@ -190,6 +190,9 @@ Covers reading the item from the fact-check's "where", the automatic merge (and 
 
 **47. edit live page: copies what is live into a draft, any line can be edited, and approving updates the same page**
 One open copy per product; only sentence and spec paths can be edited; approving keeps the first publish date and the editor's notes, and the copied-from draft leaves the Live tab.
+
+**48. research: deal posts are not reviews, and per-feature scores (RTINGS) are not an overall score**
+A "goes on sale for Cyber Monday" post is dropped; real review URLs are kept. In /admin, "use the review's wording" turns a score into an editor reading that still counts.
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 

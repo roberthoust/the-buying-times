@@ -188,6 +188,8 @@ test('fixes: one page listed as review and specs is merged automatically, and th
   const items = checklistFor(await store.getDraft('b1')).filter((i) => i.kind === 'must');
   assert.ok(items[0].merge);
   assert.deepEqual(items[1].fix, { before: '24 h (ANC on); SoundGuys measured 27 h 37 min', after: '24 hours (ANC on)', sources: ['e2'] });
+  // "Edit yourself" starts from the suggested fix, with the current text shown as "Now:".
+  assert.deepEqual(items[1].editStart, { path: 'specs[0]', kind: 'spec', label: 'Battery', text: '24 hours (ANC on)', sources: ['e2'], now: '24 h (ANC on); SoundGuys measured 27 h 37 min' });
   const merged = await mergeSources(store, 'b1');
   const left = checklistFor(merged).filter((i) => i.kind === 'must');
   assert.equal(left.length, 1);
@@ -243,4 +245,22 @@ test('edit live page: copies what is live into a draft, any line can be edited, 
   assert.equal(done.status, 'approved');
   assert.equal((await store.getDraft('acme-cans-1')).supersededBy, copy.id);
   assert.equal(bucketOf(await store.getDraft('acme-cans-1')), 'replaced'); // the Live tab shows only the newest
+});
+
+test('research: deal posts are not reviews, and per-feature scores (RTINGS) are not an overall score', async () => {
+  const { isDealPost } = await import('../pipeline/steps/research.js');
+  assert.equal(isDealPost({ title: 'This Ninja air fryer always goes on sale for Cyber Monday, but it’s not the one you should buy', url: 'https://www.tomsguide.com/home/air-fryers/this-ninja-air-fryer-always-goes-on-sale-for-cyber-monday-but-its-not-the-one-you-should-buy' }), true);
+  assert.equal(isDealPost({ title: 'Ninja AF101 review', url: 'https://www.techradar.com/reviews/ninja-air-fryer-af100uk' }), false);
+  assert.equal(isDealPost({ title: 'Bose QC Ultra review', url: 'https://www.tomsguide.com/reviews/bose-quietcomfort-ultra-headphones' }), false);
+
+  // In /admin: "use the review's wording" keeps it counting as an estimated score.
+  const { dropExpertScore } = await import('../pipeline/review.js');
+  const { memoryStore } = await import('./fakes.js');
+  const store = memoryStore();
+  const src = { id: 'e1', type: 'expert', outlet: 'RTINGS.com', url: 'https://www.rtings.com/x', title: 'R', checked: '2026-12-16', score: { value: 7.7, scale: 10, basis: 'published', label: 'Published score: 7.7/10' } };
+  await store.saveDraft({ id: 'n1', status: 'pending', verdict: { slug: 'x', verdict: {}, owners: {}, sources: [src] }, factCheck: { issues: [{ severity: 'error', claim: 'Expert score for RTINGS.com', where: null, problem: 'Kept 7.7/10.' }] }, gate: {} });
+  const d = await dropExpertScore(store, 'n1', { outlet: 'RTINGS.com', recommendation: 'recommends' });
+  assert.deepEqual(d.verdict.sources[0].score, { value: 8, scale: 10, basis: 'editor', label: 'Editor reading of the review: Recommends' });
+  assert.match(d.factCheck.issues.at(-1).problem, /wording instead \(Recommends\)/);
+  await assert.rejects(dropExpertScore(store, 'n1', { outlet: 'RTINGS.com', recommendation: 'loves_it' }), /Pick how the review sounds/);
 });
