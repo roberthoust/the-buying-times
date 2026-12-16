@@ -8,7 +8,7 @@
 .row ul { padding-left: 1.1rem; }
 .label { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
 .product { display: flex; flex-direction: column; gap: 0.5rem; }
-.product img { width: 160px; height: 120px; object-fit: contain; background: var(--surface-tint); border-radius: 8px; padding: 0.5rem; }
+.product img { width: 200px; height: 150px; box-sizing: border-box; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; }
 .scoreCell { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 @media (max-width: 720px) {
   .row { grid-template-columns: 1fr 1fr; }

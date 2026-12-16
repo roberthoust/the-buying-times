@@ -11,13 +11,15 @@ export default function Compare() {
   const { pair = '' } = useParams();
   const navigate = useNavigate();
   const all = getAllVerdicts();
-  const [aSlug = '', bSlug = ''] = pair.split('-vs-');
+  const [aSlug = '', bSlug = ''] = splitPair(pair);
   const a = getVerdict(aSlug);
   const b = getVerdict(bSlug);
 
   const choose = (which, slug) => {
     const next = which === 'a' ? [slug, bSlug] : [aSlug, slug];
-    navigate(next[0] && next[1] ? `/compare/${next[0]}-vs-${next[1]}` : '/compare');
+    // Keep a single pick in the address too (/compare/a-vs-), so choosing the
+    // first product doesn't reset the page before the second is chosen.
+    navigate(next[0] || next[1] ? `/compare/${next[0]}-vs-${next[1]}` : '/compare');
   };
 
   const title = a && b ? `${a.productName} vs ${b.productName}` : 'Compare verdicts';
@@ -84,10 +86,22 @@ export default function Compare() {
           <p className="muted">Sources for every claim are on each product&apos;s verdict page.</p>
         </>
       ) : (
-        <p className="muted">Pick two products to see their verdicts side by side. Comparisons work best within one category.</p>
+        <p className="muted">{picked.length === 1 ? 'Now pick a second product to compare it with.' : 'Pick two products to see their verdicts side by side. Comparisons work best within one category.'}</p>
       )}
     </div>
   );
+}
+
+// "<a>-vs-<b>", either side may be empty. Split on the last "-vs-" that
+// leaves a known slug on the left, so a slug containing "-vs-" still works.
+function splitPair(pair) {
+  const parts = pair.split('-vs-');
+  if (parts.length <= 2) return parts;
+  for (let i = parts.length - 1; i > 0; i--) {
+    const left = parts.slice(0, i).join('-vs-');
+    if (getVerdict(left)) return [left, parts.slice(i).join('-vs-')];
+  }
+  return [parts[0], parts.slice(1).join('-vs-')];
 }
 
 function Row({ label, children }) {
