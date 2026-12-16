@@ -1,0 +1,32 @@
+// IndexNow: tells Bing (and the engines that share its pings: Yandex, Seznam,
+// Naver; Bing also feeds DuckDuckGo, Yahoo and ChatGPT search) which pages
+// are new or changed, so they are crawled within hours instead of days.
+// Google does not take part; it reads the sitemap.
+//
+// The key is public by design: search engines check that
+// https://buyingverdict.com/<key>.txt holds it, which proves we own the site.
+import { SITE_URL } from '../src/lib/site.js';
+
+export const INDEXNOW_KEY = '4ec8538d152e297137e107f58084bd2e';
+const ENDPOINT = 'https://api.indexnow.org/indexnow';
+
+// Verdict pages approved or updated in the last `days` days (by their
+// "updated" date), plus the pages that list them.
+export function recentUrls(verdicts, { now = new Date(), days = 2 } = {}) {
+  const since = new Date(now.getTime() - days * 864e5).toISOString().slice(0, 10);
+  const fresh = verdicts.filter((v) => v.slug && (v.updated || v.published || '') >= since);
+  if (!fresh.length) return [];
+  return [...fresh.map((v) => `${SITE_URL}/reviews/${v.slug}`), `${SITE_URL}/reviews`, `${SITE_URL}/`];
+}
+
+export async function submitUrls(urls, { fetchImpl = fetch, key = INDEXNOW_KEY } = {}) {
+  if (!urls.length) return { submitted: 0, status: null };
+  const res = await fetchImpl(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host: new URL(SITE_URL).host, key, keyLocation: `${SITE_URL}/${key}.txt`, urlList: urls }),
+  });
+  // 200 and 202 both mean accepted.
+  if (res.status !== 200 && res.status !== 202) throw new Error(`IndexNow refused the URLs: ${res.status}`);
+  return { submitted: urls.length, status: res.status };
+}

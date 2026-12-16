@@ -47,6 +47,9 @@ Sends a contact form message by email (Nodemailer, through Zoho SMTP or Gmail).
 | `POST { name, asin, note }` | Adds a product. `400` for a bad name or ASIN, `409` if it's already queued or the queue is full (50) |
 | `DELETE ?id=<id>` | Removes a product. `409` if it's running right now |
 
+### `GET /api/cron/indexnow`
+Called by Vercel Cron every day at 15:00 UTC. It requires `Authorization: Bearer <CRON_SECRET>`. It sends the verdicts approved or updated in the last two days, plus `/reviews` and the home page, to IndexNow (Bing, Yandex, Seznam, Naver; Bing also feeds DuckDuckGo, Yahoo and ChatGPT search). It returns the URLs it sent; 502 if IndexNow refused them.
+
 ### `GET /api/cron/check-links`
 Called by Vercel Cron every Monday at 13:00 UTC (`vercel.json`). It requires `Authorization: Bearer <CRON_SECRET>`, which Vercel sends automatically. It checks every source link on the published verdicts and saves the report to the drafts repo. It can run for up to 300 seconds.
 

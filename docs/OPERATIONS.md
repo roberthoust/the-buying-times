@@ -25,6 +25,8 @@ This uses launchd, which is built into macOS. If the Mac is asleep at 9:00, the 
 
 ## Weekly link check
 
+Vercel runs `/api/cron/indexnow` every day at 15:00 UTC. It tells IndexNow (Bing and the engines that share its pings) about verdicts approved or updated in the last two days, so they are crawled within hours. It runs on the live site, so the pages are already online when it sends them. The key is public by design and lives in `client/pipeline/indexnow.js`, with a matching `client/public/<key>.txt`; to change it, change both. Google doesn't use IndexNow; it reads `sitemap.xml`.
+
 Vercel runs `/api/cron/check-links` every Monday at 13:00 UTC. It checks each source link on every published verdict, skips pages that robots.txt disallows, and saves a report that shows up in `/admin`. It needs `CRON_SECRET`.
 
 ## Unpublishing a verdict

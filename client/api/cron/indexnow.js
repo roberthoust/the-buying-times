@@ -1,0 +1,22 @@
+// Daily Vercel cron (see vercel.json): sends verdicts approved or updated in
+// the last two days to IndexNow. It runs on the live deployment, so the pages
+// it sends are already online (approving commits a verdict, and the page goes
+// live a minute or two later, after Vercel rebuilds the site).
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { recentUrls, submitUrls } from '../../pipeline/indexnow.js';
+
+export default async function handler(req, res) {
+  if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  const dir = path.join(process.cwd(), 'src', 'data', 'verdicts');
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.json'));
+  const verdicts = await Promise.all(files.map(async (f) => JSON.parse(await readFile(path.join(dir, f), 'utf8'))));
+  const urls = recentUrls(verdicts);
+  try {
+    return res.status(200).json({ urls, ...(await submitUrls(urls)) });
+  } catch (err) {
+    return res.status(502).json({ urls, error: err.message });
+  }
+}
