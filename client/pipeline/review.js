@@ -1,0 +1,47 @@
+// Editor actions on a draft. Used by the /admin API.
+import { verdictProblems } from '../src/lib/verdictSchema.js';
+import { gateFor } from './gate.js';
+
+const today = (now) => now.toISOString().slice(0, 10);
+
+// Save the editor's changes to the verdict text. Re-checks the format and the
+// gate; the fact-check result stays as it was, so the editor still sees it.
+export async function editDraft(store, id, verdict) {
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  if (verdict.slug !== draft.verdict.slug) throw Object.assign(new Error('The slug cannot change'), { status: 400 });
+  const problems = verdictProblems(verdict);
+  const updated = { ...draft, verdict, problems, gate: gateFor(verdict, { problems, factCheck: draft.factCheck }), editedAt: new Date().toISOString() };
+  await store.saveDraft(updated);
+  return updated;
+}
+
+// Publish a draft. Blocked unless the gate is met. Fact-check errors only
+// block until the editor confirms they checked and fixed each one.
+export async function approveDraft(store, id, { confirmFactCheck = false, now = new Date() } = {}) {
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+
+  const problems = verdictProblems(draft.verdict);
+  const factCheck = confirmFactCheck ? { issues: [] } : draft.factCheck;
+  const gate = gateFor(draft.verdict, { problems, factCheck });
+  if (!gate.ready) throw Object.assign(new Error(`Not ready to publish: ${gate.reasons.join(' ')}`), { status: 422, gate });
+
+  const existing = await store.getPublished(draft.verdict.slug);
+  const verdict = { ...draft.verdict, published: existing?.published || today(now), updated: today(now) };
+  const result = await store.publishVerdict(verdict);
+  const approved = { ...draft, verdict, status: 'approved', approvedAt: now.toISOString(), factCheckConfirmed: confirmFactCheck, publishedTo: result.where };
+  await store.saveDraft(approved);
+  return approved;
+}
+
+export async function rejectDraft(store, id, { reason = '', now = new Date() } = {}) {
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  const rejected = { ...draft, status: 'rejected', rejectedAt: now.toISOString(), rejectReason: String(reason).slice(0, 500) };
+  await store.saveDraft(rejected);
+  return rejected;
+}

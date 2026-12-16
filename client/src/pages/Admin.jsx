@@ -1,0 +1,294 @@
+// /admin: the editor's review page. Nothing publishes without an approval here.
+import { useCallback, useEffect, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import styles from './Admin.module.css';
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    credentials: 'same-origin',
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status, data });
+  return data;
+}
+
+const money = (n) => (typeof n === 'number' ? `$${n.toFixed(2)}` : '-');
+const when = (iso) => (iso ? new Date(iso).toLocaleString() : '');
+
+function SignIn({ onSignedIn }) {
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const submit = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      await api('/api/admin/session', { method: 'POST', body: JSON.stringify({ password }) });
+      onSignedIn();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+  return (
+    <form className={styles.signIn} onSubmit={submit}>
+      <h1>Editor sign-in</h1>
+      <label htmlFor="pw">Password</label>
+      <input id="pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+      <button type="submit">Sign in</button>
+      {error && <p className={styles.error}>{error}</p>}
+    </form>
+  );
+}
+
+function Gate({ gate }) {
+  if (!gate) return null;
+  return (
+    <div className={gate.ready ? styles.ready : styles.notReady}>
+      <strong>{gate.ready ? 'Meets the publish gate' : 'Not publishable yet'}</strong>
+      <span>
+        {gate.expertCount} expert reviews, {gate.ownerCount} owner opinions
+        {gate.score != null && ` · score ${gate.score} ${gate.label}`}
+      </span>
+      {gate.reasons?.length > 0 && <ul>{gate.reasons.map((r) => <li key={r}>{r}</li>)}</ul>}
+    </div>
+  );
+}
+
+function Claims({ title, items }) {
+  if (!items?.length) return null;
+  return (
+    <>
+      <h4>{title}</h4>
+      <ul>{items.map((c, i) => <li key={i}>{c.text} <span className={styles.refs}>[{c.sources.join(', ')}]</span></li>)}</ul>
+    </>
+  );
+}
+
+function DraftView({ id, onChanged }) {
+  const [draft, setDraft] = useState(null);
+  const [json, setJson] = useState('');
+  const [message, setMessage] = useState('');
+  const [confirm, setConfirm] = useState(false);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    const d = await api(`/api/admin/drafts?id=${encodeURIComponent(id)}`);
+    setDraft(d);
+    setJson(JSON.stringify(d.verdict, null, 2));
+  }, [id]);
+
+  useEffect(() => {
+    load().catch((err) => setMessage(err.message));
+  }, [load]);
+
+  const act = async (body, done) => {
+    setBusy(true);
+    setMessage('');
+    try {
+      const d = await api('/api/admin/drafts', { method: 'POST', body: JSON.stringify({ id, ...body }) });
+      setDraft(d);
+      setJson(JSON.stringify(d.verdict, null, 2));
+      setMessage(done);
+      onChanged();
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const saveEdits = () => {
+    let verdict;
+    try {
+      verdict = JSON.parse(json);
+    } catch {
+      setMessage('The verdict JSON has a syntax error.');
+      return;
+    }
+    act({ action: 'edit', verdict }, 'Changes saved.');
+  };
+
+  if (!draft) return <p>{message || 'Loading draft...'}</p>;
+  const v = draft.verdict;
+  const errors = (draft.factCheck?.issues || []).filter((i) => i.severity === 'error');
+  const warnings = (draft.factCheck?.issues || []).filter((i) => i.severity === 'warning');
+  const pending = draft.status === 'pending';
+
+  return (
+    <article className={styles.draft}>
+      <header>
+        <p className={styles.kicker}>{draft.status} · made {when(draft.createdAt)} · {draft.model}</p>
+        <h2>{v.productName}</h2>
+        {v.headline && <p className={styles.headline}>{v.headline}</p>}
+      </header>
+
+      <Gate gate={draft.gate} />
+      {message && <p className={styles.message}>{message}</p>}
+
+      {draft.problems?.length > 0 && (
+        <section><h3>Format problems</h3><ul>{draft.problems.map((p) => <li key={p}>{p}</li>)}</ul></section>
+      )}
+
+      <section>
+        <h3>Fact-check</h3>
+        <p>{draft.factCheck?.overall}</p>
+        {[...errors, ...warnings].length > 0 && (
+          <ul className={styles.issues}>
+            {[...errors, ...warnings].map((i, n) => (
+              <li key={n} className={i.severity === 'error' ? styles.issueError : styles.issueWarning}>
+                <strong>{i.severity}</strong> in {i.where}: "{i.claim}" — {i.problem}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {draft.notes?.length > 0 && (
+        <section><h3>Pipeline notes</h3><ul>{draft.notes.map((n) => <li key={n}>{n}</li>)}</ul></section>
+      )}
+
+      <section>
+        <h3>Preview</h3>
+        <p><strong>Verdict:</strong> {v.verdict.summary}</p>
+        <Claims title="Best for" items={v.verdict.bestFor} />
+        <Claims title="Skip if" items={v.verdict.skipIf} />
+        <p><strong>Experts:</strong> {v.experts.summary}</p>
+        <p><strong>Owners:</strong> {v.owners.summary}</p>
+        <Claims title="Owners praise" items={v.owners.praises} />
+        <Claims title="Owners complain about" items={v.owners.complaints} />
+        <Claims title="Problems over time" items={v.owners.problemsOverTime} />
+        <h4>Sources</h4>
+        <ol className={styles.sources}>
+          {v.sources.map((s) => (
+            <li key={s.id}>
+              <code>{s.id}</code> {s.outlet}: <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
+              {s.score && <span className={styles.refs}> · {s.score.label}</span>}
+              {s.quote && <q>{s.quote}</q>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <h3>Cost: {money(draft.cost?.totalUsd)}</h3>
+        <table className={styles.table}>
+          <thead><tr><th>Step</th><th>Model</th><th>Tokens in / out</th><th>Searches</th><th>Cost</th></tr></thead>
+          <tbody>
+            {(draft.cost?.entries || []).map((e, i) => (
+              <tr key={i}><td>{e.step}</td><td>{e.model}</td><td>{e.inputTokens.toLocaleString()} / {e.outputTokens.toLocaleString()}</td><td>{e.webSearches}</td><td>{money(e.usd)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      {pending && (
+        <>
+          <section>
+            <h3>Edit the verdict</h3>
+            <p className={styles.hint}>Fix wording or remove a claim here, then save. The format and gate are checked again on save.</p>
+            <textarea className={styles.editor} value={json} onChange={(e) => setJson(e.target.value)} spellCheck={false} aria-label="Verdict JSON" />
+            <button type="button" onClick={saveEdits} disabled={busy}>Save changes</button>
+          </section>
+
+          <section className={styles.actions}>
+            <h3>Decision</h3>
+            {errors.length > 0 && (
+              <label className={styles.check}>
+                <input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
+                I checked each fact-check error above against its source and fixed it.
+              </label>
+            )}
+            <button type="button" className={styles.approve} disabled={busy || (errors.length > 0 && !confirm)}
+              onClick={() => act({ action: 'approve', confirmFactCheck: confirm }, 'Approved. The site will redeploy in a minute or two.')}>
+              Approve and publish
+            </button>
+            <div className={styles.reject}>
+              <input type="text" placeholder="Reason (optional)" value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Reject reason" />
+              <button type="button" disabled={busy} onClick={() => act({ action: 'reject', reason }, 'Rejected.')}>Reject</button>
+            </div>
+          </section>
+        </>
+      )}
+    </article>
+  );
+}
+
+function Admin() {
+  const [signedIn, setSignedIn] = useState(null);
+  const [list, setList] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [error, setError] = useState('');
+
+  const refresh = useCallback(async () => {
+    try {
+      setList(await api('/api/admin/drafts'));
+    } catch (err) {
+      if (err.status === 401) setSignedIn(false);
+      else setError(err.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    api('/api/admin/session').then((d) => setSignedIn(d.signedIn)).catch(() => setSignedIn(false));
+  }, []);
+
+  useEffect(() => {
+    if (signedIn) refresh();
+  }, [signedIn, refresh]);
+
+  const signOut = async () => {
+    await api('/api/admin/session', { method: 'DELETE' }).catch(() => {});
+    setSignedIn(false);
+    setList(null);
+    setSelected(null);
+  };
+
+  return (
+    <main className={styles.page}>
+      <Helmet>
+        <title>Editor | Buying Verdict</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      {signedIn === null && <p>Loading...</p>}
+      {signedIn === false && <SignIn onSignedIn={() => setSignedIn(true)} />}
+      {signedIn && (
+        <div className={styles.layout}>
+          <aside className={styles.list}>
+            <div className={styles.listHead}>
+              <h1>Drafts</h1>
+              <button type="button" className={styles.linkButton} onClick={signOut}>Sign out</button>
+            </div>
+            {error && <p className={styles.error}>{error}</p>}
+            {list?.store === 'local' && <p className={styles.hint}>Using local drafts (no GITHUB_TOKEN).</p>}
+            {list && !list.drafts.length && <p className={styles.hint}>No drafts yet. Run <code>npm run verdict -- "Product name" --asin B0...</code> to make one.</p>}
+            <ul>
+              {list?.drafts.map((d) => (
+                <li key={d.id}>
+                  <button type="button" className={d.id === selected ? styles.active : ''} onClick={() => setSelected(d.id)}>
+                    <strong>{d.productName}</strong>
+                    <span>{d.status} · {d.gate?.ready ? 'gate met' : 'gate not met'} · {money(d.costUsd)}</span>
+                    <span>{when(d.createdAt)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {list?.linkReport && (
+              <div className={styles.report}>
+                <h2>Link check</h2>
+                <p>{when(list.linkReport.checkedAt)}: {list.linkReport.linksChecked} links, {list.linkReport.broken.length} broken.</p>
+                <ul>{list.linkReport.broken.map((b) => <li key={b.slug + b.sourceId}>{b.slug} {b.sourceId} ({b.outlet}): {String(b.status)}</li>)}</ul>
+              </div>
+            )}
+          </aside>
+          <section className={styles.detail}>
+            {selected ? <DraftView key={selected} id={selected} onChanged={refresh} /> : <p className={styles.hint}>Pick a draft to review it.</p>}
+          </section>
+        </div>
+      )}
+    </main>
+  );
+}
+
+export default Admin;

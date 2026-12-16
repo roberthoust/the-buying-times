@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     // Node code: the Vercel function and build/content scripts
-    files: ['api/**/*.js', 'scripts/**/*.{js,cjs}'],
+    files: ['api/**/*.js', 'scripts/**/*.{js,cjs}', 'pipeline/**/*.js', 'tests/**/*.js'],
     languageOptions: {
       globals: globals.node,
     },

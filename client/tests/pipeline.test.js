@@ -1,0 +1,158 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { CostLog, claudeCost, geminiCost } from '../pipeline/cost.js';
+import { isAllowed, parseRobots } from '../pipeline/robots.js';
+import { makeSession, passwordMatches, readCookie, sessionValid } from '../pipeline/auth.js';
+import { gateFor } from '../pipeline/gate.js';
+import { ownerStatsFrom, runPipeline, slugify } from '../pipeline/run.js';
+import { approveDraft, editDraft, rejectDraft } from '../pipeline/review.js';
+import { checkVerdictLinks } from '../pipeline/links.js';
+import { verdictProblems } from '../src/lib/verdictSchema.js';
+import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
+
+const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
+const SECRET = 'x'.repeat(40);
+
+process.env.YOUTUBE_API_KEY = 'test';
+process.env.GEMINI_API_KEY = 'test';
+delete process.env.BESTBUY_API_KEY;
+
+test('cost: Opus 5.5 prices plus web searches', () => {
+  const usd = claudeCost('claude-opus-5-5', { input_tokens: 1_000_000, output_tokens: 100_000, server_tool_use: { web_search_requests: 10 } });
+  assert.equal(Math.round(usd * 100) / 100, 4 + 2 + 0.1);
+  assert.equal(geminiCost('gemini-2.5-flash', { promptTokenCount: 1_000_000, candidatesTokenCount: 0 }), 0.3);
+  // An unknown (fallback) model is priced like the main model, never as free.
+  assert.ok(claudeCost('some-fallback-model', { input_tokens: 1_000_000 }) > 0);
+  const log = new CostLog();
+  log.addClaude('a', 'claude-opus-5-5', { input_tokens: 1000, output_tokens: 1000 });
+  log.addGemini('b', 'gemini-2.5-flash', { promptTokenCount: 1000, candidatesTokenCount: 1000 });
+  assert.equal(log.summary().entries.length, 2);
+  assert.equal(log.summary().totalUsd, 0.0268);
+});
+
+test('robots.txt: longest rule wins, Claude agents and * both count', () => {
+  const groups = parseRobots('User-agent: *\nDisallow: /private/\nAllow: /private/ok\n\nUser-agent: ClaudeBot\nDisallow: /no-claude');
+  assert.equal(isAllowed(groups, '/review'), true);
+  assert.equal(isAllowed(groups, '/private/x'), false);
+  assert.equal(isAllowed(groups, '/private/ok'), true);
+  assert.equal(isAllowed(groups, '/no-claude'), false);
+});
+
+test('admin session: valid, expired, tampered, wrong secret', () => {
+  const now = Date.now();
+  const token = makeSession(SECRET, now);
+  assert.equal(sessionValid(token, SECRET, now), true);
+  assert.equal(sessionValid(token, SECRET, now + 9 * 3600 * 1000), false);
+  assert.equal(sessionValid(token.replace(/^\d/, '9'), SECRET, now), false);
+  assert.equal(sessionValid(token, 'y'.repeat(40), now), false);
+  assert.throws(() => makeSession('short'));
+  assert.equal(passwordMatches('hunter2', 'hunter2'), true);
+  assert.equal(passwordMatches('hunter3', 'hunter2'), false);
+  assert.equal(passwordMatches('anything', undefined), false);
+  assert.equal(readCookie({ headers: { cookie: 'a=1; bv_admin=abc.def' } }), 'abc.def');
+});
+
+test('gate: the published JBL example has too few owner opinions', () => {
+  assert.deepEqual(verdictProblems(jbl, 'jbl-charge-5.json'), []);
+  const gate = gateFor(jbl);
+  assert.equal(gate.ready, false);
+  assert.match(gate.reasons.join(' '), /owner opinions \(need 20\)/);
+});
+
+test('owner stats: only owner opinions count; share hidden below 20', () => {
+  const comments = Array.from({ length: 25 }, (_, i) => ({ id: `c${i}`, videoId: 'v' }));
+  const classes = comments.map((c, i) => ({ id: c.id, isOwnerOpinion: i < 21, sentiment: i < 15 ? 'positive' : 'negative' }));
+  const stats = ownerStatsFrom({ comments, classes, videoNotes: [{ videoId: 'v', isOwnerReview: true, wouldRecommend: 'yes' }], bestBuy: { average: 4.7, count: 900 } });
+  assert.equal(stats.count, 22);
+  assert.equal(stats.positiveShare, Math.round((16 / 22) * 100));
+  const few = ownerStatsFrom({ comments: comments.slice(0, 3), classes, videoNotes: [], bestBuy: null });
+  assert.equal(few.positiveShare, null);
+});
+
+test('slugify', () => {
+  assert.equal(slugify('MacBook Air 15-inch (M4, 2025)'), 'macbook-air-15-inch-m4-2025');
+});
+
+test('pipeline end to end with fakes: valid draft, robots-blocked source dropped, cost logged', async () => {
+  const ownerIds = [...Array.from({ length: 12 }, (_, i) => `vid1-c${i}`), ...Array.from({ length: 10 }, (_, i) => `vid2-c${i}`)];
+  const client = fakeClaude({ ownerOpinionIds: ownerIds });
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client, ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+
+  assert.equal(draft.id, 'acme-speaker-2-202612161200');
+  assert.equal(draft.status, 'pending');
+  assert.deepEqual(draft.problems, []);
+  assert.equal(draft.verdict.sources.filter((s) => s.type === 'expert').length, 3);
+  assert.ok(draft.notes.some((n) => n.includes('blocked.test')));
+  // 22 owner comments + 1 owner video (only the "one year later" video is long-term)
+  assert.equal(draft.verdict.owners.opinionsCount, 23);
+  assert.equal(draft.verdict.owners.reliabilityDeductions, 1);
+  assert.equal(draft.verdict.amazon.asin, 'B000TEST01');
+  assert.equal(draft.gate.ready, true, draft.gate.reasons.join(' '));
+  assert.ok(draft.cost.totalUsd > 0);
+  assert.ok(draft.cost.entries.some((e) => e.provider === 'google'));
+  // Every Claude call uses Opus 5.5 with server-side fallback and an explicit effort.
+  for (const call of client.calls) {
+    assert.equal(call.model, 'claude-opus-5-5');
+    assert.equal(call.fallbacks, 'default');
+    assert.ok(call.output_config.effort);
+  }
+  // Research may never touch Amazon or Reddit.
+  const tools = client.calls.find((c) => c.tools).tools;
+  for (const t of tools) assert.ok(t.blocked_domains.includes('amazon.com') && t.blocked_domains.includes('reddit.com'));
+});
+
+test('pipeline: thin owner data gives a draft that cannot be approved', async () => {
+  const store = memoryStore();
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ['vid1-c0'] }), ai: fakeGemini(), fetchImpl: fakeFetch() });
+  assert.equal(draft.gate.ready, false);
+  await store.saveDraft(draft);
+  await assert.rejects(approveDraft(store, draft.id), (err) => err.status === 422 && /owner opinions/.test(err.message));
+  assert.equal(store.published.size, 0);
+});
+
+test('review: fact-check errors block until the editor confirms; approve publishes; reject', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const issue = { where: 'verdict.bestFor[0]', claim: 'Parties', problem: 'Not in source', severity: 'error' };
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds, factCheckIssues: [issue] }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  const store = memoryStore();
+  await store.saveDraft(draft);
+
+  await assert.rejects(approveDraft(store, draft.id), /fact-check error/);
+
+  const edited = structuredClone(draft.verdict);
+  edited.verdict.summary = 'I tested it and loved it.';
+  const afterBadEdit = await editDraft(store, draft.id, edited);
+  assert.ok(afterBadEdit.problems.some((p) => p.includes('first-person')));
+  await assert.rejects(approveDraft(store, draft.id, { confirmFactCheck: true }), /format problem/);
+
+  edited.verdict.summary = 'Reviewers like its loud sound.';
+  await editDraft(store, draft.id, edited);
+  const approved = await approveDraft(store, draft.id, { confirmFactCheck: true, now: new Date('2026-12-20T00:00:00Z') });
+  assert.equal(approved.status, 'approved');
+  assert.equal(store.published.get('acme-speaker-2').updated, '2026-12-20');
+  assert.equal(store.published.get('acme-speaker-2').verdict.summary, 'Reviewers like its loud sound.');
+  await assert.rejects(rejectDraft(store, draft.id), /already approved/);
+
+  const second = { ...draft, id: 'acme-speaker-2-2' };
+  await store.saveDraft(second);
+  assert.equal((await rejectDraft(store, second.id, { reason: 'thin' })).status, 'rejected');
+});
+
+test('link check reports broken links and skips robots-disallowed ones', async () => {
+  const fetchImpl = async (url, opts = {}) => {
+    const u = new URL(url);
+    if (u.pathname === '/robots.txt') return { ok: u.hostname === 'nobots.test', status: 200, text: async () => 'User-agent: *\nDisallow: /' };
+    if (u.hostname === 'gone.test') return { ok: false, status: 404 };
+    if (u.hostname === 'nohead.test') return { ok: opts.method === 'GET', status: opts.method === 'GET' ? 200 : 405 };
+    return { ok: true, status: 200 };
+  };
+  const report = await checkVerdictLinks([{ slug: 'x', sources: [
+    { id: 'e1', outlet: 'A', url: 'https://ok.test/a' },
+    { id: 'e2', outlet: 'B', url: 'https://gone.test/b' },
+    { id: 'e3', outlet: 'C', url: 'https://nohead.test/c' },
+    { id: 'e4', outlet: 'D', url: 'https://nobots.test/d' },
+  ] }], { fetchImpl });
+  assert.equal(report.linksChecked, 4);
+  assert.deepEqual(report.broken.map((b) => b.sourceId), ['e2']);
+});

@@ -34,3 +34,6 @@ Thumbs.db
 ehthumbs.db
 # Vercel
 .vercel
+
+# Local verdict drafts (when GITHUB_TOKEN is not set)
+client/.drafts/

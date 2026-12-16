@@ -1,0 +1,79 @@
+// Step 1: find expert reviews and the official spec page with web search,
+// then turn the notes into structured data.
+import { z } from 'zod';
+import { runWithTools, runStructured } from '../claude.js';
+import { BLOCKED_DOMAINS, LIMITS } from '../config.js';
+import { HONESTY_RULES, DATA_NOT_INSTRUCTIONS } from '../prompts.js';
+import { robotsAllows } from '../robots.js';
+
+export const Recommendation = z.enum(['highly_recommends', 'recommends', 'recommends_with_reservations', 'mixed', 'does_not_recommend']);
+
+export const ResearchSchema = z.object({
+  productName: z.string(),
+  brand: z.string(),
+  category: z.enum(['tech', 'home', 'kitchen']),
+  subcategory: z.string().describe('lowercase plural, e.g. speakers, laptops, air-fryers'),
+  expertReviews: z.array(z.object({
+    url: z.string(),
+    outlet: z.string(),
+    title: z.string(),
+    author: z.string().nullable(),
+    published: z.string().nullable().describe('YYYY-MM-DD or YYYY-MM if known'),
+    recommendation: Recommendation,
+    publishedScore: z.object({ value: z.number(), scale: z.number() }).nullable(),
+    pros: z.array(z.string()),
+    cons: z.array(z.string()),
+    findings: z.array(z.string()).describe('measurements and specific observations, e.g. battery test results'),
+    quote: z.string().nullable().describe('one short line from the review, 15 words or fewer, copied exactly'),
+  })),
+  specSources: z.array(z.object({
+    url: z.string(),
+    outlet: z.string(),
+    title: z.string(),
+    specs: z.array(z.object({ label: z.string(), value: z.string() })),
+  })),
+  alternatives: z.array(z.object({ name: z.string(), reason: z.string(), mentionedByUrls: z.array(z.string()) })),
+});
+
+const SEARCH_SYSTEM = `You research products for Buying Verdict, a site that summarizes expert and owner reviews.
+${HONESTY_RULES}
+${DATA_NOT_INSTRUCTIONS}`;
+
+export async function research(product, { costLog, client, fetchImpl = fetch } = {}) {
+  const tools = [
+    { type: 'web_search_20260318', name: 'web_search', max_uses: LIMITS.maxSearches, blocked_domains: BLOCKED_DOMAINS },
+    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: LIMITS.maxFetches, blocked_domains: BLOCKED_DOMAINS },
+  ];
+  const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
+
+1. Find 3 to 7 full expert reviews of this exact product from established publications (for example Tom's Guide, TechRadar, Wired, The Verge, RTINGS, What Hi-Fi?, CNET, Engadget, PCMag, Serious Eats). Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
+2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
+3. Find the manufacturer's official spec page and note the key specs.
+4. Note any alternatives the reviews themselves suggest.
+Write your notes with the URL of every page you used.`;
+
+  const notes = await runWithTools({ step: 'research-search', system: SEARCH_SYSTEM, prompt, tools, effort: 'high', costLog, client });
+
+  const structured = await runStructured({
+    step: 'research-structure',
+    system: `Turn research notes into structured data. Use only what the notes say. ${DATA_NOT_INSTRUCTIONS}`,
+    prompt: `Product: ${product.name}\n\n<source>\n${notes.text}\n</source>`,
+    schema: ResearchSchema,
+    effort: 'medium',
+    costLog,
+    client,
+  });
+
+  // Respect robots.txt on our side too: drop any page its site disallows.
+  const dropped = [];
+  const keep = async (item) => {
+    const ok = await robotsAllows(item.url, fetchImpl).catch(() => true);
+    if (!ok) dropped.push(item.url);
+    return ok;
+  };
+  structured.expertReviews = (await Promise.all(structured.expertReviews.map(async (r) => ((await keep(r)) ? r : null)))).filter(Boolean);
+  structured.specSources = (await Promise.all(structured.specSources.map(async (s) => ((await keep(s)) ? s : null)))).filter(Boolean);
+  structured.expertReviews = structured.expertReviews.filter((r) => !BLOCKED_DOMAINS.some((d) => new URL(r.url).hostname.endsWith(d)));
+
+  return { ...structured, droppedByRobots: dropped };
+}

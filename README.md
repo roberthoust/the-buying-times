@@ -40,6 +40,10 @@
 ```
 client/
 ├── api/contact.js           # Serverless function: POST /api/contact
+├── api/admin/               # Editor sign-in and draft review API (/admin)
+├── api/cron/check-links.js  # Weekly check that every source link still works
+├── pipeline/                # The AI verdict pipeline (see below)
+├── tests/                   # node:test tests with fake Claude, Gemini and HTTP
 ├── public/                  # Logo, favicons, images, robots.txt, sitemap.xml
 ├── scripts/                 # Sitemap generator, verdict validator
 └── src/
@@ -75,8 +79,23 @@ npx vercel dev
 | `npm run dev` | Start the dev server |
 | `npm run build` | Validate verdicts, build for production and regenerate `sitemap.xml` |
 | `npm run lint` | Run ESLint |
+| `npm run verdict -- "Product" --asin B0...` | Run the AI pipeline for one product and save a draft for review |
+| `npm test` | Run the pipeline, gate, admin and link-check tests (no network, no cost) |
 | `npm run check:verdicts` | Check every verdict: required fields, every claim tied to a listed source, short quotes |
+
+## AI verdict pipeline
+
+`npm run verdict` runs on the editor's computer (a full run takes several minutes) and saves a **draft**. Nothing is published until the editor approves it at `/admin`.
+
+1. **Research** (Claude Opus 5.5 with web search and fetch): 3 to 7 expert reviews and the official spec page. Amazon and Reddit are blocked, and any page a site's robots.txt disallows is dropped.
+2. **Owner data** (official APIs only): long-term owner videos and their comments from the YouTube Data API, Gemini notes on what the owner says in each video, and the Best Buy star rating as context.
+3. **Analysis**: classify which comments are real owner opinions, then group praises, complaints, problems over time, and where experts disagree.
+4. **Writer**: the verdict page, with every claim tied to source ids.
+5. **Checks**: the schema and honesty checks in `src/lib/verdictSchema.js`, plus a separate fact-check pass.
+6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and fact-check errors reviewed by the editor. Approving commits the verdict JSON to `main`, which redeploys the site.
+
+Every draft records its token use and cost per step. Drafts live in a private repository (`DRAFTS_REPO`). See `client/.env.example` for the keys.
 
 ## Deployment
 
-Deployed on Vercel with `client` as the project's root directory. Set `EMAIL_USER`, `EMAIL_PASS`, and `CONTACT_TO` in the Vercel project's environment variables.
+Deployed on Vercel with `client` as the project's root directory. Set `EMAIL_USER`, `EMAIL_PASS`, and `CONTACT_TO` in the Vercel project's environment variables, plus the pipeline and admin variables listed in `client/.env.example` (`GITHUB_TOKEN`, `DRAFTS_REPO`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CRON_SECRET`). The AI keys are only needed where `npm run verdict` runs.

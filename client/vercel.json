@@ -9,5 +9,27 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "functions": {
+    "api/cron/check-links.js": {
+      "includeFiles": "src/data/verdicts/**"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/check-links",
+      "schedule": "0 13 * * 1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
