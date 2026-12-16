@@ -14,6 +14,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOCAL_DRAFTS = path.join(ROOT, '.drafts');
 const LOCAL_VERDICTS = path.join(ROOT, 'src', 'data', 'verdicts');
 const VERDICT_PATH = (slug) => `client/src/data/verdicts/${slug}.json`;
+const LOCAL_COMPARISONS = path.join(ROOT, 'src', 'data', 'comparisons');
+const COMPARISON_PATH = (slug) => `client/src/data/comparisons/${slug}.json`;
 
 const SAFE_ID = /^[a-z0-9-]+$/;
 const checkId = (id) => {
@@ -29,6 +31,7 @@ const env = () => ({
 });
 
 const toJson = (data) => `${JSON.stringify(data, null, 2)}\n`;
+const readJson = (file) => readFile(file, 'utf8').then(JSON.parse, () => null);
 
 async function gh(method, url, body, fetchImpl) {
   const res = await fetchImpl(`https://api.github.com${url}`, {
@@ -169,6 +172,27 @@ export function createStore({ fetchImpl = fetch } = {}) {
       async getReport() {
         return (await ghGetFile(draftsRepo, 'reports/link-check.json', fetchImpl))?.data || null;
       },
+      // Comparison articles: drafts in the drafts repo under comparisons/,
+      // published ones in client/src/data/comparisons/ on the site.
+      async saveComparison(draft) {
+        await ghPutFile(draftsRepo, `comparisons/${checkId(draft.id)}.json`, draft, `Comparison: ${draft.comparison.slug} (${draft.status})`, fetchImpl);
+        return draft;
+      },
+      async getComparison(id) {
+        return (await ghGetFile(draftsRepo, `comparisons/${checkId(id)}.json`, fetchImpl))?.data || null;
+      },
+      async listComparisons() {
+        const files = (await gh('GET', `/repos/${draftsRepo}/contents/comparisons`, null, fetchImpl)) || [];
+        const all = await Promise.all(files.filter((f) => f.name.endsWith('.json')).map((f) => this.getComparison(f.name.slice(0, -5))));
+        return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      },
+      async publishComparison(c) {
+        await ghPutFile(siteRepo, COMPARISON_PATH(checkId(c.slug)), c, `Publish comparison: ${c.slug}`, fetchImpl, branch);
+        return { where: `${siteRepo}@${branch}/${COMPARISON_PATH(c.slug)}` };
+      },
+      async getPublishedComparison(slug) {
+        return (await ghGetFile(siteRepo, COMPARISON_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
+      },
       async getQueue() {
         return (await ghGetFile(draftsRepo, 'queue.json', fetchImpl))?.data || [];
       },
@@ -232,6 +256,28 @@ export function createStore({ fetchImpl = fetch } = {}) {
       } catch {
         return null;
       }
+    },
+    async saveComparison(draft) {
+      await mkdir(path.join(LOCAL_DRAFTS, 'comparisons'), { recursive: true });
+      await writeFile(path.join(LOCAL_DRAFTS, 'comparisons', `${checkId(draft.id)}.json`), toJson(draft));
+      return draft;
+    },
+    async getComparison(id) {
+      return readJson(path.join(LOCAL_DRAFTS, 'comparisons', `${checkId(id)}.json`));
+    },
+    async listComparisons() {
+      const names = await readdir(path.join(LOCAL_DRAFTS, 'comparisons')).catch(() => []);
+      const all = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => this.getComparison(n.slice(0, -5))));
+      return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    },
+    async publishComparison(c) {
+      await mkdir(LOCAL_COMPARISONS, { recursive: true });
+      const file = path.join(LOCAL_COMPARISONS, `${checkId(c.slug)}.json`);
+      await writeFile(file, toJson(c));
+      return { where: file };
+    },
+    async getPublishedComparison(slug) {
+      return readJson(path.join(LOCAL_COMPARISONS, `${checkId(slug)}.json`));
     },
     async getQueue() {
       try {

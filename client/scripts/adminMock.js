@@ -15,6 +15,9 @@ export function adminMock(dir) {
     drafts.set(d.id, d);
   }
   const published = new Map();
+  // Optional comparison drafts: <dir>/comparisons/*.json
+  const comparisonDir = path.join(dir, 'comparisons');
+  const comparisons = existsSync(comparisonDir) ? readdirSync(comparisonDir).filter((n) => n.endsWith('.json')).map((n) => JSON.parse(readFileSync(path.join(comparisonDir, n), 'utf8'))) : [];
   let queue = existsSync(path.join(dir, 'queue.json')) ? JSON.parse(readFileSync(path.join(dir, 'queue.json'), 'utf8')) : [];
   const summary = (d) => ({
     id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
@@ -75,6 +78,17 @@ export function adminMock(dir) {
             return json(res, 200, d);
           }
           return json(res, 200, { store: 'mock', drafts: [...drafts.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(summary), linkReport: null });
+        }
+        if (url.pathname === '/api/admin/comparisons') {
+          if (req.method === 'POST') {
+            const b = await readBody(req);
+            const d = comparisons.find((x) => x.id === b.id);
+            if (!d) return json(res, 404, { error: 'Comparison not found' });
+            d.status = b.action === 'approve' ? 'approved' : 'rejected';
+            if (d.status === 'approved') d.approvedAt = new Date().toISOString();
+            return json(res, 200, d);
+          }
+          return json(res, 200, { comparisons });
         }
         return json(res, 404, { error: 'Not in preview mode' });
       });

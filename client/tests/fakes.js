@@ -157,5 +157,12 @@ export function memoryStore() {
     async listDrafts() { return [...drafts.values()]; },
     async publishVerdict(v) { published.set(v.slug, structuredClone(v)); return { where: `memory/${v.slug}` }; },
     async getPublished(slug) { return published.get(slug) ?? null; },
+    comparisons: new Map(),
+    publishedComparisons: new Map(),
+    async saveComparison(d) { this.comparisons.set(d.id, structuredClone(d)); return d; },
+    async getComparison(id) { return structuredClone(this.comparisons.get(id) ?? null); },
+    async listComparisons() { return [...this.comparisons.values()]; },
+    async publishComparison(c) { this.publishedComparisons.set(c.slug, structuredClone(c)); return { where: `memory/${c.slug}` }; },
+    async getPublishedComparison(slug) { return this.publishedComparisons.get(slug) ?? null; },
   };
 }

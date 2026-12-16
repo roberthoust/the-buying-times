@@ -15,6 +15,7 @@ export const BUCKETS = [
   { key: 'live', label: 'Live on the site' },
   { key: 'stopped', label: 'Stopped' },
   { key: 'queue', label: 'Research queue' },
+  { key: 'comparisons', label: 'Comparisons' },
 ];
 
 // One line under a draft's name: what it rests on.
