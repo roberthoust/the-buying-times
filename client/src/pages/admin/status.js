@@ -67,11 +67,12 @@ export function checklistFor(draft) {
     const rating = ratingToCheck(draft, score[1], link, i.problem);
     items.push({
       kind: 'must',
+      score: true,
       outlet: score[1],
       rating,
       text: rating
-        ? `${score[1]}: check that the review gives it ${rating.text}. We use this score, but couldn’t read it from the page (star ratings are often pictures).`
-        : `${score[1]}: its review page couldn’t be checked. Open it and check whether it prints a score.`,
+        ? `${score[1]}: check that the review gives it ${rating.text}. We use this score, but couldn’t read it from the page (star ratings are often pictures, and some sites show scores to members only).`
+        : `${score[1]}: its review page couldn’t be checked. Open it and check that you can read the review.`,
       where: null,
       link,
     });

@@ -5,6 +5,39 @@ import { fetchOfficialImage } from './image.js';
 
 const today = (now) => now.toISOString().slice(0, 10);
 
+// "Can't check this score": the editor couldn't confirm an expert's score
+// (the review is paywalled, or prints no score). The review stays in the
+// source list, but its score is removed, so it no longer counts toward the
+// verdict score or the number of scored expert reviews; the gate says so if
+// that leaves fewer than needed. The fact-check error becomes a note.
+export async function dropExpertScore(store, id, { url, outlet } = {}) {
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  const experts = draft.verdict.sources.filter((s) => s.type === 'expert');
+  const target = experts.find((s) => url && s.url === url) || experts.find((s) => s.outlet === outlet);
+  if (!target) throw Object.assign(new Error(`No expert review from ${outlet}`), { status: 400 });
+  const { score: old, ...rest } = target;
+  const verdict = { ...draft.verdict, sources: draft.verdict.sources.map((s) => (s === target ? rest : s)) };
+  const claim = `Expert score for ${target.outlet}`;
+  const issues = (draft.factCheck?.issues || []).filter((i) => i.claim !== claim);
+  issues.push({ severity: 'warning', claim, where: null, problem: 'Score not shown: the editor couldn’t check it on the review page, so it no longer counts toward the verdict score.' });
+  // The number may still be quoted in the text.
+  if (old?.basis === 'published') {
+    const n = String(old.value);
+    const text = JSON.stringify({ ...verdict, sources: undefined });
+    if (new RegExp(`(^|[^\\d.])${n.replace('.', '\\.')}\\s*(/|out of)\\s*${old.scale}`).test(text)) {
+      issues.push({ severity: 'warning', claim: `Text mentions ${target.outlet}’s score`, where: null, problem: `The text still mentions ${n}/${old.scale}. Remove it in “Edit the text”.` });
+    }
+  }
+  const factCheck = { ...draft.factCheck, issues };
+  const problems = verdictProblems(verdict);
+  const scoreChecks = (draft.scoreChecks || []).map((c) => (c.url === target.url ? { ...c, status: 'excluded', note: 'The editor couldn’t check this score; it is not shown.' } : c));
+  const updated = { ...draft, verdict, factCheck, problems, scoreChecks, gate: gateFor(verdict, { problems, factCheck }), editedAt: new Date().toISOString() };
+  await store.saveDraft(updated);
+  return updated;
+}
+
 // Save the editor's changes to the verdict text. Re-checks the format and the
 // gate; the fact-check result stays as it was, so the editor still sees it.
 export async function editDraft(store, id, verdict) {

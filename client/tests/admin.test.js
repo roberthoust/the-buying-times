@@ -87,3 +87,57 @@ test('admin: a rating to check names the exact score, and can be changed in plac
   assert.equal(verdict.sources[0].score.value, 4); // the original is not changed
   assert.match(checklistFor({ ...draft, verdict: fixed })[0].text, /gives it 3\.5\/5/);
 });
+
+test('admin: "I can’t check this score" stops showing and counting it, and the gate says if too few are left', async () => {
+  const { dropExpertScore } = await import('../pipeline/review.js');
+  const { memoryStore } = await import('./fakes.js');
+  const { scoreBasis } = await import('../src/lib/score.js');
+  const expert = (id, outlet, value, scale, basis = 'published') => ({ id, type: 'expert', outlet, url: `https://${id}.example/review`, title: 'Review', checked: '2026-12-16', score: { value, scale, basis, label: `Published score: ${value}/${scale}` } });
+  const verdict = {
+    slug: 'acme-fryer', productName: 'Acme Fryer', brand: 'Acme', amazon: { asin: 'B000TEST01' },
+    verdict: { summary: 'RTINGS gives it 7.7/10.', bestFor: [], skipIf: [] },
+    owners: { opinionsCount: 30, positiveShare: 80, reliabilityDeductions: 0 },
+    sources: [expert('e1', 'RTINGS.com', 7.7, 10), expert('e2', 'TechRadar', 4, 5), expert('e3', 'Real Homes', 4.5, 5), expert('e4', 'Tom’s Guide', 6, 10)],
+  };
+  const issue = { severity: 'error', claim: 'Expert score for RTINGS.com', where: null, problem: 'Expert score not verified: Research found a published score of 7.7/10. Open https://e1.example/review and check.' };
+  const store = memoryStore();
+  await store.saveDraft({ id: 'd1', status: 'pending', verdict, factCheck: { issues: [issue] }, scoreChecks: [{ url: 'https://e1.example/review', outlet: 'RTINGS.com', status: 'unverified' }], gate: { ready: false } });
+
+  const after = await dropExpertScore(store, 'd1', { url: 'https://e1.example/review', outlet: 'RTINGS.com' });
+  const rtings = after.verdict.sources.find((s) => s.id === 'e1');
+  assert.equal(rtings.score, undefined); // still listed, no score
+  assert.equal(after.gate.expertCount, 3);
+  assert.ok(!after.gate.reasons.some((r) => /fact-check|expert/.test(r)), after.gate.reasons.join(' ')); // the error is now a note
+  assert.equal(after.scoreChecks[0].status, 'excluded');
+  const notes = checklistFor(after);
+  assert.equal(notes.filter((i) => i.kind === 'must').length, 0);
+  assert.ok(notes.some((i) => i.kind === 'fyi' && /RTINGS\.com: Score not shown/.test(i.text)));
+  assert.ok(notes.some((i) => i.kind === 'fyi' && /still mentions 7\.7\/10/.test(i.text)), 'warns that the text quotes the number');
+
+  // Dropping another leaves 2 scored reviews: the gate blocks publishing.
+  const two = await dropExpertScore(store, 'd1', { outlet: 'TechRadar' });
+  assert.equal(two.gate.ready, false);
+  assert.match(two.gate.reasons.join(' '), /Only 2 scored expert reviews \(need 3\)/);
+  assert.match(scoreBasis(undefined), /Score not shown/);
+});
+
+test('sources: a page that is both an expert review and a spec source keeps its expert id', async () => {
+  const { buildSources } = await import('../pipeline/sources.js');
+  const url = 'https://www.techradar.com/review';
+  const { sources, byUrl } = buildSources({
+    research: {
+      expertReviews: [{ outlet: 'TechRadar', title: 'Review', url, recommendation: 'recommends' }],
+      specSources: [{ outlet: 'TechRadar', title: 'Review', url, specs: [] }, { outlet: 'Acme', title: 'Specs', url: 'https://acme.example/specs', specs: [] }],
+    },
+    owners: { videoNotes: [], videos: [] }, ownerComments: [], today: '2026-12-16',
+  });
+  assert.equal(byUrl.get(url), 'e1'); // opinions from this page cite the review, not "specs"
+  assert.deepEqual(sources.filter((s) => s.type === 'spec').map((s) => s.url), ['https://acme.example/specs']);
+});
+
+test('verdict page: "How we got it" never repeats "Editor reading of the review"', async () => {
+  const { scoreBasis } = await import('../src/lib/score.js');
+  assert.equal(scoreBasis({ basis: 'editor', label: 'Editor reading of the review: Mixed' }), 'Editor reading of the review: Mixed');
+  assert.equal(scoreBasis({ basis: 'editor', label: 'Mixed' }), 'Editor reading of the review: Mixed');
+  assert.equal(scoreBasis({ basis: 'published', label: 'Published score: 4/5' }), 'Published score: 4/5');
+});

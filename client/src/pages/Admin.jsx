@@ -108,7 +108,21 @@ function ChangeScore({ item, onSave }) {
   );
 }
 
-function Checklist({ items, ticks, setTick, onChangeScore }) {
+// "Can't check this score": for a paywalled review, or one that prints no
+// score. The review stays listed, but its score isn't shown or counted.
+function CantCheck({ item, onDrop }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) return <button type="button" className={styles.linkButton} onClick={() => setAsking(true)}>I can’t check this score</button>;
+  return (
+    <div className={styles.changeScore}>
+      <span>Don’t show or count {item.outlet}’s score? The review stays in the source list. If fewer than 3 scored reviews are left, the draft can’t be published.</span>
+      <button type="button" className={styles.secondary} onClick={async () => { if (await onDrop()) setAsking(false); }}>Don’t use this score</button>
+      <button type="button" className={styles.quiet} onClick={() => setAsking(false)}>Cancel</button>
+    </div>
+  );
+}
+
+function Checklist({ items, ticks, setTick, onChangeScore, onDropScore }) {
   const blockers = items.filter((i) => i.kind === 'blocker');
   const musts = items.filter((i) => i.kind === 'must');
   const fyis = items.filter((i) => i.kind === 'fyi');
@@ -141,6 +155,7 @@ function Checklist({ items, ticks, setTick, onChangeScore }) {
                 </span>
               </label>
               {i.rating && onChangeScore && <ChangeScore item={i} onSave={(value, scale) => { setTick(n, false); return onChangeScore(i, value, scale); }} />}
+              {i.score && onDropScore && <CantCheck item={i} onDrop={() => { setTick(n, false); return onDropScore(i); }} />}
             </li>
           ))}
         </ul>
@@ -266,6 +281,8 @@ function DraftPage({ id, onBack, onChanged }) {
     return act({ action: 'edit', verdict }, `${item.outlet}’s score is now ${value}/${scale}. Tick it once it matches the review.`);
   };
 
+  const dropScore = (item) => act({ action: 'dropScore', url: item.link, outlet: item.outlet }, `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
+
   const addPhoto = (e) => {
     e.preventDefault();
     act({ action: 'photo', imageUrl: photoUrl, pageUrl: photoPage }, 'Photo added. Check it below.').then((ok) => {
@@ -294,7 +311,7 @@ function DraftPage({ id, onBack, onChanged }) {
 
       {message && <p className={message.tone === 'good' ? styles.msgGood : styles.msgBad}>{message.text}</p>}
 
-      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} />}
+      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} onDropScore={dropScore} />}
 
       {pending && (
         <div className={styles.actionBar}>

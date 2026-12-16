@@ -30,7 +30,10 @@ export function buildSources({ research, owners, ownerComments, today }) {
     byUrl.set(r.url, s.id);
   });
 
-  research.specSources.forEach((r, i) => {
+  // A page that is already an expert review keeps its expert id: listing it
+  // again as a spec source used to remap its URL to the spec id, so the
+  // reviewer's opinions were credited to "specs" (Bose QC Ultra, Dec 2026).
+  research.specSources.filter((r) => !byUrl.has(r.url)).forEach((r, i) => {
     sources.push({ id: `s${i + 1}`, type: 'spec', outlet: r.outlet, title: r.title, url: r.url, checked: today });
     byUrl.set(r.url, `s${i + 1}`);
   });

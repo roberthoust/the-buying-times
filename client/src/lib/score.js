@@ -52,3 +52,13 @@ export function computeVerdict(v) {
     experts,
   };
 }
+
+
+
+// "How we got it" for one expert review. Labels saved before the pipeline
+// prefixed them read "Recommends"; newer ones already say "Editor reading…".
+export function scoreBasis(score) {
+  if (!score) return 'Score not shown: we couldn’t check it on the review page';
+  if (score.basis === 'published') return score.label;
+  return /^Editor reading/.test(score.label) ? score.label : `Editor reading of the review: ${score.label}`;
+}

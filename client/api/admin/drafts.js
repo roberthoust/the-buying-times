@@ -5,9 +5,10 @@
 //   POST { id, action: "approve", confirmFactCheck, useImage } -> publish (gate enforced)
 //   POST { id, action: "reject", reason }
 //   POST { id, action: "edit", verdict }            -> save editor changes
+//   POST { id, action: "dropScore", url, outlet } -> the editor couldn't check that expert's score: don't show or count it
 //   POST { id, action: "photo", imageUrl, pageUrl } -> use this official image as the draft's photo
 import { isAdmin } from '../../pipeline/auth.js';
-import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../../pipeline/review.js';
+import { approveDraft, dropExpertScore, editDraft, rejectDraft, setDraftPhoto } from '../../pipeline/review.js';
 import { createStore } from '../../pipeline/store.js';
 import { ratingChecksFor } from '../../src/pages/admin/status.js';
 
@@ -60,8 +61,9 @@ export default async function handler(req, res) {
       if (action === 'approve') draft = await approveDraft(store, id, { confirmFactCheck: req.body.confirmFactCheck === true, useImage: req.body.useImage === true });
       else if (action === 'reject') draft = await rejectDraft(store, id, { reason: req.body.reason });
       else if (action === 'edit') draft = await editDraft(store, id, req.body.verdict);
+      else if (action === 'dropScore') draft = await dropExpertScore(store, id, { url: req.body.url, outlet: req.body.outlet });
       else if (action === 'photo') draft = await setDraftPhoto(store, id, req.body.imageUrl, { pageUrl: req.body.pageUrl });
-      else return res.status(400).json({ error: 'action must be approve, reject, edit or photo' });
+      else return res.status(400).json({ error: 'action must be approve, reject, edit, dropScore or photo' });
       return res.status(200).json(draft);
     }
 

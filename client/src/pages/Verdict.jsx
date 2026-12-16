@@ -5,7 +5,7 @@ import Refs from '../components/Refs';
 import CheckPriceButton from '../components/CheckPriceButton';
 import StickyPriceBar from '../components/StickyPriceBar';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
-import { getVerdict, getLegacyTitle, formatDate, pendingReplacement, redirectFor } from '../lib/verdicts';
+import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement, redirectFor } from '../lib/verdicts';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
 import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd } from '../lib/site';
 import LegacyReview from './LegacyReview';
@@ -13,6 +13,7 @@ import PageNotFound from './PageNotFound';
 import styles from './Verdict.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
 
 function ClaimList({ items, index, className }) {
   return (
@@ -161,7 +162,7 @@ export default function Verdict() {
                   <tr key={s.id}>
                     <td><a href={s.url} target="_blank" rel="noopener">{s.outlet}</a></td>
                     <td className={styles.num}>{expertScores[s.id]?.toFixed(1) ?? '–'}</td>
-                    <td className="muted">{s.score?.basis === 'published' ? s.score.label : `Editor reading of the review: ${s.score?.label}`}</td>
+                    <td className="muted">{scoreBasis(s.score)}</td>
                   </tr>
                 ))}
               </tbody>
