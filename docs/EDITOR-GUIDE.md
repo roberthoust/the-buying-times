@@ -1,0 +1,55 @@
+# Editor guide
+
+`/admin` (https://buyingverdict.com/admin) is where the editor reviews AI drafts. Nothing goes live without an approval here. Search engines are told not to index this page.
+
+## Sign in
+
+Use `ADMIN_PASSWORD`. Sign-in lasts 8 hours. Each address gets 5 sign-in attempts per 15 minutes, and a wrong password waits a second before answering.
+
+## Research queue ("To research")
+
+1. Add a product with its name and Amazon ASIN, plus an optional note.
+2. Run `npm run queue` on the Mac, or let the schedule run it (Mondays and Thursdays at 9:00, see [OPERATIONS.md](OPERATIONS.md)).
+3. Each product becomes a draft, or is marked failed with the reason and what it cost.
+
+The queue holds up to 50 products and refuses duplicates.
+
+## Reviewing a draft
+
+Each draft shows:
+
+- **Gate:** ready, or the reasons it isn't (too few sources, format problems, fact-check errors)
+- **Counts, score and label**: expert reviews, owner opinions and the score calculated from the sources
+- **Fact-check issues**, marked as errors or warnings
+- **Notes**, such as sources dropped by robots.txt, or Gemini or photo problems
+- **Cost**, in total and per step
+- **Product photo**, with its credit and source page
+- The full verdict, which you can edit
+
+### Checklist before approving
+
+- Does the summary match the sources? Open a few source links.
+- Are quotes short, with at most one per source?
+- Does the page avoid claiming that anyone tested or owned the product? Your own first-hand notes are fine, labeled as yours.
+- Is the photo the right product and an official image?
+- Is the Buy / Consider / Skip label fair given the sources?
+
+## Actions
+
+| Action | What happens |
+| --- | --- |
+| **Edit** | Saves your changes to the verdict JSON. The schema, honesty checks and gate run again right away. The slug can't change. |
+| **Approve** | Allowed only when the gate is ready. If there are fact-check errors, you must tick that you checked them. With "Use this photo", the photo is published first. Then the verdict is committed to `main` and the site redeploys in about a minute. |
+| **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |
+
+Only a *pending* draft can be edited, approved or rejected. Re-approving a product that's already live keeps its original publish date and sets the update date to today. Every rule here is enforced on the server (`pipeline/review.js`), not only by the buttons.
+
+A new product can't be approved without a photo unless it already has one on the site.
+
+## Unpublishing
+
+There is no unpublish button yet. To take a verdict down, delete `client/src/data/verdicts/<slug>.json` on `main` and set the draft back to `pending` in the drafts repo. See [OPERATIONS.md](OPERATIONS.md).
+
+## Link report
+
+The weekly link check's results appear in `/admin`. Fix or replace broken sources by editing and re-approving the verdict.

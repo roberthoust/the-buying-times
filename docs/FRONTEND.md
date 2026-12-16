@@ -1,0 +1,92 @@
+# Frontend
+
+The website is a React 19 app built with Vite. Every public page is prerendered to static HTML at build time, and React takes over in the browser.
+
+## Routes
+
+All routes are defined in `client/src/App.jsx`.
+
+| Path | Page component | What it shows |
+| --- | --- | --- |
+| `/` | `Home` | Hero, the 6 latest verdicts, categories, how a verdict is made |
+| `/reviews` | `VerdictsList` | Every published verdict |
+| `/reviews/:slug` | `Verdict` | One verdict page (or a placeholder for an older review that is being rebuilt) |
+| `/category/:category` and `/category/:category/:subcategory` | `VerdictsList` | Verdicts in a category, e.g. `/category/tech/speakers` |
+| `/compare`, `/compare/:a-vs-:b` | `Compare` | Two products side by side. The pair is in the URL, e.g. `/compare/jbl-charge-5-vs-apple-macbook-air-m4-2025` |
+| `/how-we-make-verdicts` | `HowWeMakeVerdicts` | The method, the score formula, the honesty rules and how the site makes money |
+| `/guides`, `/guides/:slug` | `Guides`, `GuidePage` | Buying guides from `src/data/guides/*.json` |
+| `/blog`, `/blog/...` | `Blog` and one component per post | Three articles |
+| `/about`, `/contact`, `/privacy` | `About`, `Contact`, `Privacy` | Static pages. The contact form posts to `/api/contact` |
+| `/admin` | `Admin` (lazy-loaded) | The editor page. See [Editor guide](EDITOR-GUIDE.md) and [API reference](API.md) |
+| `/products/*` | redirect | Old URLs redirect to `/reviews` |
+| anything else | `PageNotFound` | 404 page (`noindex`) |
+
+`Admin` is loaded with `React.lazy`, so its code is only downloaded by the editor and stays out of the main bundle.
+
+## The verdict page
+
+`src/pages/Verdict.jsx` renders one verdict JSON file. From top to bottom:
+
+1. **Header**: category breadcrumb, headline, evidence line ("Based on 5 expert reviews and 23 owner opinions"), update date, affiliate disclosure, the **Check price on Amazon** button, and the product photo with its credit.
+2. **The Verdict**: score badge, Buy / Consider / Skip label, summary, *Best for* and *Skip if*. When the score is preliminary, the page says so and shows how many owner opinions are still needed.
+3. **What experts say**: points with source references, plus each review's score and how it was read (published score, or the editor's reading of the review).
+4. **What owners say**: summary, praises, complaints and problems over time, with the share of positive opinions once there are at least 20.
+5. **From our editor** (optional): the editor's own first-hand notes when they own the product, clearly marked as not AI-written.
+6. **Where they disagree**.
+7. **Sidebar**: specs, alternatives and a second price button.
+8. **Sources**: every source with outlet, title, date and the date it was checked. Claims link to these as `[1]`, `[2]` (`components/Refs.jsx`).
+9. **Footer**: the AI and editor transparency note, and the affiliate disclosure again.
+
+If the slug matches an older review from `src/data/legacy/`, the page shows a short "being rebuilt" placeholder (`LegacyReview`, `noindex`) instead of a 404.
+
+## Data loading
+
+`src/lib/verdicts.js` loads every verdict file at build time:
+
+```js
+const files = import.meta.glob('../data/verdicts/*.json', { eager: true, import: 'default' });
+```
+
+Each verdict gets a `computed` field from `computeVerdict()` (score, label, preliminary flag, counts), and the list is sorted newest first. Pages call `getAllVerdicts()`, `getVerdict(slug)` and `getVerdictsIn(category, subcategory)`. Adding a verdict is just adding a JSON file, with no code changes. Categories and their display names live in `src/lib/site.js`.
+
+## Components
+
+| Component | Purpose |
+| --- | --- |
+| `NavBar`, `Footer` | Site header and footer (the footer has page links and social profiles) |
+| `VerdictCard` | The product card used in grids (image, score, label, summary, evidence counts) |
+| `ScoreBadge`, `VerdictLabel` | The `7.5/10` score and the colored Buy / Consider / Skip label |
+| `CheckPriceButton` | The Amazon link. Built from the ASIN with the site's Associates tag, or a saved link. Uses `rel="sponsored nofollow noopener"` |
+| `Notices` | `AffiliateDisclosure` and `TransparencyNote` (text from `lib/site.js`) |
+| `Refs` | Numbered source references that jump to the source list |
+| `Seo` | Title, description, canonical URL, Open Graph, Twitter card and JSON-LD for a page |
+| `Logo`, `ScrollToTop`, `BlogPostCard` | Small helpers |
+
+## Styling
+
+- **CSS Modules**: every component has its own `*.module.css`, so class names never clash.
+- **Design tokens** in `src/index.css`: colors (deep navy brand, one blue accent), fonts (Source Serif 4 for headings, Inter for text), radius, shadow, page and reading widths.
+- **Color rule**: green, amber and red are only used for Buy, Consider and Skip, so they always mean the same thing.
+- **Responsive**: grids and the verdict layout stack into one column on narrow screens (each module sets its own breakpoints, roughly 480 to 900px).
+
+## SEO
+
+- **Prerendering**: `scripts/prerender.js` renders every route in the sitemap through `src/entry-server.jsx` (`renderToString` + `StaticRouter`) and writes `dist/<route>/index.html` with that page's own head tags. Search engines and link previews get the full content without running JavaScript. The build fails if a page renders empty.
+- **Per-page tags**: `Seo` sets the title, description, canonical URL and social cards through react-helmet-async.
+- **Structured data (JSON-LD)**:
+  - Home: `WebSite` and `Organization` (with social profiles as `sameAs`)
+  - Verdict: `Review` of a `Product`, and a `BreadcrumbList`. `reviewRating` is only included when the score is not preliminary.
+  - Guides: `ItemList`. Blog: `Blog` / `BlogPosting`. Contact: `ContactPage`.
+- **Sitemap**: `scripts/generate-sitemap.cjs` lists static pages, category pages and every verdict (with `lastmod`).
+- **robots.txt**: allows everything except `/admin`. `/admin` and `/api` also send `X-Robots-Tag: noindex`.
+
+## Analytics
+
+Google Analytics 4 loads in `App.jsx` through react-helmet-async. The config lives in `public/analytics.js` instead of an inline script, so the Content Security Policy can block all inline JavaScript.
+
+## Accessibility
+
+- Semantic landmarks (`<main>`, `<article>`, `<aside>`, headed sections with `aria-labelledby`)
+- Score badges have text labels ("Score 7.5 out of 10")
+- Source references have labels ("Source 3")
+- The contact form's honeypot field is hidden from screen readers and keyboard focus
