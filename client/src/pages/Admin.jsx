@@ -243,11 +243,63 @@ function CantCheck({ item, onDrop, label = 'I can’t check this score' }) {
   );
 }
 
+const STANCE = { supports: 'Supports it', contradicts: 'Contradicts it', silent: 'Doesn’t say' };
+
+// What each cited source actually says on the point, from the fact-check.
+function Evidence({ items }) {
+  return (
+    <ul className={styles.evidence}>
+      {items.map((e, n) => (
+        <li key={`${e.source}-${n}`}>
+          <span className={`${styles.stance} ${styles[`stance_${e.stance}`] || ''}`}>{STANCE[e.stance] || e.stance}</span>
+          {e.url ? <a href={e.url} target="_blank" rel="noopener noreferrer">{e.outlet}</a> : <strong>{e.outlet}</strong>}
+          {': '}{e.says}
+          {e.quote && <> <q>{e.quote}</q> ({e.outlet})</>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Recommendation({ item }) {
+  if (item.score || !item.recommend) return null;
+  const text = item.recommend === 'apply'
+    ? 'Recommended: apply the suggested fix below.'
+    : item.recommend === 'tick'
+      ? 'Recommended: the sources support this. Tick it if the wording reads right to you.'
+      : item.secondCheck
+        ? `Check the review first. A second check wasn’t sure about the suggested fix: ${item.secondCheck}`
+        : 'Check the review: open the source above, then edit the sentence yourself, or tick it if it’s right.';
+  return <p className={styles.recommend}>{text}</p>;
+}
+
+function AutoFixed({ items }) {
+  if (!items.length) return null;
+  return (
+    <details className={styles.fyi}>
+      <summary>{items.length} {items.length === 1 ? 'sentence was' : 'sentences were'} fixed automatically (a second check agreed; nothing to tick)</summary>
+      <ul className={styles.autoList}>
+        {items.map((i, n) => (
+          <li key={n}>
+            {i.section && <span className={styles.sectionTag}>{i.section}</span>}
+            <p className={styles.beforeAfter}><del>{i.before}</del></p>
+            <p className={styles.beforeAfter}><ins>{i.after}</ins></p>
+            <p className={styles.where}>Why: {i.text} Second check: {i.why} Sources: {i.sourceNames.join(', ')}.</p>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, onMerge, sources }) {
   const blockers = items.filter((i) => i.kind === 'blocker');
   const musts = items.filter((i) => i.kind === 'must');
   const fyis = items.filter((i) => i.kind === 'fyi');
-  if (!items.length) return <div className={`${styles.panel} ${styles.allClear}`}><strong>Nothing to check.</strong> The fact-check found no problems.</div>;
+  const autos = items.filter((i) => i.kind === 'auto');
+  if (!blockers.length && !musts.length && !fyis.length) {
+    return <div className={`${styles.panel} ${styles.allClear}`}><strong>Nothing to check.</strong> The fact-check found no problems{autos.length ? ' left' : ''}.<AutoFixed items={autos} /></div>;
+  }
   return (
     <div className={styles.panel}>
       <h2 className={styles.panelTitle}>Before you publish</h2>
@@ -271,12 +323,16 @@ function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, o
                   </span>
                 )}
                 <span>
-                  {i.text}
+                  {i.section && <span className={styles.sectionTag}>{i.section}{i.editable?.label ? ` · ${i.editable.label}` : ''}</span>}
+                  {i.editable && <span className={styles.nowText}>{i.editable.text}</span>}
+                  {i.editable ? <><strong>Why it was flagged: </strong>{i.text}</> : i.text}
                   {i.link && <> <a href={i.link} target="_blank" rel="noopener noreferrer">Open the review</a></>}
-                  {i.where && <span className={styles.where}> ({i.where})</span>}
+                  {i.where && !i.section && <span className={styles.where}> ({i.where})</span>}
                   <em> Tick when you’ve checked it{i.rating ? ' and it matches.' : '.'}</em>
                 </span>
               </label>
+              {i.evidence?.length > 0 && <Evidence items={i.evidence} />}
+              <Recommendation item={i} />
               {i.rating && onChangeScore && <ChangeScore item={i} onSave={(value, scale) => { setTick(n, false); return onChangeScore(i, value, scale); }} />}
               {i.score && onDropScore && <CantCheck item={i} onDrop={(r) => { setTick(n, false); return onDropScore(i, r); }} />}
               {!i.score && onFix && (i.editable || i.merge) && <FixItem item={i} sources={sources} onFix={(change) => onFix(i, change)} onMerge={onMerge} />}
@@ -290,6 +346,7 @@ function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, o
           <ul>{fyis.map((i, n) => <li key={n}>{i.text}{i.where && <span className={styles.where}> ({i.where})</span>}</li>)}</ul>
         </details>
       )}
+      <AutoFixed items={autos} />
     </div>
   );
 }
@@ -427,6 +484,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   };
   const fixItem = (item, change) => act({ action: 'fixItem', index: item.index, ...change }, change.suggested ? 'Suggested fix applied and checked again.' : 'Your fix is saved and checked again.');
   const mergeSources = () => act({ action: 'mergeSources' }, 'Fixed: the duplicate source now points at the review.');
+  const recheck = () => act({ action: 'recheck' }, 'Re-check asked for. Your Mac runs it at its next run (or run “npm run recheck” now). This page updates then.');
   const dropScore = (item, recommendation = null) => act({ action: 'dropScore', url: item.link, outlet: item.outlet, recommendation }, recommendation
     ? `${item.outlet} now counts by its wording. The score and checks below are updated.`
     : `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
@@ -464,6 +522,18 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
       </header>
 
       {message && <p className={message.tone === 'good' ? styles.msgGood : styles.msgBad}>{message.text}</p>}
+
+      {pending && (
+        <p className={styles.recheckBar}>
+          {draft.recheckRequestedAt
+            ? <>Re-check asked for {new Date(draft.recheckRequestedAt).toLocaleString()}. It runs on your Mac at the next run, or with “npm run recheck”.</>
+            : <>
+              <button type="button" className={styles.secondary} disabled={busy} onClick={recheck}>Re-check this draft</button>
+              {' '}Runs the fact-check again with the newest checks: fixes wording automatically and explains each item. About $0.15–0.25.
+              {draft.recheckedAt && <> Last re-checked {new Date(draft.recheckedAt).toLocaleDateString()}{draft.recheckCostUsd != null ? ` ($${draft.recheckCostUsd.toFixed(2)})` : ''}.</>}
+            </>}
+        </p>
+      )}
 
       {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} onDropScore={dropScore} onFix={fixItem} onMerge={mergeSources} sources={v.sources} />}
 

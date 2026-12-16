@@ -1,6 +1,6 @@
 // Plain-English status for /admin. Pure functions, so they are tested in
 // tests/admin.test.js and shared by the list and the draft page.
-import { answeredByMerge, duplicateSources, editableItem } from '../../lib/fixes.js';
+import { answeredByMerge, duplicateSources, editableItem, itemPath, sectionOf } from '../../lib/fixes.js';
 
 // Which tab a draft belongs in.
 export function bucketOf(draft) {
@@ -58,14 +58,30 @@ export function checklistFor(draft) {
   for (const p of draft.problems || []) items.push({ kind: 'blocker', text: `Format problem: ${p}` });
 
   const issues = draft.factCheck?.issues || [];
+  const byId = Object.fromEntries((draft.verdict?.sources || []).map((s) => [s.id, s]));
+  // What each source says on the point, so the editor needn't open every link.
+  const evidenceOf = (i) => (i.evidence || []).map((e) => ({
+    ...e,
+    outlet: byId[e.source]?.outlet || e.source,
+    url: byId[e.source]?.url || null,
+    type: byId[e.source]?.type || null,
+  }));
   const dups = draft.verdict?.sources ? duplicateSources(draft.verdict) : [];
   issues.forEach((i, index) => {
     if (i.severity !== 'error') return;
     const score = i.claim?.match(/^Expert score for (.+)$/);
     if (!score) {
       const editable = draft.verdict?.sources ? editableItem(draft.verdict, i.where) : null;
+      const evidence = evidenceOf(i);
+      const recommend = i.fix && editable && !i.secondCheck ? 'apply'
+        : evidence.length && evidence.every((e) => e.stance === 'supports') ? 'tick'
+          : 'check';
       items.push({
         kind: 'must', index, text: i.problem, where: i.where, link: null,
+        section: editable ? sectionOf(editable.path) : null,
+        evidence,
+        recommend,
+        ...(i.secondCheck ? { secondCheck: i.secondCheck } : {}),
         ...(editable ? { editable } : {}),
         ...(editable && i.fix ? { fix: { before: editable.text, after: i.fix.text, sources: i.fix.sources } } : {}),
         // The edit form starts from the suggested fix when there is one, so the editor only tweaks it.
@@ -89,7 +105,14 @@ export function checklistFor(draft) {
       link,
     });
   });
-  for (const i of issues.filter((x) => x.severity === 'warning')) {
+  for (const i of issues.filter((x) => x.severity === 'warning' && x.autoFixed)) {
+    items.push({
+      kind: 'auto', where: i.where, section: sectionOf(itemPath(i.where)),
+      text: i.problem.replace(/^Auto-fixed: /, ''), ...i.autoFixed,
+      sourceNames: i.autoFixed.sources.map((id) => byId[id]?.outlet || id),
+    });
+  }
+  for (const i of issues.filter((x) => x.severity === 'warning' && !x.autoFixed)) {
     const score = i.claim?.match(/^Expert score for (.+)$/);
     items.push({ kind: 'fyi', text: score ? `${score[1]}: ${i.problem.replace(/^Corrected from the review page: /, 'corrected from its review page: ').replace(/^Removed: /, 'removed. ')}` : i.problem, where: score ? null : i.where });
   }

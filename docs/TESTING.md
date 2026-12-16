@@ -1,6 +1,6 @@
 # Tests
 
-The project has **51 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **54 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
@@ -193,6 +193,17 @@ One open copy per product; only sentence and spec paths can be edited; approving
 
 **48. research: deal posts are not reviews, and per-feature scores (RTINGS) are not an overall score**
 A "goes on sale for Cyber Monday" post is dropped; real review URLs are kept. In /admin, "use the review's wording" turns a score into an editor reading that still counts.
+
+## Automatic wording fixes and re-checks (`autofix.test.js`)
+
+**49. auto-fix: a wording fix the second check agrees with is applied; doubts, numbers and specs stay with the editor**
+Also checks that /admin shows each remaining item's section, sentence, what each source says, and a recommendation.
+
+**50. auto-fix: only wording or source items with a usable fix are candidates**
+Not scores, spec rows, unknown sources, older items without a kind, or two fixes for one sentence.
+
+**51. re-check: asked for in /admin, run on the Mac**
+Replaces the fact-check's items, keeps the editor's actions, adds the cost, and re-reads the pages for older drafts.
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 
