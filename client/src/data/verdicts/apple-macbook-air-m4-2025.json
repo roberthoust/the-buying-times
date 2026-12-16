@@ -1,226 +1,598 @@
 {
   "slug": "apple-macbook-air-m4-2025",
-  "productName": "MacBook Air 15-inch (M4, 2025)",
-  "title": "Apple MacBook Air 15-inch with M4 Chip (2025)",
+  "productName": "Apple MacBook Air 15-inch M4 (2025)",
+  "title": "Apple MacBook Air 15-inch M4 (2025)",
+  "headline": "MacBook Air 15-inch M4 review roundup: big screen and strong speed, with few ports",
   "brand": "Apple",
   "category": "tech",
   "subcategory": "laptops",
   "image": "/images/reviews/apple-macbook-air-m4-2025/cover.jpg",
-  "imageAlt": "Apple MacBook Air 15-inch with M4 chip",
+  "imageAlt": "Apple MacBook Air 15-inch M4 (2025) laptop, open, showing its 15.3-inch display",
   "amazon": {
-    "url": "https://amzn.to/4leQ7fc"
+    "asin": "B0DZG94B8H"
   },
   "published": "2026-12-15",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "verdict": {
-    "summary": "An easy recommendation for a big-screen everyday laptop: all five expert reviews praise its speed, battery life and silent design, and the knocks are ports, a 60Hz screen and costly upgrades.",
+    "summary": "Experts rate the 15-inch M4 Air as one of the best big-screen laptops, praising its speed, display and battery life. Most owners agree, but some find the two ports, 60Hz screen and base storage limiting.",
     "bestFor": [
       {
-        "text": "Anyone who wants a quiet, light 15-inch laptop",
+        "text": "People who want a large 15.3-inch screen in a light, quiet laptop.",
         "sources": [
-          "m2",
-          "m4"
+          "s1",
+          "e3",
+          "o1",
+          "o4",
+          "o2",
+          "o5"
         ]
       },
       {
-        "text": "Long days away from a charger",
+        "text": "Students and workers who need all-day battery life away from a charger.",
         "sources": [
-          "m1",
-          "m3",
-          "m6"
+          "e1",
+          "e2",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Developers, photo editors and audio users who need more power than they might expect from an Air.",
+        "sources": [
+          "e1",
+          "e3",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Buyers who care about sound, since the speakers draw praise from reviewers and several owners.",
+        "sources": [
+          "e3",
+          "o3",
+          "o4"
         ]
       }
     ],
     "skipIf": [
       {
-        "text": "You already own an M2 or M3 MacBook Air",
+        "text": "You already own an M2 or M3 Air. TechRadar says those owners may not need to upgrade.",
         "sources": [
-          "m2",
-          "m3"
+          "e3"
         ]
       },
       {
-        "text": "You need HDMI, an SD card slot or more than two USB-C ports",
+        "text": "You need many ports or an SD card slot. There are only two Thunderbolt 4 ports plus MagSafe and a headphone jack.",
         "sources": [
-          "m1",
-          "m5",
-          "m6",
-          "o1"
+          "s1",
+          "e2",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
         ]
       },
       {
-        "text": "You want a high refresh rate screen for smooth scrolling or games",
+        "text": "You run long, heavy workloads. Without a fan, some owners see heat and slowdowns under sustained load.",
         "sources": [
-          "m1"
+          "o1",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "You want a high refresh rate screen or the longest battery life. ITPro and some owners point to the MacBook Pro for those.",
+        "sources": [
+          "e4",
+          "o1",
+          "o2",
+          "o5"
+        ]
+      },
+      {
+        "text": "You want the most portable Mac. Tom's Guide and TechRadar point most people to the 13-inch Air.",
+        "sources": [
+          "e1",
+          "e3"
         ]
       }
     ]
   },
   "experts": {
-    "summary": "Five expert reviews, four with an Editor's Choice award, call the 15-inch M4 Air one of the best laptops to buy, mostly because Apple cut the starting price by $100.",
+    "summary": "Four expert reviews are positive. Tom's Guide, Laptop Mag and TechRadar highly recommend it, and TechRadar gives it 4.5 out of 5. ITPro recommends it too, but says it falls short of the M4 MacBook Pro.",
     "points": [
       {
-        "heading": "Performance",
-        "text": "Every review calls the M4 fast for everyday and creative work, and it stays silent because it has no fan.",
+        "heading": "Fast for a thin laptop",
+        "text": "Tom's Guide measured a Geekbench 6 multi-core score of 14,921 and found it ahead of the Samsung Galaxy Book 5 Pro and Acer Swift 14 AI in its tests. Laptop Mag reported the same multi-core score. TechRadar and ITPro also praise its M4 power.",
         "sources": [
-          "m1",
-          "m2",
-          "m3",
-          "m4",
-          "m5"
+          "e1",
+          "e2",
+          "e3",
+          "e4"
         ]
       },
       {
-        "heading": "Battery",
-        "text": "Battery life is a strength in every review. Engadget's video test ran 18 hours 23 minutes on the 15-inch model; Tom's Guide measured 15 hours 14 minutes.",
+        "heading": "Long battery life in testing",
+        "text": "Tom's Guide recorded 15 hours 14 minutes in its battery test, and Laptop Mag reports over 15 hours. ITPro is less impressed and says the Pro lasts longer.",
         "sources": [
-          "m1",
-          "m3",
-          "m5"
+          "e1",
+          "e2",
+          "e4"
         ]
       },
       {
-        "heading": "Display, camera and speakers",
-        "text": "Reviewers praise the bright 15.3-inch display, the new 12MP Center Stage webcam and the six-speaker sound system.",
+        "heading": "Good screen, camera and speakers",
+        "text": "Tom's Guide calls the 15.3-inch display vivid, and Laptop Mag calls it bright. Laptop Mag rates the webcam class-leading, and TechRadar places the speakers among the best in a laptop.",
         "sources": [
-          "m3",
-          "m4",
-          "m5",
-          "m6"
+          "e1",
+          "e2",
+          "e3"
         ]
       },
       {
-        "heading": "Price",
-        "text": "It starts at $1,199, $100 less than the M3 model. Tom's Hardware and Laptop Mag say memory and storage upgrades get expensive.",
+        "heading": "Lower price than before",
+        "text": "Laptop Mag notes it costs $100 less than its predecessor. TechRadar and ITPro also highlight the lower price.",
         "sources": [
-          "m3",
-          "m4",
-          "m5"
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Silent design",
+        "text": "TechRadar lists the silent, fanless design as a strength.",
+        "sources": [
+          "e3"
         ]
       },
       {
         "heading": "Weak spots",
-        "text": "Engadget wants more ports and a faster than 60Hz screen, TechRadar notes there is no Wi-Fi 7, and Tom's Hardware points out the display notch still has no Face ID.",
+        "text": "Laptop Mag cites limited ports and costly upgrades. TechRadar notes the lack of Wi-Fi 7. Tom's Guide finds Desk View awkward to use.",
         "sources": [
-          "m1",
-          "m2",
-          "m4"
+          "e2",
+          "e3",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Tom's Guide verdict",
+        "text": "Tom's Guide calls it \"one of the finest laptops out there,\" but would still pick the 13-inch model for most people.",
+        "sources": [
+          "e1"
         ]
       }
     ]
   },
   "owners": {
-    "opinionsCount": 1,
-    "positiveShare": null,
-    "summary": "Owner data is still limited: so far it comes from our editor, who owns this laptop. The full owner summary arrives once we have at least 20 owner opinions.",
+    "opinionsCount": 149,
+    "positiveShare": 72,
+    "reliabilityDeductions": 1,
+    "summary": "This summary is based on 149 owner opinions from six YouTube videos and their comment sections, and about 72% are positive. Some of these videos cover the M4 Air in general, so not every comment is clearly about the 15-inch size. Battery life and performance get the most praise. Ports, the 60Hz screen, storage and fingerprints are the main complaints.",
     "praises": [
       {
-        "text": "Handles multitasking and heavy apps silently, with no fan",
+        "text": "About 13 owners say the M4 handles coding, VMs, simulations, CAD, photo editing and audio work better than they expected from an Air.",
         "sources": [
-          "o1"
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
         ]
       },
       {
-        "text": "Around 15 hours of real-world battery life",
+        "text": "About 10 owners call battery life a standout, with several getting a full workday or more without a charger.",
         "sources": [
-          "o1"
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Around 6 owners value the big screen in a light body, and some prefer it to heavier MacBook Pros.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 5 owners see it as good value, pointing to the 16GB base memory and lower price.",
+        "sources": [
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 4 owners praise the speakers for volume, clarity and bass.",
+        "sources": [
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 4 owners like the keyboard and trackpad and note that the keycaps resist oily shine.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "A few owners (about 3) praise display brightness and colour. One reports no PWM flicker.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "A couple of owners praise the microphone and improved camera for calls, and two like the silent fanless design.",
+        "sources": [
+          "o3",
+          "o4"
         ]
       }
     ],
     "complaints": [
       {
-        "text": "No SD card slot or HDMI port, so a dongle or hub is needed",
+        "text": "About 5 owners say the 60Hz screen, and for some its contrast and blacks, feels dated next to the Pro.",
         "sources": [
-          "o1"
+          "o1",
+          "o2",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 5 owners find two USB-C ports too few. One misses an SD card reader.",
+        "sources": [
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 5 owners say base storage fills fast for development or media work, and some use external drives.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 5 owners say the dark Midnight finish and the screen pick up fingerprints and smudges.",
+        "sources": [
+          "o1",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 4 owners report heat and throttling under long, heavy loads such as big test suites or demanding games.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 4 owners get less battery life than claimed, around 8 to 12 hours, or faster drain under load.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "A few owners (about 3) note there is no cellular option or Wi-Fi 7, and call the webcam only average.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Single owners mention 16GB memory limiting local AI work, disliking the notch, or trouble with iMovie and Logic Pro plugins.",
+        "sources": [
+          "o1",
+          "o2",
+          "o6"
         ]
       }
     ],
-    "problemsOverTime": []
+    "problemsOverTime": [
+      {
+        "text": "Comments on one video list isolated early hardware faults from about 4 owners: a dead 15-inch screen at around 5 months, a logic board fault at 2 months, keys failing within a week, and a hinge creak after a month.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "One owner says storage filled up over months of running iOS simulators.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner worries heavy SSD use could wear out the hardware early.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "One long-term owner feels the roughly three-year-old chassis design is falling behind.",
+        "sources": [
+          "o3"
+        ]
+      }
+    ]
   },
   "disagreements": [
     {
       "topic": "Battery life",
-      "text": "Engadget's video playback test beat Apple's 18-hour video rating, while Tom's Guide and our editor see about 15 hours in mixed use, in line with Apple's 15-hour web browsing rating.",
+      "text": "Tom's Guide and Laptop Mag measured over 15 hours and call battery a key strength. ITPro lists it as a con, saying \"longer battery life can be found elsewhere.\" About 4 owners also report only around 8 to 12 hours.",
       "sources": [
-        "m1",
-        "m3",
-        "m6",
-        "o1"
+        "e1",
+        "e2",
+        "e4",
+        "o2",
+        "o3",
+        "o5"
       ]
     },
     {
-      "topic": "Worth upgrading?",
-      "text": "Laptop Mag calls it a worthwhile upgrade thanks to the new chip, webcam and lower price. TechRadar and Tom's Guide say M2 and M3 owners have little reason to switch.",
+      "topic": "How strongly to recommend it",
+      "text": "Tom's Guide, Laptop Mag and TechRadar highly recommend it, and TechRadar gives it a Best in Class badge. ITPro is more measured and says it is not as good as the M4 MacBook Pro.",
       "sources": [
-        "m5",
-        "m2",
-        "m3"
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Webcam",
+      "text": "Laptop Mag calls the webcam class-leading, and Tom's Guide praises the sharp 12MP camera. Some owners find it only average, though a couple of others praise it.",
+      "sources": [
+        "e2",
+        "e1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Speakers",
+      "text": "TechRadar and about 4 owners praise the speakers. One long-term owner finds them weak on bass, a view other owners dispute.",
+      "sources": [
+        "e3",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "topic": "15-inch or 13-inch",
+      "text": "TechRadar calls this the best 15-inch laptop. Tom's Guide still ranks it second to the 13-inch Air for most people.",
+      "sources": [
+        "e3",
+        "e1"
       ]
     }
   ],
   "specs": [
     {
       "label": "Chip",
-      "value": "Apple M4, 10-core CPU, 10-core GPU",
-      "source": "m6"
+      "value": "Apple M4, 10-core CPU (4 performance, 6 efficiency), 10-core GPU, 16-core Neural Engine",
+      "source": "s1"
     },
     {
       "label": "Display",
-      "value": "15.3-inch Liquid Retina, 2880 x 1864, 500 nits",
-      "source": "m6"
+      "value": "15.3-inch Liquid Retina, 2880×1864, 500 nits, P3 wide colour",
+      "source": "s1"
     },
     {
       "label": "Memory",
-      "value": "16GB, up to 32GB",
-      "source": "m6"
+      "value": "16GB base, configurable to 24GB or 32GB",
+      "source": "s1"
     },
     {
       "label": "Storage",
-      "value": "256GB, up to 2TB",
-      "source": "m6"
+      "value": "256GB base SSD, configurable to 512GB, 1TB or 2TB",
+      "source": "s1"
+    },
+    {
+      "label": "Battery (Apple claim)",
+      "value": "Up to 18 hours video streaming, up to 15 hours wireless web, 66.5 Wh",
+      "source": "s1"
+    },
+    {
+      "label": "Battery (tested)",
+      "value": "15 hours 14 minutes in Tom's Guide's test",
+      "source": "e1"
     },
     {
       "label": "Ports",
-      "value": "MagSafe 3, two Thunderbolt 4 (USB-C), 3.5 mm headphone jack",
-      "source": "m6"
-    },
-    {
-      "label": "Rated battery",
-      "value": "Up to 18 hours video, 15 hours web",
-      "source": "m6"
+      "value": "Two Thunderbolt 4 (USB-C), MagSafe 3, 3.5 mm headphone jack",
+      "source": "s1"
     },
     {
       "label": "Weight",
-      "value": "3.3 lb (1.51 kg)",
-      "source": "m6"
+      "value": "3.3 pounds",
+      "source": "s1"
     },
     {
-      "label": "Camera",
-      "value": "12MP Center Stage",
-      "source": "m6"
+      "label": "Depth",
+      "value": "9.35 inches",
+      "source": "s1"
     },
     {
-      "label": "Speakers",
-      "value": "Six speakers with force-cancelling woofers",
-      "source": "m6"
+      "label": "Geekbench 6 (tested)",
+      "value": "3,799 single-core, 14,921 multi-core",
+      "source": "e1"
     }
   ],
   "alternatives": [
     {
-      "name": "MacBook Air 13-inch (M4)",
-      "text": "The same M4 chip in a smaller 13.6-inch body with four speakers, starting at $999.",
+      "name": "MacBook Air 13-inch M4",
+      "text": "Tom's Guide recommends it for most people, at about $999 at launch. TechRadar suggests it for anyone who wants the most portable machine.",
       "sources": [
-        "m1",
-        "m7"
+        "e1",
+        "e3"
       ]
     },
     {
-      "name": "MacBook Air 15-inch (M3)",
-      "text": "TechRadar and Tom's Guide say the M3 model is close enough that its owners need not upgrade, so a discounted one can still make sense.",
+      "name": "MacBook Pro 14-inch M4",
+      "text": "Tom's Guide lists it as an alternative. ITPro says the Pro is better overall and has longer battery life. Some owners also prefer the Pro's display.",
       "sources": [
-        "m2",
-        "m3"
+        "e1",
+        "e4",
+        "o1",
+        "o2",
+        "o5"
       ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "MacBook Air 15-inch M4 review: boringly brilliant",
+      "url": "https://www.tomsguide.com/computing/macbooks/macbook-air-15-inch-m4-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Tony Polanco",
+      "published": "2025-03-12",
+      "quote": "The MacBook Air 15-inch M4 is one of the finest laptops out there."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Laptop Mag",
+      "title": "Apple MacBook Air 15-inch M4 review: Rarified Air",
+      "url": "https://www.laptopmag.com/laptops/macbooks/apple-macbook-air-15-inch-m4-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Sean Riley",
+      "published": "2025-03-11",
+      "quote": "may look like its predecessor, but a powerful new chip."
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Apple MacBook Air 15-inch (M4): the best 15-inch laptop just got better",
+      "url": "https://www.techradar.com/computing/macbooks/apple-macbook-air-15-inch-m4-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Matt Hanson",
+      "published": "2025-03-12",
+      "quote": "the best 15-inch laptop just got better."
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "ITPro",
+      "title": "The Apple MacBook Air 15in M4 is surprisingly affordable and also blue, but it doesn't last as long as the Pro",
+      "url": "https://www.itpro.com/hardware/laptops/the-apple-macbook-air-15in-m4-is-surprisingly-affordable-and-also-blue-but-it-doesnt-last-as-long-as-the-pro",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Bobby Hellard",
+      "published": "2025-08-08",
+      "quote": "longer battery life can be found elsewhere"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Apple",
+      "title": "MacBook Air (15-inch, M4, 2025) - Tech Specs",
+      "url": "https://support.apple.com/en-us/122210",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Marko",
+      "title": "Macbook Air M4 Long Term Review - As a Software Engineer (Owner video and 27 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Hw-PDMca6o4",
+      "checked": "2026-12-16",
+      "published": "2026-03-18"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "M4 MacBook Air Review - 6 Months Later (Owner video and 35 owner comments)",
+      "url": "https://www.youtube.com/watch?v=7QY8xt2Qxmk",
+      "checked": "2026-12-16",
+      "published": "2025-10-18"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Created by Ella",
+      "title": "BEST TIME FOR A MAC? M4 MacBook Air Long Term Review (Owner video and 40 owner comments)",
+      "url": "https://www.youtube.com/watch?v=9yNDOIeqJXY",
+      "checked": "2026-12-16",
+      "published": "2025-05-02"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: TechiQ",
+      "title": "MacBook Air M4: Brutally Honest *Review 6 Months Later* (Owner video and 10 owner comments)",
+      "url": "https://www.youtube.com/watch?v=4O-L6n80Z8c",
+      "checked": "2026-12-16",
+      "published": "2025-09-13"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: ZONEofTECH",
+      "title": "M4 MacBook Air Review: 1.5 Months Later – Almost PERFECT! (28 owner comments)",
+      "url": "https://www.youtube.com/watch?v=zRJj0qs24po",
+      "checked": "2026-12-16",
+      "published": "2025-05-03"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Matt WhoisMatt Johnson",
+      "title": "6 Months With MacBook Air M4 for Video Editing: WILDLY Good (But Not Perfect) (5 owner comments)",
+      "url": "https://www.youtube.com/watch?v=nNQjdDs2SZY",
+      "checked": "2026-12-16",
+      "published": "2025-11-11"
     }
   ],
   "editorNotes": {
@@ -256,115 +628,5 @@
         "text": "The MacBook Air M4 (2025) is Apple’s best fanless laptop to date. It blends impressive performance, top-tier battery life, and a stunning display into a silent, lightweight package. While it’s not for those needing serious I/O or post-purchase flexibility, it’s perfect for students, professionals, and creatives seeking a quiet, capable everyday machine with premium flair."
       }
     ]
-  },
-  "sources": [
-    {
-      "id": "m1",
-      "type": "expert",
-      "outlet": "Engadget",
-      "title": "Apple MacBook Air M4 13-inch and 15-inch review: Minimal upgrades at a much better price",
-      "url": "https://www.engadget.com/computing/laptops/apple-macbook-air-m4-13-inch-and-15-inch-review-minimal-upgrades-at-a-much-better-price-130002570.html",
-      "author": "Devindra Hardawar",
-      "published": "2025-03-11",
-      "checked": "2026-12-15",
-      "quote": "a no-brainer purchase if you're looking for a new ultraportable",
-      "score": {
-        "value": 92,
-        "scale": 100,
-        "basis": "published",
-        "label": "Published score 92/100"
-      }
-    },
-    {
-      "id": "m2",
-      "type": "expert",
-      "outlet": "TechRadar",
-      "title": "Apple MacBook Air 15-inch (M4) review",
-      "url": "https://www.techradar.com/computing/macbooks/apple-macbook-air-15-inch-m4-review",
-      "author": "Matt Hanson",
-      "published": "2025-03-12",
-      "checked": "2026-12-15",
-      "quote": "The best 15-inch laptop you can buy",
-      "score": {
-        "value": 4.5,
-        "scale": 5,
-        "basis": "published",
-        "label": "Published score 4.5/5"
-      }
-    },
-    {
-      "id": "m3",
-      "type": "expert",
-      "outlet": "Tom's Guide",
-      "title": "15-inch M4 MacBook Air review",
-      "url": "https://www.tomsguide.com/computing/macbooks/macbook-air-15-inch-m4-review",
-      "author": "Tony Polanco",
-      "published": "2025-03-12",
-      "checked": "2026-12-15",
-      "quote": "one of the finest laptops out there",
-      "score": {
-        "value": 9.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Highly recommends"
-      }
-    },
-    {
-      "id": "m4",
-      "type": "expert",
-      "outlet": "Tom's Hardware",
-      "title": "MacBook Air (M4, 2025) review: Blue skies ahead",
-      "url": "https://www.tomshardware.com/laptops/macbooks/macbook-air-m4-2025-review",
-      "author": "Andrew E. Freedman",
-      "published": "2025-03-11",
-      "checked": "2026-12-15",
-      "score": {
-        "value": 9.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Highly recommends"
-      }
-    },
-    {
-      "id": "m5",
-      "type": "expert",
-      "outlet": "Laptop Mag",
-      "title": "Apple MacBook Air 15-inch (M4) review",
-      "url": "https://www.laptopmag.com/laptops/macbooks/apple-macbook-air-15-inch-m4-review",
-      "author": "Sean Riley",
-      "published": "2025-03-11",
-      "checked": "2026-12-15",
-      "score": {
-        "value": 9.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Highly recommends"
-      }
-    },
-    {
-      "id": "m6",
-      "type": "spec",
-      "outlet": "Apple",
-      "title": "MacBook Air (15-inch, M4, 2025) tech specs",
-      "url": "https://support.apple.com/en-gw/122210",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "m7",
-      "type": "spec",
-      "outlet": "Apple",
-      "title": "MacBook Air (13-inch, M4, 2025) tech specs",
-      "url": "https://support.apple.com/en-au/122209",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "o1",
-      "type": "owner",
-      "outlet": "Buying Verdict editor",
-      "title": "Owner notes",
-      "url": "#editor-notes",
-      "author": "Buying Verdict editor",
-      "checked": "2026-12-15"
-    }
-  ]
+  }
 }
