@@ -35,7 +35,7 @@ export function adminMock(dir) {
         const q = Object.fromEntries(url.searchParams);
         if (url.pathname === '/api/admin/session') return json(res, 200, { signedIn: true });
         if (url.pathname === '/api/admin/queue') {
-          if (req.method === 'DELETE') { queue = queue.filter((i) => i.id !== q.id); return json(res, 200, { ok: true }); }
+          if (req.method === 'DELETE') { const ids = String(q.id || '').split(','); const before = queue.length; queue = queue.filter((i) => !ids.includes(i.id)); return json(res, 200, { ok: true, removed: before - queue.length }); }
           if (req.method === 'POST') { const b = await readBody(req); const item = { id: String(Date.now()), ...b, status: 'queued', addedAt: new Date().toISOString() }; queue.push(item); return json(res, 200, item); }
           return json(res, 200, { queue });
         }

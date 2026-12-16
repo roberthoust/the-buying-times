@@ -74,9 +74,9 @@ test('queue: skips a product that would pass the cap, and re-queues items stuck 
 test('queue: remove', async () => {
   const store = queueStore();
   const item = await addToQueue(store, { name: 'JBL Flip 6', asin: 'B09GJVTRNZ' });
-  await removeFromQueue(store, item.id);
+  assert.deepEqual(await removeFromQueue(store, item.id), { removed: 1 });
   assert.equal((await store.getQueue()).length, 0);
-  await assert.rejects(removeFromQueue(store, item.id), /Not in the queue/);
+  assert.deepEqual(await removeFromQueue(store, item.id), { removed: 0 }, 'a second dismiss is not an error');
 });
 
 test('queue: an optional slug rebuilds an existing page under its own address', async () => {

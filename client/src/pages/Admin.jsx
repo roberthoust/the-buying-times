@@ -724,37 +724,40 @@ function QueueTab({ queue }) {
 function StoppedTab({ queue, drafts = [], onChanged }) {
   const { items, error, setError, load } = queue;
   const stopped = (items || []).filter((q) => q.status === 'failed').reverse();
-  const retry = async (q) => {
+  // One action at a time per row: its buttons are off until the save is done.
+  const [busy, setBusy] = useState(() => new Set());
+  const working = async (key, action) => {
     setError('');
+    setBusy((b) => new Set(b).add(key));
     try {
-      await api(`/api/admin/queue?id=${encodeURIComponent(q.id)}`, { method: 'DELETE' });
-      await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name: q.name, asin: q.asin, ...(q.slug ? { slug: q.slug } : {}) }) });
-      load();
+      await action();
     } catch (err) {
       setError(err.message);
+    } finally {
+      setBusy((b) => { const n = new Set(b); n.delete(key); return n; });
+      load();
     }
   };
-  const clear = async (id) => {
-    await api(`/api/admin/queue?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch((err) => setError(err.message));
-    load();
-  };
+  const removeIds = (ids) => api(`/api/admin/queue?id=${ids.map(encodeURIComponent).join(',')}`, { method: 'DELETE' });
+  // Add the new attempt first, so a failed save never loses the product.
+  const retry = (q) => working(q.id, async () => {
+    await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name: q.name, asin: q.asin, ...(q.slug ? { slug: q.slug } : {}) }) });
+    await removeIds([q.id]);
+  });
+  const clear = (id) => working(id, () => removeIds([id]));
+  const clearAll = () => working('all', () => removeIds(stopped.map((q) => q.id)));
   // Drafts a re-check stopped: too much couldn't be confirmed.
   const rejectDraftNow = (d, why) => api('/api/admin/drafts', { method: 'POST', body: JSON.stringify({ id: d.id, action: 'reject', reason: why }) });
-  const rebuild = async (d) => {
-    setError('');
-    try {
-      await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name: d.product?.name || d.productName, asin: d.product?.asin, slug: d.slug }) });
-      await rejectDraftNow(d, 'Rebuilt after it stopped');
-      load();
-      onChanged();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-  const dismiss = async (d) => {
-    await rejectDraftNow(d, 'Stopped after checking').catch((err) => setError(err.message));
+  const rebuild = (d) => working(d.id, async () => {
+    await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name: d.product?.name || d.productName, asin: d.product?.asin, slug: d.slug }) });
+    await rejectDraftNow(d, 'Rebuilt after it stopped');
     onChanged();
-  };
+  });
+  const dismiss = (d) => working(d.id, async () => {
+    await rejectDraftNow(d, 'Stopped after checking');
+    onChanged();
+  });
+  const off = (key) => busy.has(key) || busy.has('all');
   return (
     <div className={styles.narrow}>
       <p className={styles.hint}>These products were researched but didn’t have enough reviews (or enough that could be confirmed) for a fair verdict, so they stopped. Nothing was published.</p>
@@ -770,12 +773,15 @@ function StoppedTab({ queue, drafts = [], onChanged }) {
                 <span className={styles.meta}>{day(d.stoppedAt)}{d.costUsd ? ` · cost ${money(d.costUsd)}` : ''}</span>
               </span>
               <span className={styles.rowActions}>
-                {d.product?.asin && <button type="button" className={styles.secondary} onClick={() => rebuild(d)}>Rebuild</button>}
-                <button type="button" className={styles.quiet} onClick={() => dismiss(d)}>Dismiss</button>
+                {d.product?.asin && <button type="button" className={styles.secondary} disabled={off(d.id)} onClick={() => rebuild(d)}>Rebuild</button>}
+                <button type="button" className={styles.quiet} disabled={off(d.id)} onClick={() => dismiss(d)}>{busy.has(d.id) ? 'Saving…' : 'Dismiss'}</button>
               </span>
             </li>
           ))}
         </ul>
+      )}
+      {stopped.length > 1 && (
+        <p><button type="button" className={styles.quiet} disabled={busy.size > 0} onClick={clearAll}>{busy.has('all') ? 'Saving…' : `Dismiss all ${stopped.length} that didn’t find enough reviews`}</button></p>
       )}
       <ul className={styles.rows}>
         {stopped.map((q) => (
@@ -786,8 +792,8 @@ function StoppedTab({ queue, drafts = [], onChanged }) {
               <span className={styles.meta}>{day(q.finishedAt)}{q.costUsd ? ` · cost ${money(q.costUsd)}` : ''}</span>
             </span>
             <span className={styles.rowActions}>
-              <button type="button" className={styles.secondary} onClick={() => retry(q)}>Try again</button>
-              <button type="button" className={styles.quiet} onClick={() => clear(q.id)}>Dismiss</button>
+              <button type="button" className={styles.secondary} disabled={off(q.id)} onClick={() => retry(q)}>Try again</button>
+              <button type="button" className={styles.quiet} disabled={off(q.id)} onClick={() => clear(q.id)}>{busy.has(q.id) ? 'Saving…' : 'Dismiss'}</button>
             </span>
           </li>
         ))}

@@ -19,32 +19,48 @@ export function validateItem({ name, asin, note, slug }) {
   return { name: cleanName, asin: cleanAsin, note: typeof note === 'string' ? note.trim().slice(0, 300) : '', ...(slug ? { slug } : {}) };
 }
 
+// Every change is a small step applied to the latest queue ("remove item X",
+// "mark item X done"), never a save of a list read earlier, so the editor and
+// the Mac can change the queue at the same time. The store re-applies the step
+// if the file changed in between.
+async function changeQueue(store, step) {
+  if (store.updateQueue) return store.updateQueue(step);
+  const next = await step(await store.getQueue());
+  await store.saveQueue(next);
+  return next;
+}
+
 export async function addToQueue(store, input, { now = new Date() } = {}) {
   const item = validateItem(input);
-  const queue = await store.getQueue();
-  if (queue.some((q) => q.asin === item.asin && ['queued', 'running'].includes(q.status))) {
-    throw Object.assign(new Error('That product is already in the queue.'), { status: 409 });
-  }
-  if (queue.filter((q) => q.status === 'queued').length >= MAX_QUEUE) {
-    throw Object.assign(new Error(`The queue is full (${MAX_QUEUE} products).`), { status: 409 });
-  }
   const entry = { id: randomUUID(), ...item, status: 'queued', addedAt: now.toISOString() };
-  await store.saveQueue([...queue, entry]);
+  await changeQueue(store, (queue) => {
+    if (queue.some((q) => q.asin === item.asin && ['queued', 'running'].includes(q.status))) {
+      throw Object.assign(new Error('That product is already in the queue.'), { status: 409 });
+    }
+    if (queue.filter((q) => q.status === 'queued').length >= MAX_QUEUE) {
+      throw Object.assign(new Error(`The queue is full (${MAX_QUEUE} products).`), { status: 409 });
+    }
+    return [...queue, entry];
+  });
   return entry;
 }
 
-export async function removeFromQueue(store, id) {
-  const queue = await store.getQueue();
-  const item = queue.find((q) => q.id === id);
-  if (!item) throw Object.assign(new Error('Not in the queue.'), { status: 404 });
-  if (item.status === 'running') throw Object.assign(new Error('That product is being researched right now.'), { status: 409 });
-  await store.saveQueue(queue.filter((q) => q.id !== id));
+// Removes one id or a list of ids. Removing something already gone is fine
+// (a double click, or two tabs), so dismissing never fails for that reason.
+export async function removeFromQueue(store, ids) {
+  const list = (Array.isArray(ids) ? ids : [ids]).filter(Boolean);
+  if (!list.length) throw Object.assign(new Error('Nothing to remove.'), { status: 400 });
+  let removed = 0;
+  await changeQueue(store, (queue) => {
+    if (queue.some((q) => list.includes(q.id) && q.status === 'running')) throw Object.assign(new Error('That product is being researched right now.'), { status: 409 });
+    const next = queue.filter((q) => !list.includes(q.id));
+    removed = queue.length - next.length;
+    return next;
+  });
+  return { removed };
 }
 
-async function update(store, id, changes) {
-  const queue = await store.getQueue();
-  await store.saveQueue(queue.map((q) => (q.id === id ? { ...q, ...changes } : q)));
-}
+const update = (store, id, changes) => changeQueue(store, (queue) => queue.map((q) => (q.id === id ? { ...q, ...changes } : q)));
 
 // Runs up to `batch` queued products, oldest first, and stops early once the
 // run has spent `maxUsd`. Returns a summary for the log.
@@ -56,12 +72,11 @@ export async function processQueue(store, runPipeline, { batch = 2, maxUsd = 5, 
   const results = [];
   let spent = 0;
   let lastCost = 0;
+  const isStale = (q) => q.status === 'running' && now() - new Date(q.startedAt) > STALE_MS;
   let queue = await store.getQueue();
-  const stale = queue.filter((q) => q.status === 'running' && now() - new Date(q.startedAt) > STALE_MS);
-  if (stale.length) {
-    for (const item of stale) log(`${item.name} was stuck as running; putting it back in the queue.`);
-    queue = queue.map((q) => (stale.includes(q) ? { ...q, status: 'queued' } : q));
-    await store.saveQueue(queue);
+  if (queue.some(isStale)) {
+    for (const item of queue.filter(isStale)) log(`${item.name} was stuck as running; putting it back in the queue.`);
+    queue = await changeQueue(store, (q) => q.map((x) => (isStale(x) ? { ...x, status: 'queued' } : x)));
   }
   const next = queue.filter((q) => q.status === 'queued').sort((a, b) => a.addedAt.localeCompare(b.addedAt));
   for (const item of next.slice(0, batch)) {

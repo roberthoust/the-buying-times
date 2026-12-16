@@ -43,18 +43,36 @@ async function gh(method, url, body, fetchImpl) {
     body: body ? JSON.stringify(body) : undefined,
   });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`GitHub ${method} ${url} failed: ${res.status} ${await res.text()}`);
+  if (!res.ok) throw Object.assign(new Error(`GitHub ${method} ${url} failed: ${res.status} ${await res.text()}`), { githubStatus: res.status });
   return res.json();
 }
 
+// GitHub refuses a write whose sha isn't the file's latest (409, sometimes 422):
+// someone else saved it in between, or a read right after a save still returned
+// the old version. Such writes are tried again from a fresh read.
+export const isShaConflict = (err) => err?.githubStatus === 409 || (err?.githubStatus === 422 && /sha/i.test(err.message));
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+export async function withShaRetry(attempt, { tries = 8, wait = (n) => Math.min(150 * 2 ** n, 1500) + Math.random() * 250 } = {}) {
+  for (let n = 0; ; n++) {
+    try {
+      return await attempt(n);
+    } catch (err) {
+      if (!isShaConflict(err) || n >= tries - 1) throw err;
+      await pause(wait(n));
+    }
+  }
+}
+
 async function ghPutRaw(repo, filePath, bytes, message, fetchImpl, branch) {
-  const existing = await gh('GET', `/repos/${repo}/contents/${filePath}${branch ? `?ref=${branch}` : ''}`, null, fetchImpl);
-  return gh('PUT', `/repos/${repo}/contents/${filePath}`, {
-    message,
-    content: Buffer.from(bytes).toString('base64'),
-    ...(existing ? { sha: existing.sha } : {}),
-    ...(branch ? { branch } : {}),
-  }, fetchImpl);
+  return withShaRetry(async () => {
+    const existing = await gh('GET', `/repos/${repo}/contents/${filePath}${branch ? `?ref=${branch}` : ''}`, null, fetchImpl);
+    return gh('PUT', `/repos/${repo}/contents/${filePath}`, {
+      message,
+      content: Buffer.from(bytes).toString('base64'),
+      ...(existing ? { sha: existing.sha } : {}),
+      ...(branch ? { branch } : {}),
+    }, fetchImpl);
+  });
 }
 
 async function ghGetRaw(repo, filePath, fetchImpl) {
@@ -82,13 +100,31 @@ async function ghGetFile(repo, filePath, fetchImpl, ref) {
 }
 
 async function ghPutFile(repo, filePath, data, message, fetchImpl, branch) {
-  const existing = await gh('GET', `/repos/${repo}/contents/${filePath}${branch ? `?ref=${branch}` : ''}`, null, fetchImpl);
-  return gh('PUT', `/repos/${repo}/contents/${filePath}`, {
-    message,
-    content: Buffer.from(toJson(data)).toString('base64'),
-    ...(existing ? { sha: existing.sha } : {}),
-    ...(branch ? { branch } : {}),
-  }, fetchImpl);
+  return withShaRetry(async () => {
+    const existing = await gh('GET', `/repos/${repo}/contents/${filePath}${branch ? `?ref=${branch}` : ''}`, null, fetchImpl);
+    return gh('PUT', `/repos/${repo}/contents/${filePath}`, {
+      message,
+      content: Buffer.from(toJson(data)).toString('base64'),
+      ...(existing ? { sha: existing.sha } : {}),
+      ...(branch ? { branch } : {}),
+    }, fetchImpl);
+  });
+}
+
+// Read the file, apply `change` to its data, and save against that exact
+// version. If it changed in between, read it again and re-apply the change,
+// so two edits at once both land instead of one failing or undoing the other.
+async function ghUpdateFile(repo, filePath, change, message, fetchImpl, empty) {
+  return withShaRetry(async () => {
+    const file = await ghGetFile(repo, filePath, fetchImpl);
+    const next = await change(structuredClone(file?.data ?? empty));
+    await gh('PUT', `/repos/${repo}/contents/${filePath}`, {
+      message,
+      content: Buffer.from(toJson(next)).toString('base64'),
+      ...(file ? { sha: file.sha } : {}),
+    }, fetchImpl);
+    return next;
+  });
 }
 
 export function createStore({ fetchImpl = fetch } = {}) {
@@ -138,6 +174,9 @@ export function createStore({ fetchImpl = fetch } = {}) {
       },
       async saveQueue(queue) {
         await ghPutFile(draftsRepo, 'queue.json', queue, 'Update research queue', fetchImpl);
+      },
+      async updateQueue(change) {
+        return ghUpdateFile(draftsRepo, 'queue.json', change, 'Update research queue', fetchImpl, []);
       },
     };
   }
@@ -204,6 +243,11 @@ export function createStore({ fetchImpl = fetch } = {}) {
     async saveQueue(queue) {
       await mkdir(LOCAL_DRAFTS, { recursive: true });
       await writeFile(path.join(LOCAL_DRAFTS, 'queue.state'), toJson(queue));
+    },
+    async updateQueue(change) {
+      const next = await change(await this.getQueue());
+      await this.saveQueue(next);
+      return next;
     },
   };
 }
