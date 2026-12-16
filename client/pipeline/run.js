@@ -172,13 +172,14 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     factCheck,
     scoreChecks: scored.checks,
     // What the fact-check read, kept so "Re-check this draft" can run again later.
-    evidence: { research: { ...research, droppedByRobots: undefined }, analysis },
+    evidence: { research: { ...research, droppedByRobots: undefined, notUsed: undefined }, analysis },
     hasLocalImage: localImage,
     // The photo bytes are saved next to the draft (see store.saveDraft); the editor decides in /admin.
     ...(photo.image ? { imageCandidate: photo.image } : {}),
     notes: [
       ...owners.notes,
-      ...research.droppedByRobots.map((u) => `Dropped ${u}: its robots.txt does not allow it.`),
+      ...research.droppedByRobots.map((u) => `Not used: ${u} (its robots.txt doesn’t allow it).`),
+      ...(research.notUsed || []),
       ...(photo.reason ? [`Product photo: ${photo.reason}`] : []),
     ],
     cost: costLog.summary(),

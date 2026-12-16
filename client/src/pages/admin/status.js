@@ -242,7 +242,7 @@ export function tasksFor(draft) {
 
   const auto = items.filter((i) => i.kind === 'auto');
   const removed = issues.filter((i) => i.removed).map((i) => ({ section: i.removed.section, label: i.removed.label, before: i.removed.before, why: i.problem.replace(/^Removed: couldn’t confirm: /, '') }));
-  const notes = items.filter((i) => i.kind === 'fyi' && !/^No new photo/.test(i.text)).map((i) => i.text);
+  const notes = [...(draft.notes || []), ...items.filter((i) => i.kind === 'fyi' && !/^No new photo/.test(i.text)).map((i) => i.text)];
   const publish = blockers.length
     ? { recommend: 'reject', reason: blockers[0] }
     : photo.kind === 'missing'

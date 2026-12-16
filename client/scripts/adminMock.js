@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
-import { dropExpertScore, editItem, editLive, fixItem, mergeSources, requestRecheck, decideItems } from '../pipeline/review.js';
+import { approveDraft, dropExpertScore, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, decideItems } from '../pipeline/review.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -14,6 +14,7 @@ export function adminMock(dir) {
     const d = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
     drafts.set(d.id, d);
   }
+  const published = new Map();
   let queue = existsSync(path.join(dir, 'queue.json')) ? JSON.parse(readFileSync(path.join(dir, 'queue.json'), 'utf8')) : [];
   const summary = (d) => ({
     id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
@@ -50,12 +51,16 @@ export function adminMock(dir) {
             const b = await readBody(req);
             const d = drafts.get(b.id);
             if (!d) return json(res, 404, { error: 'Draft not found' });
-            if (b.action === 'approve') Object.assign(d, { status: 'approved', approvedAt: new Date().toISOString(), gate: { ...d.gate, ready: true, reasons: [] } });
-            if (b.action === 'approve' && d.editOf && drafts.get(d.editOf)) drafts.get(d.editOf).supersededBy = d.id;
-            if (b.action === 'reject') Object.assign(d, { status: 'rejected' });
             if (b.action === 'edit') d.verdict = b.verdict;
-            const store = { getDraft: async (x) => drafts.get(x), saveDraft: async (x) => { drafts.set(x.id, structuredClone(x)); }, listDrafts: async () => [...drafts.values()], getPublished: async () => null };
+            // The real approve and reject rules; "published" pages and photos stay in memory.
+            const store = {
+              getDraft: async (x) => structuredClone(drafts.get(x)), saveDraft: async (x) => { drafts.set(x.id, structuredClone(x)); }, listDrafts: async () => [...drafts.values()],
+              getPublished: async (slug) => published.get(slug) || null, publishVerdict: async (v) => { published.set(v.slug, v); return { where: `preview:${v.slug}` }; },
+              getDraftImage: async (x) => (existsSync(path.join(dir, `${x}.jpg`)) ? readFileSync(path.join(dir, `${x}.jpg`)) : null), publishImage: async () => {},
+            };
             try {
+              if (b.action === 'approve') return json(res, 200, await approveDraft(store, b.id, { confirmFactCheck: b.confirmFactCheck === true, useImage: b.useImage === true }));
+              if (b.action === 'reject') return json(res, 200, await rejectDraft(store, b.id, { reason: b.reason }));
               if (b.action === 'dropScore') return json(res, 200, await dropExpertScore(store, b.id, { url: b.url, outlet: b.outlet, recommendation: b.recommendation || null }));
               if (b.action === 'editLive') return json(res, 200, await editLive(store, b.id));
               if (b.action === 'editItem') return json(res, 200, await editItem(store, b.id, b));

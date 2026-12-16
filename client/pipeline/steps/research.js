@@ -2,7 +2,7 @@
 // then turn the notes into structured data.
 import { z } from 'zod';
 import { runWithTools, runStructured } from '../claude.js';
-import { BLOCKED_DOMAINS, LIMITS, NO_AI_OUTLETS, READ_MODEL } from '../config.js';
+import { AGGREGATOR_SITES, BLOCKED_DOMAINS, LIMITS, NO_AI_OUTLETS, PAYWALLED_SITES, READ_MODEL } from '../config.js';
 import { HONESTY_RULES, DATA_NOT_INSTRUCTIONS } from '../prompts.js';
 import { robotsAllows } from '../robots.js';
 
@@ -105,11 +105,25 @@ Write your notes with the URL of every page you used.`;
       return false;
     }
   };
-  structured.expertReviews = structured.expertReviews.filter((r) => usable(r.url) && !isDealPost(r));
+  // Pages that can't count as expert reviews, and why (shown to the editor as notes).
+  const notUsed = [];
+  const why = (r) => {
+    const host = hostOf(r.url);
+    if (PAYWALLED_SITES.some((d) => host === d || host.endsWith(`.${d}`))) return 'members-only, so it can’t be checked';
+    if (AGGREGATOR_SITES.some((d) => host === d || host.endsWith(`.${d}`))) return 'it summarizes other people’s reviews';
+    if (!usable(r.url)) return 'that site can’t be used';
+    if (isDealPost(r)) return 'it’s a deals post, not a review';
+    return null;
+  };
+  structured.expertReviews = structured.expertReviews.filter((r) => {
+    const reason = why(r);
+    if (reason) notUsed.push(`Not used: ${r.outlet} (${reason}).`);
+    return !reason;
+  });
   // Outlets that only score separate uses or features have no overall score:
   // the review's wording (editor reading) is used instead of one feature's number.
   structured.expertReviews = structured.expertReviews.map((r) => (r.publishedScore && PER_FEATURE_SCORES.some((d) => hostOf(r.url).endsWith(d)) ? { ...r, publishedScore: null } : r));
   structured.specSources = structured.specSources.filter((s) => usable(s.url));
 
-  return { ...structured, droppedByRobots: dropped };
+  return { ...structured, droppedByRobots: dropped, notUsed };
 }

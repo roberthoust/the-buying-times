@@ -34,7 +34,7 @@ export async function editLive(store, id, { now = new Date() } = {}) {
     scoreChecks: source.scoreChecks || [],
     hasLocalImage: true,
     editOf: source.id,
-    notes: ['Copied from the live page so an editor can fix it. Approving updates the live page.'],
+    notes: ['Copied from the live page so an editor can fix it. Publishing updates the live page.'],
     cost: { totalUsd: 0, entries: [] },
   };
   await store.saveDraft(draft);
@@ -212,7 +212,7 @@ export async function dropExpertScore(store, id, { url, outlet, recommendation =
     const n = String(old.value);
     const text = JSON.stringify({ ...verdict, sources: undefined });
     if (new RegExp(`(^|[^\\d.])${n.replace('.', '\\.')}\\s*(/|out of)\\s*${old.scale}`).test(text)) {
-      issues.push({ severity: 'warning', claim: `Text mentions ${target.outlet}’s score`, where: null, problem: `The text still mentions ${n}/${old.scale}. Remove it in “Edit the text”.` });
+      issues.push({ severity: 'warning', claim: `Text mentions ${target.outlet}’s score`, where: null, problem: `The text still mentions ${n}/${old.scale}. Remove it with More tools → Change a sentence.` });
     }
   }
   const factCheck = { ...draft.factCheck, issues };

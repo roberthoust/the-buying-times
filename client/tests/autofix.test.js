@@ -9,7 +9,7 @@ import { processRechecks, recheckDraft } from '../pipeline/recheck.js';
 import { fixCandidates } from '../pipeline/autofix.js';
 import { BLOCKED_DOMAINS, PAYWALLED_SITES } from '../pipeline/config.js';
 import { tasksFor } from '../src/pages/admin/status.js';
-import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
+import { RESEARCH, fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
 
 process.env.YOUTUBE_API_KEY = 'test';
 process.env.GEMINI_API_KEY = 'test';
@@ -83,8 +83,22 @@ test('auto-fix: which items are fix candidates', () => {
   assert.equal(fixCandidates(verdict, [base, base]).length, 1, 'one fix per sentence');
 });
 
-test('research: RTINGS is not used (the editor can’t open its reviews)', () => {
+test('research: RTINGS, summary sites and deals posts are not used, and the editor is told why', async () => {
   assert.ok(PAYWALLED_SITES.includes('rtings.com') && BLOCKED_DOMAINS.includes('rtings.com'));
+  const base = fakeClaude({ ownerOpinionIds: ownerIds });
+  const stream = base.beta.messages.stream.bind(base.beta.messages);
+  const extra = [
+    { url: 'https://www.rtings.com/speaker/reviews/acme', outlet: 'RTINGS', title: 'Acme review', author: null, published: null, recommendation: 'recommends', publishedScore: { value: 7.7, scale: 10 }, pros: [], cons: [], findings: [], quote: null },
+    { url: 'https://www.hifirated.com/acme', outlet: 'HiFiRated', title: 'Reviewer verdicts', author: null, published: null, recommendation: 'recommends', publishedScore: { value: 4.5, scale: 5 }, pros: [], cons: [], findings: [], quote: null },
+    { url: 'https://deals.test/acme-black-friday-deal', outlet: 'Deals Daily', title: 'Acme is on sale', author: null, published: null, recommendation: 'recommends', publishedScore: null, pros: [], cons: [], findings: [], quote: null },
+  ];
+  base.beta.messages.stream = (params) => (params.system.startsWith('Turn research notes')
+    ? { finalMessage: async () => ({ model: params.model, stop_reason: 'end_turn', usage: {}, content: [], parsed_output: { ...RESEARCH, expertReviews: [...RESEARCH.expertReviews, ...extra] } }) }
+    : stream(params));
+  const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: base, ai: fakeGemini(), fetchImpl: fakeFetch(), now });
+  assert.deepEqual(draft.verdict.sources.filter((s) => s.type === 'expert').map((s) => s.outlet), ['Reviews A', 'Reviews B', 'Reviews C']);
+  for (const n of ['Not used: RTINGS (members-only', 'Not used: HiFiRated (it summarizes', 'Not used: Deals Daily (it’s a deals post']) assert.ok(draft.notes.some((x) => x.startsWith(n)), n);
+  assert.ok(tasksFor(draft).handled.notes.some((x) => x.startsWith('Not used: RTINGS')), 'shown in the "handled automatically" line');
 });
 
 test('draft page: only scores are decisions, each with a recommended choice; the choices are applied together', async () => {

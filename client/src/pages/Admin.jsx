@@ -280,9 +280,13 @@ function Handled({ handled }) {
         {handled.auto.map((i, n) => (
           <li key={`a${n}`}>
             {i.section && <span className={styles.sectionTag}>{i.section}</span>}
-            <p className={styles.beforeAfter}><del>{i.before}</del></p>
-            <p className={styles.beforeAfter}><ins>{i.after}</ins></p>
-            <p className={styles.where}>Why: {i.text} {i.why}</p>
+            {i.before === i.after
+              ? <p>{i.after} <span className={styles.where}>(same wording; now credited to {i.sourceNames.join(', ')})</span></p>
+              : <>
+                <p className={styles.beforeAfter}><del>{i.before}</del></p>
+                <p className={styles.beforeAfter}><ins>{i.after}</ins></p>
+              </>}
+            <p className={styles.where}>Why: {i.text} Second check: {i.why}</p>
           </li>
         ))}
       </ul>
@@ -474,7 +478,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
               <button type="button" className={styles.secondary} disabled={busy} onClick={editLivePage}>Edit the live page</button>
             </p>
           )}
-          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change what you need below, then Approve to update the live page. Reject to drop the changes.</p>}
+          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change what you need (More tools → Change a sentence), then Publish to update the live page. Reject drops the changes.</p>}
         </div>
       </header>
 
@@ -493,7 +497,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
         <section className={styles.todo} aria-labelledby="todo-title">
           <h2 id="todo-title">{todo.tasks.length || todo.photo.kind !== 'existing' ? 'What you need to do' : 'Nothing to decide'}</h2>
           {todo.blockers.map((b) => <p key={b} className={styles.blockerLine}>Can’t publish: {b}</p>)}
-          {!todo.tasks.length && <p className={styles.hint}>Every sentence was checked against its sources automatically.</p>}
+          {!todo.tasks.length && <p className={styles.hint}>{draft.editOf ? 'Nothing has changed yet. Your edits are checked when you save them.' : 'Every sentence was checked against its sources automatically.'}</p>}
           <ol className={styles.tasks}>
             {todo.tasks.map((t) => (
               <Task key={t.key} task={t} value={choiceFor(t)} onChange={(c) => setChoices((x) => ({ ...x, [t.key]: c }))} />
@@ -529,7 +533,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
             </button>
             <p className={styles.publishNote}>
               {todo.publish.recommend === 'publish'
-                ? <>{todo.tasks.length ? `Saves your ${todo.tasks.length === 1 ? 'choice' : `${todo.tasks.length} choices`} above, then puts` : 'Puts'} the page live at buyingverdict.com/reviews/{v.slug} in about 2 minutes. You can edit or unpublish it later.</>
+                ? <>{todo.tasks.length ? `Saves your ${todo.tasks.length === 1 ? 'choice' : `${todo.tasks.length} choices`} above, then ${draft.editOf ? 'updates' : 'puts'}` : draft.editOf ? 'Updates' : 'Puts'} the page {draft.editOf ? '' : 'live '}at buyingverdict.com/reviews/{v.slug} in about 2 minutes. You can still change it later from the Live tab.</>
                 : todo.publish.recommend === 'reject' ? <strong>Recommended: reject it. {todo.publish.reason}</strong> : todo.publish.reason}
             </p>
             <div className={styles.secondaryActions}>
@@ -640,7 +644,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
         </table>
         {pending && (
           <>
-            <h4>Edit the text</h4>
+            <h4>Edit the raw text (advanced)</h4>
             <p className={styles.hint}>For small wording fixes. Everything is checked again when you save.</p>
             <textarea className={styles.editor} value={json} onChange={(e) => setJson(e.target.value)} spellCheck={false} aria-label="Verdict text (JSON)" />
             <button type="button" className={styles.secondary} onClick={saveEdits} disabled={busy}>Save changes</button>
@@ -836,7 +840,8 @@ function Admin() {
   const shown = drafts.filter((d) => bucketOf(d) === tab);
 
   return (
-    <main className={styles.page}>
+    // The site layout already provides <main>.
+    <div className={styles.page}>
       <Helmet>
         <title>Editor | Buying Verdict</title>
         <meta name="robots" content="noindex, nofollow" />
@@ -884,7 +889,7 @@ function Admin() {
           )}
         </>
       )}
-    </main>
+    </div>
   );
 }
 
