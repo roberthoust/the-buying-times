@@ -341,3 +341,27 @@ test('photo type: decided by the file itself when the server says octet-stream',
   const fakeWebp = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 '), Buffer.alloc(32)]);
   assert.match((await get(fakeWebp, 'image/webp')).reason, /Could not use the image/);
 });
+
+test('photo quality: transparent backgrounds go on white, small images are refused, nothing is enlarged', async () => {
+  const { Jimp } = await import('jimp');
+  const serve = (bytes) => async (url) => (new URL(url).pathname === '/robots.txt'
+    ? { ok: false, status: 404, headers: new Headers(), text: async () => '' }
+    : { ok: true, status: 200, headers: new Headers({ 'content-type': 'image/png', 'content-length': String(bytes.length) }), arrayBuffer: async () => bytes });
+  const get = (bytes) => fetchOfficialImage({ imageUrl: 'https://img.brand.test/p.png' }, { fetchImpl: serve(bytes), brand: 'Sony' });
+
+  // A black product on a transparent background (like Sony's WebP) must not end up on black.
+  const cutout = new Jimp({ width: 1000, height: 800, color: 0x00000000 });
+  cutout.scan(400, 300, 200, 200, (x, y, i) => { cutout.bitmap.data.writeUInt32BE(0x111111ff, i); });
+  const out = await get(await cutout.getBuffer('image/png'));
+  assert.equal(out.reason, null);
+  const saved = await Jimp.read(Buffer.from(out.image.base64, 'base64'));
+  const px = (x, y) => { const i = (y * saved.width + x) * 4; const d = saved.bitmap.data; return { r: d[i], g: d[i + 1], b: d[i + 2] }; };
+  const corner = px(5, 5);
+  assert.ok(corner.r > 245 && corner.g > 245 && corner.b > 245, `corner should be white, got ${JSON.stringify(corner)}`);
+  const middle = px(500, 400);
+  assert.ok(middle.r < 40, 'the product stays dark');
+  assert.deepEqual([out.image.width, out.image.height], [1000, 800]); // not enlarged to 1200
+
+  const small = await new Jimp({ width: 600, height: 500, color: 0xffffffff }).getBuffer('image/png');
+  assert.match((await get(small)).reason, /too small \(600x500\).*800px/);
+});

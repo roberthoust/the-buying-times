@@ -11,6 +11,21 @@ import { robotsAllows } from './robots.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_DOWNLOAD = 15 * 1024 * 1024; // press images can be large; we shrink them
 const MAX_SIDE = 1200;
+const MIN_LONG_SIDE = 800;  // smaller product shots look soft on the page
+const MIN_SHORT_SIDE = 300;
+const JPEG_QUALITY = 88;
+
+// JPEG has no transparency. Product shots with a transparent background
+// (PNG, WebP) would turn black, hiding a black product, so they go on white.
+export function hasTransparency(img) {
+  const d = img.bitmap.data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 255) return true;
+  return false;
+}
+function flattenOnWhite(img, Jimp) {
+  if (!hasTransparency(img)) return img;
+  return new Jimp({ width: img.width, height: img.height, color: 0xffffffff }).composite(img, 0, 0);
+}
 const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const GENERIC_TYPES = ['', 'application/octet-stream', 'binary/octet-stream'];
 
@@ -74,9 +89,13 @@ export async function fetchOfficialImage(candidate, { fetchImpl = fetch, brand }
     if (!kind) return { image: null, reason: 'The file is not a JPEG, PNG or WebP image.' };
     const Jimp = await imageReader(); // decoding also proves it is a real image
     const img = await Jimp.read(bytes);
-    if (img.width < 400 || img.height < 300) return { image: null, reason: `Image is too small (${img.width}x${img.height}).` };
-    img.scaleToFit({ w: MAX_SIDE, h: MAX_SIDE });
-    const jpeg = await img.getBuffer('image/jpeg', { quality: 82 });
+    if (Math.max(img.width, img.height) < MIN_LONG_SIDE || Math.min(img.width, img.height) < MIN_SHORT_SIDE) {
+      return { image: null, reason: `Image is too small (${img.width}x${img.height}); use one at least ${MIN_LONG_SIDE}px on its long side.` };
+    }
+    // Only ever shrink: enlarging a small photo makes it blurry.
+    if (img.width > MAX_SIDE || img.height > MAX_SIDE) img.scaleToFit({ w: MAX_SIDE, h: MAX_SIDE });
+    const flat = flattenOnWhite(img, Jimp);
+    const jpeg = await flat.getBuffer('image/jpeg', { quality: JPEG_QUALITY });
     return {
       image: {
         base64: jpeg.toString('base64'),
