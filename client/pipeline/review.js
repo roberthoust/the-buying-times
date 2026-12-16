@@ -2,6 +2,7 @@
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { gateFor } from './gate.js';
 import { fetchOfficialImage } from './image.js';
+import { EDITOR_SCALE } from './sources.js';
 import { answeredByMerge, duplicateSources, itemPath, mergeDuplicateSources, withItem } from '../src/lib/fixes.js';
 
 const stamp = (d) => d.toISOString().replace(/[-:T]/g, '').slice(0, 12);
@@ -123,7 +124,7 @@ const today = (now) => now.toISOString().slice(0, 10);
 // source list, but its score is removed, so it no longer counts toward the
 // verdict score or the number of scored expert reviews; the gate says so if
 // that leaves fewer than needed. The fact-check error becomes a note.
-export async function dropExpertScore(store, id, { url, outlet } = {}) {
+export async function dropExpertScore(store, id, { url, outlet, recommendation = null } = {}) {
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
   if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
@@ -131,10 +132,16 @@ export async function dropExpertScore(store, id, { url, outlet } = {}) {
   const target = experts.find((s) => url && s.url === url) || experts.find((s) => s.outlet === outlet);
   if (!target) throw Object.assign(new Error(`No expert review from ${outlet}`), { status: 400 });
   const { score: old, ...rest } = target;
-  const verdict = { ...draft.verdict, sources: draft.verdict.sources.map((s) => (s === target ? rest : s)) };
+  // With a recommendation, the score is read from the review's wording instead
+  // (an "editor reading", as for outlets that print no score).
+  if (recommendation && !EDITOR_SCALE[recommendation]) throw Object.assign(new Error('Pick how the review sounds.'), { status: 400 });
+  const replaced = recommendation ? { ...rest, score: { value: EDITOR_SCALE[recommendation].value, scale: 10, basis: 'editor', label: `Editor reading of the review: ${EDITOR_SCALE[recommendation].label}` } } : rest;
+  const verdict = { ...draft.verdict, sources: draft.verdict.sources.map((s) => (s === target ? replaced : s)) };
   const claim = `Expert score for ${target.outlet}`;
   const issues = (draft.factCheck?.issues || []).filter((i) => i.claim !== claim);
-  issues.push({ severity: 'warning', claim, where: null, problem: 'Score not shown: the editor couldn’t check it on the review page, so it no longer counts toward the verdict score.' });
+  issues.push({ severity: 'warning', claim, where: null, problem: recommendation
+    ? `Printed score not used: the editor read the review’s wording instead (${EDITOR_SCALE[recommendation].label}).`
+    : 'Score not shown: the editor couldn’t check it on the review page, so it no longer counts toward the verdict score.' });
   // The number may still be quoted in the text.
   if (old?.basis === 'published') {
     const n = String(old.value);

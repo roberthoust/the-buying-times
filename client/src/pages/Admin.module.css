@@ -162,3 +162,7 @@ input[type='password'], input[type='text'], input[type='url'] { padding: 10px 12
 .scoreActions .linkButton { padding: 0 10px 0 0; }
 .scoreActions .changeScore { margin: 6px 0 0; white-space: normal; }
 .liveActions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.cantCheck { margin: 8px 12px 0 40px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fafaf7; display: grid; gap: 8px; font-size: 0.9rem; white-space: normal; }
+.cantCheck p { margin: 0; }
+.cantCheck select { padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font: inherit; }
+.scoreActions .cantCheck { margin: 6px 0 0; min-width: 320px; }

@@ -71,7 +71,7 @@ export default async function handler(req, res) {
       else if (action === 'editItem') draft = await editItem(store, id, { path: req.body.path, text: req.body.text, sources: req.body.sources });
       else if (action === 'fixItem') draft = await fixItem(store, id, { index: req.body.index, text: req.body.text, sources: req.body.sources, suggested: req.body.suggested === true });
       else if (action === 'mergeSources') draft = await mergeSources(store, id);
-      else if (action === 'dropScore') draft = await dropExpertScore(store, id, { url: req.body.url, outlet: req.body.outlet });
+      else if (action === 'dropScore') draft = await dropExpertScore(store, id, { url: req.body.url, outlet: req.body.outlet, recommendation: req.body.recommendation || null });
       else if (action === 'photo') draft = await setDraftPhoto(store, id, req.body.imageUrl, { pageUrl: req.body.pageUrl });
       else return res.status(400).json({ error: 'action must be approve, reject, edit, editLive, editItem, fixItem, mergeSources, dropScore or photo' });
       return res.status(200).json(draft);

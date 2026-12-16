@@ -56,7 +56,7 @@ export function adminMock(dir) {
             if (b.action === 'edit') d.verdict = b.verdict;
             const store = { getDraft: async (x) => drafts.get(x), saveDraft: async (x) => { drafts.set(x.id, structuredClone(x)); }, listDrafts: async () => [...drafts.values()], getPublished: async () => null };
             try {
-              if (b.action === 'dropScore') return json(res, 200, await dropExpertScore(store, b.id, { url: b.url, outlet: b.outlet }));
+              if (b.action === 'dropScore') return json(res, 200, await dropExpertScore(store, b.id, { url: b.url, outlet: b.outlet, recommendation: b.recommendation || null }));
               if (b.action === 'editLive') return json(res, 200, await editLive(store, b.id));
               if (b.action === 'editItem') return json(res, 200, await editItem(store, b.id, b));
               if (b.action === 'fixItem') return json(res, 200, await fixItem(store, b.id, b));

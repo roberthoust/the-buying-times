@@ -214,14 +214,30 @@ function FixItem({ item, sources, onFix, onMerge }) {
 
 // "Can't check this score": for a paywalled review, or one that prints no
 // score. The review stays listed, but its score isn't shown or counted.
+const READINGS = [
+  ['highly_recommends', 'Highly recommends'], ['recommends', 'Recommends'], ['recommends_with_reservations', 'Recommends with reservations'],
+  ['mixed', 'Mixed'], ['does_not_recommend', 'Does not recommend'],
+];
+
 function CantCheck({ item, onDrop, label = 'I can’t check this score' }) {
   const [asking, setAsking] = useState(false);
+  const [reading, setReading] = useState('recommends');
   if (!asking) return <button type="button" className={styles.linkButton} onClick={() => setAsking(true)}>{label}</button>;
+  const run = async (recommendation) => { if (await onDrop(recommendation)) setAsking(false); };
   return (
-    <div className={styles.changeScore}>
-      <span>Don’t show or count {item.outlet}’s score? The review stays in the source list. If fewer than 3 scored reviews are left, the draft can’t be published.</span>
-      <button type="button" className={styles.secondary} onClick={async () => { if (await onDrop()) setAsking(false); }}>Don’t use this score</button>
-      <button type="button" className={styles.quiet} onClick={() => setAsking(false)}>Cancel</button>
+    <div className={styles.cantCheck}>
+      <p>If the review has no overall score you can see (members-only, or only scores for separate features), use its wording instead. It counts as an estimated score:</p>
+      <div className={styles.inline}>
+        <select value={reading} onChange={(e) => setReading(e.target.value)} aria-label={`How ${item.outlet}’s review sounds`}>
+          {READINGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+        <button type="button" className={styles.secondary} onClick={() => run(reading)}>Use the review’s wording</button>
+      </div>
+      <p>If it isn’t a real review of this product (a deals post, a roundup), don’t use its score at all. It stays in the source list but doesn’t count. Fewer than 3 scored reviews left means the draft can’t be published.</p>
+      <div className={styles.inline}>
+        <button type="button" className={styles.secondary} onClick={() => run(null)}>Don’t use this score</button>
+        <button type="button" className={styles.quiet} onClick={() => setAsking(false)}>Cancel</button>
+      </div>
     </div>
   );
 }
@@ -261,7 +277,7 @@ function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, o
                 </span>
               </label>
               {i.rating && onChangeScore && <ChangeScore item={i} onSave={(value, scale) => { setTick(n, false); return onChangeScore(i, value, scale); }} />}
-              {i.score && onDropScore && <CantCheck item={i} onDrop={() => { setTick(n, false); return onDropScore(i); }} />}
+              {i.score && onDropScore && <CantCheck item={i} onDrop={(r) => { setTick(n, false); return onDropScore(i, r); }} />}
               {!i.score && onFix && (i.editable || i.merge) && <FixItem item={i} sources={sources} onFix={(change) => onFix(i, change)} onMerge={onMerge} />}
             </li>
           ))}
@@ -311,7 +327,7 @@ function ExpertScores({ sources = [], checks = [], onChangeScore, onDropScore })
                 {onChangeScore && (
                   <td className={styles.scoreActions}>
                     {s.score && <ChangeScore item={{ outlet: s.outlet, rating: { value: s.score.value, scale: s.score.scale } }} label="Change" onSave={(value, scale) => onChangeScore({ outlet: s.outlet, link: s.url }, value, scale)} />}
-                    {s.score && <CantCheck item={{ outlet: s.outlet }} label="Don’t use" onDrop={() => onDropScore({ outlet: s.outlet, link: s.url })} />}
+                    {s.score && <CantCheck item={{ outlet: s.outlet }} label="Don’t use" onDrop={(r) => onDropScore({ outlet: s.outlet, link: s.url }, r)} />}
                   </td>
                 )}
               </tr>
@@ -410,7 +426,9 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   };
   const fixItem = (item, change) => act({ action: 'fixItem', index: item.index, ...change }, change.suggested ? 'Suggested fix applied and checked again.' : 'Your fix is saved and checked again.');
   const mergeSources = () => act({ action: 'mergeSources' }, 'Fixed: the duplicate source now points at the review.');
-  const dropScore = (item) => act({ action: 'dropScore', url: item.link, outlet: item.outlet }, `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
+  const dropScore = (item, recommendation = null) => act({ action: 'dropScore', url: item.link, outlet: item.outlet, recommendation }, recommendation
+    ? `${item.outlet} now counts by its wording. The score and checks below are updated.`
+    : `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
 
   const addPhoto = (e) => {
     e.preventDefault();
