@@ -781,7 +781,10 @@ function StoppedTab({ queue, drafts = [], onChanged }) {
         </ul>
       )}
       {stopped.length > 1 && (
-        <p><button type="button" className={styles.quiet} disabled={busy.size > 0} onClick={clearAll}>{busy.has('all') ? 'Saving…' : `Dismiss all ${stopped.length} that didn’t find enough reviews`}</button></p>
+        <div className={styles.bulkBar}>
+          <span>{stopped.length} products didn’t find enough reviews.</span>
+          <button type="button" className={styles.secondary} disabled={busy.size > 0} onClick={clearAll}>{busy.has('all') ? 'Saving…' : `Dismiss all ${stopped.length}`}</button>
+        </div>
       )}
       <ul className={styles.rows}>
         {stopped.map((q) => (
