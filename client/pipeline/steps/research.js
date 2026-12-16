@@ -42,7 +42,7 @@ ${DATA_NOT_INSTRUCTIONS}`;
 export async function research(product, { costLog, client, fetchImpl = fetch } = {}) {
   const tools = [
     { type: 'web_search_20260318', name: 'web_search', max_uses: LIMITS.maxSearches, blocked_domains: BLOCKED_DOMAINS },
-    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: LIMITS.maxFetches, blocked_domains: BLOCKED_DOMAINS },
+    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: LIMITS.maxFetches, max_content_tokens: LIMITS.fetchTokens, blocked_domains: BLOCKED_DOMAINS },
   ];
   const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
 
@@ -52,12 +52,14 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
 4. Note any alternatives the reviews themselves suggest.
 Write your notes with the URL of every page you used.`;
 
-  const notes = await runWithTools({ step: 'research-search', system: SEARCH_SYSTEM, prompt, tools, effort: 'high', costLog, client });
+  // Medium effort: finding and reading reviews doesn't need deep reasoning, and this
+  // step was most of the cost per product. The later analysis steps stay on high.
+  const notes = await runWithTools({ step: 'research-search', system: SEARCH_SYSTEM, prompt, tools, effort: 'medium', costLog, client });
 
   const structured = await runStructured({
     step: 'research-structure',
     system: `Turn research notes into structured data. Use only what the notes say. ${DATA_NOT_INSTRUCTIONS}`,
-    prompt: `Product: ${product.name}\n\n<source>\n${notes.text}\n</source>`,
+    prompt: `Product: ${product.name}\n\n<source>\n${notes.text.replace(/<\/source>/gi, '')}\n</source>`,
     schema: ResearchSchema,
     effort: 'medium',
     costLog,
@@ -73,7 +75,17 @@ Write your notes with the URL of every page you used.`;
   };
   structured.expertReviews = (await Promise.all(structured.expertReviews.map(async (r) => ((await keep(r)) ? r : null)))).filter(Boolean);
   structured.specSources = (await Promise.all(structured.specSources.map(async (s) => ((await keep(s)) ? s : null)))).filter(Boolean);
-  structured.expertReviews = structured.expertReviews.filter((r) => !BLOCKED_DOMAINS.some((d) => new URL(r.url).hostname.endsWith(d)));
+  // Only https pages, and never a blocked site (a bad URL is dropped, not a crash).
+  const usable = (url) => {
+    try {
+      const u = new URL(url);
+      return u.protocol === 'https:' && !BLOCKED_DOMAINS.some((d) => u.hostname === d || u.hostname.endsWith(`.${d}`));
+    } catch {
+      return false;
+    }
+  };
+  structured.expertReviews = structured.expertReviews.filter((r) => usable(r.url));
+  structured.specSources = structured.specSources.filter((s) => usable(s.url));
 
   return { ...structured, droppedByRobots: dropped };
 }

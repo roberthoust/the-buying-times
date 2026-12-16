@@ -44,13 +44,26 @@ async function update(store, id, changes) {
 
 // Runs up to `batch` queued products, oldest first, and stops early once the
 // run has spent `maxUsd`. Returns a summary for the log.
+// A run that crashed (Mac asleep, power cut) leaves its item "running" forever.
+// Anything running for longer than this goes back in the queue.
+export const STALE_MS = 3 * 60 * 60 * 1000;
+
 export async function processQueue(store, runPipeline, { batch = 2, maxUsd = 5, now = () => new Date(), log = () => {}, pipelineOptions = {} } = {}) {
   const results = [];
   let spent = 0;
-  const next = (await store.getQueue()).filter((q) => q.status === 'queued').sort((a, b) => a.addedAt.localeCompare(b.addedAt));
+  let lastCost = 0;
+  let queue = await store.getQueue();
+  const stale = queue.filter((q) => q.status === 'running' && now() - new Date(q.startedAt) > STALE_MS);
+  if (stale.length) {
+    for (const item of stale) log(`${item.name} was stuck as running; putting it back in the queue.`);
+    queue = queue.map((q) => (stale.includes(q) ? { ...q, status: 'queued' } : q));
+    await store.saveQueue(queue);
+  }
+  const next = queue.filter((q) => q.status === 'queued').sort((a, b) => a.addedAt.localeCompare(b.addedAt));
   for (const item of next.slice(0, batch)) {
-    if (spent >= maxUsd) {
-      log(`Spending cap of $${maxUsd} reached; ${item.name} waits for the next run.`);
+    // Don't start a product that would probably push the run past the cap.
+    if (spent >= maxUsd || spent + lastCost > maxUsd) {
+      log(`Spending cap of $${maxUsd} would be passed; ${item.name} waits for the next run.`);
       break;
     }
     await update(store, item.id, { status: 'running', startedAt: now().toISOString() });
@@ -59,10 +72,14 @@ export async function processQueue(store, runPipeline, { batch = 2, maxUsd = 5, 
       const draft = await runPipeline({ name: item.name, asin: item.asin }, { ...pipelineOptions, log });
       await store.saveDraft(draft);
       spent += draft.cost.totalUsd;
+      lastCost = draft.cost.totalUsd;
       await update(store, item.id, { status: 'done', finishedAt: now().toISOString(), draftId: draft.id, costUsd: draft.cost.totalUsd, gateReady: draft.gate.ready });
       results.push({ name: item.name, ok: true, draftId: draft.id, costUsd: draft.cost.totalUsd, gateReady: draft.gate.ready });
     } catch (err) {
-      await update(store, item.id, { status: 'failed', finishedAt: now().toISOString(), error: String(err.message).slice(0, 300) });
+      const cost = err.cost?.totalUsd || 0; // NotEnoughSources reports what it spent
+      spent += cost;
+      lastCost = Math.max(lastCost, cost);
+      await update(store, item.id, { status: 'failed', finishedAt: now().toISOString(), error: String(err.message).slice(0, 300), ...(cost ? { costUsd: cost } : {}) });
       results.push({ name: item.name, ok: false, error: err.message });
     }
   }

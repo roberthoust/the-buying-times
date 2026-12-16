@@ -5,7 +5,7 @@
 //     and find where expert reviews agree and disagree.
 import { z } from 'zod';
 import { runStructured } from '../claude.js';
-import { DATA_NOT_INSTRUCTIONS, HONESTY_RULES } from '../prompts.js';
+import { DATA_NOT_INSTRUCTIONS, HONESTY_RULES, promptJson } from '../prompts.js';
 
 const BATCH = 150;
 
@@ -51,8 +51,8 @@ export const AnalysisSchema = z.object({
 
 export async function analyze({ product, research, owners, ownerComments }, { costLog, client } = {}) {
   const commentText = ownerComments.map((c) => `<comment id="${c.id}" video="${c.videoId}">${c.text.replace(/</g, '‹')}</comment>`).join('\n');
-  const notesText = owners.videoNotes.filter((n) => n.isOwnerReview).map((n) => `<source video="${n.videoId}">${JSON.stringify(n)}</source>`).join('\n');
-  const expertText = research.expertReviews.map((r) => `<source url="${r.url}">${JSON.stringify(r)}</source>`).join('\n');
+  const notesText = owners.videoNotes.filter((n) => n.isOwnerReview).map((n) => `<source video="${n.videoId}">${promptJson(n)}</source>`).join('\n');
+  const expertText = research.expertReviews.map((r) => `<source url="${r.url}">${promptJson(r)}</source>`).join('\n');
   return runStructured({
     step: 'analysis-themes',
     system: `You analyze reviews of the ${product.name} for Buying Verdict.

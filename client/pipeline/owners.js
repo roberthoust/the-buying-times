@@ -108,16 +108,20 @@ export async function gatherOwnerData(product, { costLog, fetchImpl = fetch, ai 
     result.notes.push('YOUTUBE_API_KEY is not set, so no owner videos or comments were gathered.');
   } else {
     result.videos = await findOwnerVideos(product.name, { fetchImpl });
-    for (const video of result.videos) result.comments.push(...(await fetchComments(video, { fetchImpl })));
+    const perVideo = await Promise.all(result.videos.map((video) => fetchComments(video, { fetchImpl })));
+    result.comments = perVideo.flat();
     if (!process.env.GEMINI_API_KEY) {
       result.notes.push('GEMINI_API_KEY is not set, so owner videos were not summarized.');
     } else {
-      for (const video of result.videos.filter((v) => v.longTerm).slice(0, LIMITS.geminiVideos)) {
-        try {
-          result.videoNotes.push({ videoId: video.id, ...(await videoNotes(video, product.name, { costLog, ai })) });
-        } catch (err) {
-          result.notes.push(`Could not summarize ${video.url}: ${err.message}`);
-        }
+      const longTerm = result.videos.filter((v) => v.longTerm).slice(0, LIMITS.geminiVideos);
+      const settled = await Promise.allSettled(longTerm.map((video) => videoNotes(video, product.name, { costLog, ai })));
+      settled.forEach((r, i) => {
+        if (r.status === 'fulfilled') result.videoNotes.push({ videoId: longTerm[i].id, ...r.value });
+        else result.notes.push(`Could not summarize ${longTerm[i].url}: ${r.reason?.message}`);
+      });
+      // Every video failing usually means a setup problem (key or model), not a bad video.
+      if (longTerm.length && !result.videoNotes.length) {
+        result.notes.push(`Gemini summarized none of ${longTerm.length} videos. Check GEMINI_API_KEY and GEMINI_MODEL.`);
       }
     }
   }

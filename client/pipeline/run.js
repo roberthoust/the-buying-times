@@ -12,7 +12,7 @@ import { analyze, classifyComments } from './steps/analysis.js';
 import { writeVerdict } from './steps/writer.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-import { MIN_OWNER_OPINIONS } from '../src/lib/score.js';
+import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 import { gateFor } from './gate.js';
 
 export { gateFor };
@@ -75,19 +75,43 @@ export function assembleVerdict({ product, research, written, sources, ownerStat
 
 const stamp = (d) => d.toISOString().replace(/[-:T]/g, '').slice(0, 12);
 
+// Thrown when a product can't reach the publish gate, so the run stops before
+// the expensive writing steps. cost says what was spent up to that point.
+export class NotEnoughSources extends Error {
+  constructor(message, cost) {
+    super(message);
+    this.name = 'NotEnoughSources';
+    this.cost = cost;
+  }
+}
+
 export async function runPipeline(product, { client, ai, fetchImpl = fetch, now = new Date(), log = () => {} } = {}) {
   const costLog = new CostLog();
   const today = now.toISOString().slice(0, 10);
 
+  // Steps 1 and 2 don't depend on each other, so they run at the same time.
   log('1/6 Researching expert reviews and specs...');
-  const research = await runResearch(product, { costLog, client, fetchImpl });
-
   log('2/6 Gathering owner data (YouTube, Gemini, Best Buy)...');
-  const owners = await gatherOwnerData({ ...product, name: research.productName || product.name }, { costLog, fetchImpl, ai });
+  const [research, owners] = await Promise.all([
+    runResearch(product, { costLog, client, fetchImpl }),
+    gatherOwnerData(product, { costLog, fetchImpl, ai }),
+  ]);
+  if (research.expertReviews.length < MIN_EXPERTS) {
+    throw new NotEnoughSources(
+      `Only ${research.expertReviews.length} expert reviews found (need ${MIN_EXPERTS}). Stopped before writing to save money.`,
+      costLog.summary(),
+    );
+  }
 
   log(`3/6 Classifying ${owners.comments.length} comments...`);
   const classes = owners.comments.length ? await classifyComments(owners.comments, product.name, { costLog, client }) : [];
   const ownerStats = ownerStatsFrom({ comments: owners.comments, classes, videoNotes: owners.videoNotes, bestBuy: owners.bestBuy });
+  if (ownerStats.count < MIN_OWNER_OPINIONS) {
+    throw new NotEnoughSources(
+      `Only ${ownerStats.count} owner opinions found (need ${MIN_OWNER_OPINIONS}). Stopped before writing to save money.`,
+      costLog.summary(),
+    );
+  }
 
   log('4/6 Analyzing what experts and owners agree and disagree on...');
   const analysis = await analyze({ product, research, owners, ownerComments: ownerStats.ownerComments }, { costLog, client });

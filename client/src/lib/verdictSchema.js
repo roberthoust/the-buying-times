@@ -4,6 +4,11 @@ import { z } from 'zod';
 
 export const MAX_QUOTE_WORDS = 15;
 
+// Links on the site must be plain https pages (no javascript:, data: or http: links).
+const HttpsUrl = z.string().regex(/^https:\/\/[^\s"<>]+$/, 'must be an https:// link');
+// A source can also point at a section of the same page (the editor's own notes).
+const SourceUrl = z.string().regex(/^(https:\/\/[^\s"<>]+|#[a-z0-9-]+)$/, 'must be an https:// link or a #section');
+
 const Claim = z.object({ text: z.string().min(1), sources: z.array(z.string()).min(1) });
 
 export const SourceSchema = z.object({
@@ -11,7 +16,7 @@ export const SourceSchema = z.object({
   type: z.enum(['expert', 'owner', 'spec']),
   outlet: z.string(),
   title: z.string(),
-  url: z.string(),
+  url: SourceUrl,
   author: z.string().optional(),
   published: z.string().optional(),
   checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -29,7 +34,7 @@ export const VerdictSchema = z.object({
   subcategory: z.string(),
   image: z.string(),
   imageAlt: z.string().optional(),
-  amazon: z.object({ asin: z.string().optional(), url: z.string().url().optional() }),
+  amazon: z.object({ asin: z.string().regex(/^[A-Z0-9]{10}$/).optional(), url: HttpsUrl.optional() }),
   published: z.string(),
   updated: z.string(),
   verdict: z.object({ summary: z.string(), bestFor: z.array(Claim), skipIf: z.array(Claim) }),

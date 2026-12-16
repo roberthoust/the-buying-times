@@ -1,7 +1,7 @@
 // Step 4: write the verdict page from the sources and the analysis.
 import { z } from 'zod';
 import { runStructured } from '../claude.js';
-import { DATA_NOT_INSTRUCTIONS, HONESTY_RULES } from '../prompts.js';
+import { DATA_NOT_INSTRUCTIONS, HONESTY_RULES, promptJson } from '../prompts.js';
 
 const Claim = z.object({ text: z.string(), sources: z.array(z.string()) });
 
@@ -42,13 +42,13 @@ Sources (cite by id):
 ${sourceList}
 
 <source>
-Expert reviews: ${JSON.stringify(experts)}
-Official specs: ${JSON.stringify(specs)}
-Expert disagreements: ${JSON.stringify(disagreements)}
-Owner themes: ${JSON.stringify(ownerThemes)}
+Expert reviews: ${promptJson(experts)}
+Official specs: ${promptJson(specs)}
+Expert disagreements: ${promptJson(disagreements)}
+Owner themes: ${promptJson(ownerThemes)}
 Owner opinion count: ${ownerStats.count}, positive share: ${ownerStats.positiveShare ?? 'not enough data'}%
-Store rating (context only, not an owner opinion): ${JSON.stringify(ownerStats.bestBuy)}
-Alternatives the reviews mention: ${JSON.stringify(research.alternatives)}
+Store rating (context only, not an owner opinion): ${promptJson(ownerStats.bestBuy)}
+Alternatives the reviews mention: ${promptJson(research.alternatives)}
 </source>`,
     schema: WriterSchema,
     effort: 'high',

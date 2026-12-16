@@ -7,6 +7,7 @@ const today = (now) => now.toISOString().slice(0, 10);
 // Save the editor's changes to the verdict text. Re-checks the format and the
 // gate; the fact-check result stays as it was, so the editor still sees it.
 export async function editDraft(store, id, verdict) {
+  if (!verdict || typeof verdict !== 'object' || Array.isArray(verdict)) throw Object.assign(new Error('verdict must be an object'), { status: 400 });
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
   if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
