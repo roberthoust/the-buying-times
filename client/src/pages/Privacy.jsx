@@ -5,22 +5,22 @@ function Privacy() {
   return (
     <div className={styles.container}>
       <Helmet>
-        <title>Privacy Policy | Buying Times</title>
+        <title>Privacy Policy | Buying Verdict</title>
         <meta
           name="description"
-          content="Read the privacy policy for Buying Times. Learn how we handle data, affiliate links, and your information responsibly."
+          content="Read the privacy policy for Buying Verdict. Learn how we handle data, affiliate links, and your information responsibly."
         />
-        <link rel="canonical" href="https://thebuyingtimes.vercel.app/privacy" />
+        <link rel="canonical" href="https://buyingverdict.com/privacy" />
       </Helmet>
 
       <h1 className={styles.title}>Privacy Policy</h1>
 
-      <p className={styles.updated}>Last updated: July 2025</p>
+      <p className={styles.updated}>Last updated: December 2026</p>
 
       <section>
         <h2>1. Overview</h2>
         <p>
-          Buying Times respects your privacy. This page explains what information we collect, how it’s used, and the choices you have.
+          Buying Verdict respects your privacy. This page explains what information we collect, how it’s used, and the choices you have.
         </p>
       </section>
 
@@ -34,26 +34,33 @@ function Privacy() {
       <section>
         <h2>3. Affiliate Links</h2>
         <p>
-          Some links on this site are affiliate links (e.g., Amazon). If you click one and make a purchase, we may earn a small commission at no extra cost to you. This supports our work and helps keep our content free.
+          Buying Verdict is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases made through our links, at no extra cost to you. Amazon may use cookies to track these purchases under its own privacy policy.
         </p>
       </section>
 
       <section>
-        <h2>4. Contact Forms</h2>
+        <h2>4. AI-assisted content</h2>
+        <p>
+          Our verdicts are drafted with AI from the expert and owner reviews listed on each page, then checked by an editor. We do not send visitor data to AI services.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Contact Forms</h2>
         <p>
           If you send us a message through our contact form, we collect your name and email solely to respond to your inquiry. We don’t sell or share this data with third parties.
         </p>
       </section>
 
       <section>
-        <h2>5. Your Rights</h2>
+        <h2>6. Your Rights</h2>
         <p>
           You can request that we delete any personal information you’ve submitted via our contact form. Simply <a href="/contact">get in touch</a>.
         </p>
       </section>
 
       <section>
-        <h2>6. Changes</h2>
+        <h2>7. Changes</h2>
         <p>
           We may update this policy from time to time. Any changes will be reflected on this page.
         </p>

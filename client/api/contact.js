@@ -42,10 +42,10 @@ export default async function handler(req, res) {
 
   try {
     await transporter.sendMail({
-      from: `"Buying Times Contact Form" <${EMAIL_USER}>`,
+      from: `"Buying Verdict Contact Form" <${EMAIL_USER}>`,
       to: CONTACT_TO || EMAIL_USER,
       replyTo: `"${cleanName.replace(/"/g, '')}" <${cleanEmail}>`,
-      subject: `Buying Times contact: ${cleanName}`,
+      subject: `Buying Verdict contact: ${cleanName}`,
       text: `From: ${cleanName} <${cleanEmail}>\n\n${cleanMessage}`,
     });
     return res.status(200).json({ success: true });

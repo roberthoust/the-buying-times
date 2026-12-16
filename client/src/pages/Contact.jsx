@@ -40,25 +40,25 @@ function Contact() {
   return (
     <div className={styles.container}>
       <Helmet>
-        <title>Contact Us | Buying Times</title>
+        <title>Contact Us | Buying Verdict</title>
         <meta
           name="description"
-          content="Get in touch with the team at Buying Times. Send feedback, ask questions, or suggest products for review."
+          content="Get in touch with the team at Buying Verdict. Send feedback, ask questions, or suggest products for review."
         />
-        <link rel="canonical" href="https://thebuyingtimes.vercel.app/contact" />
+        <link rel="canonical" href="https://buyingverdict.com/contact" />
 
         {/* Open Graph */}
-        <meta property="og:title" content="Contact Us | Buying Times" />
-        <meta property="og:description" content="Send us feedback, questions, or product suggestions at Buying Times." />
+        <meta property="og:title" content="Contact Us | Buying Verdict" />
+        <meta property="og:description" content="Send us feedback, questions, or product suggestions at Buying Verdict." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://thebuyingtimes.vercel.app/contact" />
-        <meta property="og:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
+        <meta property="og:url" content="https://buyingverdict.com/contact" />
+        <meta property="og:image" content="https://buyingverdict.com/images/og-default.png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Contact Us | Buying Times" />
-        <meta name="twitter:description" content="Send us feedback, questions, or product suggestions at Buying Times." />
-        <meta name="twitter:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
+        <meta name="twitter:title" content="Contact Us | Buying Verdict" />
+        <meta name="twitter:description" content="Send us feedback, questions, or product suggestions at Buying Verdict." />
+        <meta name="twitter:image" content="https://buyingverdict.com/images/og-default.png" />
 
         {/* JSON-LD Structured Data */}
         <script type="application/ld+json">
@@ -66,15 +66,15 @@ function Contact() {
             "@context": "https://schema.org",
             "@type": "ContactPage",
             "name": "Contact Us",
-            "description": "Get in touch with the team at Buying Times. Send feedback, ask questions, or suggest products for review.",
-            "url": "https://thebuyingtimes.vercel.app/contact",
+            "description": "Get in touch with the team at Buying Verdict. Send feedback, ask questions, or suggest products for review.",
+            "url": "https://buyingverdict.com/contact",
             "publisher": {
               "@type": "Organization",
-              "name": "Buying Times",
-              "url": "https://thebuyingtimes.vercel.app",
+              "name": "Buying Verdict",
+              "url": "https://buyingverdict.com",
               "logo": {
                 "@type": "ImageObject",
-                "url": "https://thebuyingtimes.vercel.app/images/logo.png"
+                "url": "https://buyingverdict.com/web-app-manifest-512x512.png"
               }
             }
           })}

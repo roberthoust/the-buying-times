@@ -1,0 +1,17 @@
+.head { padding: 2.5rem 0 1.5rem; }
+.pickers { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.pickers select { padding: 0.6rem 0.8rem; border: 1px solid var(--rule); border-radius: 8px; min-width: 260px; background: #fff; }
+.table { border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem; }
+.row { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 1.25rem; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+.row:last-child { border-bottom: 0; }
+.row p, .row ul { margin: 0; }
+.row ul { padding-left: 1.1rem; }
+.label { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.product { display: flex; flex-direction: column; gap: 0.5rem; }
+.product img { width: 160px; height: 120px; object-fit: contain; background: var(--surface-tint); border-radius: 8px; padding: 0.5rem; }
+.scoreCell { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr 1fr; }
+  .label { grid-column: 1 / -1; }
+  .product img { width: 100%; }
+}

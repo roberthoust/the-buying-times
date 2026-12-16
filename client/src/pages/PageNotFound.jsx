@@ -1,25 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import styles from './PageNotFound.module.css';
+import Seo from '../components/Seo';
 
-function NotFound() {
+export default function PageNotFound() {
   return (
-    <div className={styles.container}>
-      <Helmet>
-        <title>404 Not Found | Buying Times</title>
-        <meta name="description" content="The page you are looking for does not exist. Browse our reviews and guides to find what you need." />
-        <meta name="robots" content="noindex" />
-      </Helmet>
-
-      <h1 className={styles.code}>404</h1>
-      <h2 className={styles.title}>Page Not Found</h2>
-      <p className={styles.message}>
-        Sorry, the page you were looking for doesn’t exist or may have moved.
-      </p>
-
-      <Link to="/" className={styles.homeBtn}>← Back to Homepage</Link>
+    <div className="page reading" style={{ padding: '4rem 1.25rem' }}>
+      <Seo title="Page not found" noindex />
+      <p className="eyebrow">404</p>
+      <h1>We could not find that page</h1>
+      <p>The page may have moved, or the link may be wrong.</p>
+      <p><Link to="/">Go to the homepage</Link> or <Link to="/reviews">browse all verdicts</Link>.</p>
     </div>
   );
 }
-
-export default NotFound;

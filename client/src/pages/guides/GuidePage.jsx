@@ -19,13 +19,13 @@ function buildItemListLD(g) {
       "item": {
         "@type": "Product",
         "name": it.name,
-        "image": `https://thebuyingtimes.vercel.app${it.image}`,
+        "image": `https://buyingverdict.com${it.image}`,
         "description": it.blurb,
         "brand": { "@type": "Brand", "name": it.name.split(' ')[0] },
         "review": {
           "@type": "Review",
           "reviewRating": { "@type": "Rating", "ratingValue": String(it.rating), "bestRating": "5" },
-          "author": { "@type": "Organization", "name": "The Buying Times" }
+          "author": { "@type": "Organization", "name": "Buying Verdict" }
         },
         "offers": {
           "@type": "Offer",
@@ -59,9 +59,9 @@ export default function GuidePage() {
       <Helmet
         script={[{ type: 'application/ld+json', innerHTML: JSON.stringify(ld) }]}
       >
-        <title>{guide.title} | The Buying Times</title>
+        <title>{guide.title} | Buying Verdict</title>
         <meta name="description" content={guide.description} />
-        <meta property="og:title" content={`${guide.title} | The Buying Times`} />
+        <meta property="og:title" content={`${guide.title} | Buying Verdict`} />
         <meta property="og:description" content={guide.description} />
         <meta property="og:url" content={guide.canonical} />
         <meta property="og:type" content="article" />

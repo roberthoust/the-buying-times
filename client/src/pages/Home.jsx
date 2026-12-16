@@ -1,185 +1,77 @@
-// Home.jsx (or your main landing page file)
-import { Helmet } from 'react-helmet-async';
-import styles from './Home.module.css';
 import { Link } from 'react-router-dom';
-import NewsletterSignup from '../components/NewsletterSignup';
+import Seo from '../components/Seo';
+import VerdictCard from '../components/VerdictCard';
+import { LogoMark } from '../components/Logo';
+import { getAllVerdicts } from '../lib/verdicts';
+import { CATEGORIES, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from '../lib/site';
+import styles from './Home.module.css';
 
-// "air-fryers" -> "air fryers" for section labels
-const label = (s = '') => s.replace(/-/g, ' ');
-import reviewData from '../data/reviews.json';
+export default function Home() {
+  const verdicts = getAllVerdicts();
+  const counts = verdicts.reduce((acc, v) => ({ ...acc, [v.category]: (acc[v.category] || 0) + 1 }), {});
 
-const byId = (id) => reviewData.find((r) => r.id === id);
-
-// Front page picks
-const lead = byId('apple-macbook-air-m4-2025');
-const side = ['bose-quietcomfort-35-ii', 'audio-technica-ath-m50x', 'yamaha-hs8'].map(byId).filter(Boolean);
-const latest = ['samsung-t5-2tb', 'ninja-af101-air-fryer', 'north-face-jester-backpack', 'durgod-k310-corona']
-  .map(byId)
-  .filter(Boolean);
-
-const blogPosts = [
-  { title: 'How to Choose the Best SSD', to: '/blog/how-to-choose-best-ssd' },
-  { title: 'What Makes a Good Air Fryer?', to: '/blog/what-makes-a-good-air-fryer' },
-  { title: 'How to Choose a Blender', to: '/blog/how-to-choose-a-blender' },
-];
-
-// The first section title of a review reads like a newspaper headline
-const headline = (r) => r.content?.[0]?.title ?? r.title;
-
-// First sentence of the review's final section works as a summary
-const dek = (r) => {
-  const text = r.content?.[r.content.length - 1]?.text ?? '';
-  const first = text.split(/(?<=\.)\s/)[0];
-  return first;
-};
-
-function Home() {
   return (
-    <div className={styles.wrapper}>
-      <Helmet>
-        <title>Buying Times – Honest Product Reviews & Guides</title>
-        <meta
-          name="description"
-          content="Explore honest product reviews in tech, kitchen, and home. Discover guides and insights to help you buy smarter."
-        />
-        <link rel="canonical" href="https://thebuyingtimes.vercel.app/" />
+    <div>
+      <Seo
+        description={SITE_DESCRIPTION}
+        path="/"
+        jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION }}
+      />
 
-        {/* Open Graph */}
-        <meta property="og:title" content="Buying Times – Honest Product Reviews & Guides" />
-        <meta property="og:description" content="Explore reviews and buying guides for tech, kitchen, and lifestyle gear." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://thebuyingtimes.vercel.app/" />
-        <meta property="og:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
-
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Buying Times – Honest Product Reviews & Guides" />
-        <meta name="twitter:description" content="Explore honest tech, home, and kitchen reviews to make smarter buying decisions." />
-        <meta name="twitter:image" content="https://thebuyingtimes.vercel.app/images/logo_og_size.png" />
-
-        {/* JSON-LD Structured Data */}
-        <script type="application/ld+json">
-          {`
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Buying Times",
-            "url": "https://thebuyingtimes.vercel.app",
-            "description": "Buying Times is a personal product review site featuring honest reviews and curated buying guides for tech, kitchen, and lifestyle gear.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Buying Times",
-              "url": "https://thebuyingtimes.vercel.app",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://thebuyingtimes.vercel.app/images/logo.png"
-              }
-            },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": "https://thebuyingtimes.vercel.app/search?q={search_term_string}",
-              "query-input": "required name=search_term_string"
-            }
-          }
-          `}
-        </script>
-      </Helmet>
-
-      <section className={styles.front}>
-        {lead && (
-          <article className={styles.lead}>
-            <span className="kicker">Review · {label(lead.subcategory)}</span>
-            <h1 className={styles.leadHed}>
-              <Link to={`/reviews/${lead.id}`}>{headline(lead)}</Link>
-            </h1>
-            <p className={styles.leadDek}>{dek(lead)}</p>
-            <ul className={styles.leadPoints}>
-              {lead.pros?.slice(0, 2).map((p) => <li key={p}>{p}</li>)}
-            </ul>
-            <p className={styles.meta}>
-              <strong>Rating {lead.rating} / 5</strong> · <Link to={`/reviews/${lead.id}`}>Read the full review</Link>
-            </p>
-          </article>
-        )}
-
-        {lead && (
-          <figure className={styles.leadArt}>
-            <Link to={`/reviews/${lead.id}`}>
-              <img src={lead.image} alt={lead.title} />
-            </Link>
-            <figcaption className={styles.meta}>{lead.title}</figcaption>
-          </figure>
-        )}
-
-        <aside className={styles.side}>
-          {side.map((r) => (
-            <article key={r.id} className={styles.sideItem}>
-              <span className="kicker">{label(r.subcategory)}</span>
-              <h2 className={styles.sideHed}>
-                <Link to={`/reviews/${r.id}`}>{headline(r)}</Link>
-              </h2>
-              <p className={styles.meta}>
-                {r.title} · <strong>{r.rating} / 5</strong>
-              </p>
-            </article>
-          ))}
-        </aside>
-      </section>
-
-      <section className={styles.band}>
-        <div className={styles.guide}>
-          <h2 className="section-label">The Guide</h2>
-          <div className={styles.guideBody}>
-            <Link to="/guides/ultimate-home-office-2025" className={styles.guideArt}>
-              <img
-                src="/images/guides/ultimate-home-office-2025/shw-standing-desk.jpg"
-                alt="Standing desk for a home office"
-              />
-            </Link>
-            <div className={styles.guideText}>
-              <span className="kicker">Buying Guide</span>
-              <h3 className={styles.guideHed}>
-                <Link to="/guides/ultimate-home-office-2025">The Ultimate Home Office Guide: 2025</Link>
-              </h3>
-              <p className={styles.dek}>
-                Building the perfect home office isn’t about buying everything. It’s about buying smart. We lay out the essentials.
-              </p>
-              <Link to="/guides" className={styles.more}>All guides →</Link>
-            </div>
+      <section className={styles.hero}>
+        <div className="page">
+          <p className="eyebrow">{TAGLINE}</p>
+          <h1 className={styles.heroTitle}>What experts and owners really say, in one verdict.</h1>
+          <p className={styles.heroText}>
+            We read the expert reviews and the owner reports, show you where they agree and disagree, and link every source.
+            No fake testing, no invented reviewers.
+          </p>
+          <div className={styles.heroLinks}>
+            <Link to="/reviews" className={styles.primary}>See the latest verdicts</Link>
+            <Link to="/how-we-make-verdicts" className={styles.secondary}>How we make verdicts</Link>
           </div>
         </div>
+      </section>
 
-        <div className={styles.blog}>
-          <h2 className="section-label">From the Blog</h2>
-          <ul className={styles.blogList}>
-            {blogPosts.map((b) => (
-              <li key={b.to}>
-                <Link to={b.to}>{b.title}</Link>
-              </li>
-            ))}
-          </ul>
-          <NewsletterSignup />
+      <section className="page">
+        <div className={styles.sectionHead}>
+          <h2>Latest verdicts</h2>
+          <Link to="/reviews">All verdicts</Link>
+        </div>
+        <div className={styles.grid}>
+          {verdicts.slice(0, 6).map((v) => <VerdictCard key={v.slug} v={v} />)}
         </div>
       </section>
 
-      <section className={styles.latest}>
-        <h2 className="section-label">Latest Reviews</h2>
-        <div className={styles.grid}>
-          {latest.map((r) => (
-            <Link key={r.id} to={`/reviews/${r.id}`} className={styles.card}>
-              <img src={r.image} alt={r.title} loading="lazy" />
-              <span className="kicker">{label(r.subcategory)}</span>
-              <span className={styles.cardHed}>{headline(r)}</span>
-              <span className={styles.meta}>
-                {r.title} · <strong>{r.rating} / 5</strong>
-              </span>
+      <section className="page">
+        <div className={styles.sectionHead}>
+          <h2>Browse by category</h2>
+        </div>
+        <div className={styles.categories}>
+          {Object.entries(CATEGORIES).map(([key, cat]) => (
+            <Link key={key} to={`/category/${key}`} className={styles.category}>
+              <strong>{cat.name}</strong>
+              <span>{counts[key] ? `${counts[key]} ${counts[key] === 1 ? 'verdict' : 'verdicts'}` : 'Coming soon'}</span>
             </Link>
           ))}
         </div>
-        <Link to="/reviews" className={styles.allLink}>Browse all reviews →</Link>
+      </section>
+
+      <section className="page">
+        <div className={styles.how}>
+          <LogoMark size={40} />
+          <div>
+            <h2>How a verdict is made</h2>
+            <ol className={styles.steps}>
+              <li><strong>Gather</strong> expert reviews from trusted sites and owner opinions from sources that allow it.</li>
+              <li><strong>Analyze</strong> every claim and flag where sources disagree.</li>
+              <li><strong>Write</strong> the page with AI from those sources only, each claim linked.</li>
+              <li><strong>Check</strong>: an editor reads every draft and approves it before it goes live.</li>
+            </ol>
+            <Link to="/how-we-make-verdicts">Read the full method and the score formula</Link>
+          </div>
+        </div>
       </section>
     </div>
   );
 }
-
-export default Home;

@@ -1,0 +1,6 @@
+.head { padding: 2.5rem 0 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.chip, .chipActive { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); font-size: 0.9rem; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chipActive { background: var(--accent); border-color: var(--accent); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }

@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function HowToChooseBestSSD() {
-  const blogUrl = 'https://thebuyingtimes.vercel.app/blog/how-to-choose-best-ssd';
+  const blogUrl = 'https://buyingverdict.com/blog/how-to-choose-best-ssd';
   const blogTitle = 'How to Choose the Best SSD';
   const description = 'Learn what to look for in a great SSD—speed, endurance, DRAM cache, and compatibility. Discover our top pick for 2025.';
-  const image = 'https://thebuyingtimes.vercel.app/images/samsung-t5-ssd.jpg'; // Replace with your actual image path if needed
+  const image = 'https://buyingverdict.com/images/samsung-t5-ssd.jpg'; // Replace with your actual image path if needed
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -17,7 +17,7 @@ function HowToChooseBestSSD() {
     "datePublished": "2025-07-01",
     "author": {
       "@type": "Organization",
-      "name": "Buying Times"
+      "name": "Buying Verdict"
     },
     "image": image
   };
@@ -25,12 +25,12 @@ function HowToChooseBestSSD() {
   return (
     <div className={styles.postContainer}>
       <Helmet>
-        <title>{blogTitle} | The Buying Times</title>
+        <title>{blogTitle} | Buying Verdict</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={blogUrl} />
 
         {/* Open Graph */}
-        <meta property="og:title" content={`${blogTitle} | The Buying Times`} />
+        <meta property="og:title" content={`${blogTitle} | Buying Verdict`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={blogUrl} />
@@ -38,7 +38,7 @@ function HowToChooseBestSSD() {
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${blogTitle} | The Buying Times`} />
+        <meta name="twitter:title" content={`${blogTitle} | Buying Verdict`} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
 

@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function HowToChooseABlender() {
-  const blogUrl = 'https://thebuyingtimes.vercel.app/blog/how-to-choose-a-blender';
+  const blogUrl = 'https://buyingverdict.com/blog/how-to-choose-a-blender';
   const blogTitle = 'How to Choose a Blender';
   const description = 'Learn what to look for when choosing a blender. Discover why the Ninja SS151 TWISTi Blender is one of our top picks for 2025.';
-  const image = 'https://thebuyingtimes.vercel.app/images/ninja-ss151-blender.jpg'; // Replace with your actual blog image if available
+  const image = 'https://buyingverdict.com/images/ninja-ss151-blender.jpg'; // Replace with your actual blog image if available
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -17,7 +17,7 @@ function HowToChooseABlender() {
     "datePublished": "2025-07-01",
     "author": {
       "@type": "Organization",
-      "name": "Buying Times"
+      "name": "Buying Verdict"
     },
     "image": image
   };
@@ -25,12 +25,12 @@ function HowToChooseABlender() {
   return (
     <div className={styles.postContainer}>
       <Helmet>
-        <title>{blogTitle} | The Buying Times</title>
+        <title>{blogTitle} | Buying Verdict</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={blogUrl} />
 
         {/* Open Graph */}
-        <meta property="og:title" content={`${blogTitle} | The Buying Times`} />
+        <meta property="og:title" content={`${blogTitle} | Buying Verdict`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={blogUrl} />
@@ -38,7 +38,7 @@ function HowToChooseABlender() {
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${blogTitle} | The Buying Times`} />
+        <meta name="twitter:title" content={`${blogTitle} | Buying Verdict`} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
 

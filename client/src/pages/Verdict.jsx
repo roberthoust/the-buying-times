@@ -1,0 +1,279 @@
+import { useParams, Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
+import Refs from '../components/Refs';
+import CheckPriceButton from '../components/CheckPriceButton';
+import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
+import { getVerdict, getLegacyTitle, formatDate } from '../lib/verdicts';
+import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../lib/score';
+import { CATEGORIES, SITE_NAME, absoluteUrl } from '../lib/site';
+import LegacyReview from './LegacyReview';
+import PageNotFound from './PageNotFound';
+import styles from './Verdict.module.css';
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function ClaimList({ items, index, className }) {
+  return (
+    <ul className={className}>
+      {items.map((item) => (
+        <li key={item.text}>
+          {item.text}
+          <Refs ids={item.sources} index={index} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function Verdict() {
+  const { slug } = useParams();
+  const v = getVerdict(slug);
+  if (!v) {
+    const legacyTitle = getLegacyTitle(slug);
+    return legacyTitle ? <LegacyReview title={legacyTitle} slug={slug} /> : <PageNotFound />;
+  }
+
+  const c = v.computed;
+  const index = Object.fromEntries(v.sources.map((s, i) => [s.id, i + 1]));
+  const expertScores = Object.fromEntries(c.experts.map((e) => [e.id, e.value]));
+  const cat = CATEGORIES[v.category];
+  const subName = cat?.subcategories?.[v.subcategory];
+  const path = `/reviews/${v.slug}`;
+  const evidence = `Based on ${plural(c.expertCount, 'expert review', 'expert reviews')} and ${plural(c.ownerCount, 'owner opinion', 'owner opinions')}`;
+  const description = `${v.productName} verdict: ${v.verdict.summary}`.slice(0, 300);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Review',
+    name: `${v.productName} verdict`,
+    url: absoluteUrl(path),
+    datePublished: v.published,
+    dateModified: v.updated,
+    author: { '@type': 'Organization', name: SITE_NAME },
+    publisher: { '@type': 'Organization', name: SITE_NAME },
+    reviewBody: v.verdict.summary,
+    itemReviewed: { '@type': 'Product', name: v.productName, brand: { '@type': 'Brand', name: v.brand }, image: absoluteUrl(v.image) },
+    ...(!c.preliminary && c.score !== null
+      ? { reviewRating: { '@type': 'Rating', ratingValue: c.score, bestRating: 10, worstRating: 0 } }
+      : {}),
+  };
+
+  return (
+    <article className={`page ${styles.article}`}>
+      <Seo title={`${v.productName} review: the verdict`} description={description} path={path} image={v.image} type="article" jsonLd={jsonLd} />
+
+      {/* 1. Headline, image, price button */}
+      <header className={styles.header}>
+        <div className={styles.headText}>
+          <p className="eyebrow">
+            <Link to={`/category/${v.category}`}>{cat?.name}</Link>
+            {subName && (
+              <>
+                {' / '}
+                <Link to={`/category/${v.category}/${v.subcategory}`}>{subName}</Link>
+              </>
+            )}
+          </p>
+          <h1>{v.productName}: the verdict</h1>
+          <p className={styles.meta}>
+            {evidence} · Updated {formatDate(v.updated)}
+          </p>
+          <AffiliateDisclosure />
+          <CheckPriceButton amazon={v.amazon} />
+          <p className={styles.priceNote}>Prices change often, so we link to Amazon for the current price.</p>
+        </div>
+        <div className={styles.headImage}>
+          <img src={v.image} alt={v.imageAlt || v.productName} width="560" height="420" />
+        </div>
+      </header>
+
+      <TransparencyNote />
+
+      {/* 2. The Verdict box */}
+      <section className={styles.verdictBox} aria-labelledby="verdict-heading">
+        <div className={styles.verdictScore}>
+          <ScoreBadge score={c.score} label={c.label} size="lg" />
+          <VerdictLabel label={c.label} preliminary={c.preliminary} />
+        </div>
+        <div className={styles.verdictBody}>
+          <h2 id="verdict-heading">The Verdict</h2>
+          <p className={styles.verdictLine}>{v.verdict.summary}</p>
+          <div className={styles.fitGrid}>
+            <div>
+              <h4>Best for</h4>
+              <ClaimList items={v.verdict.bestFor} index={index} className={styles.fitList} />
+            </div>
+            <div>
+              <h4>Skip it if</h4>
+              <ClaimList items={v.verdict.skipIf} index={index} className={styles.fitList} />
+            </div>
+          </div>
+          <p className={styles.evidence}>{evidence}.</p>
+          {c.preliminary && (
+            <p className={styles.prelimNote}>
+              Preliminary score: it uses expert reviews only. A full verdict needs at least {MIN_EXPERTS} expert reviews and{' '}
+              {MIN_OWNER_OPINIONS} owner opinions; this product has {c.ownerCount} so far.{' '}
+              <Link to="/how-we-make-verdicts#score">How the score works</Link>
+            </p>
+          )}
+        </div>
+      </section>
+
+      <div className={styles.columns}>
+        <div className={styles.main}>
+          {/* 3. What experts say */}
+          <section className={styles.section} aria-labelledby="experts">
+            <h2 id="experts">What experts say</h2>
+            <p>{v.experts.summary}</p>
+            {v.experts.points.map((p) => (
+              <div key={p.heading} className={styles.point}>
+                <h3>{p.heading}</h3>
+                <p>
+                  {p.text}
+                  <Refs ids={p.sources} index={index} />
+                </p>
+              </div>
+            ))}
+            <table className={styles.table}>
+              <caption className="visually-hidden">Expert scores</caption>
+              <thead>
+                <tr><th scope="col">Review</th><th scope="col">Score (0-10)</th><th scope="col">How we got it</th></tr>
+              </thead>
+              <tbody>
+                {v.sources.filter((s) => s.type === 'expert').map((s) => (
+                  <tr key={s.id}>
+                    <td><a href={s.url} target="_blank" rel="noopener">{s.outlet}</a></td>
+                    <td className={styles.num}>{expertScores[s.id]?.toFixed(1) ?? '–'}</td>
+                    <td className="muted">{s.score?.basis === 'published' ? s.score.label : `Editor reading of the review: ${s.score?.label}`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          {/* 4. What owners say */}
+          <section className={styles.section} aria-labelledby="owners">
+            <h2 id="owners">What owners say</h2>
+            <p>{v.owners.summary}</p>
+            <div className={styles.ownerStats}>
+              <div><strong>{c.ownerCount}</strong><span>owner {c.ownerCount === 1 ? 'opinion' : 'opinions'}</span></div>
+              <div>
+                <strong>{typeof v.owners.positiveShare === 'number' ? `${v.owners.positiveShare}%` : '–'}</strong>
+                <span>positive{typeof v.owners.positiveShare === 'number' ? '' : ' (not enough data yet)'}</span>
+              </div>
+            </div>
+            <div className={styles.fitGrid}>
+              <div>
+                <h4>Top praise</h4>
+                <ClaimList items={v.owners.praises} index={index} className={styles.plusList} />
+              </div>
+              <div>
+                <h4>Top complaints</h4>
+                <ClaimList items={v.owners.complaints} index={index} className={styles.minusList} />
+              </div>
+            </div>
+            {v.owners.problemsOverTime?.length > 0 && (
+              <>
+                <h3>Common problems over time</h3>
+                <ClaimList items={v.owners.problemsOverTime} index={index} />
+              </>
+            )}
+          </section>
+
+          {v.editorNotes && (
+            <section className={`${styles.section} ${styles.editor}`} id="editor-notes" aria-labelledby="editor">
+              <h2 id="editor">From our editor, who owns one</h2>
+              <p className="muted">{v.editorNotes.intro} These are first-hand notes, not an AI summary.</p>
+              {v.editorNotes.sections.map((s) => (
+                <div key={s.heading} className={styles.point}>
+                  <h3>{s.heading}</h3>
+                  <p>{s.text}</p>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* 5. Where they disagree */}
+          {v.disagreements?.length > 0 && (
+            <section className={styles.section} aria-labelledby="disagree">
+              <h2 id="disagree">Where they disagree</h2>
+              {v.disagreements.map((d) => (
+                <div key={d.topic} className={styles.point}>
+                  <h3>{d.topic}</h3>
+                  <p>
+                    {d.text}
+                    <Refs ids={d.sources} index={index} />
+                  </p>
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+
+        <aside className={styles.side}>
+          {/* 6. Specs and alternatives */}
+          <section className={styles.card} aria-labelledby="specs">
+            <h2 id="specs" className={styles.sideHeading}>Specs</h2>
+            <dl className={styles.specs}>
+              {v.specs.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>
+                    {s.value}
+                    <Refs ids={[s.source]} index={index} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section className={styles.card} aria-labelledby="alts">
+            <h2 id="alts" className={styles.sideHeading}>Alternatives to consider</h2>
+            {v.alternatives.map((a) => (
+              <div key={a.name} className={styles.alt}>
+                <h3>{a.slug ? <Link to={`/reviews/${a.slug}`}>{a.name}</Link> : a.name}</h3>
+                <p>
+                  {a.text}
+                  <Refs ids={a.sources} index={index} />
+                </p>
+              </div>
+            ))}
+          </section>
+          <div className={styles.card}>
+            <CheckPriceButton amazon={v.amazon} small />
+          </div>
+        </aside>
+      </div>
+
+      {/* 7. Sources */}
+      <section className={styles.section} aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol className={styles.sources}>
+          {v.sources.map((s) => (
+            <li key={s.id} id={`source-${s.id}`}>
+              <a href={s.url} {...(s.url.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}>
+                {s.outlet}: {s.title}
+              </a>
+              <span className="muted">
+                {' '}
+                ({s.type === 'expert' ? 'expert review' : s.type === 'owner' ? 'owner' : 'specs'}
+                {s.author ? `, ${s.author}` : ''}
+                {s.published ? `, published ${formatDate(s.published)}` : ''}; checked {formatDate(s.checked)})
+              </span>
+              {s.quote && <q className={styles.quote}>{s.quote}</q>}
+            </li>
+          ))}
+        </ol>
+        <p className="muted">
+          Last updated {formatDate(v.updated)}. <Link to="/how-we-make-verdicts">How we make verdicts</Link>
+        </p>
+      </section>
+
+      {/* 8. Transparency and disclosure */}
+      <footer className={styles.pageFooter}>
+        <TransparencyNote />
+        <AffiliateDisclosure />
+      </footer>
+    </article>
+  );
+}

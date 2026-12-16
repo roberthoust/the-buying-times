@@ -1,0 +1,359 @@
+{
+  "slug": "jbl-charge-5",
+  "productName": "JBL Charge 5",
+  "title": "JBL Charge 5 Portable Bluetooth Speaker",
+  "brand": "JBL",
+  "category": "tech",
+  "subcategory": "speakers",
+  "image": "/images/reviews/jbl-charge-5/cover.jpg",
+  "imageAlt": "JBL Charge 5 portable Bluetooth speaker",
+  "amazon": {
+    "url": "https://amzn.to/43Tkscy"
+  },
+  "published": "2026-12-15",
+  "updated": "2026-12-15",
+  "verdict": {
+    "summary": "A loud, tough portable speaker that every expert review we read recommends; the trade-offs are no wired aux input and a bare-bones app.",
+    "bestFor": [
+      {
+        "text": "Beach, pool and camping trips, where its dust and water protection matters",
+        "sources": [
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "text": "Long days away from an outlet, with up to 20 hours of rated playback",
+        "sources": [
+          "s2",
+          "s6"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You need a 3.5 mm wired input",
+        "sources": [
+          "s2",
+          "s3",
+          "s5"
+        ]
+      },
+      {
+        "text": "You want to tune the sound with an equalizer in the app",
+        "sources": [
+          "s1",
+          "s3",
+          "s5"
+        ]
+      },
+      {
+        "text": "You will mostly listen indoors",
+        "sources": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Five expert reviews agree the Charge 5 is loud, balanced and built to survive the outdoors. They split on value and on how much the missing features matter.",
+    "points": [
+      {
+        "heading": "Sound",
+        "text": "Reviewers describe balanced, loud sound with strong bass. What Hi-Fi? hears clearer detail and a wider soundstage than the Charge 4, while Trusted Reviews says the treble could be better and TechRadar notes distortion at high volume.",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "heading": "Durability",
+        "text": "It is rated IP67 against dust and water. Popular Science dunked it in a bathtub and handled it roughly without damage.",
+        "sources": [
+          "s3",
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "heading": "Battery",
+        "text": "JBL rates it at up to 20 hours. Tom's Guide got about 15 hours at mostly low volume with roughly a quarter left, and Popular Science got about 17 hours over three days. A full charge takes about 4 hours, which TechRadar calls slow.",
+        "sources": [
+          "s1",
+          "s2",
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "heading": "Missing features",
+        "text": "There is no 3.5 mm aux input, the app has no equalizer, and PartyBoost does not link with older JBL speakers such as the Charge 4.",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s5"
+        ]
+      },
+      {
+        "heading": "Extras",
+        "text": "A USB port lets it charge a phone like a power bank.",
+        "sources": [
+          "s4",
+          "s5"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 1,
+    "positiveShare": null,
+    "summary": "Owner data is still limited: so far it comes from our editor, who has owned a Charge 5 for more than three years. The full owner summary arrives once we have at least 20 owner opinions.",
+    "praises": [
+      {
+        "text": "Still works well after more than three years of regular use",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Battery lasts about 18 to 20 hours per charge",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Mild distortion when the battery runs very low, which clears after charging",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": []
+  },
+  "disagreements": [
+    {
+      "topic": "Battery life",
+      "text": "Our editor gets about 18 to 20 hours, close to JBL's 20-hour rating. Tom's Guide measured about 15 hours and Popular Science about 17; Popular Science notes that playing at full volume shortens runtime.",
+      "sources": [
+        "o1",
+        "s1",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "topic": "Distortion",
+      "text": "TechRadar hears distortion at high volume. Our editor only notices it when the battery is nearly empty.",
+      "sources": [
+        "s2",
+        "o1"
+      ]
+    },
+    {
+      "topic": "Value",
+      "text": "Tom's Guide says it costs more than some stronger rivals, while What Hi-Fi? calls it one of the best-sounding portable speakers under about $200.",
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Rated battery life",
+      "value": "Up to 20 hours",
+      "source": "s6"
+    },
+    {
+      "label": "Charging time",
+      "value": "About 4 hours",
+      "source": "s6"
+    },
+    {
+      "label": "Water and dust rating",
+      "value": "IP67",
+      "source": "s6"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.1",
+      "source": "s6"
+    },
+    {
+      "label": "Output power",
+      "value": "40 W",
+      "source": "s6"
+    },
+    {
+      "label": "Weight",
+      "value": "2.11 lb (0.96 kg)",
+      "source": "s6"
+    },
+    {
+      "label": "Size",
+      "value": "8.7 x 3.76 x 3.67 in",
+      "source": "s6"
+    },
+    {
+      "label": "Power bank",
+      "value": "Yes, built in",
+      "source": "s6"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "JBL Charge 4",
+      "text": "The older model. It is water-resistant but not dust-rated (IPX7), and What Hi-Fi? finds the Charge 5 clearer and more detailed.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "name": "JBL Charge 5 Wi-Fi",
+      "text": "Adds AirPlay 2, Spotify Connect, Chromecast and Alexa over Wi-Fi. What Hi-Fi? lists it about $60 higher, with up to 6 hours to charge and no PartyBoost.",
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "editorNotes": {
+    "author": "Buying Verdict editor",
+    "intro": "Our editor owns this speaker and wrote these notes from more than three years of use.",
+    "sections": [
+      {
+        "heading": "Built to Last and Ready for Anywhere",
+        "text": "After more than three years of regular use, my JBL Charge 5 still performs flawlessly. Its IP67 rating protects it from water and dust, and the rubberized edges handle drops and scuffs easily. The compact form and strong battery make it perfect for travel, work, or outdoor use."
+      },
+      {
+        "heading": "Crisp, Loud, and Energetic Sound",
+        "text": "The Charge 5 produces impressively crisp highs and full mids while maintaining JBL’s trademark punchy bass. It gets loud enough to fill a backyard or large room without distortion at normal charge levels, delivering balanced clarity even at max volume. The dedicated tweeter and racetrack woofer give the sound real depth for its size."
+      },
+      {
+        "heading": "Battery and Power-Bank Functionality",
+        "text": "Battery endurance remains around 18–20 hours per charge, and it doubles as a power bank for phones via USB-A. USB-C input makes recharging quick and simple, keeping it ready for long trips or daily use. The only flaw I’ve noticed is mild audio distortion when the battery runs very low, which clears up immediately after charging."
+      },
+      {
+        "heading": "Connectivity and App Support",
+        "text": "Bluetooth 5.1 provides a steady connection with minimal lag. It can sync with other JBL PartyBoost speakers for a wider stereo field. The JBL Portable app allows firmware updates and playback control, though advanced EQ is limited."
+      },
+      {
+        "heading": "Verdict",
+        "text": "The JBL Charge 5 remains one of the most reliable and best-sounding portable speakers under $200. Its loud, crisp output, rugged durability, and long battery life make it an easy recommendation for anyone who wants a speaker that just works—and keeps working."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "JBL Charge 5 review",
+      "url": "https://www.tomsguide.com/reviews/jbl-charge-5",
+      "author": "Michael Gowan",
+      "published": "2021-04-23",
+      "checked": "2026-12-15",
+      "score": {
+        "value": 7.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Recommends with reservations"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "JBL Charge 5 review",
+      "url": "https://www.techradar.com/reviews/jbl-charge-5",
+      "author": "Lewis Leong",
+      "published": "2021-05",
+      "checked": "2026-12-15",
+      "score": {
+        "value": 9.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Highly recommends"
+      }
+    },
+    {
+      "id": "s3",
+      "type": "expert",
+      "outlet": "What Hi-Fi?",
+      "title": "JBL Charge 5 review",
+      "url": "https://www.whathifi.com/reviews/jbl-charge-5",
+      "author": "What Hi-Fi? staff",
+      "published": "2021",
+      "checked": "2026-12-15",
+      "score": {
+        "value": 4.67,
+        "scale": 5,
+        "basis": "published",
+        "label": "Average of published scores: sound 5, features 4, build 5"
+      }
+    },
+    {
+      "id": "s4",
+      "type": "expert",
+      "outlet": "Trusted Reviews",
+      "title": "JBL Charge 5 review",
+      "url": "https://www.trustedreviews.com/reviews/jbl-charge-5",
+      "checked": "2026-12-15",
+      "quote": "one of the best-sounding efforts in its price bracket",
+      "score": {
+        "value": 8.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Recommends"
+      }
+    },
+    {
+      "id": "s5",
+      "type": "expert",
+      "outlet": "Popular Science",
+      "title": "JBL Charge 5 review: Rugged, portable Bluetooth speaker with battery to spare",
+      "url": "https://www.popsci.com/reviews/jbl-charge-5-review/",
+      "author": "Carsen Joenk",
+      "published": "2022-02-15",
+      "checked": "2026-12-15",
+      "quote": "has all the things you want in the best portable Bluetooth speaker",
+      "score": {
+        "value": 9.0,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Highly recommends"
+      }
+    },
+    {
+      "id": "s6",
+      "type": "spec",
+      "outlet": "JBL",
+      "title": "JBL Charge 5 support and specifications",
+      "url": "https://support.jbl.com/us/en/speakers/CHARGE5-.html",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "s7",
+      "type": "spec",
+      "outlet": "What Hi-Fi?",
+      "title": "JBL Charge 5 Wi-Fi review",
+      "url": "https://www.whathifi.com/reviews/jbl-charge-5-wi-fi",
+      "published": "2023-09-26",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "Buying Verdict editor",
+      "title": "Owner notes, 3+ years of use",
+      "url": "#editor-notes",
+      "author": "Buying Verdict editor",
+      "checked": "2026-12-15"
+    }
+  ]
+}

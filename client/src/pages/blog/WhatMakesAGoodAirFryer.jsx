@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import styles from './BlogPost.module.css';
 
 function WhatMakesAGoodAirFryer() {
-  const blogUrl = 'https://thebuyingtimes.vercel.app/blog/what-makes-a-good-air-fryer';
+  const blogUrl = 'https://buyingverdict.com/blog/what-makes-a-good-air-fryer';
   const blogTitle = 'What Makes a Good Air Fryer?';
   const description = 'Explore key features to look for in an air fryer—from size to performance. See why the Ninja AF101 is our top choice for 2025.';
-  const image = 'https://thebuyingtimes.vercel.app/images/ninja-af101-air-fryer.jpg'; // replace with actual image if available
+  const image = 'https://buyingverdict.com/images/ninja-af101-air-fryer.jpg'; // replace with actual image if available
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -17,7 +17,7 @@ function WhatMakesAGoodAirFryer() {
     "datePublished": "2025-07-01",
     "author": {
       "@type": "Organization",
-      "name": "Buying Times"
+      "name": "Buying Verdict"
     },
     "image": image
   };
@@ -25,12 +25,12 @@ function WhatMakesAGoodAirFryer() {
   return (
     <div className={styles.postContainer}>
       <Helmet>
-        <title>{blogTitle} | The Buying Times</title>
+        <title>{blogTitle} | Buying Verdict</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={blogUrl} />
 
         {/* Open Graph */}
-        <meta property="og:title" content={`${blogTitle} | The Buying Times`} />
+        <meta property="og:title" content={`${blogTitle} | Buying Verdict`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={blogUrl} />
@@ -38,7 +38,7 @@ function WhatMakesAGoodAirFryer() {
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${blogTitle} | The Buying Times`} />
+        <meta name="twitter:title" content={`${blogTitle} | Buying Verdict`} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
 
