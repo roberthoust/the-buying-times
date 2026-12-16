@@ -36,6 +36,8 @@ export function statusBadge(draft) {
   if (draft.factCheckErrors > 0 || (gate.reasons || []).some((r) => /fact-check error/i.test(r))) {
     return { text: 'Needs your decision', tone: 'check' };
   }
+  // A page can't go live without a photo (cards don't know about an editor-added one until it's saved).
+  if (draft.status === 'pending' && !draft.imageCandidate && !draft.hasImageCandidate && !draft.hasLocalImage) return { text: 'Needs a photo', tone: 'check' };
   return { text: 'Ready to publish', tone: 'ready' };
 }
 
