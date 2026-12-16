@@ -6,7 +6,10 @@ The pipeline turns a product name and Amazon ASIN into a **draft** verdict. It n
 cd client
 npm run verdict -- "Product name" --asin B0XXXXXXXX   # one product
 npm run queue                                          # next products in the /admin queue
+npm run scout -- "Product name" ["Another"]            # check reviews first, about $0.04 each
 ```
+
+**Check before you queue.** `npm run scout` (`client/pipeline/scout.js`) runs a few web searches limited to the established outlets in `EXPERT_OUTLETS` (`config.js`) and counts their full reviews of that exact model, using the same rules as the full run (no paywalled, summary or deal pages, robots.txt must allow it). Fewer than 3 means the full run would most likely stop. It also says when a newer model has replaced the product. It reads search results only, so it can miss a review, and it can't see Amazon: still check the Amazon page shows a price. The same check is the "Check reviews" button in /admin; that button needs `ANTHROPIC_API_KEY` set on Vercel too.
 
 Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude calls), `client/pipeline/config.js` (models, prices, limits).
 

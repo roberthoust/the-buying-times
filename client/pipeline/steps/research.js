@@ -49,6 +49,35 @@ const DEAL = /\b(deals?|on sale|sale price|black[- ]friday|cyber[- ]monday|prime
 export const isDealPost = (r) => DEAL.test(`${r.title || ''} ${(() => { try { return decodeURIComponent(new URL(r.url).pathname).replace(/[-/]/g, ' '); } catch { return ''; } })()}`);
 export const PER_FEATURE_SCORES = ['rtings.com'];
 const hostOf = (url) => { try { return new URL(url).hostname; } catch { return ''; } };
+const onSite = (host, list) => list.some((d) => host === d || host.endsWith(`.${d}`));
+
+// Only https pages, and never a blocked site (a bad URL is dropped, not a crash).
+export function usable(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && !onSite(u.hostname, BLOCKED_DOMAINS);
+  } catch {
+    return false;
+  }
+}
+
+// Why a page can't count as an expert review, or null if it can.
+export function unusableReason(r) {
+  const host = hostOf(r.url);
+  if (onSite(host, PAYWALLED_SITES)) return 'members-only, so it can’t be checked';
+  if (onSite(host, AGGREGATOR_SITES)) return 'it summarizes other people’s reviews';
+  if (!usable(r.url)) return 'that site can’t be used';
+  if (isDealPost(r)) return 'it’s a deals post, not a review';
+  return null;
+}
+
+// Where to look for expert reviews, by product type (shared with the scout).
+export const OUTLET_GUIDE = `   - tech, audio, TVs, computers: Tom's Guide, TechRadar, Engadget, What Hi-Fi?, SoundGuys, Tom's Hardware, Notebookcheck, Laptop Mag, TechGearLab
+   - music and studio gear: MusicRadar, Sound On Sound, Production Expert
+   - kitchen and small appliances: The Kitchn, Taste of Home, Food Network, Reviewed (USA Today), TechGearLab, Tom's Guide, TechRadar, T3, Trusted Reviews, Apartment Therapy, NBC Select, Consumer Reports
+   - coffee and espresso: Homegrounds, Tom's Guide, TechRadar, T3, Trusted Reviews, Reviewed (USA Today)
+   - vacuums, air purifiers, humidifiers and cleaning: Vacuum Wars, TechGearLab, Tom's Guide, TechRadar, Reviewed (USA Today), Trusted Reviews, T3, Popular Science
+   - bags and outdoor: OutdoorGearLab`;
 
 export async function research(product, { costLog, client, fetchImpl = fetch } = {}) {
   const tools = [
@@ -61,12 +90,7 @@ The name above may carry shop details such as a size or capacity. Reviewers ofte
 Spend your searches and fetches on expert reviews first (step 1 and 2). Use at most 2 fetches for the spec page and photo (steps 3 and 5), and do them last.
 
 1. Find 3 to 6 full expert reviews of this exact product from established publications. Good places to look, by product type:
-   - tech, audio, TVs, computers: Tom's Guide, TechRadar, Engadget, What Hi-Fi?, SoundGuys, Tom's Hardware, Notebookcheck, Laptop Mag, TechGearLab
-   - music and studio gear: MusicRadar, Sound On Sound, Production Expert
-   - kitchen and small appliances: The Kitchn, Taste of Home, Food Network, Reviewed (USA Today), BBC Good Food, TechGearLab, Tom's Guide, TechRadar, T3, Trusted Reviews, Apartment Therapy, NBC Select, Consumer Reports
-   - coffee and espresso: Homegrounds, Tom's Guide, TechRadar, T3, Trusted Reviews, Reviewed (USA Today)
-   - vacuums, air purifiers, humidifiers and cleaning: Vacuum Wars, TechGearLab, Tom's Guide, TechRadar, Reviewed (USA Today), Trusted Reviews, T3, Popular Science
-   - bags and outdoor: OutdoorGearLab, Travel + Leisure
+${OUTLET_GUIDE}
    ${NO_AI_OUTLETS.join(', ')} can't be used (they don't allow it); don't search for them. Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
    An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score. Deal and sale posts ("on sale for Black Friday", "best deals", "should you buy it in the sale") are not reviews either, even from a review site.
    A published score is the outlet's one overall score for the product. If the outlet only rates separate uses or features (one score per use, no overall score), give no published score and say whether the review recommends it.
@@ -101,27 +125,10 @@ Write your notes with the URL of every page you used.`;
   };
   structured.expertReviews = (await Promise.all(structured.expertReviews.map(async (r) => ((await keep(r)) ? r : null)))).filter(Boolean);
   structured.specSources = (await Promise.all(structured.specSources.map(async (s) => ((await keep(s)) ? s : null)))).filter(Boolean);
-  // Only https pages, and never a blocked site (a bad URL is dropped, not a crash).
-  const usable = (url) => {
-    try {
-      const u = new URL(url);
-      return u.protocol === 'https:' && !BLOCKED_DOMAINS.some((d) => u.hostname === d || u.hostname.endsWith(`.${d}`));
-    } catch {
-      return false;
-    }
-  };
   // Pages that can't count as expert reviews, and why (shown to the editor as notes).
   const notUsed = [];
-  const why = (r) => {
-    const host = hostOf(r.url);
-    if (PAYWALLED_SITES.some((d) => host === d || host.endsWith(`.${d}`))) return 'members-only, so it can’t be checked';
-    if (AGGREGATOR_SITES.some((d) => host === d || host.endsWith(`.${d}`))) return 'it summarizes other people’s reviews';
-    if (!usable(r.url)) return 'that site can’t be used';
-    if (isDealPost(r)) return 'it’s a deals post, not a review';
-    return null;
-  };
   structured.expertReviews = structured.expertReviews.filter((r) => {
-    const reason = why(r);
+    const reason = unusableReason(r);
     if (reason) notUsed.push(`Not used: ${r.outlet} (${reason}).`);
     return !reason;
   });

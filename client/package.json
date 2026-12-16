@@ -15,6 +15,7 @@
     "compare": "node scripts/compare.js",
     "test": "node --test tests/*.test.js",
     "queue": "node scripts/runQueue.js",
+    "scout": "node scripts/scout.js",
     "recheck": "node scripts/recheck.js",
     "schedule:install": "bash scripts/schedule.sh",
     "schedule:remove": "bash scripts/schedule.sh remove",
