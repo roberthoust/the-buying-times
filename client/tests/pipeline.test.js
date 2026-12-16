@@ -7,7 +7,7 @@ import { makeSession, passwordMatches, readCookie, sessionValid } from '../pipel
 import { gateFor } from '../pipeline/gate.js';
 import { NotEnoughSources, ownerStatsFrom, runPipeline, slugify } from '../pipeline/run.js';
 import { promptJson } from '../pipeline/prompts.js';
-import { safeImageUrl } from '../pipeline/image.js';
+import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.js';
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
@@ -311,4 +311,33 @@ test('review: a rebuilt verdict keeps the editor\'s first-hand notes and photo c
   assert.equal(live.imageCredit, 'Image: Acme');
   assert.equal(live.published, '2025-01-01');
   assert.equal(approved.status, 'approved');
+});
+
+test('photo type: decided by the file itself when the server says octet-stream', async () => {
+  const jpeg = await new (await import('jimp')).Jimp({ width: 800, height: 600, color: 0x3366ccff }).getBuffer('image/jpeg');
+  const serve = (bytes, type) => async (url) => (new URL(url).pathname === '/robots.txt'
+    ? { ok: false, status: 404, headers: new Headers(), text: async () => '' }
+    : { ok: true, status: 200, headers: new Headers({ 'content-type': type, 'content-length': String(bytes.length) }), arrayBuffer: async () => bytes });
+  const get = (bytes, type) => fetchOfficialImage({ imageUrl: 'https://img.brand.test/p.jpg' }, { fetchImpl: serve(bytes, type), brand: 'Sony' });
+
+  assert.equal(sniffImage(jpeg), 'image/jpeg');
+  const ok = await get(jpeg, 'application/octet-stream');
+  assert.equal(ok.reason, null);
+  assert.equal(ok.image.credit, 'Image: Sony');
+
+  const html = Buffer.from('<!doctype html><html><body>not an image</body></html>');
+  assert.match((await get(html, 'application/octet-stream')).reason, /not a JPEG, PNG or WebP/);
+  assert.match((await get(html, 'image/jpeg')).reason, /not a JPEG, PNG or WebP/); // a wrong label doesn't fool it
+  assert.match((await get(html, 'text/html')).reason, /Not a JPEG, PNG or WebP image \(text\/html\)/);
+  // A real WebP (Sony serves these) is accepted and saved as JPEG; a fake one is refused.
+  const { default: webpCodec } = await import('@jimp/wasm-webp');
+  const realWebp = Buffer.from(await webpCodec().encode((await (await import('jimp')).Jimp.read(jpeg)).bitmap));
+  assert.equal(sniffImage(realWebp), 'image/webp');
+  for (const type of ['image/webp', 'application/octet-stream']) {
+    const w = await get(realWebp, type);
+    assert.equal(w.reason, null, type);
+    assert.deepEqual([...Buffer.from(w.image.base64, 'base64').subarray(0, 3)], [0xff, 0xd8, 0xff]);
+  }
+  const fakeWebp = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 '), Buffer.alloc(32)]);
+  assert.match((await get(fakeWebp, 'image/webp')).reason, /Could not use the image/);
 });

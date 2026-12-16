@@ -13,6 +13,9 @@
   "functions": {
     "api/cron/check-links.js": {
       "includeFiles": "src/data/verdicts/**"
+    },
+    "api/admin/drafts.js": {
+      "includeFiles": "node_modules/@jsquash/webp/codec/dec/*.wasm"
     }
   },
   "crons": [
