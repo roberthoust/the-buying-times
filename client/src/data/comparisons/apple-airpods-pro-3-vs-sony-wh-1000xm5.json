@@ -1,0 +1,162 @@
+{
+  "slug": "apple-airpods-pro-3-vs-sony-wh-1000xm5",
+  "a": "apple-airpods-pro-3",
+  "b": "sony-wh-1000xm5",
+  "headline": "Apple AirPods Pro 3 vs Sony WH-1000XM5",
+  "summary": "These are different animals: tiny Apple earbuds versus big Sony over-ear headphones. Both are praised for noise cancelling. The AirPods add health and hearing features and suit iPhone owners. The XM5 runs longer per charge, takes calls well and plays nicely with Android.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You use an iPhone and want strong noise cancelling in a pocketable package. SoundGuys measured outside noise cut by about 90% on average.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You want workout heart rate tracking without a watch. DCRainmaker and Tom's Guide found it very accurate, though SoundGuys saw it struggle in hard exercise.",
+      "sources": [
+        "a:e5",
+        "a:e4",
+        "a:e2"
+      ]
+    },
+    {
+      "text": "You could use hearing help. Apple lists an FDA-authorized Hearing Aid feature and a Hearing Test, and some owners with hearing loss use them that way.",
+      "sources": [
+        "a:s1",
+        "a:e2",
+        "a:o1",
+        "a:o2"
+      ]
+    },
+    {
+      "text": "You sweat or get caught in rain. The AirPods are rated IP57, while the XM5 has no IP rating.",
+      "sources": [
+        "a:s1",
+        "b:e3"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You use Android. The XM5 supports LDAC and two-device connection, while reviewers say the AirPods lack proper Android support.",
+      "sources": [
+        "b:e3",
+        "b:s1",
+        "a:e2",
+        "a:e3"
+      ]
+    },
+    {
+      "text": "You take lots of calls. Experts praise the mics even in wind and by noisy roads, and owners call them a clear step up from the XM4.",
+      "sources": [
+        "b:e1",
+        "b:e4",
+        "b:e3",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "text": "You want to tweak the sound. SoundGuys praises the custom EQ; reviewers fault the AirPods for having no adjustable EQ.",
+      "sources": [
+        "b:e3",
+        "a:e2",
+        "a:e3"
+      ]
+    },
+    {
+      "text": "You want long listening sessions per charge. Sony rates up to 30 hours with noise cancelling, and SoundGuys measured about 32.",
+      "sources": [
+        "b:s1",
+        "b:e3"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Both are praised as strong. SoundGuys gave the AirPods 9.0/10 and the XM5 8.4/10, though they are different product types. Each has dissent: DCRainmaker calls the AirPods only pretty good, and What Hi-Fi? says Bose's QC Ultra blocks more than the XM5. About 19 AirPods owners report ANC weakening over weeks.",
+      "sources": [
+        "a:e2",
+        "b:e3",
+        "a:e5",
+        "b:e1",
+        "a:o2",
+        "a:o3"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "tie",
+      "text": "What Hi-Fi? likes both, calling the AirPods powerful and spacious and giving the XM5 5/5. Critics push back on both: TechGearLab says the AirPods' lows lack depth, and SoundGuys finds the XM5's mids recessed. Owners are split on each, but the XM5 at least offers an EQ to fix what you don't like.",
+      "sources": [
+        "a:e1",
+        "b:e1",
+        "a:e3",
+        "b:e3",
+        "a:o1",
+        "b:o1",
+        "b:o3"
+      ]
+    },
+    {
+      "heading": "Calls",
+      "winner": "b",
+      "text": "What Hi-Fi?, PC Gamer and SoundGuys all praise the XM5's mics, and 8 owners call them a step up. AirPods owners like their mics too, but TechGearLab shows two conflicting call-quality scores (9.6 and 6.3) on the same page. The Sony case is simply better documented.",
+      "sources": [
+        "b:e1",
+        "b:e4",
+        "b:e3",
+        "b:o1",
+        "a:o1",
+        "a:e3"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "b",
+      "text": "Sony rates up to 30 hours with noise cancelling; Apple rates up to 8 hours per bud and 24 with the case. Experts call the XM5's battery average, not class-leading, and about 10 AirPods owners say the case drains faster than the Pro 2's. Raw runtime still goes to Sony.",
+      "sources": [
+        "b:s1",
+        "a:s1",
+        "b:e4",
+        "b:e1",
+        "a:o1",
+        "a:o2"
+      ]
+    },
+    {
+      "heading": "Extras",
+      "winner": "a",
+      "text": "The AirPods pack a heart rate sensor, Hearing Test, FDA-authorized Hearing Aid feature, Live Translation and IP57 water resistance. The XM5 has no IP rating and no aptX, and can't use LDAC and multipoint at once. Sony does counter with a custom EQ and Find My Device support.",
+      "sources": [
+        "a:s1",
+        "b:e1",
+        "b:e2",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Long-term reliability",
+      "winner": "tie",
+      "text": "Neither escapes owner complaints. AirPods owners most often report ANC weakening, plus some Bluetooth and charging glitches. XM5 owners most often report hinge breaks (11 owners), earcup static and charging failures, though some report years of trouble-free use.",
+      "sources": [
+        "a:o2",
+        "a:o3",
+        "a:o1",
+        "a:o5",
+        "b:o2",
+        "b:o3",
+        "b:o5",
+        "b:o6"
+      ]
+    }
+  ],
+  "bottomLine": "iPhone owners who want earbuds with health and hearing extras should take the AirPods Pro 3, about $249 at launch. Android users, heavy callers and over-ear fans should take the XM5, about $399 at launch, but should watch that hinge. ",
+  "published": "2026-12-16",
+  "updated": "2026-12-16"
+}
