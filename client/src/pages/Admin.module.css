@@ -70,8 +70,16 @@ input[type='password'], input[type='text'], input[type='url'] { padding: 10px 12
 .blockers { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
 .blockers li { padding: 10px 12px; border-radius: 8px; background: var(--skip-soft); color: var(--skip); font-weight: 600; }
 .musts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.musts label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; }
+.musts li { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding-bottom: 8px; }
+.musts label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px 4px; cursor: pointer; }
 .musts input { margin-top: 4px; width: 18px; height: 18px; }
+.ratingBox { flex: none; display: grid; justify-items: center; align-content: center; min-width: 86px; padding: 6px 10px; border-radius: 8px; background: var(--consider-soft); color: var(--consider); text-align: center; }
+.linkButton { background: none; border: none; padding: 4px 0 0 40px; color: var(--accent); font-size: 0.88rem; text-decoration: underline; }
+.changeScore { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 12px 0 40px; font-size: 0.92rem; }
+.changeScore input { width: 80px; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font: inherit; }
+.cardCheck { margin: 6px 0 2px; font-size: 0.85rem; font-weight: 600; color: var(--consider); }
+.ratingBox small { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.ratingBox strong { font-size: 1.35rem; line-height: 1.2; }
 .musts em { color: var(--muted); font-style: normal; font-size: 0.88rem; }
 .where { color: var(--muted); font-size: 0.82rem; }
 .fyi { margin-top: 12px; }

@@ -5,6 +5,7 @@
 // optional queue.json. Changes (approve, reject...) live in memory only.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { ratingChecksFor } from '../src/pages/admin/status.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -17,7 +18,7 @@ export function adminMock(dir) {
     id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
     factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length, costUsd: d.cost?.totalUsd ?? null,
     brand: d.verdict.brand, headline: d.verdict.headline || null, image: d.verdict.image || null,
-    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null,
+    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null, ratingChecks: ratingChecksFor(d),
   });
   const json = (res, code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
   const readBody = (req) => new Promise((ok) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => ok(b ? JSON.parse(b) : {})); });

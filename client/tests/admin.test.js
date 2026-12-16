@@ -1,7 +1,7 @@
 // Plain-English status mapping for /admin (src/pages/admin/status.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { basisLine, bucketOf, checklistFor, photoFor, statusBadge, stoppedReason } from '../src/pages/admin/status.js';
+import { basisLine, bucketOf, checklistFor, photoFor, ratingChecksFor, statusBadge, stoppedReason, withExpertScore } from '../src/pages/admin/status.js';
 
 const gate = (o = {}) => ({ ready: true, reasons: [], score: 7.4, label: 'Consider', expertCount: 4, ownerCount: 120, ...o });
 
@@ -30,7 +30,7 @@ test('admin: the checklist puts problems in plain words', () => {
   };
   const items = checklistFor(draft);
   assert.deepEqual(items.map((i) => i.kind), ['must', 'must', 'fyi']);
-  assert.match(items[0].text, /^Tom's Guide’s score couldn’t be confirmed/);
+  assert.match(items[0].text, /^Tom's Guide: its review page couldn’t be checked/); // no score known for it
   assert.equal(items[0].link, 'https://www.tomsguide.com/reviews/x');
   assert.equal(items[1].where, 'verdict.bestFor[1]');
   assert.match(items[2].text, /^SoundGuys: corrected from its review page/);
@@ -55,4 +55,35 @@ test('admin: a run stopped after removing summary pages reads plainly', () => {
   assert.equal(stoppedReason('Only 2 expert reviews left after removing pages that only summarize other reviews (need 3). Stopped before writing to save money.'), 'Found 2 of the 3 expert reviews needed. Big review sites may not cover it.');
   const items = checklistFor({ status: 'pending', hasLocalImage: true, gate: { ready: true, reasons: [] }, factCheck: { issues: [{ severity: 'warning', where: 'sources (HiFiRated)', claim: 'Expert score for HiFiRated', problem: 'Removed: This page summarizes or averages other people’s reviews instead of testing the product itself, so it was removed from the expert reviews.' }] } });
   assert.match(items[0].text, /^HiFiRated: removed\. This page summarizes/);
+});
+
+test('admin: a rating to check names the exact score, and can be changed in place', () => {
+  const url = 'https://www.tomsguide.com/us/corsair-m55-rgb-pro,review-6570.html';
+  const verdict = { slug: 'corsair-m55-rgb-pro', sources: [
+    { id: 'e1', type: 'expert', outlet: "Tom's Guide", url, score: { value: 4, scale: 5, basis: 'published', label: 'Published score: 4/5' } },
+    { id: 'e2', type: 'expert', outlet: 'GamesRadar', url: 'https://www.gamesradar.com/x/', score: { value: 8, scale: 10, basis: 'editor', label: 'Editor reading' } },
+  ] };
+  const draft = {
+    status: 'pending', hasLocalImage: true, verdict,
+    gate: gate({ ready: false, reasons: ['1 fact-check error(s) to fix.'] }),
+    factCheck: { issues: [{ severity: 'error', where: "sources (Tom's Guide)", claim: "Expert score for Tom's Guide", problem: `Expert score not verified: Research found a published score of 4/5, but the page text shows none (star ratings are often images). Kept 4/5. Open ${url} and check the score before approving.` }] },
+  };
+  const [item] = checklistFor(draft);
+  assert.equal(item.outlet, "Tom's Guide");
+  assert.deepEqual(item.rating, { value: 4, scale: 5, text: '4/5 (4 out of 5 stars)', short: '4 / 5' });
+  assert.match(item.text, /^Tom's Guide: check that the review gives it 4\/5 \(4 out of 5 stars\)/);
+  assert.equal(item.link, url); // full URL, comma included
+  assert.deepEqual(ratingChecksFor(draft), [{ outlet: "Tom's Guide", short: '4/5' }]); // for the list card
+  assert.deepEqual(ratingChecksFor({ ...draft, status: 'approved' }), []);
+
+  // The list summary has no sources: the score comes from the fact-check note.
+  const fromNote = checklistFor({ ...draft, verdict: undefined })[0];
+  assert.equal(fromNote.rating.short, '4 / 5');
+
+  // "The review shows a different score": only that expert changes, saved as printed.
+  const fixed = withExpertScore(verdict, { url, outlet: "Tom's Guide" }, 3.5, 5);
+  assert.deepEqual(fixed.sources[0].score, { value: 3.5, scale: 5, basis: 'published', label: 'Published score: 3.5/5' });
+  assert.equal(fixed.sources[1], verdict.sources[1]);
+  assert.equal(verdict.sources[0].score.value, 4); // the original is not changed
+  assert.match(checklistFor({ ...draft, verdict: fixed })[0].text, /gives it 3\.5\/5/);
 });
