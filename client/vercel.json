@@ -14,6 +14,11 @@
       "source": "/reviews/tozo-e2-wireless-earbuds",
       "destination": "/category/tech/headphones",
       "permanent": true
+    },
+    {
+      "source": "/reviews/bose-quietcomfort-35-ii",
+      "destination": "/reviews/bose-quietcomfort-ultra-headphones",
+      "permanent": true
     }
   ],
   "rewrites": [

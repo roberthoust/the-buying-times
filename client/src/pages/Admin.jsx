@@ -242,7 +242,9 @@ function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, o
       {musts.length > 0 && (
         <ul className={styles.musts}>
           {musts.map((i, n) => (
-            <li key={n}>
+            // Keyed by the check item itself: after a fix the list shifts, and
+            // an index key let one item's edit form keep another item's text.
+            <li key={`${i.index ?? n}-${i.where || i.outlet || ''}`}>
               <label>
                 <input type="checkbox" checked={Boolean(ticks[n])} onChange={(e) => setTick(n, e.target.checked)} />
                 {i.rating && (
