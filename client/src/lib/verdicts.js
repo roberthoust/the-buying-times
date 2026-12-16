@@ -1,4 +1,5 @@
 import { computeVerdict } from './score';
+export { scoreBasis } from './score';
 import redirects from '../data/redirects.json';
 
 const files = import.meta.glob('../data/verdicts/*.json', { eager: true, import: 'default' });

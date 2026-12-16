@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
+import { dropExpertScore, fixItem, mergeSources } from '../pipeline/review.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -52,6 +53,14 @@ export function adminMock(dir) {
             if (b.action === 'approve') Object.assign(d, { status: 'approved', approvedAt: new Date().toISOString(), gate: { ...d.gate, ready: true, reasons: [] } });
             if (b.action === 'reject') Object.assign(d, { status: 'rejected' });
             if (b.action === 'edit') d.verdict = b.verdict;
+            const store = { getDraft: async () => d, saveDraft: async (x) => { drafts.set(x.id, x); } };
+            try {
+              if (b.action === 'dropScore') return json(res, 200, await dropExpertScore(store, b.id, { url: b.url, outlet: b.outlet }));
+              if (b.action === 'fixItem') return json(res, 200, await fixItem(store, b.id, b));
+              if (b.action === 'mergeSources') return json(res, 200, await mergeSources(store, b.id));
+            } catch (err) {
+              return json(res, err.status || 500, { error: err.message });
+            }
             if (b.action === 'photo') return json(res, 422, { error: 'Adding photos is not available in preview mode.' });
             return json(res, 200, d);
           }

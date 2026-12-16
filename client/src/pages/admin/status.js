@@ -1,5 +1,6 @@
 // Plain-English status for /admin. Pure functions, so they are tested in
 // tests/admin.test.js and shared by the list and the draft page.
+import { answeredByMerge, duplicateSources, editableItem } from '../../lib/fixes.js';
 
 // Which tab a draft belongs in.
 export function bucketOf(draft) {
@@ -57,25 +58,35 @@ export function checklistFor(draft) {
   for (const p of draft.problems || []) items.push({ kind: 'blocker', text: `Format problem: ${p}` });
 
   const issues = draft.factCheck?.issues || [];
-  for (const i of issues.filter((x) => x.severity === 'error')) {
+  const dups = draft.verdict?.sources ? duplicateSources(draft.verdict) : [];
+  issues.forEach((i, index) => {
+    if (i.severity !== 'error') return;
     const score = i.claim?.match(/^Expert score for (.+)$/);
     if (!score) {
-      items.push({ kind: 'must', text: i.problem, where: i.where, link: null });
-      continue;
+      const editable = draft.verdict?.sources ? editableItem(draft.verdict, i.where) : null;
+      items.push({
+        kind: 'must', index, text: i.problem, where: i.where, link: null,
+        ...(editable ? { editable } : {}),
+        ...(editable && i.fix ? { fix: { before: editable.text, after: i.fix.text, sources: i.fix.sources } } : {}),
+        ...(answeredByMerge(i, dups) ? { merge: dups } : {}),
+      });
+      return;
     }
     const link = i.problem.match(/https:\/\/\S+?(?=\s|$)/)?.[0] || null;
     const rating = ratingToCheck(draft, score[1], link, i.problem);
     items.push({
       kind: 'must',
+      index,
+      score: true,
       outlet: score[1],
       rating,
       text: rating
-        ? `${score[1]}: check that the review gives it ${rating.text}. We use this score, but couldn’t read it from the page (star ratings are often pictures).`
-        : `${score[1]}: its review page couldn’t be checked. Open it and check whether it prints a score.`,
+        ? `${score[1]}: check that the review gives it ${rating.text}. We use this score, but couldn’t read it from the page (star ratings are often pictures, and some sites show scores to members only).`
+        : `${score[1]}: its review page couldn’t be checked. Open it and check that you can read the review.`,
       where: null,
       link,
     });
-  }
+  });
   for (const i of issues.filter((x) => x.severity === 'warning')) {
     const score = i.claim?.match(/^Expert score for (.+)$/);
     items.push({ kind: 'fyi', text: score ? `${score[1]}: ${i.problem.replace(/^Corrected from the review page: /, 'corrected from its review page: ').replace(/^Removed: /, 'removed. ')}` : i.problem, where: score ? null : i.where });

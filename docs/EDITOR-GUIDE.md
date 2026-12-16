@@ -40,6 +40,10 @@ Each draft shows:
 | Action | What happens |
 | --- | --- |
 | **Add photo** | Paste the link of the manufacturer's own product image (.jpg, .png or .webp), and optionally the page it's on. The server downloads it with the same checks as the pipeline's photo: public https host only, robots.txt, a real JPEG, PNG or WebP at least 800px on its long side, shrunk (never enlarged) to fit 1200×1200, with any transparent background put on white. It replaces the draft's suggested photo; you still tick "Use this photo" when approving. |
+| **Apply suggested fix** | Shown under a check item when there's a ready fix: the fact-check's corrected wording (before → after, with its sources), or "listed twice" when one page is both a review and a spec source. One click applies it; the checks run again and the item becomes a note. |
+| **Edit this sentence / spec yourself** | Opens only that sentence (or spec row) with a list of the draft's sources to tick. Save, and the checks run again; the item becomes a note saying you edited it. No JSON. |
+| **The review shows a different score** | Type the score the review prints (e.g. 4 out of 5). The verdict score is recalculated. |
+| **I can't check this score** | For a review whose score you can't see (members-only, like some RTINGS pages) or that prints none. The review stays in the source list, marked "Score not shown"; its score no longer counts. If fewer than 3 scored reviews are left, the draft can't be published. A note warns if the text still quotes the number. |
 | **Edit** | Saves your changes to the verdict JSON. The schema, honesty checks and gate run again right away. The slug can't change. |
 | **Approve** | Allowed only when the gate is ready. If there are fact-check errors, you must tick that you checked them. With "Use this photo", the photo is published first. Then the verdict is committed to `main` and the site redeploys in about a minute. |
 | **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |

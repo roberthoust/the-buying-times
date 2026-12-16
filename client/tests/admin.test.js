@@ -87,3 +87,120 @@ test('admin: a rating to check names the exact score, and can be changed in plac
   assert.equal(verdict.sources[0].score.value, 4); // the original is not changed
   assert.match(checklistFor({ ...draft, verdict: fixed })[0].text, /gives it 3\.5\/5/);
 });
+
+test('admin: "I can’t check this score" stops showing and counting it, and the gate says if too few are left', async () => {
+  const { dropExpertScore } = await import('../pipeline/review.js');
+  const { memoryStore } = await import('./fakes.js');
+  const { scoreBasis } = await import('../src/lib/score.js');
+  const expert = (id, outlet, value, scale, basis = 'published') => ({ id, type: 'expert', outlet, url: `https://${id}.example/review`, title: 'Review', checked: '2026-12-16', score: { value, scale, basis, label: `Published score: ${value}/${scale}` } });
+  const verdict = {
+    slug: 'acme-fryer', productName: 'Acme Fryer', brand: 'Acme', amazon: { asin: 'B000TEST01' },
+    verdict: { summary: 'RTINGS gives it 7.7/10.', bestFor: [], skipIf: [] },
+    owners: { opinionsCount: 30, positiveShare: 80, reliabilityDeductions: 0 },
+    sources: [expert('e1', 'RTINGS.com', 7.7, 10), expert('e2', 'TechRadar', 4, 5), expert('e3', 'Real Homes', 4.5, 5), expert('e4', 'Tom’s Guide', 6, 10)],
+  };
+  const issue = { severity: 'error', claim: 'Expert score for RTINGS.com', where: null, problem: 'Expert score not verified: Research found a published score of 7.7/10. Open https://e1.example/review and check.' };
+  const store = memoryStore();
+  await store.saveDraft({ id: 'd1', status: 'pending', verdict, factCheck: { issues: [issue] }, scoreChecks: [{ url: 'https://e1.example/review', outlet: 'RTINGS.com', status: 'unverified' }], gate: { ready: false } });
+
+  const after = await dropExpertScore(store, 'd1', { url: 'https://e1.example/review', outlet: 'RTINGS.com' });
+  const rtings = after.verdict.sources.find((s) => s.id === 'e1');
+  assert.equal(rtings.score, undefined); // still listed, no score
+  assert.equal(after.gate.expertCount, 3);
+  assert.ok(!after.gate.reasons.some((r) => /fact-check|expert/.test(r)), after.gate.reasons.join(' ')); // the error is now a note
+  assert.equal(after.scoreChecks[0].status, 'excluded');
+  const notes = checklistFor(after);
+  assert.equal(notes.filter((i) => i.kind === 'must').length, 0);
+  assert.ok(notes.some((i) => i.kind === 'fyi' && /RTINGS\.com: Score not shown/.test(i.text)));
+  assert.ok(notes.some((i) => i.kind === 'fyi' && /still mentions 7\.7\/10/.test(i.text)), 'warns that the text quotes the number');
+
+  // Dropping another leaves 2 scored reviews: the gate blocks publishing.
+  const two = await dropExpertScore(store, 'd1', { outlet: 'TechRadar' });
+  assert.equal(two.gate.ready, false);
+  assert.match(two.gate.reasons.join(' '), /Only 2 scored expert reviews \(need 3\)/);
+  assert.match(scoreBasis(undefined), /Score not shown/);
+});
+
+test('sources: a page that is both an expert review and a spec source keeps its expert id', async () => {
+  const { buildSources } = await import('../pipeline/sources.js');
+  const url = 'https://www.techradar.com/review';
+  const { sources, byUrl } = buildSources({
+    research: {
+      expertReviews: [{ outlet: 'TechRadar', title: 'Review', url, recommendation: 'recommends' }],
+      specSources: [{ outlet: 'TechRadar', title: 'Review', url, specs: [] }, { outlet: 'Acme', title: 'Specs', url: 'https://acme.example/specs', specs: [] }],
+    },
+    owners: { videoNotes: [], videos: [] }, ownerComments: [], today: '2026-12-16',
+  });
+  assert.equal(byUrl.get(url), 'e1'); // opinions from this page cite the review, not "specs"
+  assert.deepEqual(sources.filter((s) => s.type === 'spec').map((s) => s.url), ['https://acme.example/specs']);
+});
+
+test('verdict page: "How we got it" never repeats "Editor reading of the review"', async () => {
+  const { scoreBasis } = await import('../src/lib/score.js');
+  assert.equal(scoreBasis({ basis: 'editor', label: 'Editor reading of the review: Mixed' }), 'Editor reading of the review: Mixed');
+  assert.equal(scoreBasis({ basis: 'editor', label: 'Mixed' }), 'Editor reading of the review: Mixed');
+  assert.equal(scoreBasis({ basis: 'published', label: 'Published score: 4/5' }), 'Published score: 4/5');
+});
+
+test('fixes: one page listed as review and specs is merged automatically, and the item becomes a note', async () => {
+  const { autoFix, mergeSources, fixItem } = await import('../pipeline/review.js');
+  const { itemPath, editableItem } = await import('../src/lib/fixes.js');
+  const { memoryStore } = await import('./fakes.js');
+  const url = 'https://www.techradar.com/review';
+  const verdict = {
+    slug: 'acme-cans', productName: 'Acme Cans', brand: 'Acme', amazon: { asin: 'B000TEST01' },
+    verdict: { summary: 'Good.', bestFor: [{ text: 'Quiet trains.', sources: ['e1', 's1'] }], skipIf: [] },
+    experts: { summary: 'Liked.', points: [{ heading: 'Design', text: 'TechRadar scores design 5/5.', sources: ['s1'] }] },
+    owners: { opinionsCount: 30, positiveShare: 80, reliabilityDeductions: 0, summary: 'Fine.', praises: [], complaints: [], problemsOverTime: [] },
+    disagreements: [],
+    specs: [{ label: 'Battery', value: '24 h (ANC on); SoundGuys measured 27 h 37 min', source: 's1' }],
+    alternatives: [],
+    sources: [
+      { id: 'e1', type: 'expert', outlet: 'Tom’s Guide', url: 'https://tg.example/r', title: 'R', checked: '2026-12-16', score: { value: 4, scale: 5, basis: 'published', label: 'Published score: 4/5' } },
+      { id: 'e2', type: 'expert', outlet: 'TechRadar', url, title: 'R', checked: '2026-12-16', score: { value: 9, scale: 10, basis: 'editor', label: 'Editor reading of the review: Highly recommends' } },
+      { id: 'e4', type: 'expert', outlet: 'SoundGuys', url: 'https://sg.example/r', title: 'R', checked: '2026-12-16', score: { value: 8.2, scale: 10, basis: 'published', label: 'Published score: 8.2/10' } },
+      { id: 's1', type: 'spec', outlet: 'TechRadar', url, title: 'R', checked: '2026-12-16' },
+    ],
+  };
+  const sourceIssue = { severity: 'error', where: 'sources / all TechRadar expert claims (e.g. bestFor[0], experts.points[0])', claim: 'TechRadar opinions cited to s1', problem: 's1 is the TechRadar spec source. Expert claims should cite e2.' };
+  const specIssue = { severity: 'error', where: 'specs[0] (Battery)', claim: 'Battery', problem: 'The 27 h 37 min measurement comes from SoundGuys (e4), not s1.', fix: { text: '24 hours (ANC on)', sources: ['e2'] } };
+
+  // Paths from the fact-check's "where".
+  assert.equal(itemPath(sourceIssue.where), 'verdict.bestFor[0]');
+  assert.equal(itemPath('specs[2] (Battery)'), 'specs[2]');
+  assert.deepEqual(editableItem(verdict, specIssue.where), { path: 'specs[0]', kind: 'spec', label: 'Battery', text: '24 h (ANC on); SoundGuys measured 27 h 37 min', sources: ['s1'] });
+
+  // In the pipeline: merged without asking, and left as notes.
+  const auto = autoFix(verdict, { issues: [sourceIssue, specIssue] });
+  assert.deepEqual(auto.verdict.experts.points[0].sources, ['e2']);
+  assert.deepEqual(auto.verdict.verdict.bestFor[0].sources, ['e1', 'e2']);
+  assert.equal(auto.verdict.specs[0].source, 'e2');
+  assert.ok(!auto.verdict.sources.some((s) => s.id === 's1'));
+  assert.equal(auto.issues[0].severity, 'warning');
+  assert.match(auto.issues[0].problem, /^Auto-fixed: /);
+  assert.equal(auto.issues[1], specIssue); // not mechanical: left for the editor
+  assert.ok(auto.issues.some((i) => /listed twice/.test(i.problem)));
+
+  // In /admin, for a draft made before: the checklist offers the merge, the
+  // spec row offers the suggested fix and an edit form; applying them clears both.
+  const store = memoryStore();
+  await store.saveDraft({ id: 'b1', status: 'pending', verdict, factCheck: { issues: [sourceIssue, specIssue] }, gate: { ready: false } });
+  const items = checklistFor(await store.getDraft('b1')).filter((i) => i.kind === 'must');
+  assert.ok(items[0].merge);
+  assert.deepEqual(items[1].fix, { before: '24 h (ANC on); SoundGuys measured 27 h 37 min', after: '24 hours (ANC on)', sources: ['e2'] });
+  const merged = await mergeSources(store, 'b1');
+  const left = checklistFor(merged).filter((i) => i.kind === 'must');
+  assert.equal(left.length, 1);
+  const done = await fixItem(store, 'b1', { index: left[0].index, suggested: true });
+  assert.equal(done.verdict.specs[0].value, '24 hours (ANC on)');
+  assert.equal(checklistFor(done).filter((i) => i.kind === 'must').length, 0);
+  assert.ok(!done.gate.reasons.some((r) => /fact-check/.test(r)));
+
+  // Editing by hand: unknown sources are dropped, and empty text is refused.
+  await store.saveDraft({ id: 'b2', status: 'pending', verdict, factCheck: { issues: [specIssue] }, gate: { ready: false } });
+  await assert.rejects(fixItem(store, 'b2', { index: 0, text: ' ', sources: ['e1'] }), /can’t be empty/);
+  await assert.rejects(fixItem(store, 'b2', { index: 0, text: '24 hours', sources: ['zz9'] }), /at least one source/);
+  const hand = await fixItem(store, 'b2', { index: 0, text: '24 hours (ANC on)', sources: ['e4'] });
+  assert.deepEqual(hand.verdict.specs[0], { label: 'Battery', value: '24 hours (ANC on)', source: 'e4' });
+  assert.match(hand.factCheck.issues[0].problem, /^Edited by the editor \(specs\[0\]\)/);
+});
