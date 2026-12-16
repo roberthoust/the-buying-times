@@ -1,0 +1,659 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones",
+  "productName": "Bose QuietComfort Ultra Headphones",
+  "title": "Bose QuietComfort Ultra Headphones",
+  "headline": "Bose QuietComfort Ultra Headphones: top-tier noise cancelling, with mixed owner reports",
+  "brand": "Bose",
+  "category": "tech",
+  "subcategory": "headphones",
+  "image": "/images/reviews/bose-quietcomfort-ultra-headphones/cover.jpg",
+  "imageAlt": "Bose QuietComfort Ultra Headphones, over-ear wireless noise-cancelling headphones",
+  "amazon": {
+    "asin": "B0CCZ1HQ39"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "All four expert reviews recommend these headphones, mainly for class-leading noise cancelling, comfort and rich sound. Owner feedback is far more mixed: only about a third of 166 owner opinions are positive, with recurring complaints about thumping while walking, hiss, controls and wired use.",
+    "bestFor": [
+      {
+        "text": "People who want the strongest noise cancelling available. Every expert review rates it at or near the best in class.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "Commuters and travelers. SoundGuys measured bus, train and plane noise cut by about 87%.",
+        "sources": [
+          "e4"
+        ]
+      },
+      {
+        "text": "Long listening sessions. Experts praise the comfortable folding design, and about 16 owners call them light and comfortable.",
+        "sources": [
+          "e2",
+          "e3",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "Phone users with Snapdragon Sound support, who can use aptX Lossless.",
+        "sources": [
+          "e4"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want wired or USB-C listening. There is no USB-C audio, and about 5 owners dislike that the cable only works with the headphones powered on.",
+        "sources": [
+          "e2",
+          "e3",
+          "o1",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "Battery life is a priority. Three outlets call the 24-hour rating middling or weak for a flagship.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "text": "You walk, run or ride bumpy buses a lot. About 8 owners report thumping, popping or distortion with movement, and some returned units.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "You want customizable buttons or a detailed EQ. About 10 owners criticize the controls and about 7 call the EQ too limited.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "Call quality matters most. What Hi-Fi? found the Sony WH-1000XM5 slightly clearer on calls.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "text": "You need water or sweat resistance. There is no IP rating.",
+        "sources": [
+          "e4",
+          "e2"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Tom's Guide, TechRadar, What Hi-Fi? and SoundGuys all recommend these headphones. Tom's Guide scores them 4.5/5, SoundGuys 8.2/10, and TechRadar's section scores point to about 4.5. Praise centers on noise cancelling, sound and design. Common criticisms are price, battery life and the Immersive Audio feature.",
+    "points": [
+      {
+        "heading": "Noise cancelling leads the field",
+        "text": "Tom's Guide estimated about 95% of unwanted sound silenced on Max and called it Bose's best-ever ANC. TechRadar and What Hi-Fi? rate it best-in-class or exceptional. SoundGuys gave it 8.5/10 for noise cancelling and praised the passthrough mode.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Rich, bass-forward sound",
+        "text": "TechRadar and What Hi-Fi? give sound top marks for detail, rich bass and punchy dynamics. SoundGuys scored lab audio quality 4.6/5. Tom's Guide needed EQ changes for better balance, and TechRadar notes fans of neutral sound may disagree.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Comfortable folding design",
+        "text": "TechRadar scores design 5/5 and What Hi-Fi? gives comfort 5/5. Both praise the folding design. Tom's Guide calls the design modernized and the controls intuitive.",
+        "sources": [
+          "e2",
+          "e3",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Battery is the main weak spot",
+        "text": "The rating is 24 hours with ANC on. TechRadar says battery alone kept it from five stars. What Hi-Fi? rates battery 3/5 and notes Immersive Audio shortens it. SoundGuys measured 27 hours 37 minutes of continuous playback.",
+        "sources": [
+          "e2",
+          "e3",
+          "e1",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Immersive Audio divides opinion",
+        "text": "Tom's Guide found it effective with very accurate head tracking. TechRadar, What Hi-Fi? and SoundGuys treat it as a weakness, especially for music.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Connectivity gaps",
+        "text": "SoundGuys praises Snapdragon Sound and aptX Lossless and scores connectivity 9.5. TechRadar and What Hi-Fi? fault the lack of USB-C audio. TechRadar also notes LE Audio was promised but missing at review time.",
+        "sources": [
+          "e4",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Calls are good, not best",
+        "text": "What Hi-Fi? rates call quality 4/5. It found the Sony WH-1000XM5 slightly clearer and better at removing background noise on calls.",
+        "sources": [
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 166,
+    "positiveShare": 34,
+    "reliabilityDeductions": 3,
+    "summary": "There are 166 owner opinions from six YouTube videos and their comments, and only about 34% are positive. Note that two of the videos (o2, o3) cover the second-generation model, so some feedback may not apply to the original. Noise cancelling, comfort and sound get the most praise. Complaints are spread widely, from thumping during movement and hiss to controls, fit and wired use.",
+    "praises": [
+      {
+        "text": "About 16 owners find them lightweight and comfortable for long sessions. Several prefer them to Sony models for comfort.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 13 owners single out the noise cancelling, with many calling it the best they have used.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 13 owners like the sound, citing clarity, detail and good bass. Several prefer it to Sony, Beats or AirPods Max.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 5 owners enjoy Immersive Audio for its wide, surround-like effect.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 5 owners like the compact case and easily replaced earpads.",
+        "sources": [
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 4 owners praise Aware mode and wind-noise blocking.",
+        "sources": [
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 4 owners find battery life sufficient. One reports about 30 hours at moderate volume.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners praise seamless multipoint switching between laptop and phone.",
+        "sources": [
+          "o2"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "About 10 owners criticize the controls as confusing, fiddly or not customizable. Several prefer the older QC35/QC45 buttons.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 9 owners report Bluetooth, pairing or app-connection problems, including brief dropouts.",
+        "sources": [
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 9 owners found them tight or pressing on their ears, and some returned them. Two owners with small heads report a loose fit.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 8 owners hear thumping, popping or distortion while walking, running or on bumpy rides.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 8 owners hear hiss or white noise, especially in quiet places or Aware mode.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 7 owners want a more flexible EQ. About 7 are split on the tuning, finding it either too bass-heavy or lacking bass.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 6 owners find the build plasticky, with creaky or clicking hinges.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 5 owners dislike that wired listening needs the headphones powered on. Three report low volume or distortion on the cable.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 4 owners say the mic lets background noise through on calls, though one found calls clear.",
+        "sources": [
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners report slow power-on and connection. One timed it at about 13.6 seconds.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Three owners report dizziness, headaches or a pressure feeling from the ANC.",
+        "sources": [
+          "o1",
+          "o4",
+          "o5"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "About 4 owners say warranty replacements had the same issues, such as popping, hiss or latency.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners report earpad leather or cushions tearing within about 5 to 6 months.",
+        "sources": [
+          "o1",
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners say firmware updates removed spoken battery prompts and the button for cycling paired devices.",
+        "sources": [
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners hit app or firmware problems, including EQ not applying and pairing failing after three months.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "On the positive side, three long-term owners say theirs held up well, including padding still intact after two years.",
+        "sources": [
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Single owners report an unresponsive power button, dropouts lasting 18 months, and tuning that became fatiguing over two years.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Immersive Audio",
+      "text": "Tom's Guide calls it effective with accurate head tracking. TechRadar, What Hi-Fi? and SoundGuys list it as a weakness. About 5 owners say they enjoy it.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "o1",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Battery life",
+      "text": "Tom's Guide, TechRadar and What Hi-Fi? call the 24-hour battery middling or weak. SoundGuys measured over 27 hours, and about 4 owners find it sufficient.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "o2",
+        "o3",
+        "o5",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Sound balance",
+      "text": "TechRadar and What Hi-Fi? give sound top marks. Tom's Guide needed EQ tweaks, and SoundGuys flags channel-matching issues. Owners are split between too much bass and too little.",
+      "sources": [
+        "e2",
+        "e3",
+        "e1",
+        "e4",
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "topic": "Value",
+      "text": "What Hi-Fi? scores value 5/5 despite listing price as a con. TechRadar gives 4/5 and SoundGuys 7.9/10, and Tom's Guide cites high cost against rivals. About 4 owners say they are only worth it on sale.",
+      "sources": [
+        "e3",
+        "e2",
+        "e4",
+        "e1",
+        "o2",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Comfort",
+      "text": "Experts rate comfort and design highly, and about 16 owners agree. However, about 9 owners found them tight or pressing and some returned them.",
+      "sources": [
+        "e2",
+        "e3",
+        "o1",
+        "o2",
+        "o3",
+        "o6"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Launch price",
+      "value": "About $429 at launch",
+      "source": "e1"
+    },
+    {
+      "label": "Drivers",
+      "value": "35 mm",
+      "source": "e2"
+    },
+    {
+      "label": "Battery",
+      "value": "People who want the strongest noise cancelling available. Every expert review rates it at or near the best in class.",
+      "source": "e2"
+    },
+    {
+      "label": "Weight",
+      "value": "250 g",
+      "source": "e2"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3",
+      "source": "e2"
+    },
+    {
+      "label": "Codec",
+      "value": "Snapdragon Sound",
+      "source": "e2"
+    },
+    {
+      "label": "Multipoint",
+      "value": "Yes",
+      "source": "e2"
+    },
+    {
+      "label": "Wired connection",
+      "value": "2.5 mm jack (no USB-C audio)",
+      "source": "e2"
+    },
+    {
+      "label": "Charging",
+      "value": "USB-C",
+      "source": "e2"
+    },
+    {
+      "label": "Water resistance",
+      "value": "Not rated",
+      "source": "e2"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Sony WH-1000XM5",
+      "text": "What Hi-Fi? found the Sony slightly clearer on calls and better at removing background noise during calls. Several owners prefer the Bose for comfort.",
+      "sources": [
+        "e3",
+        "e1",
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "name": "Sennheiser Momentum 4 Wireless",
+      "text": "TechRadar points to it as a value option with much longer quoted battery life of 60 hours.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Bowers & Wilkins Px8",
+      "text": "Listed in TechRadar's comparison table as a premium rival.",
+      "sources": [
+        "e2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Bose QuietComfort Ultra Headphones review",
+      "url": "https://www.tomsguide.com/reviews/bose-quietcomfort-ultra-headphones",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Lee Dunkley",
+      "published": "2024-02-20"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Bose QuietComfort Ultra Headphones review",
+      "url": "https://www.techradar.com/audio/headphones/wireless-headphones/bose-quietcomfort-ultra-headphones-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Matt Bolton",
+      "published": "2024-01-15"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "What Hi-Fi?",
+      "title": "Bose QuietComfort Ultra Headphones review",
+      "url": "https://www.whathifi.com/reviews/bose-quietcomfort-ultra-headphones-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "What Hi-Fi?",
+      "published": "2023-11-03"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "Bose QuietComfort Ultra Headphones review",
+      "url": "https://www.soundguys.com/bose-quietcomfort-ultra-headphones-review-103901/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8.2,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8.2/10"
+      },
+      "author": "Christian Thomas",
+      "published": "2025-12-02"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Mike O'Brien",
+      "title": "Bose QuietComfort Ultra Headphones (Problems & Best Features after 1 Month) (Owner video and 31 owner comments)",
+      "url": "https://www.youtube.com/watch?v=regefcjRabU",
+      "checked": "2026-12-16",
+      "published": "2023-12-21"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Mike O'Brien",
+      "title": "Bose QuietComfort Ultra 2 (Problems & Best Features after 2 Months Daily Use) (Owner video and 44 owner comments)",
+      "url": "https://www.youtube.com/watch?v=I9oBvAUitV0",
+      "checked": "2026-12-16",
+      "published": "2026-01-19"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "Bose QuietComfort Ultra (Gen 2) Review - 6 Months Later (Owner video and 26 owner comments)",
+      "url": "https://www.youtube.com/watch?v=gQ0yDU3RHG4",
+      "checked": "2026-12-16",
+      "published": "2026-05-10"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "Is the Bose QC Ultra Headphones (1st Gen) Still Worth Buying in 2025? (Owner video and 20 owner comments)",
+      "url": "https://www.youtube.com/watch?v=UH6Vvb-KNpE",
+      "checked": "2026-12-16",
+      "published": "2025-12-28"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Oscarmini",
+      "title": "Bose QuietComfort Ultra After One Year: Still Worth $430? (5 owner comments)",
+      "url": "https://www.youtube.com/watch?v=HHHBjhdTyiI",
+      "checked": "2026-12-16",
+      "published": "2025-02-22"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: The French Glow",
+      "title": "16 BIGGEST ISSUES with the Bose QuietComfort ULTRA Headphones (36 owner comments)",
+      "url": "https://www.youtube.com/watch?v=5JhNTpbO7nA",
+      "checked": "2026-12-16",
+      "published": "2023-10-23"
+    }
+  ],
+  "imageCredit": "Image: Bose"
+}
