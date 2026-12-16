@@ -1,0 +1,165 @@
+{
+  "slug": "sony-wh-1000xm5-vs-bose-quietcomfort-ultra-headphones",
+  "a": "sony-wh-1000xm5",
+  "b": "bose-quietcomfort-ultra-headphones",
+  "headline": "Sony WH-1000XM5 vs Bose QuietComfort Ultra Headphones",
+  "summary": "It depends on what you value most. The Bose blocks more noise and folds into a smaller package. The Sony lasts longer per charge and handles calls a bit better. Both draw mixed owner feedback, so neither is a safe, no-regrets buy.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "Battery life matters. Sony rates it at up to 30 hours with noise cancelling on, against Bose's 24. SoundGuys measured about 32 hours on the Sony and about 27.5 on the Bose.",
+      "sources": [
+        "a:s1",
+        "a:e3",
+        "b:e2",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You take a lot of calls. What Hi-Fi? found the Sony slightly clearer and better at removing background noise.",
+      "sources": [
+        "b:e3",
+        "a:e1",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You use Android and want LDAC, plus a detailed app EQ. About 7 Bose owners call its EQ too limited.",
+      "sources": [
+        "a:e3",
+        "a:s1",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "text": "You want the cheaper of the two at launch: about $399 for the Sony versus about $429 for the Bose.",
+      "sources": [
+        "a:e2",
+        "b:e1"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You want the strongest noise cancelling. Every Bose expert review rates it at or near best in class, and What Hi-Fi? says it blocks more noise than the Sony.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "a:e1"
+      ]
+    },
+    {
+      "text": "You travel and want them to pack small. The Bose folds, and owners like the compact case. The Sony only folds flat, and owners call its case bulky.",
+      "sources": [
+        "b:e2",
+        "b:e3",
+        "b:o2",
+        "b:o3",
+        "b:o6",
+        "a:e1",
+        "a:o1",
+        "a:o2"
+      ]
+    },
+    {
+      "text": "Your phone supports Snapdragon Sound, so you can use aptX Lossless.",
+      "sources": [
+        "b:e4"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "b",
+      "text": "Both are strong, and PC Gamer calls the Sony the best it has heard. But What Hi-Fi? says the Bose blocks more. Tom's Guide estimated the Bose silences about 95% of unwanted sound on Max. SoundGuys scored them almost level, 8.5 for Bose and 8.4 for Sony.",
+      "sources": [
+        "a:e4",
+        "a:e1",
+        "b:e1",
+        "b:e3",
+        "b:e4",
+        "a:e3"
+      ]
+    },
+    {
+      "heading": "Call quality",
+      "winner": "a",
+      "text": "What Hi-Fi? praises the Sony's calls even in wind. PC Gamer says callers heard its reviewer clearly beside noisy roads. What Hi-Fi? gives the Bose 4/5 and found the Sony slightly clearer. About 4 Bose owners say the mic lets background noise through.",
+      "sources": [
+        "a:e1",
+        "a:e4",
+        "b:e3",
+        "b:o2",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "a",
+      "text": "The Sony is rated for 30 hours with noise cancelling on. SoundGuys measured about 32. The Bose is rated for 24 hours, and SoundGuys measured 27 hours 37 minutes. TechRadar says battery alone kept the Bose from five stars, though the Sony isn't class-leading either.",
+      "sources": [
+        "a:s1",
+        "a:e3",
+        "b:e2",
+        "b:e4",
+        "a:e4"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "tie",
+      "text": "What Hi-Fi? gives both 5/5 for sound. TechRadar's 2024 update says the Bose sounds better than the Sony. SoundGuys found the Sony's midrange recessed, and it flags channel-matching issues on the Bose. Owners split sharply on both, so there's no clear winner.",
+      "sources": [
+        "a:e1",
+        "b:e3",
+        "a:e2",
+        "a:e3",
+        "b:e4",
+        "a:o1",
+        "a:o3",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "heading": "Portability and comfort",
+      "winner": "b",
+      "text": "Experts rate both 5/5 for comfort. Owners are split on both: 14 Sony owners report shallow cups or heat, and about 9 Bose owners found them tight. Portability decides it. The Bose folds and has a compact case, while the Sony only folds flat.",
+      "sources": [
+        "a:e1",
+        "b:e3",
+        "a:o1",
+        "a:o2",
+        "b:o1",
+        "b:o2",
+        "b:e2",
+        "b:o6",
+        "a:e2"
+      ]
+    },
+    {
+      "heading": "Long-term reliability",
+      "winner": "tie",
+      "text": "Neither looks bulletproof. The most repeated Sony failure is the earcup hinge breaking (11 owners). Bose owners report thumping while moving and hiss, and about 4 say warranty replacements had the same issues. Only 43% of Sony owner opinions and about 34% of Bose owner opinions are positive.",
+      "sources": [
+        "a:o2",
+        "a:o3",
+        "a:o5",
+        "a:o6",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o6"
+      ]
+    }
+  ],
+  "bottomLine": "Buy the Bose if maximum quiet and a compact case come first. Buy the Sony if battery life, calls and LDAC matter more. Either way, check the return policy, because owners report real problems with both.",
+  "published": "2026-12-16",
+  "updated": "2026-12-16"
+}
