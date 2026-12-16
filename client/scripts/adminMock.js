@@ -39,7 +39,7 @@ export function adminMock(dir) {
         if (url.pathname === '/api/admin/session') return json(res, 200, { signedIn: true });
         if (url.pathname === '/api/admin/queue') {
           if (req.method === 'DELETE') { const ids = String(q.id || '').split(','); const before = queue.length; queue = queue.filter((i) => !ids.includes(i.id)); return json(res, 200, { ok: true, removed: before - queue.length }); }
-          if (req.method === 'POST') { const b = await readBody(req); const item = { id: String(Date.now()), ...b, status: 'queued', addedAt: new Date().toISOString() }; queue.push(item); return json(res, 200, item); }
+          if (req.method === 'POST') { const b = await readBody(req); if (b.action === 'scout') return json(res, 200, /air fryer/i.test(b.name) ? { name: b.name, ok: false, needed: 3, reviews: [{ outlet: 'TechRadar', url: 'https://www.techradar.com/reviews/x', title: 'Review' }], notUsed: [], otherSites: ['someblog.com'], newerModel: 'Ninja Pro 4-in-1', note: 'Replaced by a newer model.', costUsd: 0.04 } : { name: b.name, ok: true, needed: 3, reviews: [{ outlet: 'TechRadar', url: 'https://www.techradar.com/reviews/x', title: 'Review' }, { outlet: "Tom's Guide", url: 'https://www.tomsguide.com/x', title: 'Review' }, { outlet: 'TechGearLab', url: 'https://www.techgearlab.com/x', title: 'Review' }], notUsed: [], otherSites: [], newerModel: null, note: null, costUsd: 0.04 }); const item = { id: String(Date.now()), ...b, status: 'queued', addedAt: new Date().toISOString() }; queue.push(item); return json(res, 200, item); }
           return json(res, 200, { queue });
         }
         if (url.pathname === '/api/admin/drafts') {

@@ -36,6 +36,8 @@ export const NO_AI_OUTLETS = [
   'foodandwine.com', 'epicurious.com', 'allrecipes.com', 'bonappetit.com', 'simplyrecipes.com', 'bhg.com',
   'thespruceeats.com', 'thespruce.com', 'marthastewart.com', 'housebeautiful.com', 'delish.com', 'realsimple.com',
   'bestproducts.com', 'coffeegeek.com', 'businessinsider.com', 'forbes.com', 'cnn.com',
+  // The web search tool refuses these (found by the scout, 2026-12-16).
+  'bbcgoodfood.com', 'travelandleisure.com', 'independent.co.uk',
 ];
 // Sites that average or summarize other people's reviews instead of testing
 // the product themselves (HiFiRated's "4.5 / 5" was the average of four
@@ -46,6 +48,19 @@ export const AGGREGATOR_SITES = ['hifirated.com', 'versus.com', 'kagoo.com', 'ka
 // Reviews the editor can't open (members-only), so nothing they say can be
 // checked. The editor chose to stop using RTINGS on 2026-12-16.
 export const PAYWALLED_SITES = ['rtings.com'];
+// Established review outlets the scout counts (npm run scout). The full run
+// can still use other sites, but the scout only counts these, so a product it
+// passes has real coverage and not just small blogs. Add an outlet here when
+// it publishes its own hands-on tests and its robots.txt allows Claude.
+export const EXPERT_OUTLETS = [
+  'tomsguide.com', 'techradar.com', 'engadget.com', 'whathifi.com', 'soundguys.com', 'tomshardware.com',
+  'notebookcheck.net', 'laptopmag.com', 'techgearlab.com', 'outdoorgearlab.com', 'musicradar.com', 'soundonsound.com',
+  'thekitchn.com', 'tasteofhome.com', 'foodnetwork.com', 'reviewed.com', 'reviewed.usatoday.com',
+  't3.com', 'trustedreviews.com', 'apartmenttherapy.com', 'nbcnews.com', 'homegrounds.co', 'vacuumwars.com',
+  'popsci.com', 'homesandgardens.com', 'livescience.com', 'toptenreviews.com', 'expertreviews.co.uk', 'techhive.com',
+  'bobvila.com', 'hgtv.com', 'tastingtable.com', 'idealhome.co.uk', 'which.co.uk', 'androidcentral.com', 'imore.com',
+  'gsmarena.com', 'techspot.com', 'gearpatrol.com', 'stuff.tv', 'digitalcameraworld.com', 'dpreview.com', 'space.com', 'gizmodo.com',
+];
 export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS, ...AGGREGATOR_SITES, ...PAYWALLED_SITES];
 
 export const LIMITS = {

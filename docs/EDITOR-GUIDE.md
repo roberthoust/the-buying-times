@@ -8,7 +8,8 @@ Use `ADMIN_PASSWORD`. Sign-in lasts 8 hours. Each address gets 5 sign-in attempt
 
 ## Research queue ("To research")
 
-1. Add a product with its name and Amazon ASIN, plus an optional note.
+1. Type the product name and press **Check reviews**. It says how many big review sites tested that exact model (it needs 3), and whether a newer model replaced it. If it finds fewer than 3, try the newer model instead; the button then reads "Add anyway".
+   Then open the product on Amazon and make sure it shows a price, and add it with its ASIN, plus an optional note.
 2. Run `npm run queue` on the Mac, or let the schedule run it (Mondays and Thursdays at 9:00, see [OPERATIONS.md](OPERATIONS.md)).
 3. Each product becomes a draft, or is marked failed with the reason and what it cost.
 
