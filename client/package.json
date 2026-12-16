@@ -17,13 +17,12 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
     "@google/genai": "^3.10.0",
-    "jimp": "^1.6.0",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.6.7",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^7.6.3",
-    "zod": "^4.1.9"
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",
@@ -34,6 +33,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.2.0",
+    "jimp": "^2.3.1",
     "vite": "^7.0.0"
   },
   "description": "Buying Verdict: AI-assisted product verdicts built from expert and owner reviews, with sources.",

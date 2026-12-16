@@ -32,14 +32,7 @@ function App() {
       {/* Google Analytics (GA4) */}
       <Helmet>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-PT301DEC01"></script>
-        <script>
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-PT301DEC01');
-          `}
-        </script>
+        <script src="/analytics.js"></script>
       </Helmet>
 
       <Router>
