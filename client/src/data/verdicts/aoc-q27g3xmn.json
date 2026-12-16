@@ -1,0 +1,580 @@
+{
+  "slug": "aoc-q27g3xmn",
+  "productName": "AOC Q27G3XMN 27-inch Gaming Monitor",
+  "title": "AOC Q27G3XMN 27-inch Gaming Monitor",
+  "headline": "AOC Q27G3XMN: Bright mini-LED HDR on a budget, with thin connectivity",
+  "brand": "AOC",
+  "category": "tech",
+  "subcategory": "monitors",
+  "image": "/images/reviews/aoc-q27g3xmn/cover.jpg",
+  "imageAlt": "AOC Q27G3XMN 27-inch flat gaming monitor on its height-adjustable stand",
+  "amazon": {
+    "asin": "B0C8ZJKPWC"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "Four expert reviews recommend the AOC Q27G3XMN as a very bright, high-contrast mini-LED HDR gaming monitor for the money. Expect basic ports, some blooming, and owner reports of VRR flicker.",
+    "bestFor": [
+      {
+        "text": "Gamers who want bright HDR and local dimming without paying for a premium monitor.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "text": "People moving from an IPS screen who want deeper blacks and higher contrast.",
+        "sources": [
+          "e1",
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Buyers who want to avoid OLED burn-in risk for static content or long sessions. Three owners said this was their reason for buying.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You do colour-accurate work. DisplaysTested says it is not suited to it.",
+        "sources": [
+          "e4"
+        ]
+      },
+      {
+        "text": "You need USB ports, USB-C, KVM, speakers or HDMI 2.1.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "text": "You are sensitive to brightness flicker with VRR. Seven owners raised it, though some others saw little or none.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "All four expert reviews recommend the monitor. Reviewed and Expert Reviews are the most enthusiastic, while TFT Central and DisplaysTested point to missing features, colour accuracy and availability.",
+    "points": [
+      {
+        "heading": "Very bright HDR",
+        "text": "Reviewed measured about 500 nits in SDR and over 1,200 nits in HDR. The monitor carries VESA DisplayHDR 1000 certification. Reviewed called it an \"outstanding performer across all metrics.\"",
+        "sources": [
+          "e1",
+          "s1"
+        ]
+      },
+      {
+        "heading": "336-zone local dimming",
+        "text": "The mini-LED backlight has 336 dimming zones. Reviewed and Expert Reviews both note some blooming or haloing around bright objects. Expert Reviews calls it minor.",
+        "sources": [
+          "e1",
+          "e2",
+          "s1"
+        ]
+      },
+      {
+        "heading": "Flicker-free backlight",
+        "text": "TFT Central found the backlight flicker-free at all brightness levels, including with local dimming on.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "heading": "Solid motion and low lag",
+        "text": "The 180 Hz panel earned good marks for motion clarity from three outlets. TFT Central also found low input lag. It notes there is a single overdrive mode for VRR.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "s1"
+        ]
+      },
+      {
+        "heading": "Basic connectivity",
+        "text": "Ports are limited to DisplayPort 1.4 and HDMI 2.0. There is no USB, USB-C, KVM, PiP/PbP or speakers. Expert Reviews flags HDMI 2.0 rather than 2.1.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "s1"
+        ]
+      },
+      {
+        "heading": "Wide gamut, mixed accuracy",
+        "text": "Reviewed measured 100% sRGB and 96% DCI-P3 coverage. TFT Central's first review found no true sRGB clamp, but its September 2024 retest found no noticeable pink or red tint. DisplaysTested says colour performance is weaker than rivals.",
+        "sources": [
+          "e1",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Awkward controls",
+        "text": "Reviewed found the menus confusing. DisplaysTested lists the lack of a joystick as a con.",
+        "sources": [
+          "e1",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Strong value",
+        "text": "Expert Reviews scored it 5/5 and called it \"an exceptional monitor for the price.\" DisplaysTested gave 4.5/5.",
+        "sources": [
+          "e2",
+          "e4"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 65,
+    "positiveShare": 57,
+    "reliabilityDeductions": 1,
+    "summary": "This summary draws on 65 owner opinions from comments under five YouTube review videos, and about 57% are positive. These are self-reported comments, not verified purchases. Owners mostly praise HDR brightness, contrast and value. The most common complaint is VRR brightness flicker.",
+    "praises": [
+      {
+        "text": "Ten owners say HDR gaming looks impressive and very bright for a budget monitor. Some compare it favourably with OLED or mini-LED TVs.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Six owners coming from IPS panels value the deeper blacks and higher contrast. They also like that there is no IPS glow.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Six owners describe it as strong value for the money.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Four owners report little or no ghosting or black smearing at high refresh rates.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Four owners upgrading from older or low-refresh monitors describe a big improvement.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners chose it as a burn-in-free alternative to OLED.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners of later European units say the sRGB mode works with no red tint. This matches TFT Central's retest.",
+        "sources": [
+          "o1",
+          "e3"
+        ]
+      },
+      {
+        "text": "One owner reports an easy, free warranty replacement from AOC.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Seven owners report brightness flicker with VRR (FreeSync/G-Sync), and one returned the monitor over it. Others see little or none. Suggested workarounds are capping at 144 Hz or lowering local dimming.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Four owners found the image washed out, with greyish blacks or poor colour, and one refunded it.",
+        "sources": [
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Four owners report brightness quirks. With local dimming on, dark content or dark-mode text can look dim, and SDR can feel dull next to harsh HDR.",
+        "sources": [
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Four owners mention blooming, light bleed or visible dimming zones. One also reports poor uniformity.",
+        "sources": [
+          "o1",
+          "o3"
+        ]
+      },
+      {
+        "text": "Three owners see smearing or ghosting in some games or at 60 Hz on consoles. One says the strong overdrive setting is worse than medium.",
+        "sources": [
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners raise firmware issues, such as a unit failing to wake from sleep and no USB firmware updates.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners mention patchy stock and regional pricing.",
+        "sources": [
+          "o1",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners each note poor viewing angles, awkward menu buttons, and a bulky stand with long legs.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two console owners report quirks. On Xbox Series X, 1440p/120 Hz looked like 1080p to one, and another's PS5 reported VRR as unsupported.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner returned a unit that squeaked at 180 Hz. The same comment appears reposted under three videos, so it likely comes from one person.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One owner reports screen-wide artifacting after about a year, which needed a warranty claim.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "One owner says VRR flicker has stayed noticeable over two years of use.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Colour performance",
+      "text": "Reviewed praises image quality and wide gamut coverage. DisplaysTested rates colour performance as weaker and not suited to colour-accurate work. TFT Central measured an average greyscale dE of 2.6, with white reaching 5.3.",
+      "sources": [
+        "e1",
+        "e4",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Measured contrast",
+      "text": "Reviewed found contrast never below 25,200:1 with the mini-LED backlight active. DisplaysTested measured 4,747:1 in its office preset. The test conditions appear to differ.",
+      "sources": [
+        "e1",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Strength of recommendation",
+      "text": "Reviewed and Expert Reviews (5/5) strongly endorse it. TFT Central and DisplaysTested (4.5/5) are more measured, citing missing features, colour performance and availability.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Number of HDMI ports",
+      "text": "AOC's spec page lists one HDMI 2.0 port. TFT Central lists two.",
+      "sources": [
+        "s1",
+        "e3"
+      ]
+    },
+    {
+      "topic": "VRR flicker",
+      "text": "Seven owners report brightness flicker with VRR, while others say they see little or none in games.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Screen",
+      "value": "27-inch flat, 2560×1440 (QHD), VA panel, antiglare",
+      "source": "s1"
+    },
+    {
+      "label": "Refresh rate",
+      "value": "180 Hz maximum",
+      "source": "s1"
+    },
+    {
+      "label": "Response time",
+      "value": "1 ms GtG (typical)",
+      "source": "s1"
+    },
+    {
+      "label": "Adaptive sync",
+      "value": "Adaptive Sync supported (AOC); FreeSync Premium Pro (TFT Central)",
+      "source": "e3"
+    },
+    {
+      "label": "Local dimming",
+      "value": "336 zones, mini-LED backlight",
+      "source": "s1"
+    },
+    {
+      "label": "HDR",
+      "value": "VESA DisplayHDR 1000",
+      "source": "s1"
+    },
+    {
+      "label": "Brightness",
+      "value": "700 cd/m² (typical)",
+      "source": "s1"
+    },
+    {
+      "label": "Static contrast",
+      "value": "4000:1",
+      "source": "s1"
+    },
+    {
+      "label": "Colour gamut",
+      "value": "101.3% DCI-P3, 137.5% sRGB (CIE 1931)",
+      "source": "s1"
+    },
+    {
+      "label": "Ports",
+      "value": "DisplayPort 1.4 ×1, HDMI 2.0 ×1, audio out ×1 (TFT Central lists 2× HDMI 2.0)",
+      "source": "s1"
+    },
+    {
+      "label": "Stand",
+      "value": "Tilt, 130 mm height, ±30° swivel, 90° pivot",
+      "source": "s1"
+    },
+    {
+      "label": "VESA mount",
+      "value": "100×100",
+      "source": "s1"
+    },
+    {
+      "label": "Weight with stand",
+      "value": "5.43 kg",
+      "source": "s1"
+    },
+    {
+      "label": "Power draw (measured)",
+      "value": "23 W to 67 W",
+      "source": "e4"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dell G2724D",
+      "text": "An established budget gaming monitor that Reviewed compares against the AOC.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "LG 27GL83A-B",
+      "text": "Another budget veteran Reviewed uses as a comparison.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "AOC AGON OLED AG276QZD",
+      "text": "An OLED option on DisplaysTested's similar-monitors list.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Gigabyte Aorus FO27Q2",
+      "text": "Listed by DisplaysTested as a similar monitor.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Xiaomi Mini LED G Pro 27i",
+      "text": "Another mini-LED monitor on DisplaysTested's similar-monitors list.",
+      "sources": [
+        "e4"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Reviewed",
+      "title": "AOC Q27G3XMN review: Serious mini-LED performance on a budget",
+      "url": "https://www.reviewed.com/gaming/content/aoc-q27g3xmn-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Matt Smith",
+      "published": "2024-03-19",
+      "quote": "outstanding performer across all metrics."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Expert Reviews",
+      "title": "AOC Gaming Q27G3XMN review: Marvellous Mini LED gaming for minor money",
+      "url": "https://www.expertreviews.co.uk/technology/monitors/aoc-gaming-q27g3xmn-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "author": "Alun Taylor",
+      "published": "2024-04-03",
+      "quote": "an exceptional monitor for the price."
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TFT Central",
+      "title": "AOC Gaming Q27G3XMN Review",
+      "url": "https://tftcentral.co.uk/reviews/aoc-q27g3xmn",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Simon Baker",
+      "published": "2024-09-24",
+      "quote": "There's no USB type-C connection, KVM support or PiP/PbP modes."
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "DisplaysTested",
+      "title": "AOC Q27G3XMN Monitor Review",
+      "url": "https://displaystested.com/monitor-review/49-aoc-q27g3xmn/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "quote": "Exciting monitor for its price range."
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "AOC",
+      "title": "AOC Q27G3XMN product page",
+      "url": "https://www.aoc.com/us/gaming/monitors/q27g3xmn",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Monitors Unboxed",
+      "title": "The Best Budget HDR Monitor - AOC Q27G3XMN Review (23 owner comments)",
+      "url": "https://www.youtube.com/watch?v=XbQ8Pe4WVxc",
+      "checked": "2026-12-16",
+      "published": "2024-02-01"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Type-C Tech Reviews",
+      "title": "AOC Q27G3XMN Mini LED 27\" Gaming Monitor Review (15 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Nw0a3dTyYtc",
+      "checked": "2026-12-16",
+      "published": "2024-02-19"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: RTINGS Home Theater",
+      "title": "AOC Q27G3XMN Review - A Good Budget Gaming Monitor? (18 owner comments)",
+      "url": "https://www.youtube.com/watch?v=kYwV_1bIJ4g",
+      "checked": "2026-12-16",
+      "published": "2024-01-26"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Type-C Tech Reviews",
+      "title": "AOC Q27G3XMN Mini LED 27\" Gaming Monitor Unboxing (7 owner comments)",
+      "url": "https://www.youtube.com/watch?v=4DOgR-sxVcw",
+      "checked": "2026-12-16",
+      "published": "2024-02-15"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: The Consumer's Friend",
+      "title": "AOC Q27G3XMN Review - Is This Budget Gaming Monitor WORTH It? (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=mHGyuGk54m4",
+      "checked": "2026-12-16",
+      "published": "2025-11-27"
+    }
+  ],
+  "imageCredit": "Image: AOC"
+}
