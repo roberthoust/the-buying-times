@@ -1,13 +1,13 @@
 # Tests
 
-The project has **39 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **41 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 39 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 41 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
@@ -167,6 +167,12 @@ The editor page turns draft data into plain words. These check that mapping (`sr
 **37. admin: stopped runs and photos** (why a run stopped, in one line; which photo a card shows)
 
 **39. admin: a run stopped after removing summary pages reads plainly**
+
+**40. YouTube quota: searches are cached, stop early, and a used-up quota stops the run before research spends**
+YouTube's free quota (10,000 units a day; a search costs 100) limits how many products run a day. Searches are cached on disk for two weeks, so a retry costs no search quota; searching stops once 8 videos naming the product are found; and when the quota is used up the run stops before any Claude call, with a clear message.
+
+**41. queue: a used-up YouTube quota puts the product back and stops the run**
+The product goes back to "queued" (nothing was spent), and the products after it aren't tried, because they would hit the same limit.
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 

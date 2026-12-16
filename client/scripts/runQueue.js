@@ -12,6 +12,8 @@ try {
 } catch {
   // No .env file; use the environment as it is.
 }
+// YouTube searches are cached here so retries don't spend search quota.
+process.env.YOUTUBE_CACHE_DIR ||= new URL('../.cache/youtube', import.meta.url).pathname;
 
 const log = (m) => console.log(`[${new Date().toISOString()}] ${m}`);
 
@@ -29,6 +31,6 @@ if (!results.length) log('Queue is empty. Nothing to do.');
 for (const r of results) {
   log(r.ok
     ? `Draft ready: ${r.name} -> ${r.draftId} ($${r.costUsd.toFixed(2)}, ${r.gateReady ? 'meets the publish gate' : 'does not meet the publish gate yet'})`
-    : `Failed: ${r.name}: ${r.error}`);
+    : r.waiting ? `Waiting: ${r.name}: ${r.error}` : `Failed: ${r.name}: ${r.error}`);
 }
 log(`Run finished. Spent $${spentUsd.toFixed(2)}.`);

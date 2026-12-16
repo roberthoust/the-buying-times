@@ -77,3 +77,11 @@ Research suggests the manufacturer's official product image. The pipeline downlo
 | `--asin must be the 10-character code from the Amazon product page` | The ASIN must be 10 capital letters or numbers, from the Amazon link after `/dp/`. |
 | `ANTHROPIC_API_KEY is not set` | Add it to `client/.env`. |
 | `Claude declined this request` / `cut off at max_tokens` | Claude refused (even after the server-side fallback) or ran out of room. The run stops instead of saving a broken draft. |
+
+## YouTube quota
+
+YouTube's free Data API quota is 10,000 units a day, reset at midnight Pacific. A search costs 100 units and everything else 1, so searches are what limit a day's runs. To stretch it:
+- The owner-video search runs first, on its own, before research. If the quota is used up, the run stops there with "YouTube's daily limit is used up" and nothing is spent; a queued product goes back to waiting, and the rest of that run waits too.
+- Searches stop once 8 videos naming the product are found (often after 1 or 2 of the 4 searches).
+- Searches are cached on disk for two weeks (`client/.cache/youtube/`, set by `scripts/runQueue.js` and `scripts/verdict.js`; `YOUTUBE_CACHE_DIR` changes the folder), so retrying a product costs no search quota. The cache holds search results only, never the API key.
+

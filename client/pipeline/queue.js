@@ -80,6 +80,14 @@ export async function processQueue(store, runPipeline, { batch = 2, maxUsd = 5, 
       await update(store, item.id, { status: 'done', finishedAt: now().toISOString(), draftId: draft.id, costUsd: draft.cost.totalUsd, gateReady: draft.gate.ready });
       results.push({ name: item.name, ok: true, draftId: draft.id, costUsd: draft.cost.totalUsd, gateReady: draft.gate.ready });
     } catch (err) {
+      if (err.name === 'YouTubeQuotaError') {
+        // Nothing was spent and the product is fine: it waits for the next run,
+        // and so does everything after it (they would hit the same limit).
+        await update(store, item.id, { status: 'queued', startedAt: null, note: err.message });
+        log(err.message);
+        results.push({ name: item.name, ok: false, waiting: true, error: err.message });
+        break;
+      }
       const cost = err.cost?.totalUsd || 0; // NotEnoughSources reports what it spent
       spent += cost;
       lastCost = Math.max(lastCost, cost);

@@ -5,7 +5,7 @@
 //   -> writer -> checks (schema + fact-check) -> publish gate -> draft
 import { READ_MODEL, WRITE_MODEL } from './config.js';
 import { CostLog } from './cost.js';
-import { gatherOwnerData } from './owners.js';
+import { findOwnerVideos, gatherOwnerData } from './owners.js';
 import { buildSources } from './sources.js';
 import { research as runResearch } from './steps/research.js';
 import { analyze, classifyComments } from './steps/analysis.js';
@@ -94,9 +94,12 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   // Steps 1 and 2 don't depend on each other, so they run at the same time.
   log('1/6 Researching expert reviews and specs...');
   log('2/6 Gathering owner data (YouTube, Gemini, Best Buy)...');
+  // The YouTube search runs first, on its own: it takes seconds, and if the
+  // daily quota is used up the run stops here, before research spends money.
+  const videos = process.env.YOUTUBE_API_KEY ? await findOwnerVideos(product.name, { fetchImpl }) : null;
   const [research, owners] = await Promise.all([
     runResearch(product, { costLog, client, fetchImpl }),
-    gatherOwnerData(product, { costLog, fetchImpl, ai }),
+    gatherOwnerData(product, { costLog, fetchImpl, ai, videos }),
   ]);
   if (research.expertReviews.length < MIN_EXPERTS) {
     throw new NotEnoughSources(
