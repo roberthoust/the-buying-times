@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
+import { AffiliateDisclosure } from '../components/Notices';
 import { getAllVerdicts, getVerdictsIn } from '../lib/verdicts';
 import { CATEGORIES } from '../lib/site';
 import PageNotFound from './PageNotFound';
@@ -40,7 +41,10 @@ export default function VerdictsList() {
         )}
       </header>
       {verdicts.length ? (
+        <>
+        <AffiliateDisclosure />
         <div className={styles.grid}>{verdicts.map((v) => <VerdictCard key={v.slug} v={v} />)}</div>
+        </>
       ) : (
         <p className="muted">No verdicts here yet. We publish a few deep verdicts each week, so check back soon.</p>
       )}

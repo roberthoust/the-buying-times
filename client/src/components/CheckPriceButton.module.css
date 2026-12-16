@@ -10,3 +10,5 @@
 }
 .button:hover { background: var(--accent-hover); text-decoration: none; }
 .small { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+.arrow { margin-left: 0.4rem; display: inline-block; transition: transform 0.15s; }
+.button:hover .arrow { transform: translateX(2px); }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
+import { AffiliateDisclosure } from '../components/Notices';
 import { LogoMark } from '../components/Logo';
 import { getAllVerdicts } from '../lib/verdicts';
 import { CATEGORIES, ORGANIZATION_LD, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from '../lib/site';
@@ -38,6 +39,7 @@ export default function Home() {
           <h2>Latest verdicts</h2>
           <Link to="/reviews">All verdicts</Link>
         </div>
+        <AffiliateDisclosure />
         <div className={styles.grid}>
           {verdicts.slice(0, 6).map((v) => <VerdictCard key={v.slug} v={v} />)}
         </div>
