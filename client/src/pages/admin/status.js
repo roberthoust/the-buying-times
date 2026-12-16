@@ -68,7 +68,7 @@ export function checklistFor(draft) {
   }
   for (const i of issues.filter((x) => x.severity === 'warning')) {
     const score = i.claim?.match(/^Expert score for (.+)$/);
-    items.push({ kind: 'fyi', text: score ? `${score[1]}: ${i.problem.replace(/^Corrected from the review page: /, 'corrected from its review page: ')}` : i.problem, where: score ? null : i.where });
+    items.push({ kind: 'fyi', text: score ? `${score[1]}: ${i.problem.replace(/^Corrected from the review page: /, 'corrected from its review page: ').replace(/^Removed: /, 'removed. ')}` : i.problem, where: score ? null : i.where });
   }
 
   if (draft.status === 'pending' && !draft.imageCandidate && !draft.hasLocalImage) {
@@ -79,7 +79,7 @@ export function checklistFor(draft) {
 
 // A stopped research run (queue item that failed), in plain words.
 export function stoppedReason(error = '') {
-  let m = error.match(/Only (\d+) expert reviews? found \(need (\d+)\)/i);
+  let m = error.match(/Only (\d+) expert reviews? (?:found |left[^(]*)\(need (\d+)\)/i);
   if (m) return `Found ${m[1]} of the ${m[2]} expert reviews needed. Big review sites may not cover it.`;
   m = error.match(/Only (\d+) owner opinions? found \(need (\d+)\)/i);
   if (m) return `Found ${m[1]} of the ${m[2]} owner opinions needed.`;

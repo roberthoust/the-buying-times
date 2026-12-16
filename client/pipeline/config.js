@@ -33,7 +33,13 @@ export const NO_AI_OUTLETS = [
   'cnet.com', 'pcmag.com', 'theverge.com', 'wired.com', 'seriouseats.com', 'goodhousekeeping.com',
   'nytimes.com', 'zdnet.com', 'digitaltrends.com', 'pcworld.com',
 ];
-export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS];
+// Sites that average or summarize other people's reviews instead of testing
+// the product themselves (HiFiRated's "4.5 / 5" was the average of four
+// YouTube reviews). Their scores are not expert reviews, so research never
+// uses them. The score check also drops any other page that turns out to be
+// a summary (see steps/scorecheck.js).
+export const AGGREGATOR_SITES = ['hifirated.com', 'versus.com', 'kagoo.com', 'kagoo.co.uk', 'reviewmeta.com', 'slant.co'];
+export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com', ...NO_AI_OUTLETS, ...AGGREGATOR_SITES];
 
 export const LIMITS = {
   maxSearches: 8,         // web searches per research run

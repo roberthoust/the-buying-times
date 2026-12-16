@@ -56,6 +56,7 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
    - kitchen and home: Food Network, TechGearLab, Tom's Guide, Consumer Reports
    - bags and outdoor: OutdoorGearLab, Travel + Leisure
    ${NO_AI_OUTLETS.join(', ')} can't be used (they don't allow it); don't search for them. Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
+   An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score.
 2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
 3. Find the manufacturer's official spec page and note the key specs.
 4. Note any alternatives the reviews themselves suggest.

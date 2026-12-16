@@ -11,9 +11,9 @@ import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-import { fetchPageHtml, parsePageCheck, reconcile, structuredScore, withPageData } from '../pipeline/steps/scorecheck.js';
+import { fetchPageHtml, parsePageCheck, reconcile, scoreCheckIssues, structuredScore, withPageData } from '../pipeline/steps/scorecheck.js';
 import { keyWords, titleNamesProduct } from '../pipeline/owners.js';
-import { BLOCKED_DOMAINS, NO_AI_OUTLETS } from '../pipeline/config.js';
+import { AGGREGATOR_SITES, BLOCKED_DOMAINS, NO_AI_OUTLETS } from '../pipeline/config.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
 
 const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
@@ -437,4 +437,29 @@ test('score check reads star ratings the page states as data, never readers’ r
   assert.equal(await fetchPageHtml('https://open.test/x', { fetchImpl: site('') }), TOMS_LIKE);
   assert.equal(await fetchPageHtml('https://closed.test/x', { fetchImpl: site('User-agent: *\nDisallow: /') }), null);
   assert.equal(await fetchPageHtml('https://offline.test/x', { fetchImpl: async () => { throw new Error('offline'); } }), null);
+});
+
+test('expert reviews: pages that average other people’s reviews are never used', async () => {
+  // Blocked up front: HiFiRated's "4.5 / 5" was the average of four YouTube reviews.
+  assert.ok(AGGREGATOR_SITES.includes('hifirated.com') && BLOCKED_DOMAINS.includes('hifirated.com'));
+
+  // Any other summary page is dropped by the score check, and the editor is told.
+  const review = { outlet: 'HiFiRated', url: 'https://summary.test/hs8', publishedScore: { value: 4.5, scale: 5 }, recommendation: 'highly_recommends' };
+  const page = { pageLoaded: true, ownReview: false, publishedScore: null, scoreText: null, recommendation: 'highly_recommends', published: null, author: null };
+  const out = reconcile(review, page);
+  assert.equal(out.review, null);
+  assert.equal(out.check.status, 'excluded');
+  const [issue] = scoreCheckIssues([out.check]);
+  assert.equal(issue.severity, 'warning');
+  assert.match(issue.problem, /^Removed: .*summarizes or averages/);
+  // Older answers without ownReview still count as the outlet's own review.
+  assert.equal(reconcile(review, { ...page, ownReview: undefined, publishedScore: { value: 4.5, scale: 5 }, scoreText: '4.5/5' }).check.status, 'verified');
+
+  // If removing it leaves fewer than 3 experts, the run stops before the expensive writing steps.
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const scorePages = { 'https://reviews-c.test/acme': { pageLoaded: true, ownReview: false, publishedScore: null, scoreText: null, recommendation: 'recommends', published: null, author: null } };
+  await assert.rejects(
+    runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds, scorePages }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') }),
+    /Only 2 expert reviews left after removing pages that only summarize other reviews \(need 3\)/,
+  );
 });
