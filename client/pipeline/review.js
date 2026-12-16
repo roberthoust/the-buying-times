@@ -4,6 +4,60 @@ import { gateFor } from './gate.js';
 import { fetchOfficialImage } from './image.js';
 import { answeredByMerge, duplicateSources, itemPath, mergeDuplicateSources, withItem } from '../src/lib/fixes.js';
 
+const stamp = (d) => d.toISOString().replace(/[-:T]/g, '').slice(0, 12);
+
+// "Edit the live page": copies what is live now into a new pending draft, so
+// the editor fixes it with the same buttons as any draft. Approving it
+// updates the live page (same slug; the publish date, editor's notes and
+// photo stay). One open edit per product: asking again returns it.
+export async function editLive(store, id, { now = new Date() } = {}) {
+  const source = await store.getDraft(id);
+  if (!source) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (source.status !== 'approved') throw Object.assign(new Error('Only a published verdict can be edited this way.'), { status: 409 });
+  const slug = source.verdict.slug;
+  const open = (await store.listDrafts()).find((d) => d.status === 'pending' && d.verdict?.slug === slug && d.editOf);
+  if (open) return open;
+  const verdict = structuredClone((await store.getPublished(slug)) || source.verdict);
+  const problems = verdictProblems(verdict);
+  const factCheck = { issues: [] };
+  const draft = {
+    id: `${slug}-edit-${stamp(now)}`,
+    status: 'pending',
+    createdAt: now.toISOString(),
+    model: 'Copied from the live page',
+    product: source.product,
+    verdict,
+    gate: gateFor(verdict, { problems, factCheck }),
+    problems,
+    factCheck,
+    scoreChecks: source.scoreChecks || [],
+    hasLocalImage: true,
+    editOf: source.id,
+    notes: ['Copied from the live page so an editor can fix it. Approving updates the live page.'],
+    cost: { totalUsd: 0, entries: [] },
+  };
+  await store.saveDraft(draft);
+  return draft;
+}
+
+// "Edit" on any sentence or spec row of a pending draft (not tied to a check item).
+export async function editItem(store, id, { path, text, sources } = {}) {
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  if (typeof path !== 'string' || itemPath(path) !== path) throw Object.assign(new Error('That part of the page can’t be edited here.'), { status: 400 });
+  let verdict;
+  try {
+    verdict = withItem(draft.verdict, path, { text, sources });
+  } catch (err) {
+    throw Object.assign(err, { status: 400 });
+  }
+  const problems = verdictProblems(verdict);
+  const updated = { ...draft, verdict, problems, gate: gateFor(verdict, { problems, factCheck: draft.factCheck }), editedAt: new Date().toISOString() };
+  await store.saveDraft(updated);
+  return updated;
+}
+
 const note = (claim, problem) => ({ severity: 'warning', claim, where: null, problem });
 
 // Safe, mechanical fixes made without asking: one page listed as both a
@@ -163,6 +217,11 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
   // /admin doesn't keep showing the pre-approval "not publishable" state.
   const approved = { ...draft, verdict, gate, status: 'approved', approvedAt: now.toISOString(), factCheckConfirmed: confirmFactCheck, imageUsed: Boolean(photo), publishedTo: result.where };
   await store.saveDraft(approved);
+  // An edit of a live page replaces the draft it was copied from in the Live tab.
+  if (draft.editOf) {
+    const original = await store.getDraft(draft.editOf);
+    if (original) await store.saveDraft({ ...original, supersededBy: id });
+  }
   return approved;
 }
 

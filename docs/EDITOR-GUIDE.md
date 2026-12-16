@@ -44,6 +44,8 @@ Each draft shows:
 | **Edit this sentence / spec yourself** | Opens only that sentence (or spec row) with a list of the draft's sources to tick. Save, and the checks run again; the item becomes a note saying you edited it. No JSON. |
 | **The review shows a different score** | Type the score the review prints (e.g. 4 out of 5). The verdict score is recalculated. |
 | **I can't check this score** | For a review whose score you can't see (members-only, like some RTINGS pages) or that prints none. The review stays in the source list, marked "Score not shown"; its score no longer counts. If fewer than 3 scored reviews are left, the draft can't be published. A note warns if the text still quotes the number. |
+| **Change any sentence or spec** | On every pending draft: lists each line of the page with an **Edit** button (wording and sources), plus **Change** / **Don't use** next to each expert score. No JSON. |
+| **Edit the live page** | On a published verdict (Live tab). Copies what's live into a new draft with all the buttons above. Approve it to update the live page (same address; the first publish date, your notes and the photo stay), or Reject to drop the changes. Opening it again returns the same copy. |
 | **Edit** | Saves your changes to the verdict JSON. The schema, honesty checks and gate run again right away. The slug can't change. |
 | **Approve** | Allowed only when the gate is ready. If there are fact-check errors, you must tick that you checked them. With "Use this photo", the photo is published first. Then the verdict is committed to `main` and the site redeploys in about a minute. |
 | **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |

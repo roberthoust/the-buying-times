@@ -4,7 +4,7 @@ import { answeredByMerge, duplicateSources, editableItem } from '../../lib/fixes
 
 // Which tab a draft belongs in.
 export function bucketOf(draft) {
-  if (draft.status === 'approved') return 'live';
+  if (draft.status === 'approved') return draft.supersededBy ? 'replaced' : 'live';
   if (draft.status === 'rejected') return 'rejected';
   return 'review';
 }
