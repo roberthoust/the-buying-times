@@ -1,0 +1,596 @@
+{
+  "slug": "jbl-flip-6",
+  "productName": "JBL Flip 6",
+  "title": "JBL Flip 6",
+  "headline": "JBL Flip 6: Rugged, well-balanced speaker, but battery results vary",
+  "brand": "JBL",
+  "category": "tech",
+  "subcategory": "speakers",
+  "image": "/images/reviews/jbl-flip-6/cover.jpg",
+  "imageAlt": "JBL Flip 6 cylindrical portable Bluetooth speaker",
+  "amazon": {
+    "asin": "B09GJVTRNZ"
+  },
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "verdict": {
+    "summary": "Most expert reviewers recommend the Flip 6 as a tough, waterproof speaker with balanced sound for its size. Battery life and loudness results vary widely, and it has no mic, aux input or phone charging.",
+    "bestFor": [
+      {
+        "text": "People who want a speaker that can handle water, dust and drops. It is rated IP67, and one reviewer's unit survived falls onto pavement and dunks in fresh water.",
+        "sources": [
+          "s1",
+          "e4",
+          "e1"
+        ]
+      },
+      {
+        "text": "Listeners who want clear, balanced sound from a small speaker. Several reviewers found it clearer than the Flip 5.",
+        "sources": [
+          "e2",
+          "e3",
+          "e5",
+          "e6"
+        ]
+      },
+      {
+        "text": "Buyers planning to run two Flip 6 units as a stereo pair. Three owners say stereo makes a noticeable difference.",
+        "sources": [
+          "e3",
+          "e4",
+          "o4"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You need speakerphone calls or a built-in voice assistant. Reviewers note there is no mic and no assistant.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "text": "You want an aux input or want to charge your phone from the speaker.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "text": "You need to fill a packed room. SoundGuys says it suits a patio party, and RTINGS says it doesn't get very loud.",
+        "sources": [
+          "e4",
+          "e6"
+        ]
+      },
+      {
+        "text": "You plan to watch a lot of video. RTINGS found a delay that causes lip-sync problems.",
+        "sources": [
+          "e6"
+        ]
+      },
+      {
+        "text": "You want a stereo pair with an older Flip 5. Stereo works only with another Flip 6.",
+        "sources": [
+          "e2",
+          "e3",
+          "e5"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Five of six expert reviews recommend the Flip 6, two of them highly. What Hi-Fi gave it 5 out of 5, saying it \"continues to set the standard for the price.\" SoundGuys scored it 7.3 out of 10. RTINGS is mixed, mainly over battery life and loudness.",
+    "points": [
+      {
+        "heading": "Balanced sound, harsh at maximum volume",
+        "text": "What Hi-Fi found it clearer and more precise than the Flip 5. TechRadar calls it well balanced and bassy, and RTINGS calls it neutral out of the box. Tom's Guide, TechRadar and What Hi-Fi all note the treble or percussion gets harsh at high volume. What Hi-Fi adds that it exposes poor recordings.",
+        "sources": [
+          "e2",
+          "e3",
+          "e6",
+          "e1",
+          "e5"
+        ]
+      },
+      {
+        "heading": "Very rugged, with some cosmetic wear",
+        "text": "SoundGuys dropped it onto pavement and dunked it in fresh water, and sand stayed out from behind the grille. Tom's Guide used it in a shower room without problems. SoundGuys did find the logo scratches easily and the bumpers scuff.",
+        "sources": [
+          "e4",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Solid connection, basic codec",
+        "text": "Tom's Guide and TechRadar reported no dropouts when paired with iPhones. It can connect two devices at once. SoundGuys found it forgets both when a third connects, and that it supports only the SBC codec.",
+        "sources": [
+          "e1",
+          "e3",
+          "e2",
+          "e4",
+          "e6"
+        ]
+      },
+      {
+        "heading": "App EQ helps, but bass slider is weak",
+        "text": "What Hi-Fi and RTINGS like the app's EQ. What Hi-Fi found raising the bass slider did little, while mid and treble changes were easier to hear.",
+        "sources": [
+          "e2",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Missing features",
+        "text": "Reviewers list no mic, no aux input, no phone charging and no voice assistant. Tom's Guide notes Siri on the paired phone could still play and pause.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "heading": "Charging and pairing",
+        "text": "It charges over USB-C, and a full recharge took 2.5 hours, matching JBL's spec. Reviewed set up PartyBoost with a Flip 5 smoothly, but stereo pairing needs another Flip 6.",
+        "sources": [
+          "e4",
+          "e1",
+          "e5",
+          "s1",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 23,
+    "positiveShare": 70,
+    "reliabilityDeductions": 3,
+    "summary": "Owner data is thin. It comes from 23 comments on five YouTube videos, and about 70% are positive. Most points come from only one to three owners, so treat them as anecdotes.",
+    "praises": [
+      {
+        "text": "Seven owners praise the sound, calling it balanced, loud or pleasant for long sessions. One preferred its balance over the Charge 5.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners value the compact size, especially for travel.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners who bought it on discount consider it good value.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners running two Flip 6 units in stereo say it makes a noticeable difference.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "One owner chose it over the Flip 5 for beach use, citing the water and dust resistance and the wet-port warning.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "One owner reports close to 20 hours of playback at around 30% volume.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Two former Flip 5 owners feel the Flip 6 favors highs and mids over bass and sounds less full, even after EQ changes.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners say battery life drops a lot at high volume. One reports about 5 hours at 70-80% volume with bass maxed.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "One owner says it is fine at home but not loud enough for a party.",
+        "sources": [
+          "o5"
+        ]
+      },
+      {
+        "text": "One owner says the lowest volume step is still too loud, and the next step down is silence.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner using several speakers with a Mac could not control volume from the keyboard.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "Two owners report units that stopped turning on or charging. One failed after about five months, and the other in under a month.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner reports slight buzzing and faint crackling from the tweeter.",
+        "sources": [
+          "o3"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Battery life",
+      "text": "TechRadar found JBL's 12-hour claim accurate, and Tom's Guide still showed about 3/4 charge after 5+ hours at low volume. SoundGuys measured 9 hours 25 minutes. RTINGS says \"battery life only lasts just under six hours.\" Owner reports also range from about 5 to about 20 hours depending on volume.",
+      "sources": [
+        "e3",
+        "e1",
+        "e4",
+        "e6",
+        "e5",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Loudness",
+      "text": "Tom's Guide says it plays far louder than its size suggests. RTINGS says it doesn't get very loud. SoundGuys lands in between: enough for a patio party, not a packed room.",
+      "sources": [
+        "e1",
+        "e6",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Bass",
+      "text": "Tom's Guide calls the bass rich and What Hi-Fi calls it punchy for the size. RTINGS says it lacks deep bass, and two owners who came from the Flip 5 feel it has less bass.",
+      "sources": [
+        "e1",
+        "e2",
+        "e6",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Detail",
+      "text": "What Hi-Fi and Reviewed praise its clarity and detail. SoundGuys says it is weak at separating instruments and high-pitched sounds.",
+      "sources": [
+        "e2",
+        "e5",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Flip 6 or Flip 5",
+      "text": "Most reviewers recommend the Flip 6. Reviewed gave it awards but suggests a discounted Flip 5 for most buyers while stock lasts.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Drivers",
+      "value": "45 × 80 mm woofer and 16 mm tweeter",
+      "source": "s1"
+    },
+    {
+      "label": "Power",
+      "value": "20 W RMS woofer + 10 W RMS tweeter (30 W total)",
+      "source": "s1"
+    },
+    {
+      "label": "Frequency response",
+      "value": "63 Hz – 20 kHz",
+      "source": "s1"
+    },
+    {
+      "label": "Battery",
+      "value": "17.28 Wh Li-ion polymer (4800 mAh)",
+      "source": "s1"
+    },
+    {
+      "label": "Claimed battery life",
+      "value": "Up to 12 hours (depends on volume and content)",
+      "source": "s1"
+    },
+    {
+      "label": "Charging",
+      "value": "2.5 hours at 5 V / 3 A, USB-C",
+      "source": "s1"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.1, A2DP 1.3 / AVRCP 1.6",
+      "source": "s1"
+    },
+    {
+      "label": "Codec",
+      "value": "SBC only",
+      "source": "e4"
+    },
+    {
+      "label": "Multi-speaker",
+      "value": "PartyBoost",
+      "source": "s1"
+    },
+    {
+      "label": "Durability",
+      "value": "IP67",
+      "source": "s1"
+    },
+    {
+      "label": "Dimensions",
+      "value": "178 × 68 × 72 mm (7.0 × 2.6 × 2.8 in)",
+      "source": "s1"
+    },
+    {
+      "label": "Weight",
+      "value": "0.55 kg (1.21 lb)",
+      "source": "s1"
+    },
+    {
+      "label": "In the box",
+      "value": "Speaker, 1.2 m USB-C cable, quick start guide, warranty/safety sheet",
+      "source": "s1"
+    },
+    {
+      "label": "Launch price",
+      "value": "About $129.95 at launch",
+      "source": "e5"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "JBL Flip 5",
+      "text": "The predecessor. Reviewed suggests a discounted Flip 5 for most buyers while stock lasts, though it can't stereo-pair with a Flip 6.",
+      "sources": [
+        "e5",
+        "e2"
+      ]
+    },
+    {
+      "name": "JBL Charge 5",
+      "text": "Bigger and less portable, but reviewers cite longer battery life, phone charging and deeper, slightly louder sound.",
+      "sources": [
+        "e2",
+        "e5",
+        "e6"
+      ]
+    },
+    {
+      "name": "JBL Flip 7",
+      "text": "The successor, with IP68, Auracast, a 7-band EQ and USB-C audio, per SoundGuys.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Bose SoundLink Flex (2nd Gen)",
+      "text": "SoundGuys points to it for buyers who want a built-in mic.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Sonos Roam",
+      "text": "An option if you want Wi-Fi as well as Bluetooth.",
+      "sources": [
+        "e3",
+        "e5"
+      ]
+    },
+    {
+      "name": "Ultimate Ears Boom / Megaboom 3",
+      "text": "Other rugged portable speakers Reviewed compares it with.",
+      "sources": [
+        "e5"
+      ]
+    },
+    {
+      "name": "Anker Soundcore Flare 2",
+      "text": "TechRadar's pick for a tight budget.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "JBL Flip 6 review: Portable Bluetooth speaker with strong sound",
+      "url": "https://www.tomsguide.com/reviews/jbl-flip-6",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Lee Dunkley",
+      "published": "2023-01-19",
+      "quote": "continues to deliver the sonic goods and remains one of the best on the market"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "What Hi-Fi?",
+      "title": "JBL Flip 6 review",
+      "url": "https://www.whathifi.com/reviews/jbl-flip-6",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "published": "2022-02-24",
+      "quote": "The latest generation of JBL's Flip continues to set the standard for the price"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "JBL Flip 6 review",
+      "url": "https://www.techradar.com/reviews/jbl-flip-6",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Olivia Tambini",
+      "published": "2022-03",
+      "quote": "a simple Bluetooth speaker that'll make your music sound great wherever you go"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "JBL Flip 6 review",
+      "url": "https://www.soundguys.com/jbl-flip-6-review-63897/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 7.3,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 7.3/10"
+      },
+      "author": "Zak Khan",
+      "published": "2022-04-07",
+      "quote": "the IP67 rating is a welcome upgrade"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "Reviewed (USA Today)",
+      "title": "JBL Flip 6 Bluetooth Speaker Review",
+      "url": "https://www.reviewed.com/home-theater/content/jbl-flip-6-bluetooth-speaker-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Ryan Waniata",
+      "published": "2022-05-04",
+      "quote": "rugged design, great sound, and breezy usability make it very tough to beat"
+    },
+    {
+      "id": "e6",
+      "type": "expert",
+      "outlet": "RTINGS",
+      "title": "JBL Flip 6 Review",
+      "url": "https://www.rtings.com/speaker/reviews/jbl/flip-6",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 6,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Mixed"
+      },
+      "quote": "battery life only lasts just under six hours"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "JBL (official product page)",
+      "title": "JBL Flip 6",
+      "url": "https://www.jbl.com/FLIP-6-.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "s2",
+      "type": "spec",
+      "outlet": "JBL (official spec sheet PDF)",
+      "title": "JBL Flip 6 Spec Sheet",
+      "url": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw0a39b813/pdfs/JBL_Flip_6_SpecSheet_English.pdf",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Techder Audios",
+      "title": "JBL Flip 6 VS JBL Charge 5 - One Year Later ! (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=8Sig6e4J8VA",
+      "checked": "2026-12-16",
+      "published": "2022-11-04"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Tech To Touch",
+      "title": "7 months used JBL Flip 6 🔊🔥 Still a beast or not? Honest review 💯 (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=_NkaLfJUnp4",
+      "checked": "2026-12-16",
+      "published": "2025-09-12"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: JBL_lover",
+      "title": "NEW!! JBL Flip 6 - Official Product Video (6 owner comments)",
+      "url": "https://www.youtube.com/watch?v=r53ZxsuxM1M",
+      "checked": "2026-12-16",
+      "published": "2021-09-06"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: New Stuff TV",
+      "title": "JBL Charge 5 vs TWO JBL Flip 6 (12 owner comments)",
+      "url": "https://www.youtube.com/watch?v=bzsxzJS6gxw",
+      "checked": "2026-12-16",
+      "published": "2023-06-06"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: True Techy",
+      "title": "JBL Flip 6 Review | Small Speaker with a BIG Problem? (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=jTt2ZSvLpYs",
+      "checked": "2026-12-16",
+      "published": "2024-09-15"
+    }
+  ],
+  "imageCredit": "Image: JBL"
+}
