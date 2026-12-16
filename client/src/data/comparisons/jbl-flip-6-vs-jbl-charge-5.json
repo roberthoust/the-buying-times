@@ -1,0 +1,172 @@
+{
+  "slug": "jbl-flip-6-vs-jbl-charge-5",
+  "a": "jbl-flip-6",
+  "b": "jbl-charge-5",
+  "headline": "JBL Flip 6 vs JBL Charge 5: which JBL speaker should you buy?",
+  "summary": "The Charge 5 is the louder speaker with the longer battery, and it can charge your phone. The Flip 6 is smaller, recharges faster and cost less at launch, but reviewers say it suits a patio party, not a packed room. Pick by how big your parties are and how often you're away from an outlet.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You want something small and light for travel. The Flip 6 weighs 0.55 kg, and owners like its compact size for trips.",
+      "sources": [
+        "a:s1",
+        "a:o1",
+        "a:o4"
+      ]
+    },
+    {
+      "text": "You want to spend less. It was about $129.95 at launch, versus about $179 for the Charge 5.",
+      "sources": [
+        "a:e5",
+        "b:e2"
+      ]
+    },
+    {
+      "text": "You hate waiting on a charger. A full recharge takes about 2.5 hours, against about 4 hours for the Charge 5.",
+      "sources": [
+        "a:s1",
+        "a:e4",
+        "b:s1",
+        "b:e5"
+      ]
+    },
+    {
+      "text": "You prefer clear, balanced sound over big bass. What Hi-Fi found it clearer and more precise than the Flip 5, and one owner preferred its balance to the Charge 5.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o4"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You need more volume. Reviewers call its sound room-filling, and about 4 owners say it gets louder than the Flip line.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e5",
+        "b:o1",
+        "b:o4"
+      ]
+    },
+    {
+      "text": "You want long sessions without recharging. TechRadar and SoundGuys reached about 20 hours at roughly 50% volume.",
+      "sources": [
+        "b:e2",
+        "b:e3",
+        "b:s1"
+      ]
+    },
+    {
+      "text": "You want to top up your phone. It has a USB-A power bank outlet, which the Flip 6 lacks.",
+      "sources": [
+        "b:e3",
+        "b:e5",
+        "a:e1",
+        "a:e2"
+      ]
+    },
+    {
+      "text": "You like strong bass. Experts and about 8 owners praise its punchy low end.",
+      "sources": [
+        "b:e1",
+        "b:e5",
+        "b:o3",
+        "b:o5",
+        "b:o6"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Sound quality",
+      "winner": "tie",
+      "text": "Both get strong reviews for their size. The Flip 6 is praised as balanced and clear, though SoundGuys finds it weak at separating instruments and treble gets harsh at high volume. The Charge 5 is praised for rich bass and balanced sound, but T3 says vocals sometimes lose out to the bass. Different flavors, no clear winner.",
+      "sources": [
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "a:e1",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e5"
+      ]
+    },
+    {
+      "heading": "Loudness",
+      "winner": "b",
+      "text": "SoundGuys says the Flip 6 handles a patio party, not a packed room, and one owner found it too quiet for parties. The Charge 5 is called very loud, with Tom's Guide measuring about 94 dB max. Push either to the top and things get harsh or distorted.",
+      "sources": [
+        "a:e4",
+        "a:o5",
+        "a:e1",
+        "b:e1",
+        "b:e2",
+        "b:e5"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "b",
+      "text": "The Flip 6 is rated for up to 12 hours, and SoundGuys measured 9 hours 25 minutes. The Charge 5 is rated for 20 hours, and several reviewers hit that at moderate volume. Owners of both report far shorter runtimes at high volume, about 5 hours for the Flip 6 and 2 to 7 hours for the Charge 5. The Flip 6 does recharge faster.",
+      "sources": [
+        "a:s1",
+        "a:e4",
+        "a:o4",
+        "a:o5",
+        "b:s1",
+        "b:e2",
+        "b:e3",
+        "b:o2",
+        "b:o5",
+        "b:e5"
+      ]
+    },
+    {
+      "heading": "Durability",
+      "winner": "tie",
+      "text": "Both are rated IP67. SoundGuys dropped a Flip 6 on pavement and dunked it, and Tom's Guide's Charge 5 kept playing after a sink dunk. Each has a few owner reports of units dying: two Flip 6 units stopped charging, and two Charge 5 batteries failed or declined.",
+      "sources": [
+        "a:s1",
+        "a:e4",
+        "b:e1",
+        "b:e3",
+        "a:o3",
+        "b:o5"
+      ]
+    },
+    {
+      "heading": "Features",
+      "winner": "b",
+      "text": "Neither has a microphone or aux input. Both connect to two devices at once and support PartyBoost. The Charge 5 adds a USB-A power bank, which the Flip 6 does not have.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e3",
+        "b:e5",
+        "b:s1"
+      ]
+    },
+    {
+      "heading": "Portability and price",
+      "winner": "a",
+      "text": "Owners value the Flip 6's compact size for travel, and it was about $129.95 at launch. The Charge 5 still fits in one hand but launched at about $179, and about 5 owners call it overpriced at full price.",
+      "sources": [
+        "a:o1",
+        "a:o4",
+        "a:e5",
+        "b:e1",
+        "b:e2",
+        "b:o2",
+        "b:o3"
+      ]
+    }
+  ],
+  "bottomLine": "Get the Charge 5 if volume, battery life and phone charging matter most. Get the Flip 6 if you want a smaller, cheaper speaker for travel and modest gatherings.",
+  "published": "2026-12-16",
+  "updated": "2026-12-16"
+}
