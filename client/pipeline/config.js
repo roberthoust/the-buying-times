@@ -1,0 +1,24 @@
+// Settings for the verdict pipeline. Prices are USD per million tokens,
+// checked 2026-12-15 on the Claude and Gemini pricing pages.
+export const CLAUDE_MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+
+export const PRICES = {
+  'claude-opus-5-5': { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
+  'claude-sonnet-5-5': { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
+  webSearchPerThousand: 10,
+  'gemini-2.5-flash': { input: 0.3, output: 2.5 },
+};
+
+// Sites the research step may never search or fetch.
+// Amazon: its policies forbid scraping. Reddit: commercial use needs an agreement.
+export const BLOCKED_DOMAINS = ['amazon.com', 'amazon.co.uk', 'amzn.to', 'reddit.com'];
+
+export const LIMITS = {
+  maxSearches: 12,        // web searches per research run
+  maxFetches: 15,         // page fetches per research run
+  youtubeVideos: 6,       // owner videos to read comments from
+  commentsPerVideo: 100,  // top comments per video
+  geminiVideos: 4,        // long-term owner videos to summarize with Gemini
+  maxCommentChars: 600,
+};

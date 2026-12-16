@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /admin/
+Disallow: /admin
 Allow: /
 
 Sitemap: https://buyingverdict.com/sitemap.xml

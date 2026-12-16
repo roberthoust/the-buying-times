@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import NavBar from './components/NavBar';
@@ -22,6 +23,9 @@ import HowToChooseBestSSD from './pages/blog/HowToChooseBestSSD';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
+
+// The editor page is only for the site owner, so it loads on its own.
+const Admin = lazy(() => import('./pages/Admin'));
 function App() {
   return (
     <>
@@ -64,6 +68,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
 
             <Route path="/products/*" element={<Navigate to="/reviews" replace />} />
             <Route path="*" element={<PageNotFound />} />

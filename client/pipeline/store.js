@@ -1,0 +1,146 @@
+// Where drafts live and how an approved verdict gets published.
+//
+// With GITHUB_TOKEN set (Vercel and normally on your computer too):
+//   drafts  -> private repo DRAFTS_REPO, file drafts/<id>.json
+//   publish -> commits client/src/data/verdicts/<slug>.json to SITE_REPO main,
+//              which makes Vercel rebuild and deploy the site
+// Without GITHUB_TOKEN (local testing): drafts go to client/.drafts/ and
+// publishing writes the verdict file into this folder; you commit it yourself.
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LOCAL_DRAFTS = path.join(ROOT, '.drafts');
+const LOCAL_VERDICTS = path.join(ROOT, 'src', 'data', 'verdicts');
+const VERDICT_PATH = (slug) => `client/src/data/verdicts/${slug}.json`;
+
+const SAFE_ID = /^[a-z0-9-]+$/;
+const checkId = (id) => {
+  if (!SAFE_ID.test(id)) throw new Error(`Bad id: ${id}`);
+  return id;
+};
+
+const env = () => ({
+  token: process.env.GITHUB_TOKEN,
+  draftsRepo: process.env.DRAFTS_REPO || 'roberthoust/buying-verdict-drafts',
+  siteRepo: process.env.SITE_REPO || 'roberthoust/the-buying-times',
+  branch: process.env.SITE_BRANCH || 'main',
+});
+
+const toJson = (data) => `${JSON.stringify(data, null, 2)}\n`;
+
+async function gh(method, url, body, fetchImpl) {
+  const res = await fetchImpl(`https://api.github.com${url}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${env().token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'buying-verdict-pipeline',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`GitHub ${method} ${url} failed: ${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+async function ghGetFile(repo, filePath, fetchImpl, ref) {
+  const file = await gh('GET', `/repos/${repo}/contents/${filePath}${ref ? `?ref=${ref}` : ''}`, null, fetchImpl);
+  if (!file) return null;
+  return { sha: file.sha, data: JSON.parse(Buffer.from(file.content, 'base64').toString('utf8')) };
+}
+
+async function ghPutFile(repo, filePath, data, message, fetchImpl, branch) {
+  const existing = await gh('GET', `/repos/${repo}/contents/${filePath}${branch ? `?ref=${branch}` : ''}`, null, fetchImpl);
+  return gh('PUT', `/repos/${repo}/contents/${filePath}`, {
+    message,
+    content: Buffer.from(toJson(data)).toString('base64'),
+    ...(existing ? { sha: existing.sha } : {}),
+    ...(branch ? { branch } : {}),
+  }, fetchImpl);
+}
+
+export function createStore({ fetchImpl = fetch } = {}) {
+  const { token, draftsRepo, siteRepo, branch } = env();
+  if (!token && process.env.VERCEL) {
+    throw Object.assign(new Error('GITHUB_TOKEN is not set in Vercel, so drafts cannot be read or published.'), { status: 500 });
+  }
+
+  if (token) {
+    return {
+      kind: 'github',
+      async saveDraft(draft) {
+        await ghPutFile(draftsRepo, `drafts/${checkId(draft.id)}.json`, draft, `Draft: ${draft.verdict.productName} (${draft.status})`, fetchImpl);
+        return draft;
+      },
+      async getDraft(id) {
+        return (await ghGetFile(draftsRepo, `drafts/${checkId(id)}.json`, fetchImpl))?.data || null;
+      },
+      async listDrafts() {
+        const files = (await gh('GET', `/repos/${draftsRepo}/contents/drafts`, null, fetchImpl)) || [];
+        const drafts = await Promise.all(files.filter((f) => f.name.endsWith('.json')).map((f) => this.getDraft(f.name.slice(0, -5))));
+        return drafts.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      },
+      async publishVerdict(verdict) {
+        await ghPutFile(siteRepo, VERDICT_PATH(checkId(verdict.slug)), verdict, `Publish verdict: ${verdict.productName}`, fetchImpl, branch);
+        return { where: `${siteRepo}@${branch}/${VERDICT_PATH(verdict.slug)}` };
+      },
+      async getPublished(slug) {
+        return (await ghGetFile(siteRepo, VERDICT_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
+      },
+      async saveReport(report) {
+        await ghPutFile(draftsRepo, 'reports/link-check.json', report, `Link check ${report.checkedAt.slice(0, 10)}`, fetchImpl);
+      },
+      async getReport() {
+        return (await ghGetFile(draftsRepo, 'reports/link-check.json', fetchImpl))?.data || null;
+      },
+    };
+  }
+
+  return {
+    kind: 'local',
+    async saveDraft(draft) {
+      await mkdir(LOCAL_DRAFTS, { recursive: true });
+      await writeFile(path.join(LOCAL_DRAFTS, `${checkId(draft.id)}.json`), toJson(draft));
+      return draft;
+    },
+    async getDraft(id) {
+      try {
+        return JSON.parse(await readFile(path.join(LOCAL_DRAFTS, `${checkId(id)}.json`), 'utf8'));
+      } catch {
+        return null;
+      }
+    },
+    async listDrafts() {
+      const names = await readdir(LOCAL_DRAFTS).catch(() => []);
+      const drafts = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => this.getDraft(n.slice(0, -5))));
+      return drafts.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    },
+    async publishVerdict(verdict) {
+      const file = path.join(LOCAL_VERDICTS, `${checkId(verdict.slug)}.json`);
+      await writeFile(file, toJson(verdict));
+      return { where: file };
+    },
+    async getPublished(slug) {
+      try {
+        return JSON.parse(await readFile(path.join(LOCAL_VERDICTS, `${checkId(slug)}.json`), 'utf8'));
+      } catch {
+        return null;
+      }
+    },
+    async saveReport(report) {
+      await mkdir(LOCAL_DRAFTS, { recursive: true });
+      await writeFile(path.join(LOCAL_DRAFTS, 'link-check.report'), toJson(report));
+    },
+    async getReport() {
+      try {
+        return JSON.parse(await readFile(path.join(LOCAL_DRAFTS, 'link-check.report'), 'utf8'));
+      } catch {
+        return null;
+      }
+    },
+  };
+}
