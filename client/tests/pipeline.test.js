@@ -11,7 +11,9 @@ import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.
 import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-import { parsePageCheck, reconcile } from '../pipeline/steps/scorecheck.js';
+import { fetchPageHtml, parsePageCheck, reconcile, structuredScore, withPageData } from '../pipeline/steps/scorecheck.js';
+import { keyWords, titleNamesProduct } from '../pipeline/owners.js';
+import { BLOCKED_DOMAINS, NO_AI_OUTLETS } from '../pipeline/config.js';
 import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
 
 const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
@@ -67,9 +69,10 @@ test('admin session: valid, expired, tampered, wrong secret', () => {
   assert.equal(readCookie({ headers: { cookie: 'a=1; bv_admin=abc.def' } }), 'abc.def');
 });
 
-test('gate: the published JBL example has too few owner opinions', () => {
+test('gate: the published JBL verdict is valid; with thin owner data it would not pass', () => {
   assert.deepEqual(verdictProblems(jbl, 'jbl-charge-5.json'), []);
-  const gate = gateFor(jbl);
+  // The live page changes as verdicts are rebuilt, so thin owner data is set here.
+  const gate = gateFor({ ...jbl, owners: { ...jbl.owners, opinionsCount: 9 } });
   assert.equal(gate.ready, false);
   assert.match(gate.reasons.join(' '), /owner opinions \(need 20\)/);
 });
@@ -274,7 +277,10 @@ test('score check: a page that cannot be checked blocks approval until the edito
   const store = memoryStore();
   await store.saveDraft(draft);
   await assert.rejects(approveDraft(store, draft.id, { useImage: true }), /fact-check error/);
-  assert.equal((await approveDraft(store, draft.id, { useImage: true, confirmFactCheck: true })).status, 'approved');
+  const approved = await approveDraft(store, draft.id, { useImage: true, confirmFactCheck: true });
+  assert.equal(approved.status, 'approved');
+  assert.equal(approved.gate.ready, true); // saved as approved, not the old "not publishable" state
+  assert.equal((await store.getDraft(draft.id)).gate.ready, true);
 });
 
 test('score check: the printed text must contain the number; bad answers are not trusted', () => {
@@ -364,4 +370,71 @@ test('photo quality: transparent backgrounds go on white, small images are refus
 
   const small = await new Jimp({ width: 600, height: 500, color: 0xffffffff }).getBuffer('image/png');
   assert.match((await get(small)).reason, /too small \(600x500\).*800px/);
+});
+
+test('owner videos: titles match on the words that name the product, not the shop title', () => {
+  const mac = keyWords('Apple MacBook Air 15-inch M4 (2025)');
+  assert.deepEqual(mac, ['apple', 'macbook', 'air', 'm4']);
+  assert.ok(titleNamesProduct('M4 MacBook Air 3 months later - honest review', mac));
+  assert.ok(!titleNamesProduct('iPad Air M2 long term review', mac));
+  const sony = keyWords('Sony WH-1000XM5');
+  assert.ok(titleNamesProduct('Sony WH1000XM5 after 1 year', sony));
+  assert.ok(titleNamesProduct('Sony WH-1000XM5 Two-Years Later Review', sony));
+  assert.ok(!titleNamesProduct('Sony WH-1000XM4 long term review', sony)); // a different model
+  assert.deepEqual(keyWords('Corsair M55 RGB Pro'), ['corsair', 'm55', 'rgb', 'pro']);
+});
+
+test('research: sites that disallow Claude are blocked up front and not suggested', async () => {
+  for (const d of ['cnet.com', 'wired.com', 'seriouseats.com', 'theverge.com']) assert.ok(NO_AI_OUTLETS.includes(d) && BLOCKED_DOMAINS.includes(d), d);
+  const client = fakeClaude({ ownerOpinionIds: [] });
+  await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client, ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') }).catch(() => {});
+  const search = client.calls.find((c) => c.system.startsWith('You research products'));
+  for (const tool of search.tools) assert.ok(tool.blocked_domains.includes('cnet.com'), tool.name);
+  const prompt = search.messages[0].content;
+  assert.match(prompt, /RTINGS/);
+  assert.match(prompt, /cnet\.com.*can't be used/);
+  assert.doesNotMatch(prompt, /for example[^.]*Wired/);
+});
+
+// A review page that draws its stars as images: the text shows no score, but
+// the page states it as data. Shaped like a real Tom's Guide review page.
+const TOMS_LIKE = `<html><head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Review","name":"Corsair M55 RGB Pro review",
+"itemReviewed":{"@type":"Product","name":"Corsair M55 RGB Pro","aggregateRating":{"@type":"AggregateRating","ratingValue":"3.2","bestRating":"5"}},
+"reviewRating":{"@type":"Rating","ratingValue":"4","bestRating":"5","worstRating":"1"},"author":{"@type":"Person","name":"A Reviewer"}}</script>
+</head><body><div class="verdict"><span class="rating"><img src="/stars-4.svg" alt=""></span><p>Our verdict ...</p></div></body></html>`;
+
+test('score check reads star ratings the page states as data, never readers’ ratings', async () => {
+  assert.deepEqual(structuredScore(TOMS_LIKE).publishedScore, { value: 4, scale: 5 }); // not the 3.2 aggregate
+  // JSON-LD inside @graph, microdata, and an accessible label on the star image
+  assert.deepEqual(structuredScore('<script type="application/ld+json">{"@graph":[{"@type":"WebPage"},{"@type":["Review"],"reviewRating":{"ratingValue":8.5,"bestRating":10}}]}</script>').publishedScore, { value: 8.5, scale: 10 });
+  assert.deepEqual(structuredScore('<div itemprop="reviewRating" itemscope><meta itemprop="ratingValue" content="3.5"><meta itemprop="bestRating" content="5"></div>').publishedScore, { value: 3.5, scale: 5 });
+  assert.deepEqual(structuredScore('<span class="stars" aria-label="Rating: 4.5 out of 5 stars"></span>').publishedScore, { value: 4.5, scale: 5 });
+  // Only readers' ratings, several products (a best-of list), or nothing: no score
+  assert.equal(structuredScore('<script type="application/ld+json">{"@type":"Product","aggregateRating":{"ratingValue":"4.6","bestRating":"5"}}</script>'), null);
+  assert.equal(structuredScore('<img alt="4 out of 5 stars"><img alt="3 out of 5 stars">'), null);
+  assert.equal(structuredScore('<p>Great mouse, 9 out of 10 people agree</p>'), null);
+  assert.equal(structuredScore('<script type="application/ld+json">{broken</script>'), null);
+
+  // The Corsair case: research said 4/5 from Tom's Guide; the page text showed none.
+  const review = { outlet: "Tom's Guide", url: 'https://www.tomsguide.com/x', publishedScore: { value: 4, scale: 5 }, recommendation: 'recommends' };
+  const textOnly = { pageLoaded: true, publishedScore: null, scoreText: null, recommendation: 'recommends', published: null, author: null };
+  assert.equal(reconcile(review, textOnly).check.status, 'unverified');
+  const checked = reconcile(review, withPageData(textOnly, TOMS_LIKE));
+  assert.equal(checked.check.status, 'verified');
+  assert.match(checked.check.scoreText, /^4 out of 5 \(from the page’s review data\)$/);
+  // The data disagrees with research: the page wins and the editor is told.
+  const corrected = reconcile({ ...review, publishedScore: { value: 3, scale: 5 } }, withPageData(textOnly, TOMS_LIKE));
+  assert.equal(corrected.check.status, 'corrected');
+  assert.deepEqual(corrected.review.publishedScore, { value: 4, scale: 5 });
+  // A score the page text did show is never replaced by page data.
+  const shown = { ...textOnly, publishedScore: { value: 8, scale: 10 }, scoreText: '8/10' };
+  assert.equal(withPageData(shown, TOMS_LIKE), shown);
+
+  // The page is fetched only where robots.txt allows, and failures are quiet.
+  const page = (status, body, type = 'text/html') => ({ ok: status < 400, status, headers: new Headers({ 'content-type': type }), text: async () => body });
+  const site = (robots) => async (url) => (new URL(url).pathname === '/robots.txt' ? page(200, robots, 'text/plain') : page(200, TOMS_LIKE));
+  assert.equal(await fetchPageHtml('https://open.test/x', { fetchImpl: site('') }), TOMS_LIKE);
+  assert.equal(await fetchPageHtml('https://closed.test/x', { fetchImpl: site('User-agent: *\nDisallow: /') }), null);
+  assert.equal(await fetchPageHtml('https://offline.test/x', { fetchImpl: async () => { throw new Error('offline'); } }), null);
 });

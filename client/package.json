@@ -15,7 +15,9 @@
     "test": "node --test tests/*.test.js",
     "queue": "node scripts/runQueue.js",
     "schedule:install": "bash scripts/schedule.sh",
-    "schedule:remove": "bash scripts/schedule.sh remove"
+    "schedule:remove": "bash scripts/schedule.sh remove",
+    "check-robots": "node scripts/checkRobots.js",
+    "admin:preview": "vite --port 5199"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

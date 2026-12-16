@@ -17,8 +17,25 @@ async function yt(path, params, fetchImpl) {
   return res.json();
 }
 
+// Words that identify the product in a video title. Years, sizes, brackets and
+// filler ("laptop", "wireless") are dropped, and hyphens ignored (WH-1000XM5 =
+// WH1000XM5): a full shop name like "Apple MacBook Air 15-inch M4 (2025)"
+// otherwise matched no real video title ("M4 MacBook Air 3 months later").
+const FILLER = new Set(['the', 'and', 'with', 'for', 'new', 'inch', 'laptop', 'wireless', 'wired', 'bluetooth', 'portable', 'edition', 'version', 'gen', 'model', 'black', 'white', 'silver']);
+const normalize = (text) => text.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/(\w)-(?=\w)/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
+export function keyWords(productName) {
+  return normalize(productName).split(' ')
+    .filter((w) => w.length > 1 && !FILLER.has(w) && !/^(19|20)\d\d$/.test(w) && !/^\d+(inch|in|mm|cm|gb|tb)$/.test(w));
+}
+export const titleNamesProduct = (title, words) => {
+  const t = ` ${normalize(title)} `;
+  return words.filter((w) => t.includes(` ${w} `)).length >= Math.ceil(words.length * 0.6);
+};
+
 export async function findOwnerVideos(productName, { fetchImpl = fetch } = {}) {
-  const queries = [`${productName} long term review`, `${productName} after 1 year`, `${productName} months later`];
+  const words = keyWords(productName);
+  const name = words.join(' ') || productName;
+  const queries = [`${name} long term review`, `${name} after 1 year`, `${name} months later`, `${name} review`];
   const ids = new Set();
   for (const q of queries) {
     const data = await yt('search', { part: 'snippet', q, type: 'video', maxResults: '8', relevanceLanguage: 'en' }, fetchImpl);
@@ -26,7 +43,6 @@ export async function findOwnerVideos(productName, { fetchImpl = fetch } = {}) {
   }
   if (!ids.size) return [];
   const details = await yt('videos', { part: 'snippet,statistics', id: [...ids].slice(0, 50).join(',') }, fetchImpl);
-  const words = productName.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
   return (details.items || [])
     .map((v) => ({
       id: v.id,
@@ -39,7 +55,7 @@ export async function findOwnerVideos(productName, { fetchImpl = fetch } = {}) {
       longTerm: LONG_TERM.test(v.snippet.title),
     }))
     // Keep videos whose title names the product.
-    .filter((v) => words.filter((w) => v.title.toLowerCase().includes(w)).length >= Math.ceil(words.length * 0.6))
+    .filter((v) => titleNamesProduct(v.title, words))
     .sort((a, b) => Number(b.longTerm) - Number(a.longTerm) || b.comments - a.comments)
     .slice(0, LIMITS.youtubeVideos);
 }

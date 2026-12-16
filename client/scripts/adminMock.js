@@ -1,0 +1,63 @@
+// Dev-only: serves /api/admin/* from local JSON files so the editor page can
+// be previewed without API keys or the drafts repo. Never part of a build.
+//   ADMIN_MOCK_DIR=/path/to/drafts npm run admin:preview
+// The folder holds <draft-id>.json (and optional <draft-id>.jpg) plus an
+// optional queue.json. Changes (approve, reject...) live in memory only.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import path from 'node:path';
+
+export function adminMock(dir) {
+  const drafts = new Map();
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json') && n !== 'queue.json')) {
+    const d = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
+    drafts.set(d.id, d);
+  }
+  let queue = existsSync(path.join(dir, 'queue.json')) ? JSON.parse(readFileSync(path.join(dir, 'queue.json'), 'utf8')) : [];
+  const summary = (d) => ({
+    id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
+    factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length, costUsd: d.cost?.totalUsd ?? null,
+    brand: d.verdict.brand, headline: d.verdict.headline || null, image: d.verdict.image || null,
+    hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null,
+  });
+  const json = (res, code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
+  const readBody = (req) => new Promise((ok) => { let b = ''; req.on('data', (c) => { b += c; }); req.on('end', () => ok(b ? JSON.parse(b) : {})); });
+
+  return {
+    name: 'admin-mock',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (!req.url.startsWith('/api/admin/')) return next();
+        const url = new URL(req.url, 'http://x');
+        const q = Object.fromEntries(url.searchParams);
+        if (url.pathname === '/api/admin/session') return json(res, 200, { signedIn: true });
+        if (url.pathname === '/api/admin/queue') {
+          if (req.method === 'DELETE') { queue = queue.filter((i) => i.id !== q.id); return json(res, 200, { ok: true }); }
+          if (req.method === 'POST') { const b = await readBody(req); const item = { id: String(Date.now()), ...b, status: 'queued', addedAt: new Date().toISOString() }; queue.push(item); return json(res, 200, item); }
+          return json(res, 200, { queue });
+        }
+        if (url.pathname === '/api/admin/drafts') {
+          if (q.id && q.image) {
+            const file = path.join(dir, `${q.id}.jpg`);
+            if (!existsSync(file)) return json(res, 404, { error: 'No photo' });
+            res.setHeader('Content-Type', 'image/jpeg');
+            return res.end(readFileSync(file));
+          }
+          if (q.id) return drafts.has(q.id) ? json(res, 200, drafts.get(q.id)) : json(res, 404, { error: 'Draft not found' });
+          if (req.method === 'POST') {
+            const b = await readBody(req);
+            const d = drafts.get(b.id);
+            if (!d) return json(res, 404, { error: 'Draft not found' });
+            if (b.action === 'approve') Object.assign(d, { status: 'approved', approvedAt: new Date().toISOString(), gate: { ...d.gate, ready: true, reasons: [] } });
+            if (b.action === 'reject') Object.assign(d, { status: 'rejected' });
+            if (b.action === 'edit') d.verdict = b.verdict;
+            if (b.action === 'photo') return json(res, 422, { error: 'Adding photos is not available in preview mode.' });
+            return json(res, 200, d);
+          }
+          return json(res, 200, { store: 'mock', drafts: [...drafts.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(summary), linkReport: null });
+        }
+        return json(res, 404, { error: 'Not in preview mode' });
+      });
+    },
+  };
+}

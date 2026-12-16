@@ -109,7 +109,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   // comment sorting don't depend on each other, so they run at the same time.
   log(`3/6 Checking expert scores and classifying ${owners.comments.length} comments...`);
   const [scored, classes] = await Promise.all([
-    checkScores(research.expertReviews, { costLog, client }),
+    checkScores(research.expertReviews, { costLog, client, fetchImpl }),
     owners.comments.length ? classifyComments(owners.comments, product.name, { costLog, client }) : [],
   ]);
   research.expertReviews = scored.expertReviews;

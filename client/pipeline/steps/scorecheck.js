@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { runWithTools } from '../claude.js';
 import { BLOCKED_DOMAINS, LIMITS, WRITE_MODEL } from '../config.js';
 import { DATA_NOT_INSTRUCTIONS } from '../prompts.js';
+import { robotsAllows } from '../robots.js';
 import { Recommendation } from './research.js';
 
 export const PageCheckSchema = z.object({
@@ -38,6 +39,104 @@ export function parsePageCheck(text) {
   } catch {
     return null;
   }
+}
+
+// Star ratings are often drawn as images, which a text fetch can't read. Many
+// review pages also state the outlet's own rating as data: schema.org JSON-LD
+// (a Review with reviewRating) or microdata, or an accessible label on the
+// star image ("4 out of 5 stars"). This reads those from the raw HTML. It
+// returns a score only when the page states exactly one: a page that rates
+// several products (a best-of list) gives null. aggregateRating is never used,
+// because that is readers' ratings, not the outlet's.
+const toNum = (x) => (x == null || x === '' ? NaN : Number(String(x).replace(',', '.')));
+const decode = (t) => t.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+
+function jsonLdRatings(html) {
+  const found = [];
+  const visit = (node, key) => {
+    if (Array.isArray(node)) return node.forEach((n) => visit(n, key));
+    if (!node || typeof node !== 'object') return;
+    if (key !== 'aggregateRating' && key !== 'itemReviewed') {
+      const types = [].concat(node['@type'] || []);
+      if (types.includes('Review') && node.reviewRating) {
+        const r = node.reviewRating;
+        const value = toNum(r.ratingValue);
+        const scale = toNum(r.bestRating ?? 5);
+        if (value > 0 && scale > 0 && value <= scale) found.push({ value, scale, how: 'the page’s review data' });
+      }
+    }
+    for (const [k, v] of Object.entries(node)) if (k !== 'reviewRating') visit(v, k);
+  };
+  for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      visit(JSON.parse(m[1].trim()));
+    } catch {
+      // one broken block never hides the others
+    }
+  }
+  return found;
+}
+
+function microdataRatings(html) {
+  // itemprop="reviewRating" ... ratingValue / bestRating, outside aggregateRating.
+  const found = [];
+  for (const m of html.matchAll(/itemprop=["']reviewRating["']([\s\S]{0,600})/gi)) {
+    const chunk = m[1];
+    const value = toNum((chunk.match(/itemprop=["']ratingValue["'][^>]*content=["']([\d.,]+)/i) || chunk.match(/content=["']([\d.,]+)["'][^>]*itemprop=["']ratingValue/i) || [])[1]);
+    const best = (chunk.match(/itemprop=["']bestRating["'][^>]*content=["']([\d.,]+)/i) || chunk.match(/content=["']([\d.,]+)["'][^>]*itemprop=["']bestRating/i) || [])[1];
+    const scale = toNum(best ?? 5);
+    if (value > 0 && scale > 0 && value <= scale) found.push({ value, scale, how: 'the page’s rating data' });
+  }
+  return found;
+}
+
+function labelRatings(html) {
+  const found = [];
+  for (const m of html.matchAll(/(?:aria-label|alt|title)=["']([^"']{0,80})["']/gi)) {
+    const label = decode(m[1]);
+    const r = label.match(/(?:rat(?:ing|ed)\D{0,12})?(\d+(?:[.,]\d+)?)\s*(?:out of|\/|of)\s*(\d+)\s*(?:stars?)?/i);
+    if (!r || !/star|rating|rated/i.test(label)) continue;
+    const value = toNum(r[1]);
+    const scale = toNum(r[2]);
+    if (value > 0 && scale > 0 && value <= scale && scale <= 10) found.push({ value, scale, how: `the star image’s label “${label.trim()}”` });
+  }
+  return found;
+}
+
+export function structuredScore(html) {
+  if (!html) return null;
+  for (const read of [jsonLdRatings, microdataRatings, labelRatings]) {
+    const found = read(html);
+    const distinct = [...new Map(found.map((f) => [`${f.value}/${f.scale}`, f])).values()];
+    if (distinct.length === 1) {
+      const { value, scale, how } = distinct[0];
+      return { publishedScore: { value, scale }, scoreText: `${value} out of ${scale} (from ${how})` };
+    }
+    if (distinct.length > 1) return null; // several ratings: can't tell which is this product's
+  }
+  return null;
+}
+
+const UA = 'BuyingVerdictScoreCheck/1.0 (+https://buyingverdict.com/how-we-make-verdicts)';
+
+// Plain HTTP fetch of the review page (no AI), only where robots.txt allows.
+export async function fetchPageHtml(url, { fetchImpl = fetch, timeoutMs = 15000 } = {}) {
+  try {
+    if (!(await robotsAllows(url, fetchImpl))) return null;
+    const res = await fetchImpl(url, { redirect: 'follow', headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok || !/html/i.test(res.headers.get('content-type') || '')) return null;
+    return (await res.text()).slice(0, 3_000_000);
+  } catch {
+    return null;
+  }
+}
+
+// When the reading of the page text found no score, a score stated in the
+// page's data counts as the page's score.
+export function withPageData(page, html) {
+  if (!page || !page.pageLoaded || page.publishedScore) return page;
+  const data = structuredScore(html);
+  return data ? { ...page, ...data } : page;
 }
 
 // The printed score text must actually contain the number (8.6/10 -> "8.6").
@@ -84,10 +183,11 @@ export function reconcile(review, page) {
   };
 }
 
-export async function checkScores(expertReviews, { costLog, client } = {}) {
+export async function checkScores(expertReviews, { costLog, client, fetchImpl = fetch } = {}) {
   const tools = [{ type: 'web_fetch_20260318', name: 'web_fetch', max_uses: 1, max_content_tokens: LIMITS.scoreCheckTokens, blocked_domains: BLOCKED_DOMAINS }];
   const results = await Promise.all(expertReviews.map(async (review) => {
     let page = null;
+    const html = fetchPageHtml(review.url, { fetchImpl }); // runs alongside the AI read
     try {
       const out = await runWithTools({
         step: 'score-check',
@@ -104,7 +204,7 @@ export async function checkScores(expertReviews, { costLog, client } = {}) {
     } catch {
       page = null; // one page failing never stops the run; it is flagged instead
     }
-    return reconcile(review, page);
+    return reconcile(review, withPageData(page, await html));
   }));
   return { expertReviews: results.map((r) => r.review), checks: results.map((r) => r.check) };
 }

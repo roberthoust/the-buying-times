@@ -19,6 +19,14 @@ const summary = (d) => ({
   gate: d.gate,
   factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length,
   costUsd: d.cost?.totalUsd ?? null,
+  // For the cards in /admin.
+  brand: d.verdict.brand,
+  headline: d.verdict.headline || null,
+  image: d.verdict.image || null,
+  hasImageCandidate: Boolean(d.imageCandidate),
+  hasLocalImage: Boolean(d.hasLocalImage),
+  photoSetAt: d.photoSetAt || null,
+  approvedAt: d.approvedAt || null,
 });
 
 export default async function handler(req, res) {
