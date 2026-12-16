@@ -12,6 +12,7 @@ import { analyze, classifyComments } from './steps/analysis.js';
 import { writeVerdict } from './steps/writer.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { checkScores, scoreCheckIssues } from './steps/scorecheck.js';
+import { autoFix } from './review.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 import { gateFor } from './gate.js';
@@ -136,7 +137,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
 
   log('5/6 Writing the verdict...');
   const written = await writeVerdict({ product, research, analysis, sources, byUrl, byVideo, ownerStats }, { costLog, client });
-  const verdict = assembleVerdict({ product, research, written, sources, ownerStats, reliabilityConcern: analysis.reliabilityConcern, today });
+  let verdict = assembleVerdict({ product, research, written, sources, ownerStats, reliabilityConcern: analysis.reliabilityConcern, today });
 
   log('6/6 Checking the draft and fetching the official product photo...');
   const problems = verdictProblems(verdict);
@@ -146,6 +147,10 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     localImage ? { image: null, reason: null } : fetchOfficialImage(research.officialImage, { fetchImpl, brand: research.brand }),
   ]);
   factCheck.issues = [...scoreCheckIssues(scored.checks), ...factCheck.issues];
+  // Safe, mechanical fixes are made automatically and listed as notes.
+  const fixed = autoFix(verdict, factCheck);
+  verdict = fixed.verdict;
+  factCheck.issues = fixed.issues;
   const gate = gateFor(verdict, { problems, factCheck });
 
   return {

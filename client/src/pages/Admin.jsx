@@ -108,6 +108,71 @@ function ChangeScore({ item, onSave }) {
   );
 }
 
+const sourceName = (s) => `${s.outlet} (${s.type === 'expert' ? 'review' : s.type === 'spec' ? 'specs' : 'owners'}, ${s.id})`;
+
+// Fixing a fact-check item without the JSON editor: apply the suggested fix
+// (shown as before → after), or edit just that sentence and its sources.
+function FixItem({ item, sources, onFix, onMerge }) {
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState(item.editable?.text || '');
+  const [picked, setPicked] = useState(item.editable?.sources || []);
+  const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
+  const names = (ids) => ids.map((id) => (byId[id] ? sourceName(byId[id]) : id)).join(', ');
+  const isSpec = item.editable?.kind === 'spec';
+  const toggle = (id) => setPicked((p) => (isSpec ? [id] : p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const save = async (e) => {
+    e.preventDefault();
+    if (await onFix({ text, sources: picked })) setEditing(false);
+  };
+  return (
+    <div className={styles.fixBox}>
+      {item.merge && (
+        <div className={styles.suggestion}>
+          <strong>Suggested fix</strong>
+          {item.merge.map((d) => (
+            <p key={d.from}>{d.outlet} is listed twice, as a review ({d.to}) and as specs ({d.from}), but it is the same page. Point everything at the review:
+              <span className={styles.beforeAfter}><del>{sourceName(byId[d.from] || { outlet: d.outlet, type: 'spec', id: d.from })}</del> → <ins>{sourceName(byId[d.to] || { outlet: d.outlet, type: 'expert', id: d.to })}</ins></span>
+            </p>
+          ))}
+          <button type="button" className={styles.secondary} onClick={onMerge}>Apply suggested fix</button>
+        </div>
+      )}
+      {item.fix && (
+        <div className={styles.suggestion}>
+          <strong>Suggested fix</strong>
+          <p className={styles.beforeAfter}><del>{item.fix.before}</del></p>
+          <p className={styles.beforeAfter}><ins>{item.fix.after}</ins> <span className={styles.where}>Sources: {names(item.fix.sources)}</span></p>
+          <button type="button" className={styles.secondary} onClick={() => onFix({ suggested: true })}>Apply suggested fix</button>
+        </div>
+      )}
+      {item.editable && !editing && <button type="button" className={styles.linkButton} onClick={() => setEditing(true)}>Edit {isSpec ? 'this spec' : 'this sentence'} yourself</button>}
+      {item.editable && editing && (
+        <form className={styles.editItem} onSubmit={save}>
+          <label>
+            <span>{isSpec ? `Spec: ${item.editable.label}` : item.editable.label || 'Text'}</span>
+            {isSpec
+              ? <input value={text} onChange={(e) => setText(e.target.value)} required />
+              : <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} required />}
+          </label>
+          <fieldset>
+            <legend>{isSpec ? 'Source' : 'Sources that support it'}</legend>
+            {sources.filter((s) => !isSpec || s.type !== 'owner').map((s) => (
+              <label key={s.id} className={styles.sourcePick}>
+                <input type={isSpec ? 'radio' : 'checkbox'} name={`src-${item.index}`} checked={picked.includes(s.id)} onChange={() => toggle(s.id)} />
+                {sourceName(s)}
+              </label>
+            ))}
+          </fieldset>
+          <div className={styles.editButtons}>
+            <button type="submit" className={styles.secondary}>Save this fix</button>
+            <button type="button" className={styles.quiet} onClick={() => setEditing(false)}>Cancel</button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
 // "Can't check this score": for a paywalled review, or one that prints no
 // score. The review stays listed, but its score isn't shown or counted.
 function CantCheck({ item, onDrop }) {
@@ -122,7 +187,7 @@ function CantCheck({ item, onDrop }) {
   );
 }
 
-function Checklist({ items, ticks, setTick, onChangeScore, onDropScore }) {
+function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, onMerge, sources }) {
   const blockers = items.filter((i) => i.kind === 'blocker');
   const musts = items.filter((i) => i.kind === 'must');
   const fyis = items.filter((i) => i.kind === 'fyi');
@@ -156,6 +221,7 @@ function Checklist({ items, ticks, setTick, onChangeScore, onDropScore }) {
               </label>
               {i.rating && onChangeScore && <ChangeScore item={i} onSave={(value, scale) => { setTick(n, false); return onChangeScore(i, value, scale); }} />}
               {i.score && onDropScore && <CantCheck item={i} onDrop={() => { setTick(n, false); return onDropScore(i); }} />}
+              {!i.score && onFix && (i.editable || i.merge) && <FixItem item={i} sources={sources} onFix={(change) => onFix(i, change)} onMerge={onMerge} />}
             </li>
           ))}
         </ul>
@@ -240,6 +306,7 @@ function DraftPage({ id, onBack, onChanged }) {
       setDraft(d);
       setJson(JSON.stringify(d.verdict, null, 2));
       setMessage({ tone: 'good', text: done });
+      setTicks({});
       onChanged();
       return true;
     } catch (err) {
@@ -281,6 +348,8 @@ function DraftPage({ id, onBack, onChanged }) {
     return act({ action: 'edit', verdict }, `${item.outlet}’s score is now ${value}/${scale}. Tick it once it matches the review.`);
   };
 
+  const fixItem = (item, change) => act({ action: 'fixItem', index: item.index, ...change }, change.suggested ? 'Suggested fix applied and checked again.' : 'Your fix is saved and checked again.');
+  const mergeSources = () => act({ action: 'mergeSources' }, 'Fixed: the duplicate source now points at the review.');
   const dropScore = (item) => act({ action: 'dropScore', url: item.link, outlet: item.outlet }, `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
 
   const addPhoto = (e) => {
@@ -311,7 +380,7 @@ function DraftPage({ id, onBack, onChanged }) {
 
       {message && <p className={message.tone === 'good' ? styles.msgGood : styles.msgBad}>{message.text}</p>}
 
-      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} onDropScore={dropScore} />}
+      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} onDropScore={dropScore} onFix={fixItem} onMerge={mergeSources} sources={v.sources} />}
 
       {pending && (
         <div className={styles.actionBar}>

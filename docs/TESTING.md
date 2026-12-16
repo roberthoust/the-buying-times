@@ -1,13 +1,13 @@
 # Tests
 
-The project has **45 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **49 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 45 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+All 49 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
@@ -176,6 +176,17 @@ The product goes back to "queued" (nothing was spent), and the products after it
 
 **42. indexnow: sends only recently approved verdicts, with the key the site serves**
 The daily IndexNow cron sends verdicts approved or updated in the last two days (plus /reviews and the home page), sends nothing when there is nothing new, uses the key that `public/<key>.txt` serves, and reports a refusal instead of hiding it.
+
+**43. admin: "I can't check this score" stops showing and counting it**
+The review stays listed without a score, the item becomes a note, a note warns if the text still quotes the number, and the gate blocks publishing when fewer than 3 scored reviews are left.
+
+**44. sources: a page that is both a review and a spec source keeps its expert id**
+Otherwise the reviewer's opinions get credited to "specs" (it happened on the Bose QC Ultra draft).
+
+**45. fixes: duplicate sources are merged automatically; suggested fixes and in-place edits clear their items**
+Covers reading the item from the fact-check's "where", the automatic merge (and that it never touches other items), "Apply suggested fix", and editing a spec row by hand (empty text and unknown sources are refused).
+
+**46. verdict page: "How we got it" never repeats "Editor reading of the review"**
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 

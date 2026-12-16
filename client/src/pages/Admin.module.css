@@ -137,3 +137,19 @@ input[type='password'], input[type='text'], input[type='url'] { padding: 10px 12
   .twoCol, .queueForm { grid-template-columns: 1fr; }
   .photoRow { flex-direction: column; }
 }
+
+/* Fixing a check item in place */
+.fixBox { margin: 6px 12px 0 40px; display: grid; gap: 8px; }
+.fixBox .linkButton { padding-left: 0; justify-self: start; }
+.suggestion { border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; background: #fafaf7; font-size: 0.92rem; display: grid; gap: 6px; justify-items: start; }
+.suggestion p { margin: 0; }
+.beforeAfter { display: block; }
+.beforeAfter del { color: #a33; text-decoration: line-through; }
+.beforeAfter ins { color: #1d6b38; text-decoration: none; font-weight: 600; }
+.editItem { display: grid; gap: 10px; border: 1px solid var(--rule); border-radius: 8px; padding: 12px; background: #fff; }
+.editItem > label { display: grid; gap: 4px; font-weight: 600; font-size: 0.9rem; padding: 0; }
+.editItem textarea, .editItem input:not([type]) { font: inherit; font-weight: 400; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; width: 100%; box-sizing: border-box; }
+.editItem fieldset { border: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 220px; overflow: auto; }
+.editItem legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.sourcePick { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; padding: 0; cursor: pointer; font-weight: 400; }
+.editButtons { display: flex; gap: 8px; }

@@ -2,6 +2,65 @@
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { gateFor } from './gate.js';
 import { fetchOfficialImage } from './image.js';
+import { answeredByMerge, duplicateSources, itemPath, mergeDuplicateSources, withItem } from '../src/lib/fixes.js';
+
+const note = (claim, problem) => ({ severity: 'warning', claim, where: null, problem });
+
+// Safe, mechanical fixes made without asking: one page listed as both a
+// review and a spec source (the opinions are pointed at the review). Never
+// changes a score or what a sentence says. Each one is left as a note.
+export function autoFix(verdict, factCheck = { issues: [] }) {
+  const dups = duplicateSources(verdict);
+  if (!dups.length) return { verdict, issues: factCheck.issues || [] };
+  const merged = mergeDuplicateSources(verdict);
+  const issues = (factCheck.issues || []).map((i) => (i.severity === 'error' && answeredByMerge(i, dups) ? note(i.claim, `Auto-fixed: ${i.problem}`) : i));
+  return { verdict: merged.verdict, issues: [...issues, ...merged.changes.map((c) => note('Sources', `Auto-fixed: ${c}`))] };
+}
+
+async function pendingDraft(store, id) {
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  return draft;
+}
+
+async function saveChecked(store, draft, verdict, issues) {
+  const factCheck = { ...draft.factCheck, issues };
+  const problems = verdictProblems(verdict);
+  const updated = { ...draft, verdict, factCheck, problems, gate: gateFor(verdict, { problems, factCheck }), editedAt: new Date().toISOString() };
+  await store.saveDraft(updated);
+  return updated;
+}
+
+// "Fix duplicate source": the same merge for drafts made before autoFix.
+export async function mergeSources(store, id) {
+  const draft = await pendingDraft(store, id);
+  const { verdict, issues } = autoFix(draft.verdict, draft.factCheck);
+  if (verdict === draft.verdict) throw Object.assign(new Error('No source is listed twice.'), { status: 400 });
+  return saveChecked(store, draft, verdict, issues);
+}
+
+// The editor fixed one fact-check item in /admin: by editing that sentence
+// (or spec row) and its sources, or by applying the fact-check's suggested
+// fix. The item becomes a note saying what was done.
+export async function fixItem(store, id, { index, text, sources, suggested = false } = {}) {
+  const draft = await pendingDraft(store, id);
+  const issues = [...(draft.factCheck?.issues || [])];
+  const issue = issues[index];
+  if (!issue || issue.severity !== 'error') throw Object.assign(new Error('That check item is no longer open. Reload the page.'), { status: 409 });
+  const path = itemPath(issue.where);
+  if (!path) throw Object.assign(new Error('This item doesn’t point at one sentence, so it can’t be edited here.'), { status: 400 });
+  const change = suggested ? issue.fix : { text, sources };
+  if (!change) throw Object.assign(new Error('There is no suggested fix for this item.'), { status: 400 });
+  let verdict;
+  try {
+    verdict = withItem(draft.verdict, path, change);
+  } catch (err) {
+    throw Object.assign(err, { status: 400 });
+  }
+  issues[index] = note(issue.claim, `${suggested ? 'Suggested fix applied' : 'Edited by the editor'} (${path}): ${issue.problem}`);
+  return saveChecked(store, draft, verdict, issues);
+}
 
 const today = (now) => now.toISOString().slice(0, 10);
 
