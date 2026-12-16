@@ -84,3 +84,19 @@ test('queue: an optional slug rebuilds an existing page under its own address', 
   assert.equal(validateItem({ name: 'JBL Charge 5', asin: 'B08X4YMTPM' }).slug, undefined);
   assert.throws(() => validateItem({ name: 'JBL Charge 5', asin: 'B08X4YMTPM', slug: '../main' }), /Slug/);
 });
+
+test('queue: a used-up YouTube quota puts the product back and stops the run', async () => {
+  const store = queueStore();
+  const t = (n) => ({ now: new Date(Date.UTC(2026, 11, 16, 0, n)) });
+  await addToQueue(store, { name: 'First', asin: 'B000000001' }, t(1));
+  await addToQueue(store, { name: 'Second', asin: 'B000000002' }, t(2));
+  const quota = Object.assign(new Error('YouTube’s daily limit is used up (it resets at midnight Pacific). The product waits for the next run.'), { name: 'YouTubeQuotaError' });
+  const ran = [];
+  const { results, spentUsd } = await processQueue(store, async (p) => { ran.push(p.name); throw quota; }, { batch: 2 });
+  assert.deepEqual(ran, ['First']); // Second isn't tried: it would hit the same limit
+  assert.equal(spentUsd, 0);
+  assert.equal(results[0].waiting, true);
+  const q = await store.getQueue();
+  assert.deepEqual(q.map((x) => x.status), ['queued', 'queued']);
+  assert.match(q[0].note, /daily limit/);
+});

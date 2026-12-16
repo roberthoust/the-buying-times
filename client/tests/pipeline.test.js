@@ -463,3 +463,50 @@ test('expert reviews: pages that average other people’s reviews are never used
     /Only 2 expert reviews left after removing pages that only summarize other reviews \(need 3\)/,
   );
 });
+
+test('YouTube quota: searches are cached, stop once enough videos are found, and a used-up quota stops the run before research spends', async () => {
+  const { mkdtemp, readdir, readFile, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { findOwnerVideos, YouTubeQuotaError } = await import('../pipeline/owners.js');
+  const dir = await mkdtemp(`${tmpdir()}/yt-cache-`);
+  const searches = [];
+  const named = (id) => ({ id: { videoId: id }, snippet: { title: `Acme Speaker 2 ${id} months later` } });
+  const site = (searchItems) => async (url) => {
+    const u = new URL(url);
+    const kind = u.pathname.split('/').pop();
+    if (kind === 'search') {
+      searches.push(u.searchParams.get('q'));
+      return { ok: true, status: 200, json: async () => ({ items: searchItems }) };
+    }
+    if (kind === 'videos') {
+      const ids = u.searchParams.get('id').split(',');
+      return { ok: true, status: 200, json: async () => ({ items: ids.map((id) => ({ id, snippet: { title: `Acme Speaker 2 ${id} months later`, channelTitle: 'c', publishedAt: '2026-01-01T00:00:00Z' }, statistics: { viewCount: '1', commentCount: '5' } })) }) };
+    }
+    throw new Error(`unexpected ${url}`);
+  };
+  const eight = Array.from({ length: 8 }, (_, i) => named(`v${i}`));
+  try {
+    process.env.YOUTUBE_CACHE_DIR = dir;
+    // One search already found 8 videos naming the product: the other 3 searches are skipped.
+    const first = await findOwnerVideos('Acme Speaker 2', { fetchImpl: site(eight) });
+    assert.equal(searches.length, 1);
+    assert.equal(first.length, 6);
+    // A retry of the same product reads the cached search: no search quota spent.
+    await findOwnerVideos('Acme Speaker 2', { fetchImpl: site([]) });
+    assert.equal(searches.length, 1);
+    // The cache never holds the API key.
+    for (const f of await readdir(dir)) assert.ok(!(await readFile(`${dir}/${f}`, 'utf8')).includes(process.env.YOUTUBE_API_KEY + '"'));
+  } finally {
+    delete process.env.YOUTUBE_CACHE_DIR;
+    await rm(dir, { recursive: true, force: true });
+  }
+
+  // Quota used up (403 quotaExceeded or 429): a clear error, before any Claude call.
+  const used = async (url) => (new URL(url).pathname.endsWith('/search')
+    ? { ok: false, status: 403, text: async () => '{"error":{"errors":[{"reason":"quotaExceeded"}]}}' }
+    : fakeFetch()(url));
+  await assert.rejects(findOwnerVideos('Acme Speaker 2', { fetchImpl: used }), YouTubeQuotaError);
+  const client = fakeClaude();
+  await assert.rejects(runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client, ai: fakeGemini(), fetchImpl: used }), /daily limit is used up/);
+  assert.equal(client.calls.length, 0);
+});
