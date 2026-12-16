@@ -5,7 +5,7 @@ const path = require('path');
 const baseUrl = 'https://buyingverdict.com';
 const verdictDir = path.join(__dirname, '../src/data/verdicts');
 
-const staticRoutes = ['/', '/reviews', '/compare', '/how-we-make-verdicts', '/about', '/contact', '/privacy',
+const staticRoutes = ['/', '/reviews', '/compare', '/how-we-make-verdicts', '/about', '/contact', '/privacy', '/terms', '/disclosure',
   '/guides'];
 const categoryRoutes = [];
 const verdictRoutes = [];

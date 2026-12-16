@@ -19,6 +19,8 @@ import Guides from './pages/Guides';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
+import Disclosure from './pages/Disclosure';
 
 // The editor page is only for the site owner, so it loads on its own.
 const Admin = lazy(() => import('./pages/Admin'));
@@ -52,6 +54,8 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/disclosure" element={<Disclosure />} />
             <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
 
             <Route path="/products/*" element={<Navigate to="/reviews" replace />} />
