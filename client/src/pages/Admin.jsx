@@ -65,6 +65,15 @@ function Photo({ src, alt = '' }) {
   return src && !failed ? <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} /> : <span>No photo yet</span>;
 }
 
+// Opens the product on Amazon so the editor can confirm the ASIN is the right
+// product. No affiliate tag: the editor's own visits shouldn't count as clicks.
+const VALID_ASIN = /^[A-Z0-9]{10}$/;
+function AmazonCheck({ asin, children = 'Open on Amazon' }) {
+  const code = (asin || '').trim().toUpperCase();
+  if (!VALID_ASIN.test(code)) return null;
+  return <a className={styles.amazonCheck} href={`https://www.amazon.com/dp/${code}`} target="_blank" rel="noopener noreferrer nofollow">{children} ↗</a>;
+}
+
 function DraftCard({ d, onOpen }) {
   const photo = photoFor(d);
   return (
@@ -474,6 +483,11 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
           {v.headline && <p className={styles.headline}>{v.headline}</p>}
           <ScorePill score={draft.gate?.score} label={draft.gate?.label} />
           <p className={styles.basis}>{basisLine(draft.gate)}</p>
+          {(v.amazon?.asin || draft.product?.asin) && (
+            <p className={styles.hint}>
+              Amazon code {v.amazon?.asin || draft.product?.asin}: <AmazonCheck asin={v.amazon?.asin || draft.product?.asin} /> to make sure the buy button opens this product.
+            </p>
+          )}
           {draft.status === 'approved' && (
             <p className={styles.liveActions}>
               <a href={`/reviews/${v.slug}`} target="_blank" rel="noopener noreferrer">See it on the site →</a>
@@ -706,7 +720,10 @@ function QueueTab({ queue }) {
           <input type="text" placeholder="Amazon code (ASIN), e.g. B09XS7JWHH" value={asin} onChange={(e) => setAsin(e.target.value)} aria-label="Amazon ASIN" required />
           <button type="submit" className={styles.primary}>Add</button>
         </form>
-        <p className={styles.hint}>The ASIN is the 10 characters after /dp/ in the Amazon link.</p>
+        <p className={styles.hint}>
+          The ASIN is the 10 characters after /dp/ in the Amazon link.{' '}
+          <AmazonCheck asin={asin}>Check this code on Amazon</AmazonCheck>
+        </p>
         {error && <p className={styles.error}>{error}</p>}
       </div>
       <h2 className={styles.listTitle}>Waiting ({waiting.length})</h2>
@@ -714,7 +731,7 @@ function QueueTab({ queue }) {
       <ul className={styles.rows}>
         {waiting.map((q) => (
           <li key={q.id}>
-            <span><strong>{q.name}</strong> <span className={styles.meta}>{q.status === 'running' ? 'researching now…' : 'waiting'}</span></span>
+            <span><strong>{q.name}</strong> <span className={styles.meta}>{q.asin} · {q.status === 'running' ? 'researching now…' : 'waiting'}</span> <AmazonCheck asin={q.asin} /></span>
             {q.status === 'queued' && <button type="button" className={styles.quiet} onClick={() => remove(q.id)}>Remove</button>}
           </li>
         ))}
@@ -794,7 +811,7 @@ function StoppedTab({ queue, drafts = [], onChanged }) {
             <span>
               <strong>{q.name}</strong>
               <span className={styles.reason}>{stoppedReason(q.error)}</span>
-              <span className={styles.meta}>{day(q.finishedAt)}{q.costUsd ? ` · cost ${money(q.costUsd)}` : ''}</span>
+              <span className={styles.meta}>{day(q.finishedAt)}{q.costUsd ? ` · cost ${money(q.costUsd)}` : ''} · <AmazonCheck asin={q.asin} /></span>
             </span>
             <span className={styles.rowActions}>
               <button type="button" className={styles.secondary} disabled={off(q.id)} onClick={() => retry(q)}>Try again</button>

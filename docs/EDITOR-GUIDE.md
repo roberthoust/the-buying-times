@@ -14,6 +14,8 @@ Use `ADMIN_PASSWORD`. Sign-in lasts 8 hours. Each address gets 5 sign-in attempt
 
 The queue holds up to 50 products and refuses duplicates.
 
+The pipeline researches each product by its **name** and uses the ASIN only for the buy button, so it can't tell when an ASIN belongs to a different product. Each queue item and each draft has an **Open on Amazon** link (without the affiliate tag) so you can check it in one click. The add form shows the same link as soon as you type a valid code.
+
 ## Reviewing a draft
 
 Each draft shows its photo, score and label (Buy / Consider / Skip), and how many expert reviews and owner opinions it rests on. Below that is the draft page described here.
