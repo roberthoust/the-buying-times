@@ -80,6 +80,8 @@ npx vercel dev
 | `npm run build` | Validate verdicts, build for production and regenerate `sitemap.xml` |
 | `npm run lint` | Run ESLint |
 | `npm run verdict -- "Product" --asin B0...` | Run the AI pipeline for one product and save a draft for review |
+| `npm run queue` | Make drafts for the next products in the /admin "To research" queue |
+| `npm run schedule:install` | macOS only: run the queue automatically Mondays and Thursdays at 9:00 (`schedule:remove` to stop) |
 | `npm test` | Run the pipeline, gate, admin and link-check tests (no network, no cost) |
 | `npm run check:verdicts` | Check every verdict: required fields, every claim tied to a listed source, short quotes |
 
@@ -94,7 +96,7 @@ npx vercel dev
 5. **Checks**: the schema and honesty checks in `src/lib/verdictSchema.js`, plus a separate fact-check pass.
 6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and fact-check errors reviewed by the editor. Approving commits the verdict JSON to `main`, which redeploys the site.
 
-Every draft records its token use and cost per step. Drafts live in a private repository (`DRAFTS_REPO`). See `client/.env.example` for the keys.
+Products to research go into a queue in `/admin`; `npm run schedule:install` sets up a macOS launchd job that turns the next 2 into drafts twice a week, with a spending cap per run (`QUEUE_MAX_USD`). Every draft records its token use and cost per step. Drafts live in a private repository (`DRAFTS_REPO`). See `client/.env.example` for the keys.
 
 ## Deployment
 

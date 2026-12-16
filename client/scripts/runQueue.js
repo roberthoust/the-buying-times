@@ -1,0 +1,34 @@
+// Turns the next products in the "To research" queue into verdict drafts.
+//   npm run queue   -> up to QUEUE_BATCH products (default 2)
+// Stops early once the run has spent QUEUE_MAX_USD (default $5).
+// Meant to run on a schedule on the editor's Mac (npm run schedule:install).
+// Drafts still need approval in /admin; nothing is published here.
+import { runPipeline } from '../pipeline/run.js';
+import { createStore } from '../pipeline/store.js';
+import { processQueue } from '../pipeline/queue.js';
+
+try {
+  process.loadEnvFile?.(new URL('../.env', import.meta.url));
+} catch {
+  // No .env file; use the environment as it is.
+}
+
+const log = (m) => console.log(`[${new Date().toISOString()}] ${m}`);
+
+const missing = ['ANTHROPIC_API_KEY', 'GITHUB_TOKEN'].filter((k) => !process.env[k]);
+if (missing.length) {
+  log(`Skipped: ${missing.join(' and ')} not set in client/.env.`);
+  process.exit(0);
+}
+
+const batch = Number(process.env.QUEUE_BATCH || 2);
+const maxUsd = Number(process.env.QUEUE_MAX_USD || 5);
+const { results, spentUsd } = await processQueue(createStore(), runPipeline, { batch, maxUsd, log });
+
+if (!results.length) log('Queue is empty. Nothing to do.');
+for (const r of results) {
+  log(r.ok
+    ? `Draft ready: ${r.name} -> ${r.draftId} ($${r.costUsd.toFixed(2)}, ${r.gateReady ? 'meets the publish gate' : 'does not meet the publish gate yet'})`
+    : `Failed: ${r.name}: ${r.error}`);
+}
+log(`Run finished. Spent $${spentUsd.toFixed(2)}.`);

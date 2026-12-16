@@ -97,6 +97,12 @@ export function createStore({ fetchImpl = fetch } = {}) {
       async getReport() {
         return (await ghGetFile(draftsRepo, 'reports/link-check.json', fetchImpl))?.data || null;
       },
+      async getQueue() {
+        return (await ghGetFile(draftsRepo, 'queue.json', fetchImpl))?.data || [];
+      },
+      async saveQueue(queue) {
+        await ghPutFile(draftsRepo, 'queue.json', queue, 'Update research queue', fetchImpl);
+      },
     };
   }
 
@@ -141,6 +147,17 @@ export function createStore({ fetchImpl = fetch } = {}) {
       } catch {
         return null;
       }
+    },
+    async getQueue() {
+      try {
+        return JSON.parse(await readFile(path.join(LOCAL_DRAFTS, 'queue.state'), 'utf8'));
+      } catch {
+        return [];
+      }
+    },
+    async saveQueue(queue) {
+      await mkdir(LOCAL_DRAFTS, { recursive: true });
+      await writeFile(path.join(LOCAL_DRAFTS, 'queue.state'), toJson(queue));
     },
   };
 }

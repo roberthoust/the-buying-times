@@ -215,6 +215,86 @@ function DraftView({ id, onChanged }) {
   );
 }
 
+function ResearchQueue() {
+  const [items, setItems] = useState(null);
+  const [name, setName] = useState('');
+  const [asin, setAsin] = useState('');
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      setItems((await api('/api/admin/queue')).queue);
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const add = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name, asin }) });
+      setName('');
+      setAsin('');
+      load();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const remove = async (id) => {
+    setError('');
+    try {
+      await api(`/api/admin/queue?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      load();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const waiting = (items || []).filter((q) => q.status === 'queued' || q.status === 'running');
+  const recent = (items || []).filter((q) => q.status === 'done' || q.status === 'failed').slice(-5).reverse();
+
+  return (
+    <div className={styles.queue}>
+      <h2>To research</h2>
+      <p className={styles.hint}>Your Mac makes drafts for the next products on its schedule (Mondays and Thursdays).</p>
+      <form onSubmit={add} className={styles.queueForm}>
+        <input type="text" placeholder="Product name" value={name} onChange={(e) => setName(e.target.value)} aria-label="Product name" required />
+        <input type="text" placeholder="ASIN, e.g. B09GJVTRNZ" value={asin} onChange={(e) => setAsin(e.target.value)} aria-label="Amazon ASIN" required />
+        <button type="submit">Add to queue</button>
+      </form>
+      {error && <p className={styles.error}>{error}</p>}
+      {items && !waiting.length && <p className={styles.hint}>The queue is empty.</p>}
+      <ul>
+        {waiting.map((q) => (
+          <li key={q.id} className={styles.queueItem}>
+            <span><strong>{q.name}</strong> {q.asin}{q.status === 'running' ? ' · researching now' : ''}</span>
+            {q.status === 'queued' && <button type="button" className={styles.linkButton} onClick={() => remove(q.id)}>Remove</button>}
+          </li>
+        ))}
+      </ul>
+      {recent.length > 0 && (
+        <>
+          <h3 className={styles.smallHead}>Recent runs</h3>
+          <ul>
+            {recent.map((q) => (
+              <li key={q.id} className={styles.queueItem}>
+                <span>{q.name}: {q.status === 'done' ? `draft made (${money(q.costUsd)})` : `failed: ${q.error}`}</span>
+                <button type="button" className={styles.linkButton} onClick={() => remove(q.id)}>Clear</button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Admin() {
   const [signedIn, setSignedIn] = useState(null);
   const [list, setList] = useState(null);
@@ -274,6 +354,7 @@ function Admin() {
                 </li>
               ))}
             </ul>
+            <ResearchQueue />
             {list?.linkReport && (
               <div className={styles.report}>
                 <h2>Link check</h2>
