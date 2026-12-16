@@ -34,7 +34,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.2.0",
-    "vite": "^7.0.0"
+    "vite": "^7.3.8"
   },
   "description": "Buying Verdict: AI-assisted product verdicts built from expert and owner reviews, with sources.",
   "main": "eslint.config.js",
