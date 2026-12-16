@@ -19,6 +19,11 @@
       "source": "/reviews/bose-quietcomfort-35-ii",
       "destination": "/reviews/bose-quietcomfort-ultra-headphones",
       "permanent": true
+    },
+    {
+      "source": "/reviews/msi-optix-g27c2",
+      "destination": "/reviews/aoc-q27g3xmn",
+      "permanent": true
     }
   ],
   "rewrites": [

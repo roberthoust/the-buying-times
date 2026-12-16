@@ -1,6 +1,6 @@
 # Tests
 
-The project has **57 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **61 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
@@ -13,6 +13,7 @@ All 51 tests run in under a second. They make **no network calls, need no API ke
 | --- | --- | --- |
 | `tests/pipeline.test.js` | 24 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
 | `tests/queue.test.js` | 6 | The "To research" queue and its spending cap |
+| `tests/queueConflicts.test.js` | 4 | Several queue changes at once (GitHub 409 conflicts) |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
 
 ---
@@ -138,7 +139,7 @@ Once a run passes the dollar cap, the rest wait for next time. A product whose r
 A product isn't started if it would push spending over the cap. A product left as *running* by a crash goes back in the queue after a timeout.
 
 **18. queue: remove**
-A product can be removed from the queue, and removing it twice gives a clear error.
+A product can be removed from the queue. Removing it twice is not an error (a double click, or two tabs).
 
 ---
 
@@ -207,6 +208,20 @@ A "goes on sale for Cyber Monday" post is dropped; real review URLs are kept. In
 **53. draft page: only scores are decisions, each with a recommended choice; the choices are applied together**
 
 **54. re-check: settles items, keeps the editor's actions, adds the cost, and can stop a draft**
+
+## Queue changes at the same time (`queueConflicts.test.js`)
+
+GitHub refuses a save whose version (sha) isn't the latest: it happens when two changes overlap, or when a read right after a save still shows the old file. These tests use a fake GitHub that behaves that way.
+
+**55. queue conflicts: a save GitHub refuses (409, out-of-date read) is retried from a fresh read**
+
+**56. queue conflicts: several dismisses at once all land, and none undoes another**
+Five Dismiss clicks at once plus a repeat click: all five are removed, the repeat is harmless, and "Dismiss all" removes a list in one save.
+
+**57. queue conflicts: an add and a remove at the same time both land**
+
+**58. queue conflicts: only sha mismatches are retried**
+Other errors (bad credentials, invalid requests) fail straight away.
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 
