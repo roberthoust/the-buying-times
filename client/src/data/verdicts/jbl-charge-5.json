@@ -1,225 +1,664 @@
 {
   "slug": "jbl-charge-5",
   "productName": "JBL Charge 5",
-  "title": "JBL Charge 5 Portable Bluetooth Speaker",
+  "title": "JBL Charge 5",
+  "headline": "JBL Charge 5 review roundup: big, balanced sound and long battery life, with a few gaps",
   "brand": "JBL",
   "category": "tech",
   "subcategory": "speakers",
   "image": "/images/reviews/jbl-charge-5/cover.jpg",
-  "imageAlt": "JBL Charge 5 portable Bluetooth speaker",
+  "imageAlt": "JBL Charge 5 portable Bluetooth speaker, a rugged cylinder with a fabric grille and passive radiators on each end",
   "amazon": {
-    "url": "https://amzn.to/43Tkscy"
+    "asin": "B08X4YMTPM"
   },
   "published": "2026-12-15",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "verdict": {
-    "summary": "A loud, tough portable speaker that every expert review we read recommends; the trade-offs are no wired aux input and a bare-bones app.",
+    "summary": "Experts broadly recommend the JBL Charge 5 for full, loud sound, IP67 toughness and about 20 hours of battery. It has no aux input or microphone, takes about 4 hours to charge, and may distort near maximum volume.",
     "bestFor": [
       {
-        "text": "Beach, pool and camping trips, where its dust and water protection matters",
+        "text": "People who want room-filling sound from a speaker they can carry in one hand.",
         "sources": [
-          "s5",
-          "s6"
+          "e1",
+          "e2",
+          "e5",
+          "s1"
         ]
       },
       {
-        "text": "Long days away from an outlet, with up to 20 hours of rated playback",
+        "text": "Outdoor, beach or poolside use, thanks to its IP67 dust and water rating.",
         "sources": [
-          "s2",
-          "s6"
+          "e1",
+          "e3",
+          "e5",
+          "s1"
+        ]
+      },
+      {
+        "text": "Long listening sessions. Several reviewers reached about 20 hours at moderate volume.",
+        "sources": [
+          "e2",
+          "e3",
+          "s1"
+        ]
+      },
+      {
+        "text": "Charging a phone on the go with the built-in USB-A power bank.",
+        "sources": [
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "text": "Owners of newer JBL speakers who want to link them with PartyBoost.",
+        "sources": [
+          "e1",
+          "e5"
         ]
       }
     ],
     "skipIf": [
       {
-        "text": "You need a 3.5 mm wired input",
+        "text": "You need a wired aux input. Several reviewers list the missing 3.5mm jack as a con.",
         "sources": [
-          "s2",
-          "s3",
-          "s5"
+          "e2",
+          "e3",
+          "e5",
+          "s1"
         ]
       },
       {
-        "text": "You want to tune the sound with an equalizer in the app",
+        "text": "You want speakerphone calls or a voice assistant. It has no microphone.",
         "sources": [
-          "s1",
-          "s3",
-          "s5"
+          "e3",
+          "e5",
+          "s1"
         ]
       },
       {
-        "text": "You will mostly listen indoors",
+        "text": "You often play at full volume. Some reviewers heard distortion above about 60% volume or at the maximum.",
         "sources": [
-          "s5"
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "text": "You want to pair it with older JBL models like the Charge 4. PartyBoost did not link with one in testing.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "You need quick recharging. A full charge takes about 4 hours.",
+        "sources": [
+          "e5",
+          "s1"
         ]
       }
     ]
   },
   "experts": {
-    "summary": "Five expert reviews agree the Charge 5 is loud, balanced and built to survive the outdoors. They split on value and on how much the missing features matter.",
+    "summary": "All five expert reviews recommend the Charge 5, and T3 highly recommends it. TechRadar scored it 4.5 out of 5 and SoundGuys 8 out of 10. Praise centers on sound, loudness, battery and toughness. The main knocks are missing aux and mic, slow charging, and distortion at the top of the volume range.",
     "points": [
       {
-        "heading": "Sound",
-        "text": "Reviewers describe balanced, loud sound with strong bass. What Hi-Fi? hears clearer detail and a wider soundstage than the Charge 4, while Trusted Reviews says the treble could be better and TechRadar notes distortion at high volume.",
+        "heading": "Full, balanced sound",
+        "text": "Reviewers praise rich bass and balanced sound across genres. Tom's Guide says it delivers \"very good sound for a speaker its size.\" T3 calls the low end punchy with crisp highs.",
         "sources": [
-          "s1",
-          "s2",
-          "s3",
-          "s4",
-          "s5"
+          "e1",
+          "e2",
+          "e3",
+          "e5"
         ]
       },
       {
-        "heading": "Durability",
-        "text": "It is rated IP67 against dust and water. Popular Science dunked it in a bathtub and handled it roughly without damage.",
+        "heading": "Loud, with limits at the top",
+        "text": "Reviewers call it very loud. Tom's Guide measured a maximum of about 94 dB with clear distortion, which went away around 85 dB. TechRadar advises staying near 50 to 60% volume.",
         "sources": [
-          "s3",
-          "s5",
-          "s6"
+          "e1",
+          "e2",
+          "e5",
+          "s1"
         ]
       },
       {
-        "heading": "Battery",
-        "text": "JBL rates it at up to 20 hours. Tom's Guide got about 15 hours at mostly low volume with roughly a quarter left, and Popular Science got about 17 hours over three days. A full charge takes about 4 hours, which TechRadar calls slow.",
+        "heading": "About 20 hours of battery",
+        "text": "TechRadar and SoundGuys reached 20 hours at about 50% volume, and TechHive's experience matched the 20-hour rating. Tom's Guide had about 25% left after 15 hours of mostly low-volume use.",
         "sources": [
-          "s1",
-          "s2",
-          "s5",
-          "s6"
+          "e1",
+          "e2",
+          "e3",
+          "s1"
         ]
       },
       {
-        "heading": "Missing features",
-        "text": "There is no 3.5 mm aux input, the app has no equalizer, and PartyBoost does not link with older JBL speakers such as the Charge 4.",
+        "heading": "Slow to recharge",
+        "text": "A full charge takes about 4 hours, which T3 says is longer than other speakers. Using the power bank also drains the speaker faster.",
         "sources": [
-          "s1",
-          "s2",
-          "s3",
-          "s5"
+          "e2",
+          "e5",
+          "s1"
         ]
       },
       {
-        "heading": "Extras",
-        "text": "A USB port lets it charge a phone like a power bank.",
+        "heading": "Tough and waterproof",
+        "text": "It carries an IP67 rating. Tom's Guide reports it kept playing after being dunked in a sink.",
         "sources": [
-          "s4",
-          "s5"
+          "e1",
+          "e3",
+          "e5",
+          "s1"
+        ]
+      },
+      {
+        "heading": "Useful extras, some gaps",
+        "text": "It offers PartyBoost, Bluetooth multipoint and a USB-A charging outlet. It lacks a microphone and a 3.5mm input.",
+        "sources": [
+          "e3",
+          "e5",
+          "s1"
+        ]
+      },
+      {
+        "heading": "App has improved",
+        "text": "In 2021 Tom's Guide found the app limited, with no EQ or presets. SoundGuys in 2025 describes a 3-band EQ for boosting bass or cutting mids.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Good range",
+        "text": "Tom's Guide measured about 50 feet of indoor Bluetooth range with walls in between.",
+        "sources": [
+          "e1"
         ]
       }
     ]
   },
   "owners": {
-    "opinionsCount": 1,
-    "positiveShare": null,
-    "summary": "Owner data is still limited: so far it comes from our editor, who has owned a Charge 5 for more than three years. The full owner summary arrives once we have at least 20 owner opinions.",
+    "opinionsCount": 106,
+    "positiveShare": 75,
+    "reliabilityDeductions": 3,
+    "summary": "The owner picture comes from 106 opinions in YouTube videos and comments, and about 75% are positive. Sound quality is the clear favorite, with about 15 owners praising it. Battery reports are mixed: about 10 owners praise it, while about 7 report much shorter runtimes. A small number report hardware problems over time.",
     "praises": [
       {
-        "text": "Still works well after more than three years of regular use",
+        "text": "Sound quality is the most common praise, from about 15 owners. They describe clear, well-separated audio that impresses for the size.",
         "sources": [
-          "o1"
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
         ]
       },
       {
-        "text": "Battery lasts about 18 to 20 hours per charge",
+        "text": "About 10 owners report long battery life. One describes a full workday at about 40% volume with charge to spare.",
         "sources": [
-          "o1"
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 9 owners say pairing works well, both stereo pairs and PartyBoost with Flip 5 or Flip 6 units.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 8 owners like the strong, punchy bass, even on a flat EQ.",
+        "sources": [
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 7 owners call the build tough. They report it surviving drops, rain and shower use.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 6 owners find it easy to carry, and about 6 consider it worth the money, especially on sale.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 4 owners say it gets louder than the Flip line, and about 4 value the power bank.",
+        "sources": [
+          "o1",
+          "o4",
+          "o5",
+          "o6"
         ]
       }
     ],
     "complaints": [
       {
-        "text": "Mild distortion when the battery runs very low, which clears after charging",
+        "text": "About 7 owners report battery life far below expectations, roughly 2 to 7 hours, especially at high volume or when paired.",
         "sources": [
-          "o1"
+          "o2",
+          "o5"
+        ]
+      },
+      {
+        "text": "About 5 owners find it overpriced at full price.",
+        "sources": [
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "About 5 owners report audio glitches, such as crackling, audio dropping in and out, short range, or PartyBoost bugs.",
+        "sources": [
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 4 owners are split on bass. Some want more, while one finds it too strong to adjust without the app.",
+        "sources": [
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About 3 owners hear distortion or harsh mids and treble near maximum volume.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "About 3 owners raise charging gripes: no fast charging, an exposed port, and a caution not to charge it while wet.",
+        "sources": [
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners dislike that it cannot pair with older JBL models like the Charge 3 and Flip 3, or note the missing aux port.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners say it gets warm or hot during use or charging.",
+        "sources": [
+          "o5",
+          "o6"
         ]
       }
     ],
-    "problemsOverTime": []
+    "problemsOverTime": [
+      {
+        "text": "About 5 owners say their speaker still works and sounds good after a year or more.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two long-term owners report the silicone strips on the bottom peeling off or other parts tearing.",
+        "sources": [
+          "o1",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners report battery failure or decline. One unit stopped holding a charge within months, and another dropped to under an hour.",
+        "sources": [
+          "o5"
+        ]
+      },
+      {
+        "text": "One owner says charging became unreliable after about 4 months.",
+        "sources": [
+          "o6"
+        ]
+      },
+      {
+        "text": "One owner noticed occasional distortion at max volume appearing over a year of use.",
+        "sources": [
+          "o3"
+        ]
+      }
+    ]
   },
   "disagreements": [
     {
-      "topic": "Battery life",
-      "text": "Our editor gets about 18 to 20 hours, close to JBL's 20-hour rating. Tom's Guide measured about 15 hours and Popular Science about 17; Popular Science notes that playing at full volume shortens runtime.",
+      "topic": "Distortion at high volume",
+      "text": "TechHive says it gets very loud without distortion. TechRadar hears distortion above about 60% volume. Tom's Guide measured clear distortion at its roughly 94 dB maximum that disappeared around 85 dB.",
       "sources": [
-        "o1",
         "s1",
-        "s5",
-        "s6"
+        "e2",
+        "e1"
       ]
     },
     {
-      "topic": "Distortion",
-      "text": "TechRadar hears distortion at high volume. Our editor only notices it when the battery is nearly empty.",
+      "topic": "App EQ",
+      "text": "Tom's Guide (2021) found no EQ or presets in the app. SoundGuys (2025) describes a 3-band EQ, which suggests it was added later.",
       "sources": [
-        "s2",
-        "o1"
+        "e1",
+        "e3"
       ]
     },
     {
-      "topic": "Value",
-      "text": "Tom's Guide says it costs more than some stronger rivals, while What Hi-Fi? calls it one of the best-sounding portable speakers under about $200.",
+      "topic": "Vocals versus bass",
+      "text": "Tom's Guide lists full vocals as a strength. T3 says vocals sometimes lose out to the bass.",
       "sources": [
+        "e1",
+        "e5"
+      ]
+    },
+    {
+      "topic": "Real-world battery life",
+      "text": "Expert reviewers reached about 20 hours at moderate volume. About 7 owners report much shorter runtimes of roughly 2 to 7 hours, mostly at high volume or when paired.",
+      "sources": [
+        "e2",
+        "e3",
         "s1",
-        "s3"
+        "o2",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Bass amount",
+      "text": "Experts and about 8 owners praise the strong bass. About 4 owners are split, with some wanting more and one finding it too strong.",
+      "sources": [
+        "e1",
+        "e5",
+        "o3",
+        "o5",
+        "o6"
       ]
     }
   ],
   "specs": [
     {
-      "label": "Rated battery life",
-      "value": "Up to 20 hours",
-      "source": "s6"
+      "label": "Woofer",
+      "value": "30W RMS",
+      "source": "s1"
     },
     {
-      "label": "Charging time",
-      "value": "About 4 hours",
-      "source": "s6"
+      "label": "Tweeter",
+      "value": "10W RMS",
+      "source": "s1"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.1 with A2DP 1.3 and AVRCP 1.6",
+      "source": "s1"
+    },
+    {
+      "label": "Battery life",
+      "value": "20 hours (rated)",
+      "source": "s1"
+    },
+    {
+      "label": "Full charge time",
+      "value": "4 hours",
+      "source": "s1"
     },
     {
       "label": "Water and dust rating",
       "value": "IP67",
-      "source": "s6"
-    },
-    {
-      "label": "Bluetooth",
-      "value": "5.1",
-      "source": "s6"
-    },
-    {
-      "label": "Output power",
-      "value": "40 W",
-      "source": "s6"
-    },
-    {
-      "label": "Weight",
-      "value": "2.11 lb (0.96 kg)",
-      "source": "s6"
-    },
-    {
-      "label": "Size",
-      "value": "8.7 x 3.76 x 3.67 in",
-      "source": "s6"
+      "source": "e3"
     },
     {
       "label": "Power bank",
-      "value": "Yes, built in",
-      "source": "s6"
+      "value": "USB-A outlet",
+      "source": "e3"
+    },
+    {
+      "label": "Multipoint",
+      "value": "Yes",
+      "source": "e3"
+    },
+    {
+      "label": "Aux input",
+      "value": "None",
+      "source": "e3"
+    },
+    {
+      "label": "Microphone",
+      "value": "None",
+      "source": "e5"
+    },
+    {
+      "label": "Launch price",
+      "value": "About $179 at launch",
+      "source": "e2"
     }
   ],
   "alternatives": [
     {
-      "name": "JBL Charge 4",
-      "text": "The older model. It is water-resistant but not dust-rated (IPX7), and What Hi-Fi? finds the Charge 5 clearer and more detailed.",
+      "name": "JBL Flip 6",
+      "text": "A smaller JBL option. SoundGuys says the Charge 5 has better audio and about 20 hours of battery versus 12.",
       "sources": [
-        "s3"
+        "e3"
       ]
     },
     {
-      "name": "JBL Charge 5 Wi-Fi",
-      "text": "Adds AirPlay 2, Spotify Connect, Chromecast and Alexa over Wi-Fi. What Hi-Fi? lists it about $60 higher, with up to 6 hours to charge and no PartyBoost.",
+      "name": "JBL Flip 5",
+      "text": "TechRadar names it as a cheaper option. Tom's Guide paired it with the Charge 5 via PartyBoost.",
       "sources": [
-        "s7"
+        "e2",
+        "e1"
       ]
+    },
+    {
+      "name": "UE Megaboom 3",
+      "text": "Tom's Guide describes it as the better all-around speaker.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Sonos Roam",
+      "text": "Tom's Guide points to it as a cheaper choice with Wi-Fi and a voice assistant.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "JBL Xtreme 3",
+      "text": "TechRadar suggests it for buyers who want more volume.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "JBL PartyBox 100",
+      "text": "Another TechRadar pick for more volume.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Anker Soundcore Flare 2",
+      "text": "TechRadar names it as an alternative speaker.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Tribit XSound Go",
+      "text": "TechRadar also names it as an alternative.",
+      "sources": [
+        "e2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "JBL Charge 5 review",
+      "url": "https://www.tomsguide.com/reviews/jbl-charge-5",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Michael Gowan",
+      "published": "2021-04-23",
+      "quote": "The Charge 5 delivers very good sound for a speaker its size"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "JBL Charge 5 review: Small speaker, big sound",
+      "url": "https://www.techradar.com/reviews/jbl-charge-5",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Lewis Leong",
+      "published": "2021-05",
+      "quote": "Distortion starts kicking in above 60% volume"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "JBL Charge 5 review: Is it still worth buying in 2025?",
+      "url": "https://www.soundguys.com/jbl-charge-5-review-53379/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8/10"
+      },
+      "author": "Dave Carr",
+      "published": "2025-06-05",
+      "quote": "The Charge 5 delivers a full sound right out of the box"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "TechHive",
+      "title": "JBL Charge 5 Bluetooth speaker review: Big sound from a small package",
+      "url": "https://www.techhive.com/article/787025/jbl-charge-5-bluetooth-speaker-review.html",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "James Barber",
+      "published": "2022-06",
+      "quote": "The JBL Charge 5 is a premium speaker that sounds great"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "T3",
+      "title": "JBL Charge 5 review: small speaker, serious sound",
+      "url": "https://www.t3.com/reviews/jbl-charge-5-review",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Yasmine Crossland",
+      "published": "2021-05-17",
+      "quote": "The audio is powerful and accurate"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "TechHive",
+      "title": "JBL Charge 5 Bluetooth speaker review: Big sound from a small package",
+      "url": "https://www.techhive.com/article/787025/jbl-charge-5-bluetooth-speaker-review.html",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "JBL Charge 6 review: Four years later… What’s new? (Owner video and 14 owner comments)",
+      "url": "https://www.youtube.com/watch?v=JcZNRTgPnnU",
+      "checked": "2026-12-16",
+      "published": "2025-03-10"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Purecast 9",
+      "title": "JBL CHARGE 5: AFTER 1 YEAR OF USE! (Owner video and 15 owner comments)",
+      "url": "https://www.youtube.com/watch?v=D6Zm5iezESY",
+      "checked": "2026-12-16",
+      "published": "2022-12-04"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Daryl Padlan",
+      "title": "JBL Charge 5 - After 1 Year Of Playing (Owner video and 7 owner comments)",
+      "url": "https://www.youtube.com/watch?v=SJKqNy6VQ3A",
+      "checked": "2026-12-16",
+      "published": "2024-04-08"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: I Am Sandeep",
+      "title": "JBL Charge 5 Review After 1 Year of Hard Use! 🔥 (Owner video and 1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=AfqViq5Tdfc",
+      "checked": "2026-12-16",
+      "published": "2026-10-04"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: The Product Lab",
+      "title": "JBL Charge 5 Review | Watch Before You Buy (25 owner comments)",
+      "url": "https://www.youtube.com/watch?v=o4Ka3W3wKBo",
+      "checked": "2026-12-16",
+      "published": "2022-02-25"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: New Stuff TV",
+      "title": "JBL Charge 5: JBL's BEST Portable Speaker (40 owner comments)",
+      "url": "https://www.youtube.com/watch?v=-t2Q3HBb19U",
+      "checked": "2026-12-16",
+      "published": "2023-03-31"
     }
   ],
   "editorNotes": {
@@ -247,113 +686,5 @@
         "text": "The JBL Charge 5 remains one of the most reliable and best-sounding portable speakers under $200. Its loud, crisp output, rugged durability, and long battery life make it an easy recommendation for anyone who wants a speaker that just works—and keeps working."
       }
     ]
-  },
-  "sources": [
-    {
-      "id": "s1",
-      "type": "expert",
-      "outlet": "Tom's Guide",
-      "title": "JBL Charge 5 review",
-      "url": "https://www.tomsguide.com/reviews/jbl-charge-5",
-      "author": "Michael Gowan",
-      "published": "2021-04-23",
-      "checked": "2026-12-15",
-      "score": {
-        "value": 7.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Recommends with reservations"
-      }
-    },
-    {
-      "id": "s2",
-      "type": "expert",
-      "outlet": "TechRadar",
-      "title": "JBL Charge 5 review",
-      "url": "https://www.techradar.com/reviews/jbl-charge-5",
-      "author": "Lewis Leong",
-      "published": "2021-05",
-      "checked": "2026-12-15",
-      "score": {
-        "value": 9.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Highly recommends"
-      }
-    },
-    {
-      "id": "s3",
-      "type": "expert",
-      "outlet": "What Hi-Fi?",
-      "title": "JBL Charge 5 review",
-      "url": "https://www.whathifi.com/reviews/jbl-charge-5",
-      "author": "What Hi-Fi? staff",
-      "published": "2021",
-      "checked": "2026-12-15",
-      "score": {
-        "value": 4.67,
-        "scale": 5,
-        "basis": "published",
-        "label": "Average of published scores: sound 5, features 4, build 5"
-      }
-    },
-    {
-      "id": "s4",
-      "type": "expert",
-      "outlet": "Trusted Reviews",
-      "title": "JBL Charge 5 review",
-      "url": "https://www.trustedreviews.com/reviews/jbl-charge-5",
-      "checked": "2026-12-15",
-      "quote": "one of the best-sounding efforts in its price bracket",
-      "score": {
-        "value": 8.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Recommends"
-      }
-    },
-    {
-      "id": "s5",
-      "type": "expert",
-      "outlet": "Popular Science",
-      "title": "JBL Charge 5 review: Rugged, portable Bluetooth speaker with battery to spare",
-      "url": "https://www.popsci.com/reviews/jbl-charge-5-review/",
-      "author": "Carsen Joenk",
-      "published": "2022-02-15",
-      "checked": "2026-12-15",
-      "quote": "has all the things you want in the best portable Bluetooth speaker",
-      "score": {
-        "value": 9.0,
-        "scale": 10,
-        "basis": "editor",
-        "label": "Highly recommends"
-      }
-    },
-    {
-      "id": "s6",
-      "type": "spec",
-      "outlet": "JBL",
-      "title": "JBL Charge 5 support and specifications",
-      "url": "https://support.jbl.com/us/en/speakers/CHARGE5-.html",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "s7",
-      "type": "spec",
-      "outlet": "What Hi-Fi?",
-      "title": "JBL Charge 5 Wi-Fi review",
-      "url": "https://www.whathifi.com/reviews/jbl-charge-5-wi-fi",
-      "published": "2023-09-26",
-      "checked": "2026-12-15"
-    },
-    {
-      "id": "o1",
-      "type": "owner",
-      "outlet": "Buying Verdict editor",
-      "title": "Owner notes, 3+ years of use",
-      "url": "#editor-notes",
-      "author": "Buying Verdict editor",
-      "checked": "2026-12-15"
-    }
-  ]
+  }
 }
