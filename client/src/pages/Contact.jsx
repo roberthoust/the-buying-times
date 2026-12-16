@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 function Contact() {
+  const [openedAt] = useState(() => Date.now());
   const [status, setStatus] = useState('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -20,6 +21,8 @@ function Contact() {
           name: formData.get('name'),
           email: formData.get('email'),
           message: formData.get('message'),
+          website: formData.get('website'), // honeypot: real people leave it empty
+          elapsedMs: Date.now() - openedAt,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -90,6 +93,8 @@ function Contact() {
         <input type="text" name="name" placeholder="Your Name" maxLength={100} required />
         <input type="email" name="email" placeholder="Your Email" required />
         <textarea name="message" placeholder="Your Message" maxLength={5000} required />
+        {/* Hidden from people; bots that fill every field get caught. */}
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
         <button type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending...' : 'Send Message'}
         </button>

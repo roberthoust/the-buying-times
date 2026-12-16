@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const Jimp = require('jimp');
+const { Jimp } = require('jimp');
 
-const reviewsDir = path.resolve(__dirname, '../../public/images/reviews');
+const reviewsDir = path.resolve(__dirname, '../public/images/reviews');
 
 function getAllPngFiles(dirPath) {
   const results = [];
@@ -37,7 +37,7 @@ async function convertImages() {
   for (const { inputPath, outputPath } of files) {
     try {
       const image = await Jimp.read(inputPath);
-      await image.quality(80).writeAsync(outputPath);
+      await image.write(outputPath, { quality: 80 });
       fs.unlinkSync(inputPath);
       console.log(`✅ Converted and removed: ${path.basename(inputPath)}`);
     } catch (err) {

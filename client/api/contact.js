@@ -6,6 +6,9 @@
 //   EMAIL_PASS  Gmail app password for that address
 //   CONTACT_TO  Address that receives messages (defaults to EMAIL_USER)
 import nodemailer from 'nodemailer';
+import { clientIp, createRateLimiter } from '../pipeline/rateLimit.js';
+
+const allow = createRateLimiter({ limit: 3, windowMs: 10 * 60 * 1000 }); // 3 messages per 10 minutes per IP
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,7 +18,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
   }
 
-  const { name, email, message } = req.body || {};
+  const { name, email, message, website, elapsedMs } = req.body || {};
+
+  // Spam checks. Bots get a normal-looking success so they don't adapt.
+  if (website || (typeof elapsedMs === 'number' && elapsedMs < 3000)) {
+    return res.status(200).json({ success: true });
+  }
+  if (!allow(clientIp(req))) {
+    return res.status(429).json({ success: false, message: 'Too many messages. Please try again in a few minutes.' });
+  }
+
   const fields = [name, email, message].map((value) => (typeof value === 'string' ? value.trim() : ''));
   const [cleanName, cleanEmail, cleanMessage] = fields;
 
