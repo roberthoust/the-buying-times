@@ -6,6 +6,7 @@ import { answeredByMerge, duplicateSources, editableItem, itemPath, sectionOf } 
 export function bucketOf(draft) {
   if (draft.status === 'approved') return draft.supersededBy ? 'replaced' : 'live';
   if (draft.status === 'rejected') return 'rejected';
+  if (draft.status === 'stopped') return 'stopped';
   return 'review';
 }
 
@@ -28,12 +29,15 @@ export function basisLine(gate) {
 export function statusBadge(draft) {
   if (draft.status === 'approved') return { text: 'Live', tone: 'live' };
   if (draft.status === 'rejected') return { text: 'Rejected', tone: 'muted' };
+  if (draft.status === 'stopped') return { text: 'Stopped', tone: 'blocked' };
   const gate = draft.gate || {};
   const blockers = (gate.reasons || []).filter((r) => !/fact-check error/i.test(r));
   if (blockers.length) return { text: 'Can’t publish yet', tone: 'blocked' };
   if (draft.factCheckErrors > 0 || (gate.reasons || []).some((r) => /fact-check error/i.test(r))) {
-    return { text: 'Check before publishing', tone: 'check' };
+    return { text: 'Needs your decision', tone: 'check' };
   }
+  // A page can't go live without a photo (cards don't know about an editor-added one until it's saved).
+  if (draft.status === 'pending' && !draft.imageCandidate && !draft.hasImageCandidate && !draft.hasLocalImage) return { text: 'Needs a photo', tone: 'check' };
   return { text: 'Ready to publish', tone: 'ready' };
 }
 
@@ -112,7 +116,7 @@ export function checklistFor(draft) {
       sourceNames: i.autoFixed.sources.map((id) => byId[id]?.outlet || id),
     });
   }
-  for (const i of issues.filter((x) => x.severity === 'warning' && !x.autoFixed)) {
+  for (const i of issues.filter((x) => x.severity === 'warning' && !x.autoFixed && !x.removed)) {
     const score = i.claim?.match(/^Expert score for (.+)$/);
     items.push({ kind: 'fyi', text: score ? `${score[1]}: ${i.problem.replace(/^Corrected from the review page: /, 'corrected from its review page: ').replace(/^Removed: /, 'removed. ')}` : i.problem, where: score ? null : i.where });
   }
@@ -171,4 +175,78 @@ export function withExpertScore(verdict, { url, outlet }, value, scale) {
     ...verdict,
     sources: verdict.sources.map((x) => (x === target ? { ...x, score: { value, scale, basis: 'published', label: `Published score: ${value}/${scale}` } } : x)),
   };
+}
+
+// ---------------------------------------------------------------------------
+// The draft page as a short to-do list: only real decisions, each with a
+// recommended choice and a one-line reason. Everything the checks already
+// handled is summed up in one line.
+
+const firstSentence = (t = '') => (String(t).match(/^.*?[.!?](\s|$)/)?.[0] || String(t)).trim();
+
+export function tasksFor(draft) {
+  const items = checklistFor(draft);
+  const v = draft.verdict || {};
+  const issues = draft.factCheck?.issues || [];
+  const blockers = items.filter((i) => i.kind === 'blocker').map((i) => i.text);
+  const tasks = [];
+
+  const openScores = items.filter((i) => i.kind === 'must' && i.score).map((i) => i.outlet);
+  const confirmedScores = (v.sources || []).filter((s) => s.type === 'expert' && s.score && !openScores.includes(s.outlet)).length;
+
+  for (const i of items.filter((x) => x.kind === 'must')) {
+    if (i.score) {
+      const enough = confirmedScores >= 3;
+      tasks.push({
+        key: `score-${i.index}`, kind: 'score', index: i.index, outlet: i.outlet, link: i.link,
+        title: i.rating ? `${i.outlet} gave it ${i.rating.text}?` : `${i.outlet}’s score`,
+        reason: i.rating ? 'We couldn’t read this score on the review page ourselves.' : 'We couldn’t open this review page.',
+        options: [
+          ...(i.rating ? [{ value: 'keep', label: `Keep ${i.rating.short}` }] : []),
+          { value: 'wording', label: 'Use how the review sounds instead', needsReading: true },
+          { value: 'drop', label: 'Don’t use this score' },
+        ],
+        recommended: enough ? 'drop' : (i.rating ? 'keep' : 'drop'),
+        recommendReason: enough
+          ? `The verdict already has ${confirmedScores} confirmed scores, so it doesn’t need one we can’t confirm.`
+          : i.rating
+            ? `Without it there would be fewer than 3 scores. It comes from the review page’s data; keep it unless the review shows something else.`
+            : 'It can’t be confirmed. Fewer than 3 scores may be left, so the draft may not publish.',
+        why: i.text,
+      });
+      continue;
+    }
+    const issue = issues[i.index] || {};
+    const options = [];
+    if (i.fix) options.push({ value: 'fix', label: 'Use the fixed sentence', detail: i.fix.after });
+    if (i.editable) options.push({ value: 'remove', label: 'Remove this line' });
+    options.push({ value: 'keep', label: 'Keep it as it is' });
+    const supported = i.evidence?.length && i.evidence.every((e) => e.stance === 'supports');
+    const recommended = i.fix && !i.secondCheck ? 'fix' : supported ? 'keep' : i.editable ? 'remove' : 'keep';
+    tasks.push({
+      key: `line-${i.index}`, kind: 'line', index: i.index,
+      title: i.section ? `“${i.section}” line` : 'A part of the page',
+      sentence: i.editable?.text || issue.claim || null,
+      reason: firstSentence(i.text),
+      options, recommended,
+      recommendReason: recommended === 'fix' ? 'The fixed sentence says only what the sources support.'
+        : recommended === 'keep' ? (supported ? 'Every source cited supports it.' : 'This part can’t be removed; keep it, or re-check the draft.')
+          : 'No readable source confirms it, so it’s safer off the page.',
+      why: i.text, evidence: i.evidence || [],
+    });
+  }
+
+  const photo = draft.imageCandidate
+    ? { kind: 'choose', credit: draft.imageCandidate.credit, fromEditor: draft.imageCandidate.addedBy === 'editor' }
+    : draft.hasLocalImage || draft.status === 'approved' ? { kind: 'existing' } : { kind: 'missing' };
+
+  const auto = items.filter((i) => i.kind === 'auto');
+  const removed = issues.filter((i) => i.removed).map((i) => ({ section: i.removed.section, label: i.removed.label, before: i.removed.before, why: i.problem.replace(/^Removed: couldn’t confirm: /, '') }));
+  const notes = [...(draft.notes || []), ...items.filter((i) => i.kind === 'fyi' && !/^No new photo/.test(i.text)).map((i) => i.text)];
+  const publish = blockers.length
+    ? { recommend: 'reject', reason: blockers[0] }
+    : photo.kind === 'missing'
+      ? { recommend: 'photo', reason: 'Add a product photo first.' }
+      : { recommend: 'publish', reason: tasks.length ? 'Once you’ve made the choices above, it’s ready.' : 'Everything was checked automatically.' };
+  return { blockers, tasks, photo, handled: { auto, removed, notes, count: auto.length + removed.length + notes.length }, publish };
 }

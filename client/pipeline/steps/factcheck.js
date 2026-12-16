@@ -38,7 +38,9 @@ For each issue:
 - Set "where" to the exact item, e.g. verdict.bestFor[1], experts.points[0], specs[2].
 - Explain the problem in plain words an editor who hasn't read the sources can follow. Name the outlets.
 - Give the evidence: for every source the item cites (and any other source that settles it), what that source actually says on this point, and whether it supports, contradicts or says nothing about the claim. The editor decides from this without opening the links.
-- When that one item can be corrected by rewording it or changing its sources, give the corrected item in "fix". Keep the meaning, and only say what the sources support.
+- When that one item can be corrected by rewording it or changing its sources, give the corrected item in "fix". Keep the meaning, and only say what the sources support. If only part of it can be confirmed, the fix keeps the confirmed part and drops the rest. Give a fix for summaries too (where: verdict.summary, experts.summary or owners.summary).
+- A page that couldn't be read (paywall, menus only, blocked) confirms nothing. Anything resting only on it is an error with no fix unless another source supports it.
+Items with no fix that can't be confirmed are removed from the page automatically, so be sure before flagging something as an error.
 Return an empty issues list if the draft is clean.`,
     prompt: `<source>
 Draft: ${promptJson(draft)}

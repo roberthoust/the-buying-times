@@ -11,9 +11,10 @@
 //   POST { id, action: "mergeSources" }  -> one page listed as review and spec source: point everything at the review
 //   POST { id, action: "dropScore", url, outlet } -> the editor couldn't check that expert's score: don't show or count it
 //   POST { id, action: "photo", imageUrl, pageUrl } -> use this official image as the draft's photo
+//   POST { id, action: "decide", decisions: [{ index, choice, recommendation }] } -> the editor's choices on the draft page
 //   POST { id, action: "recheck" } -> ask the editor's Mac to run the fact-check and auto-fixes again
 import { isAdmin } from '../../pipeline/auth.js';
-import { approveDraft, dropExpertScore, editDraft, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, setDraftPhoto } from '../../pipeline/review.js';
+import { approveDraft, dropExpertScore, editDraft, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, setDraftPhoto, decideItems } from '../../pipeline/review.js';
 import { createStore } from '../../pipeline/store.js';
 import { ratingChecksFor } from '../../src/pages/admin/status.js';
 
@@ -38,6 +39,9 @@ const summary = (d) => ({
   supersededBy: d.supersededBy || null,
   editOf: d.editOf || null,
   recheckRequestedAt: d.recheckRequestedAt || null,
+  stoppedReason: d.stoppedReason || null,
+  stoppedAt: d.stoppedAt || null,
+  product: d.product ? { name: d.product.name, asin: d.product.asin } : null,
 });
 
 // The fact-check's reading material stays in the draft file, not in /admin.
@@ -80,9 +84,10 @@ export default async function handler(req, res) {
       else if (action === 'fixItem') draft = await fixItem(store, id, { index: req.body.index, text: req.body.text, sources: req.body.sources, suggested: req.body.suggested === true });
       else if (action === 'mergeSources') draft = await mergeSources(store, id);
       else if (action === 'dropScore') draft = await dropExpertScore(store, id, { url: req.body.url, outlet: req.body.outlet, recommendation: req.body.recommendation || null });
+      else if (action === 'decide') draft = await decideItems(store, id, req.body.decisions);
       else if (action === 'recheck') draft = await requestRecheck(store, id);
       else if (action === 'photo') draft = await setDraftPhoto(store, id, req.body.imageUrl, { pageUrl: req.body.pageUrl });
-      else return res.status(400).json({ error: 'action must be approve, reject, edit, editLive, editItem, fixItem, mergeSources, dropScore, recheck or photo' });
+      else return res.status(400).json({ error: 'action must be approve, reject, edit, editLive, editItem, fixItem, mergeSources, dropScore, decide, recheck or photo' });
       return res.status(200).json(forAdmin(draft));
     }
 

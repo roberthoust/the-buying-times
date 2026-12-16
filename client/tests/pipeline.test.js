@@ -169,7 +169,8 @@ test('photo links: only public https hosts', () => {
 
 test('review: fact-check errors block until the editor confirms; approve publishes; reject', async () => {
   const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
-  const issue = { where: 'verdict.bestFor[0]', claim: 'Parties', problem: 'Not in source', severity: 'error' };
+  // Only expert scores are left for the editor; wording is settled automatically.
+  const issue = { where: 'sources (Reviews A)', claim: 'Expert score for Reviews A', problem: 'Not confirmed on the page.', severity: 'error' };
   const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds, factCheckIssues: [issue] }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
   const store = memoryStore();
   await store.saveDraft(draft);
@@ -391,7 +392,8 @@ test('research: sites that disallow Claude are blocked up front and not suggeste
   const search = client.calls.find((c) => c.system.startsWith('You research products'));
   for (const tool of search.tools) assert.ok(tool.blocked_domains.includes('cnet.com'), tool.name);
   const prompt = search.messages[0].content;
-  assert.match(prompt, /RTINGS/);
+  assert.match(prompt, /TechRadar/);
+  assert.doesNotMatch(prompt, /RTINGS/);
   assert.match(prompt, /cnet\.com.*can't be used/);
   assert.doesNotMatch(prompt, /for example[^.]*Wired/);
 });

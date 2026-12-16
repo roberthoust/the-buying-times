@@ -11,8 +11,9 @@ test('admin: drafts land in the right tab and an approved draft never says "not 
   assert.equal(bucketOf({ status: 'rejected' }), 'rejected');
   // Approved before the fix: the saved gate still says not ready. The badge must say Live.
   assert.deepEqual(statusBadge({ status: 'approved', gate: gate({ ready: false, reasons: ['1 fact-check error(s) to fix.'] }) }), { text: 'Live', tone: 'live' });
-  assert.equal(statusBadge({ status: 'pending', gate: gate() }).text, 'Ready to publish');
-  assert.equal(statusBadge({ status: 'pending', gate: gate({ ready: false, reasons: ['1 fact-check error(s) to fix.'] }), factCheckErrors: 1 }).text, 'Check before publishing');
+  assert.equal(statusBadge({ status: 'pending', gate: gate(), hasLocalImage: true }).text, 'Ready to publish');
+  assert.equal(statusBadge({ status: 'pending', gate: gate() }).text, 'Needs a photo');
+  assert.equal(statusBadge({ status: 'pending', gate: gate({ ready: false, reasons: ['1 fact-check error(s) to fix.'] }), factCheckErrors: 1 }).text, 'Needs your decision');
   assert.equal(statusBadge({ status: 'pending', gate: gate({ ready: false, reasons: ['Only 2 expert reviews (need 3).'] }) }).text, 'Can’t publish yet');
   assert.equal(basisLine(gate({ expertCount: 1, ownerCount: 26 })), 'Based on 1 expert review and 26 owner opinions');
 });

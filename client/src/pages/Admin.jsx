@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
-import { BUCKETS, basisLine, bucketOf, checklistFor, photoFor, statusBadge, stoppedReason, withExpertScore } from './admin/status.js';
+import { BUCKETS, basisLine, bucketOf, photoFor, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
 import { editableItems } from '../lib/fixes.js';
 
 async function api(path, options = {}) {
@@ -181,38 +181,6 @@ function EditAnyPart({ verdict, onSave }) {
 
 // Fixing a fact-check item without the JSON editor: apply the suggested fix
 // (shown as before → after), or edit just that sentence and its sources.
-function FixItem({ item, sources, onFix, onMerge }) {
-  const [editing, setEditing] = useState(false);
-  const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
-  const names = (ids) => ids.map((id) => (byId[id] ? sourceName(byId[id]) : id)).join(', ');
-  const isSpec = item.editable?.kind === 'spec';
-  return (
-    <div className={styles.fixBox}>
-      {item.merge && (
-        <div className={styles.suggestion}>
-          <strong>Suggested fix</strong>
-          {item.merge.map((d) => (
-            <p key={d.from}>{d.outlet} is listed twice, as a review ({d.to}) and as specs ({d.from}), but it is the same page. Point everything at the review:
-              <span className={styles.beforeAfter}><del>{sourceName(byId[d.from] || { outlet: d.outlet, type: 'spec', id: d.from })}</del> → <ins>{sourceName(byId[d.to] || { outlet: d.outlet, type: 'expert', id: d.to })}</ins></span>
-            </p>
-          ))}
-          <button type="button" className={styles.secondary} onClick={onMerge}>Apply suggested fix</button>
-        </div>
-      )}
-      {item.fix && (
-        <div className={styles.suggestion}>
-          <strong>Suggested fix</strong>
-          <p className={styles.beforeAfter}><del>{item.fix.before}</del></p>
-          <p className={styles.beforeAfter}><ins>{item.fix.after}</ins> <span className={styles.where}>Sources: {names(item.fix.sources)}</span></p>
-          <button type="button" className={styles.secondary} onClick={() => onFix({ suggested: true })}>Apply suggested fix</button>
-        </div>
-      )}
-      {item.editable && !editing && <button type="button" className={styles.linkButton} onClick={() => setEditing(true)}>Edit {isSpec ? 'this spec' : 'this sentence'} yourself</button>}
-      {item.editable && editing && <EditForm editable={item.editStart || item.editable} sources={sources} name={`fix-${item.index}`} onSave={async (change) => { if (await onFix(change)) setEditing(false); }} onCancel={() => setEditing(false)} />}
-    </div>
-  );
-}
-
 // "Can't check this score": for a paywalled review, or one that prints no
 // score. The review stays listed, but its score isn't shown or counted.
 const READINGS = [
@@ -261,93 +229,80 @@ function Evidence({ items }) {
   );
 }
 
-function Recommendation({ item }) {
-  if (item.score || !item.recommend) return null;
-  const text = item.recommend === 'apply'
-    ? 'Recommended: apply the suggested fix below.'
-    : item.recommend === 'tick'
-      ? 'Recommended: the sources support this. Tick it if the wording reads right to you.'
-      : item.secondCheck
-        ? `Check the review first. A second check wasn’t sure about the suggested fix: ${item.secondCheck}`
-        : 'Check the review: open the source above, then edit the sentence yourself, or tick it if it’s right.';
-  return <p className={styles.recommend}>{text}</p>;
-}
-
-function AutoFixed({ items }) {
-  if (!items.length) return null;
+// One decision on the draft page: a plain question, the recommended choice
+// already picked with a one-line reason, and the evidence folded under "Why?".
+function Task({ task, value, onChange }) {
+  const name = `task-${task.key}`;
   return (
-    <details className={styles.fyi}>
-      <summary>{items.length} {items.length === 1 ? 'sentence was' : 'sentences were'} fixed automatically (a second check agreed; nothing to tick)</summary>
-      <ul className={styles.autoList}>
-        {items.map((i, n) => (
-          <li key={n}>
-            {i.section && <span className={styles.sectionTag}>{i.section}</span>}
-            <p className={styles.beforeAfter}><del>{i.before}</del></p>
-            <p className={styles.beforeAfter}><ins>{i.after}</ins></p>
-            <p className={styles.where}>Why: {i.text} Second check: {i.why} Sources: {i.sourceNames.join(', ')}.</p>
-          </li>
+    <li className={styles.task}>
+      <p className={styles.taskTitle}>{task.title}</p>
+      {task.sentence && <p className={styles.nowText}>{task.sentence}</p>}
+      <p className={styles.taskReason}>{task.reason}</p>
+      <div className={styles.choices} role="radiogroup" aria-label={task.title}>
+        {task.options.map((o) => (
+          <label key={o.value} className={styles.choice}>
+            <input type="radio" name={name} checked={value.choice === o.value} onChange={() => onChange({ ...value, choice: o.value })} />
+            {' '}{o.label}
+            {o.value === task.recommended && <span className={styles.recTag}>Recommended</span>}
+            {o.detail && <span className={styles.choiceDetail}>{o.detail}</span>}
+            {o.needsReading && value.choice === o.value && (
+              <select value={value.recommendation} onChange={(e) => onChange({ ...value, recommendation: e.target.value })} aria-label="How the review sounds">
+                {READINGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+            )}
+          </label>
         ))}
-      </ul>
-    </details>
+      </div>
+      <p className={styles.recReason}>{task.recommendReason}</p>
+      <details className={styles.why}>
+        <summary>Why?</summary>
+        <p>{task.why}</p>
+        {task.link && <p><a href={task.link} target="_blank" rel="noopener noreferrer">Open the review</a></p>}
+        {task.evidence?.length > 0 && <Evidence items={task.evidence} />}
+      </details>
+    </li>
   );
 }
 
-function Checklist({ items, ticks, setTick, onChangeScore, onDropScore, onFix, onMerge, sources }) {
-  const blockers = items.filter((i) => i.kind === 'blocker');
-  const musts = items.filter((i) => i.kind === 'must');
-  const fyis = items.filter((i) => i.kind === 'fyi');
-  const autos = items.filter((i) => i.kind === 'auto');
-  if (!blockers.length && !musts.length && !fyis.length) {
-    return <div className={`${styles.panel} ${styles.allClear}`}><strong>Nothing to check.</strong> The fact-check found no problems{autos.length ? ' left' : ''}.<AutoFixed items={autos} /></div>;
-  }
+// Everything the checks already handled, in one folded line.
+function Handled({ handled }) {
+  if (!handled.count) return null;
+  const parts = [
+    handled.auto.length && `${handled.auto.length} fixed`,
+    handled.removed.length && `${handled.removed.length} removed because no source confirms them`,
+    handled.notes.length && `${handled.notes.length} ${handled.notes.length === 1 ? 'note' : 'notes'}`,
+  ].filter(Boolean);
   return (
-    <div className={styles.panel}>
-      <h2 className={styles.panelTitle}>Before you publish</h2>
-      {blockers.length > 0 && (
-        <ul className={styles.blockers}>
-          {blockers.map((i, n) => <li key={n}>{i.text}</li>)}
-        </ul>
-      )}
-      {musts.length > 0 && (
-        <ul className={styles.musts}>
-          {musts.map((i, n) => (
-            // Keyed by the check item itself: after a fix the list shifts, and
-            // an index key let one item's edit form keep another item's text.
-            <li key={`${i.index ?? n}-${i.where || i.outlet || ''}`}>
-              <label>
-                <input type="checkbox" checked={Boolean(ticks[n])} onChange={(e) => setTick(n, e.target.checked)} />
-                {i.rating && (
-                  <span className={styles.ratingBox} aria-label={`Rating to check: ${i.rating.text}`}>
-                    <small>Rating to check</small>
-                    <strong>{i.rating.short}</strong>
-                  </span>
-                )}
-                <span>
-                  {i.section && <span className={styles.sectionTag}>{i.section}{i.editable?.label ? ` · ${i.editable.label}` : ''}</span>}
-                  {i.editable && <span className={styles.nowText}>{i.editable.text}</span>}
-                  {i.editable ? <><strong>Why it was flagged: </strong>{i.text}</> : i.text}
-                  {i.link && <> <a href={i.link} target="_blank" rel="noopener noreferrer">Open the review</a></>}
-                  {i.where && !i.section && <span className={styles.where}> ({i.where})</span>}
-                  <em> Tick when you’ve checked it{i.rating ? ' and it matches.' : '.'}</em>
-                </span>
-              </label>
-              {i.evidence?.length > 0 && <Evidence items={i.evidence} />}
-              <Recommendation item={i} />
-              {i.rating && onChangeScore && <ChangeScore item={i} onSave={(value, scale) => { setTick(n, false); return onChangeScore(i, value, scale); }} />}
-              {i.score && onDropScore && <CantCheck item={i} onDrop={(r) => { setTick(n, false); return onDropScore(i, r); }} />}
-              {!i.score && onFix && (i.editable || i.merge) && <FixItem item={i} sources={sources} onFix={(change) => onFix(i, change)} onMerge={onMerge} />}
-            </li>
-          ))}
-        </ul>
-      )}
-      {fyis.length > 0 && (
-        <details className={styles.fyi}>
-          <summary>{fyis.length} {fyis.length === 1 ? 'note' : 'notes'} worth a look (not blocking)</summary>
-          <ul>{fyis.map((i, n) => <li key={n}>{i.text}{i.where && <span className={styles.where}> ({i.where})</span>}</li>)}</ul>
-        </details>
-      )}
-      <AutoFixed items={autos} />
-    </div>
+    <details className={styles.handled}>
+      <summary>✓ {handled.count} {handled.count === 1 ? 'thing was' : 'things were'} checked and handled automatically ({parts.join(', ')}). Show</summary>
+      {handled.auto.length > 0 && <h4>Fixed</h4>}
+      <ul className={styles.autoList}>
+        {handled.auto.map((i, n) => (
+          <li key={`a${n}`}>
+            {i.section && <span className={styles.sectionTag}>{i.section}</span>}
+            {i.before === i.after
+              ? <p>{i.after} <span className={styles.where}>(same wording; now credited to {i.sourceNames.join(', ')})</span></p>
+              : <>
+                <p className={styles.beforeAfter}><del>{i.before}</del></p>
+                <p className={styles.beforeAfter}><ins>{i.after}</ins></p>
+              </>}
+            <p className={styles.where}>Why: {i.text} Second check: {i.why}</p>
+          </li>
+        ))}
+      </ul>
+      {handled.removed.length > 0 && <h4>Removed: couldn’t confirm</h4>}
+      <ul className={styles.autoList}>
+        {handled.removed.map((i, n) => (
+          <li key={`r${n}`}>
+            {i.section && <span className={styles.sectionTag}>{i.section}{i.label ? ` · ${i.label}` : ''}</span>}
+            {i.before && <p className={styles.beforeAfter}><del>{i.before}</del></p>}
+            <p className={styles.where}>Why: {i.why}</p>
+          </li>
+        ))}
+      </ul>
+      {handled.notes.length > 0 && <h4>Notes</h4>}
+      <ul>{handled.notes.map((t, n) => <li key={`n${n}`}>{t}</li>)}</ul>
+    </details>
   );
 }
 
@@ -401,7 +356,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   const [draft, setDraft] = useState(null);
   const [json, setJson] = useState('');
   const [message, setMessage] = useState(null);
-  const [ticks, setTicks] = useState({});
+  const [choices, setChoices] = useState({});
   const [useImage, setUseImage] = useState(true);
   const [photoUrl, setPhotoUrl] = useState('');
   const [photoPage, setPhotoPage] = useState('');
@@ -427,7 +382,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
       setDraft(d);
       setJson(JSON.stringify(d.verdict, null, 2));
       setMessage({ tone: 'good', text: done });
-      setTicks({});
+      setChoices({});
       onChanged();
       return true;
     } catch (err) {
@@ -438,15 +393,15 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
     }
   };
 
-  const checklist = useMemo(() => (draft ? checklistFor(draft) : []), [draft]);
+  const todo = useMemo(() => (draft ? tasksFor(draft) : null), [draft]);
   if (!draft) return <p className={styles.hint}>{message?.text || 'Loading...'}</p>;
 
   const v = draft.verdict;
   const pending = draft.status === 'pending';
-  const musts = checklist.filter((i) => i.kind === 'must');
-  const blockers = checklist.filter((i) => i.kind === 'blocker');
-  const allTicked = musts.every((_, n) => ticks[n]);
-  const canApprove = pending && !blockers.length && allTicked && !busy;
+  // Each task starts on its recommended choice; the editor only changes what they disagree with.
+  const choiceFor = (t) => choices[t.key] || { choice: t.recommended, recommendation: 'recommends' };
+  const photoOk = todo.photo.kind === 'existing' || (todo.photo.kind === 'choose' && useImage);
+  const canApprove = pending && !todo.blockers.length && photoOk && !busy;
   const photo = photoFor({ ...draft, hasImageCandidate: Boolean(draft.imageCandidate), image: v.image });
 
   const saveEdits = () => {
@@ -466,7 +421,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
       return Promise.resolve(false);
     }
     const verdict = withExpertScore(v, { url: item.link, outlet: item.outlet }, value, scale);
-    return act({ action: 'edit', verdict }, `${item.outlet}’s score is now ${value}/${scale}. Tick it once it matches the review.`);
+    return act({ action: 'edit', verdict }, `${item.outlet}’s score is now ${value}/${scale}.`);
   };
 
   const editAnyItem = (path, change) => act({ action: 'editItem', path, ...change }, 'Saved and checked again.');
@@ -482,12 +437,18 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
       setBusy(false);
     }
   };
-  const fixItem = (item, change) => act({ action: 'fixItem', index: item.index, ...change }, change.suggested ? 'Suggested fix applied and checked again.' : 'Your fix is saved and checked again.');
-  const mergeSources = () => act({ action: 'mergeSources' }, 'Fixed: the duplicate source now points at the review.');
   const recheck = () => act({ action: 'recheck' }, 'Re-check asked for. Your Mac runs it at its next run (or run “npm run recheck” now). This page updates then.');
   const dropScore = (item, recommendation = null) => act({ action: 'dropScore', url: item.link, outlet: item.outlet, recommendation }, recommendation
     ? `${item.outlet} now counts by its wording. The score and checks below are updated.`
     : `${item.outlet}’s score is no longer shown or counted. The score and checks below are updated.`);
+
+  // One click: save the choices above, then publish.
+  const decisions = () => todo.tasks.map((t) => ({ index: t.index, ...choiceFor(t) }));
+  const publish = async () => {
+    if (todo.tasks.length && !(await act({ action: 'decide', decisions: decisions() }, 'Your choices are saved.'))) return;
+    await act({ action: 'approve', useImage: Boolean(draft.imageCandidate) && useImage }, `Published. ${v.productName} is live in about 1–2 minutes.`);
+  };
+  const saveChoices = () => act({ action: 'decide', decisions: decisions() }, 'Your choices are saved. Nothing is published yet.');
 
   const addPhoto = (e) => {
     e.preventDefault();
@@ -506,7 +467,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
       <header className={styles.hero}>
         <div className={styles.heroPhoto}><Photo src={photo} alt={`Photo of ${v.productName}`} /></div>
         <div>
-          <Badge draft={{ ...draft, factCheckErrors: musts.length }} />
+          <Badge draft={{ ...draft, factCheckErrors: todo.tasks.length }} />
           <h1>{v.productName}</h1>
           {v.headline && <p className={styles.headline}>{v.headline}</p>}
           <ScorePill score={draft.gate?.score} label={draft.gate?.label} />
@@ -517,48 +478,85 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
               <button type="button" className={styles.secondary} disabled={busy} onClick={editLivePage}>Edit the live page</button>
             </p>
           )}
-          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change what you need below, then Approve to update the live page. Reject to drop the changes.</p>}
+          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change what you need (More tools → Change a sentence), then Publish to update the live page. Reject drops the changes.</p>}
         </div>
       </header>
 
       {message && <p className={message.tone === 'good' ? styles.msgGood : styles.msgBad}>{message.text}</p>}
 
-      {pending && (
-        <p className={styles.recheckBar}>
-          {draft.recheckRequestedAt
-            ? <>Re-check asked for {new Date(draft.recheckRequestedAt).toLocaleString()}. It runs on your Mac at the next run, or with “npm run recheck”.</>
-            : <>
-              <button type="button" className={styles.secondary} disabled={busy} onClick={recheck}>Re-check this draft</button>
-              {' '}Runs the fact-check again with the newest checks: fixes wording automatically and explains each item. About $0.15–0.25.
-              {draft.recheckedAt && <> Last re-checked {new Date(draft.recheckedAt).toLocaleDateString()}{draft.recheckCostUsd != null ? ` ($${draft.recheckCostUsd.toFixed(2)})` : ''}.</>}
-            </>}
-        </p>
-      )}
-
-      {pending && <Checklist items={checklist} ticks={ticks} setTick={(n, on) => setTicks((t) => ({ ...t, [n]: on }))} onChangeScore={changeScore} onDropScore={dropScore} onFix={fixItem} onMerge={mergeSources} sources={v.sources} />}
-
-      {pending && (
-        <div className={styles.actionBar}>
-          <button type="button" className={styles.primary} disabled={!canApprove}
-            onClick={() => act({ action: 'approve', confirmFactCheck: musts.length > 0 && allTicked, useImage: Boolean(draft.imageCandidate) && useImage }, 'Published. The site updates in about 1–2 minutes.')}>
-            Approve &amp; publish
-          </button>
-          {!canApprove && !busy && <span className={styles.hint}>{blockers.length ? 'This draft can’t be published yet (see above).' : 'Tick each item above first.'}</span>}
-          <span className={styles.spacer} />
-          {rejecting ? (
-            <span className={styles.rejectRow}>
-              <input type="text" placeholder="Why? (optional)" value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Reason for rejecting" />
-              <button type="button" className={styles.danger} disabled={busy} onClick={() => act({ action: 'reject', reason }, 'Rejected. It won’t be published.')}>Reject draft</button>
-              <button type="button" className={styles.quiet} onClick={() => setRejecting(false)}>Cancel</button>
-            </span>
-          ) : (
-            <button type="button" className={styles.quiet} onClick={() => setRejecting(true)}>Reject…</button>
-          )}
+      {draft.status === 'stopped' && (
+        <div className={`${styles.panel} ${styles.stoppedBox}`}>
+          <strong>Stopped: this draft can’t be published as it is.</strong>
+          <p>{draft.stoppedReason}</p>
+          <p className={styles.hint}>Nothing was published. Rebuild it from the “Stopped” tab, or reject it.</p>
+          <button type="button" className={styles.secondary} disabled={busy} onClick={() => act({ action: 'reject', reason: 'Stopped after checking' }, 'Rejected.')}>Reject</button>
         </div>
       )}
 
+      {pending && (
+        <section className={styles.todo} aria-labelledby="todo-title">
+          <h2 id="todo-title">{todo.tasks.length || todo.photo.kind !== 'existing' ? 'What you need to do' : 'Nothing to decide'}</h2>
+          {todo.blockers.map((b) => <p key={b} className={styles.blockerLine}>Can’t publish: {b}</p>)}
+          {!todo.tasks.length && <p className={styles.hint}>{draft.editOf ? 'Nothing has changed yet. Your edits are checked when you save them.' : 'Every sentence was checked against its sources automatically.'}</p>}
+          <ol className={styles.tasks}>
+            {todo.tasks.map((t) => (
+              <Task key={t.key} task={t} value={choiceFor(t)} onChange={(c) => setChoices((x) => ({ ...x, [t.key]: c }))} />
+            ))}
+            {todo.photo.kind !== 'existing' && (
+              <li className={styles.task}>
+                <p className={styles.taskTitle}>Product photo</p>
+                {todo.photo.kind === 'choose' ? (
+                  <div className={styles.photoRow}>
+                    <img className={styles.photo} src={photo} alt={`Suggested photo of ${v.productName}`} />
+                    <div>
+                      <p className={styles.taskReason}>{todo.photo.fromEditor ? 'The photo you added.' : 'Found on the maker’s website.'} Credit: “{todo.photo.credit}”.</p>
+                      <label className={styles.choice}><input type="radio" name="photo" checked={useImage} onChange={() => setUseImage(true)} /> Use this photo <span className={styles.recTag}>Recommended</span></label>
+                      <label className={styles.choice}><input type="radio" name="photo" checked={!useImage} onChange={() => setUseImage(false)} /> Wrong product: I’ll add another</label>
+                    </div>
+                  </div>
+                ) : <p className={styles.taskReason}>No photo yet. Paste the image link from the maker’s website:</p>}
+                {(todo.photo.kind === 'missing' || !useImage) && (
+                  <form className={styles.photoForm} onSubmit={addPhoto}>
+                    <div className={styles.inline}>
+                      <input type="url" placeholder="https://www.brand.com/…/product.jpg" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} required aria-label="Image link" />
+                      <button type="submit" className={styles.secondary} disabled={busy}>Add photo</button>
+                    </div>
+                  </form>
+                )}
+              </li>
+            )}
+          </ol>
+
+          <div className={styles.publishBox}>
+            <button type="button" className={styles.bigPrimary} disabled={!canApprove} onClick={publish}>
+              Publish {v.productName}
+            </button>
+            <p className={styles.publishNote}>
+              {todo.publish.recommend === 'publish'
+                ? <>{todo.tasks.length ? `Saves your ${todo.tasks.length === 1 ? 'choice' : `${todo.tasks.length} choices`} above, then ${draft.editOf ? 'updates' : 'puts'}` : draft.editOf ? 'Updates' : 'Puts'} the page {draft.editOf ? '' : 'live '}at buyingverdict.com/reviews/{v.slug} in about 2 minutes. You can still change it later from the Live tab.</>
+                : todo.publish.recommend === 'reject' ? <strong>Recommended: reject it. {todo.publish.reason}</strong> : todo.publish.reason}
+            </p>
+            <div className={styles.secondaryActions}>
+              {todo.tasks.length > 0 && <button type="button" className={styles.quiet} disabled={busy} onClick={saveChoices}>Save choices without publishing</button>}
+              {rejecting ? (
+                <span className={styles.rejectRow}>
+                  <input type="text" placeholder="Why? (optional)" value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Reason for rejecting" />
+                  <button type="button" className={styles.danger} disabled={busy} onClick={() => act({ action: 'reject', reason }, 'Rejected. It won’t be published.')}>Reject draft</button>
+                  <button type="button" className={styles.quiet} onClick={() => setRejecting(false)}>Cancel</button>
+                </span>
+              ) : (
+                <button type="button" className={styles.quiet} onClick={() => setRejecting(true)}>Reject…</button>
+              )}
+            </div>
+          </div>
+
+          <Handled handled={todo.handled} />
+        </section>
+      )}
+
+      <details className={styles.fold}>
+        <summary>See the page as visitors will</summary>
       <section className={styles.section}>
-        <h2>What visitors will read</h2>
         <div className={styles.preview}>
           <p className={styles.lead}>{v.verdict.summary}</p>
           <div className={styles.twoCol}>
@@ -577,10 +575,12 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
         </div>
       </section>
 
-      {pending && <EditAnyPart verdict={v} onSave={editAnyItem} />}
+      </details>
 
-      <ExpertScores sources={v.sources} checks={draft.scoreChecks} onChangeScore={pending ? changeScore : null} onDropScore={pending ? dropScore : null} />
-
+      <details className={styles.fold}>
+        <summary>More tools: change a sentence, expert scores, photo, re-check</summary>
+        {pending && <EditAnyPart verdict={v} onSave={editAnyItem} />}
+        <ExpertScores sources={v.sources} checks={draft.scoreChecks} onChangeScore={pending ? changeScore : null} onDropScore={pending ? dropScore : null} />
       <section className={styles.section}>
         <h2>Photo</h2>
         {draft.imageCandidate ? (
@@ -589,11 +589,6 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
             <div>
               <p>{draft.imageCandidate.addedBy === 'editor' ? 'The photo you added.' : 'Found on the maker’s website.'} {draft.imageCandidate.width && `${draft.imageCandidate.width}×${draft.imageCandidate.height} px.`}</p>
               <p className={styles.hint}>Check it shows this exact product. Credit: “{draft.imageCandidate.credit}”.</p>
-              {pending && (
-                <label className={styles.inlineCheck}>
-                  <input type="checkbox" checked={useImage} onChange={(e) => setUseImage(e.target.checked)} /> Use this photo
-                </label>
-              )}
             </div>
           </div>
         ) : (
@@ -611,8 +606,24 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
         )}
       </section>
 
+        {pending && (
+          <section className={styles.section}>
+            <h2>Re-check</h2>
+            <p className={styles.recheckBar}>
+              {draft.recheckRequestedAt
+                ? <>Re-check asked for {new Date(draft.recheckRequestedAt).toLocaleString()}. It runs on your Mac at the next run, or with “npm run recheck”.</>
+                : <>
+                  <button type="button" className={styles.secondary} disabled={busy} onClick={recheck}>Re-check this draft</button>
+                  {' '}Runs the fact-check again with the newest rules. About $0.15–0.25.
+                  {draft.recheckedAt && <> Last re-checked {new Date(draft.recheckedAt).toLocaleDateString()}{draft.recheckCostUsd != null ? ` ($${draft.recheckCostUsd.toFixed(2)})` : ''}.</>}
+                </>}
+            </p>
+          </section>
+        )}
+      </details>
+
       <details className={styles.details}>
-        <summary>Details (cost, sources, edit the text)</summary>
+        <summary>Details: cost, sources, edit the raw text</summary>
         <dl className={styles.facts}>
           <dt>Cost to make</dt><dd>{money(draft.cost?.totalUsd)}</dd>
           <dt>Made</dt><dd>{new Date(draft.createdAt).toLocaleString()}</dd>
@@ -633,7 +644,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
         </table>
         {pending && (
           <>
-            <h4>Edit the text</h4>
+            <h4>Edit the raw text (advanced)</h4>
             <p className={styles.hint}>For small wording fixes. Everything is checked again when you save.</p>
             <textarea className={styles.editor} value={json} onChange={(e) => setJson(e.target.value)} spellCheck={false} aria-label="Verdict text (JSON)" />
             <button type="button" className={styles.secondary} onClick={saveEdits} disabled={busy}>Save changes</button>
@@ -710,7 +721,7 @@ function QueueTab({ queue }) {
   );
 }
 
-function StoppedTab({ queue }) {
+function StoppedTab({ queue, drafts = [], onChanged }) {
   const { items, error, setError, load } = queue;
   const stopped = (items || []).filter((q) => q.status === 'failed').reverse();
   const retry = async (q) => {
@@ -727,11 +738,45 @@ function StoppedTab({ queue }) {
     await api(`/api/admin/queue?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch((err) => setError(err.message));
     load();
   };
+  // Drafts a re-check stopped: too much couldn't be confirmed.
+  const rejectDraftNow = (d, why) => api('/api/admin/drafts', { method: 'POST', body: JSON.stringify({ id: d.id, action: 'reject', reason: why }) });
+  const rebuild = async (d) => {
+    setError('');
+    try {
+      await api('/api/admin/queue', { method: 'POST', body: JSON.stringify({ name: d.product?.name || d.productName, asin: d.product?.asin, slug: d.slug }) });
+      await rejectDraftNow(d, 'Rebuilt after it stopped');
+      load();
+      onChanged();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+  const dismiss = async (d) => {
+    await rejectDraftNow(d, 'Stopped after checking').catch((err) => setError(err.message));
+    onChanged();
+  };
   return (
     <div className={styles.narrow}>
-      <p className={styles.hint}>These products were researched but didn’t have enough reviews for a fair verdict, so the run stopped before the expensive writing steps. Nothing was published.</p>
+      <p className={styles.hint}>These products were researched but didn’t have enough reviews (or enough that could be confirmed) for a fair verdict, so they stopped. Nothing was published.</p>
       {error && <p className={styles.error}>{error}</p>}
-      {items && !stopped.length && <p className={styles.hint}>Nothing stopped.</p>}
+      {items && !stopped.length && !drafts.length && <p className={styles.hint}>Nothing stopped.</p>}
+      {drafts.length > 0 && (
+        <ul className={styles.rows}>
+          {drafts.map((d) => (
+            <li key={d.id}>
+              <span>
+                <strong>{d.productName}</strong>
+                <span className={styles.reason}>{d.stoppedReason}</span>
+                <span className={styles.meta}>{day(d.stoppedAt)}{d.costUsd ? ` · cost ${money(d.costUsd)}` : ''}</span>
+              </span>
+              <span className={styles.rowActions}>
+                {d.product?.asin && <button type="button" className={styles.secondary} onClick={() => rebuild(d)}>Rebuild</button>}
+                <button type="button" className={styles.quiet} onClick={() => dismiss(d)}>Dismiss</button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       <ul className={styles.rows}>
         {stopped.map((q) => (
           <li key={q.id}>
@@ -789,13 +834,14 @@ function Admin() {
   const counts = {
     review: drafts.filter((d) => bucketOf(d) === 'review').length,
     live: drafts.filter((d) => bucketOf(d) === 'live').length,
-    stopped: (queue.items || []).filter((q) => q.status === 'failed').length,
+    stopped: (queue.items || []).filter((q) => q.status === 'failed').length + drafts.filter((d) => bucketOf(d) === 'stopped').length,
     queue: (queue.items || []).filter((q) => q.status === 'queued' || q.status === 'running').length,
   };
   const shown = drafts.filter((d) => bucketOf(d) === tab);
 
   return (
-    <main className={styles.page}>
+    // The site layout already provides <main>.
+    <div className={styles.page}>
       <Helmet>
         <title>Editor | Buying Verdict</title>
         <meta name="robots" content="noindex, nofollow" />
@@ -837,13 +883,13 @@ function Admin() {
                   )}
                 </>
               )}
-              {tab === 'stopped' && <StoppedTab queue={queue} />}
+              {tab === 'stopped' && <StoppedTab queue={queue} drafts={drafts.filter((d) => bucketOf(d) === 'stopped')} onChanged={refresh} />}
               {tab === 'queue' && <QueueTab queue={queue} />}
             </>
           )}
         </>
       )}
-    </main>
+    </div>
   );
 }
 
