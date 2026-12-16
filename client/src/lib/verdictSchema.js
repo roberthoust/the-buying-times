@@ -34,6 +34,7 @@ export const VerdictSchema = z.object({
   subcategory: z.string(),
   image: z.string(),
   imageAlt: z.string().optional(),
+  imageCredit: z.string().max(80).optional(),
   amazon: z.object({ asin: z.string().regex(/^[A-Z0-9]{10}$/).optional(), url: HttpsUrl.optional() }),
   published: z.string(),
   updated: z.string(),

@@ -1,7 +1,8 @@
 // /api/admin/drafts (editor only)
 //   GET                 -> list of drafts (summary)
 //   GET  ?id=<id>       -> one full draft
-//   POST { id, action: "approve", confirmFactCheck } -> publish (gate enforced)
+//   GET  ?id=<id>&image=1 -> the draft's suggested product photo (JPEG)
+//   POST { id, action: "approve", confirmFactCheck, useImage } -> publish (gate enforced)
 //   POST { id, action: "reject", reason }
 //   POST { id, action: "edit", verdict }            -> save editor changes
 import { isAdmin } from '../../pipeline/auth.js';
@@ -26,6 +27,13 @@ export default async function handler(req, res) {
   try {
     const store = createStore();
     if (req.method === 'GET') {
+      if (req.query?.id && req.query?.image) {
+        const bytes = await store.getDraftImage(String(req.query.id));
+        if (!bytes) return res.status(404).json({ error: 'No photo for this draft' });
+        res.setHeader('Content-Type', 'image/jpeg');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        return res.status(200).send(bytes);
+      }
       if (req.query?.id) {
         const draft = await store.getDraft(String(req.query.id));
         return draft ? res.status(200).json(draft) : res.status(404).json({ error: 'Draft not found' });
@@ -38,7 +46,7 @@ export default async function handler(req, res) {
       const { id, action } = req.body || {};
       if (typeof id !== 'string') return res.status(400).json({ error: 'id is required' });
       let draft;
-      if (action === 'approve') draft = await approveDraft(store, id, { confirmFactCheck: req.body.confirmFactCheck === true });
+      if (action === 'approve') draft = await approveDraft(store, id, { confirmFactCheck: req.body.confirmFactCheck === true, useImage: req.body.useImage === true });
       else if (action === 'reject') draft = await rejectDraft(store, id, { reason: req.body.reason });
       else if (action === 'edit') draft = await editDraft(store, id, req.body.verdict);
       else return res.status(400).json({ error: 'action must be approve, reject or edit' });

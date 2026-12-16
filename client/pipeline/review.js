@@ -20,7 +20,7 @@ export async function editDraft(store, id, verdict) {
 
 // Publish a draft. Blocked unless the gate is met. Fact-check errors only
 // block until the editor confirms they checked and fixed each one.
-export async function approveDraft(store, id, { confirmFactCheck = false, now = new Date() } = {}) {
+export async function approveDraft(store, id, { confirmFactCheck = false, useImage = false, now = new Date() } = {}) {
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
   if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
@@ -32,8 +32,19 @@ export async function approveDraft(store, id, { confirmFactCheck = false, now = 
 
   const existing = await store.getPublished(draft.verdict.slug);
   const verdict = { ...draft.verdict, published: existing?.published || today(now), updated: today(now) };
+
+  // A verdict needs a photo: the site's existing one, or the official image the editor accepted.
+  const photo = useImage && draft.imageCandidate ? await store.getDraftImage(id) : null;
+  if (useImage && !photo) throw Object.assign(new Error('The suggested photo could not be loaded.'), { status: 422 });
+  if (!photo && !draft.hasLocalImage && !existing) {
+    throw Object.assign(new Error('No product photo yet: tick "Use this photo" or add cover.jpg for this product first.'), { status: 422 });
+  }
+  if (photo) {
+    await store.publishImage(verdict.slug, photo); // before the verdict, so the page never shows a broken image
+    verdict.imageCredit = draft.imageCandidate.credit;
+  }
   const result = await store.publishVerdict(verdict);
-  const approved = { ...draft, verdict, status: 'approved', approvedAt: now.toISOString(), factCheckConfirmed: confirmFactCheck, publishedTo: result.where };
+  const approved = { ...draft, verdict, status: 'approved', approvedAt: now.toISOString(), factCheckConfirmed: confirmFactCheck, imageUsed: Boolean(photo), publishedTo: result.where };
   await store.saveDraft(approved);
   return approved;
 }

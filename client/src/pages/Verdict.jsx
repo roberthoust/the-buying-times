@@ -91,6 +91,7 @@ export default function Verdict() {
         </div>
         <div className={styles.headImage}>
           <img src={v.image} alt={v.imageAlt || v.productName} width="560" height="420" />
+          {v.imageCredit && <p className={styles.imageCredit}>{v.imageCredit}</p>}
         </div>
       </header>
 

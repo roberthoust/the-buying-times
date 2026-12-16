@@ -33,6 +33,10 @@ export const ResearchSchema = z.object({
     specs: z.array(z.object({ label: z.string(), value: z.string() })),
   })),
   alternatives: z.array(z.object({ name: z.string(), reason: z.string(), mentionedByUrls: z.array(z.string()) })),
+  officialImage: z.object({
+    imageUrl: z.string().describe('direct link to a .jpg or .png file'),
+    pageUrl: z.string().describe('the manufacturer page or press kit where the image is published'),
+  }).nullable().describe('an official product photo published by the manufacturer; null if none was found'),
 });
 
 const SEARCH_SYSTEM = `You research products for Buying Verdict, a site that summarizes expert and owner reviews.
@@ -50,6 +54,7 @@ export async function research(product, { costLog, client, fetchImpl = fetch } =
 2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
 3. Find the manufacturer's official spec page and note the key specs.
 4. Note any alternatives the reviews themselves suggest.
+5. Find one official product photo published by the manufacturer itself (its press or media page, or its own product page), and note the direct image link (.jpg or .png) and the page it is on. Never use photos from review sites, stores, Amazon or image search.
 Write your notes with the URL of every page you used.`;
 
   // Medium effort: finding and reading reviews doesn't need deep reasoning, and this

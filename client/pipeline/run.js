@@ -14,6 +14,7 @@ import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 import { gateFor } from './gate.js';
+import { fetchOfficialImage, hasLocalImage } from './image.js';
 
 export { gateFor };
 
@@ -121,9 +122,13 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   const written = await writeVerdict({ product, research, analysis, sources, byUrl, byVideo, ownerStats }, { costLog, client });
   const verdict = assembleVerdict({ product, research, written, sources, ownerStats, reliabilityConcern: analysis.reliabilityConcern, today });
 
-  log('6/6 Checking the draft...');
+  log('6/6 Checking the draft and fetching the official product photo...');
   const problems = verdictProblems(verdict);
-  const factCheck = await runFactCheck({ draft: verdict, research, analysis }, { costLog, client });
+  const localImage = hasLocalImage(verdict.slug);
+  const [factCheck, photo] = await Promise.all([
+    runFactCheck({ draft: verdict, research, analysis }, { costLog, client }),
+    localImage ? { image: null, reason: null } : fetchOfficialImage(research.officialImage, { fetchImpl, brand: research.brand }),
+  ]);
   const gate = gateFor(verdict, { problems, factCheck });
 
   return {
@@ -136,7 +141,14 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     gate,
     problems,
     factCheck,
-    notes: [...owners.notes, ...research.droppedByRobots.map((u) => `Dropped ${u}: its robots.txt does not allow it.`)],
+    hasLocalImage: localImage,
+    // The photo bytes are saved next to the draft (see store.saveDraft); the editor decides in /admin.
+    ...(photo.image ? { imageCandidate: photo.image } : {}),
+    notes: [
+      ...owners.notes,
+      ...research.droppedByRobots.map((u) => `Dropped ${u}: its robots.txt does not allow it.`),
+      ...(photo.reason ? [`Product photo: ${photo.reason}`] : []),
+    ],
     cost: costLog.summary(),
   };
 }

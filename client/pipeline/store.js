@@ -47,6 +47,34 @@ async function gh(method, url, body, fetchImpl) {
   return res.json();
 }
 
+async function ghPutRaw(repo, filePath, bytes, message, fetchImpl, branch) {
+  const existing = await gh('GET', `/repos/${repo}/contents/${filePath}${branch ? `?ref=${branch}` : ''}`, null, fetchImpl);
+  return gh('PUT', `/repos/${repo}/contents/${filePath}`, {
+    message,
+    content: Buffer.from(bytes).toString('base64'),
+    ...(existing ? { sha: existing.sha } : {}),
+    ...(branch ? { branch } : {}),
+  }, fetchImpl);
+}
+
+async function ghGetRaw(repo, filePath, fetchImpl) {
+  const res = await fetchImpl(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
+    headers: { Authorization: `Bearer ${env().token}`, Accept: 'application/vnd.github.raw', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'buying-verdict-pipeline' },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`GitHub GET ${filePath} failed: ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+// A new draft may carry its photo as base64; it is stored as its own file so
+// the draft JSON stays small. Returns the draft without the bytes.
+function splitImage(draft) {
+  if (!draft.imageCandidate?.base64) return { draft, bytes: null };
+  const { base64, ...meta } = draft.imageCandidate;
+  return { draft: { ...draft, imageCandidate: { ...meta, file: `${draft.id}.jpg` } }, bytes: Buffer.from(base64, 'base64') };
+}
+const IMAGE_PATH = (slug) => `client/public/images/reviews/${slug}/cover.jpg`;
+
 async function ghGetFile(repo, filePath, fetchImpl, ref) {
   const file = await gh('GET', `/repos/${repo}/contents/${filePath}${ref ? `?ref=${ref}` : ''}`, null, fetchImpl);
   if (!file) return null;
@@ -72,9 +100,17 @@ export function createStore({ fetchImpl = fetch } = {}) {
   if (token) {
     return {
       kind: 'github',
-      async saveDraft(draft) {
+      async saveDraft(input) {
+        const { draft, bytes } = splitImage(input);
+        if (bytes) await ghPutRaw(draftsRepo, `drafts/${checkId(draft.id)}.jpg`, bytes, `Draft photo: ${draft.verdict.productName}`, fetchImpl);
         await ghPutFile(draftsRepo, `drafts/${checkId(draft.id)}.json`, draft, `Draft: ${draft.verdict.productName} (${draft.status})`, fetchImpl);
         return draft;
+      },
+      async getDraftImage(id) {
+        return ghGetRaw(draftsRepo, `drafts/${checkId(id)}.jpg`, fetchImpl);
+      },
+      async publishImage(slug, bytes) {
+        await ghPutRaw(siteRepo, IMAGE_PATH(checkId(slug)), bytes, `Product photo: ${slug}`, fetchImpl, branch);
       },
       async getDraft(id) {
         return (await ghGetFile(draftsRepo, `drafts/${checkId(id)}.json`, fetchImpl))?.data || null;
@@ -108,10 +144,20 @@ export function createStore({ fetchImpl = fetch } = {}) {
 
   return {
     kind: 'local',
-    async saveDraft(draft) {
+    async saveDraft(input) {
+      const { draft, bytes } = splitImage(input);
       await mkdir(LOCAL_DRAFTS, { recursive: true });
+      if (bytes) await writeFile(path.join(LOCAL_DRAFTS, `${checkId(draft.id)}.jpg`), bytes);
       await writeFile(path.join(LOCAL_DRAFTS, `${checkId(draft.id)}.json`), toJson(draft));
       return draft;
+    },
+    async getDraftImage(id) {
+      return readFile(path.join(LOCAL_DRAFTS, `${checkId(id)}.jpg`)).catch(() => null);
+    },
+    async publishImage(slug, bytes) {
+      const dir = path.join(ROOT, 'public', 'images', 'reviews', checkId(slug));
+      await mkdir(dir, { recursive: true });
+      await writeFile(path.join(dir, 'cover.jpg'), bytes);
     },
     async getDraft(id) {
       try {
