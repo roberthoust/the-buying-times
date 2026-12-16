@@ -7,12 +7,16 @@ import { randomUUID } from 'node:crypto';
 const ASIN = /^[A-Z0-9]{10}$/;
 export const MAX_QUEUE = 50;
 
-export function validateItem({ name, asin, note }) {
+export function validateItem({ name, asin, note, slug }) {
   const cleanName = typeof name === 'string' ? name.trim() : '';
   const cleanAsin = typeof asin === 'string' ? asin.trim().toUpperCase() : '';
   if (cleanName.length < 3 || cleanName.length > 120) throw Object.assign(new Error('Product name must be 3 to 120 characters.'), { status: 400 });
   if (!ASIN.test(cleanAsin)) throw Object.assign(new Error('ASIN must be 10 letters or numbers (from the Amazon product page).'), { status: 400 });
-  return { name: cleanName, asin: cleanAsin, note: typeof note === 'string' ? note.trim().slice(0, 300) : '' };
+  // Optional: rebuild an existing page under its own address (keeps its URL, photo and editor notes).
+  if (slug !== undefined && (typeof slug !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 80)) {
+    throw Object.assign(new Error('Slug must be lowercase letters, numbers and dashes.'), { status: 400 });
+  }
+  return { name: cleanName, asin: cleanAsin, note: typeof note === 'string' ? note.trim().slice(0, 300) : '', ...(slug ? { slug } : {}) };
 }
 
 export async function addToQueue(store, input, { now = new Date() } = {}) {
@@ -69,7 +73,7 @@ export async function processQueue(store, runPipeline, { batch = 2, maxUsd = 5, 
     await update(store, item.id, { status: 'running', startedAt: now().toISOString() });
     log(`Researching ${item.name} (${item.asin})...`);
     try {
-      const draft = await runPipeline({ name: item.name, asin: item.asin }, { ...pipelineOptions, log });
+      const draft = await runPipeline({ name: item.name, asin: item.asin, ...(item.slug ? { slug: item.slug } : {}) }, { ...pipelineOptions, log });
       await store.saveDraft(draft);
       spent += draft.cost.totalUsd;
       lastCost = draft.cost.totalUsd;
