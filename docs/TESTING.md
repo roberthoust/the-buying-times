@@ -245,6 +245,12 @@ All with a fake Claude, so no cost.
 - **Results** match the use, follow the chosen priority, show the matching "Best for" line and stop at 3.
 - **Click tracking** knows the finder and search pages.
 
+## Best for a use pages (`bestUse.test.js`)
+
+- **The 3-verdict rule**: a page exists only for a use with 3 or more published verdicts, and goes away when one of the three is unpublished.
+- **Ranking and lines**: picks are ranked by score, and each shows its own verdict's "Best for" line with sources that exist.
+- **Slugs, tracking and IndexNow**: addresses are unique, clicks count as `best_use`, and a page is sent to IndexNow when one of its picks is fresh.
+
 ---
 
 ## Fakes

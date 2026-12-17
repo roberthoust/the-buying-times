@@ -8,6 +8,7 @@ import { getBestGuide } from '../lib/best';
 import { PRIORITIES, findProducts, finderTypes } from '../lib/finder';
 import { subcategoryName, categoryOf } from '../lib/site';
 import mapping from '../data/finder.json';
+import { bestUsePageFor } from '../lib/bestUsePages';
 import styles from './Finder.module.css';
 
 const nameOf = (sub) => subcategoryName(categoryOf(sub), sub) || sub;
@@ -101,6 +102,9 @@ export default function Finder() {
               </li>
             ))}
           </ol>
+          {type && use && bestUsePageFor(type.slug, use.id) && (
+            <p><Link to={`/best/${bestUsePageFor(type.slug, use.id).slug}`}>See all picks for {bestUsePageFor(type.slug, use.id).for}, with their sources →</Link></p>
+          )}
           {results.length === 1 && <p className="muted">Only one of our verdicts lists this use. {guide && <>Compare it with the rest in <Link to={`/best/${guide.slug}`}>the best {guide.name.toLowerCase()}</Link>.</>}</p>}
         </section>
       )}

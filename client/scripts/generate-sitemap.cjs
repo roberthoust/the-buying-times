@@ -44,6 +44,23 @@ const bestRoutes = Object.entries(perSub)
   .filter(([, dates]) => dates.length >= 2)
   .map(([sub, dates]) => ({ loc: `/best/${sub}`, lastmod: dates.sort().pop() }));
 
+// "Best X for a use" pages: a use in src/data/finder.json with at least 3
+// published verdicts whose "Best for" line supports it (src/lib/bestUse.js).
+const MIN_USE_PICKS = 3;
+const finder = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/finder.json'), 'utf-8'));
+const published = Object.fromEntries(fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(verdictDir, f), 'utf-8'))).map((v) => [v.slug, v]));
+const useRoutes = [];
+for (const [type, t] of Object.entries(finder)) {
+  if (type.startsWith('_')) continue;
+  for (const use of t.uses) {
+    const picks = Object.entries(use.picks)
+      .filter(([slug, i]) => published[slug]?.subcategory === type && published[slug].verdict.bestFor[i])
+      .map(([slug]) => published[slug]);
+    if (picks.length >= MIN_USE_PICKS) useRoutes.push({ loc: `/best/${type}-for-${use.page || use.id}`, lastmod: picks.map((v) => v.updated || v.published).sort().pop() });
+  }
+}
+
 const routes = [
   ...staticRoutes.map((loc) => ({ loc })),
   ...[...new Set(categoryRoutes)].map((loc) => ({ loc })),
@@ -51,6 +68,7 @@ const routes = [
   ...comparisonRoutes,
   ...problemsRoutes,
   ...bestRoutes,
+  ...useRoutes,
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

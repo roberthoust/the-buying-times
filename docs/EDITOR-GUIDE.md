@@ -67,7 +67,7 @@ The **Problem pages** tab lists "common problems" articles waiting for approval,
 
 ## Product finder use tags
 
-The product finder (`/finder`) matches visitors to verdicts with a small hand-made file, `client/src/data/finder.json`. For each product type it lists a few uses ("Commuting and travel") and, for each use, which verdicts fit and which of their "Best for" lines says so (counted from 0). When you publish a new verdict in a type the finder offers, add it to the uses its "Best for" lines support. When a verdict is rebuilt, check that the line numbers still point at the right lines. `npm test` fails if a line number doesn't exist or a verdict is under the wrong product type. A type appears in the finder once it has 3 published verdicts.
+The product finder (`/finder`) matches visitors to verdicts with a small hand-made file, `client/src/data/finder.json`. For each product type it lists a few uses ("Commuting and travel") and, for each use, which verdicts fit and which of their "Best for" lines says so (counted from 0). When you publish a new verdict in a type the finder offers, add it to the uses its "Best for" lines support. When a verdict is rebuilt, check that the line numbers still point at the right lines. `npm test` fails if a line number doesn't exist or a verdict is under the wrong product type. A type appears in the finder once it has 3 published verdicts. Each use also has a `page` (the end of its address) and a `for` phrase: once 3 published verdicts fit a use, the site builds a page at `/best/<type>-for-<page>` titled "Best <type> for <for>" on its own.
 
 ## Unpublishing
 

@@ -14,6 +14,7 @@ export function pageTypeFromPath(pathname = '/') {
   if (path.startsWith('/reviews/')) return 'verdict';
   if (path === '/reviews' || path.startsWith('/category')) return 'verdict_list';
   if (path.startsWith('/compare/')) return 'comparison';
+  if (/^\/best\/[a-z0-9-]+-for-[a-z0-9-]+$/.test(path)) return 'best_use';
   if (path.startsWith('/best/')) return 'best_guide';
   if (path.startsWith('/problems/')) return 'problems';
   if (path === '/finder') return 'finder';
