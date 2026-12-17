@@ -8,7 +8,7 @@ All routes are defined in `client/src/App.jsx`.
 
 | Path | Page component | What it shows |
 | --- | --- | --- |
-| `/` | `Home` | Hero, the 6 latest verdicts, categories, how a verdict is made |
+| `/` | `Home` | Hero, the 6 latest verdicts, Best picks, "Head to head" (the 4 newest comparison articles, `ComparisonCard`), categories, how a verdict is made |
 | `/reviews` | `VerdictsList` | Every published verdict |
 | `/reviews/:slug` | `Verdict` | One verdict page (or a placeholder for an older review that is being rebuilt) |
 | `/category/:category` and `/category/:category/:subcategory` | `VerdictsList` | Verdicts in a category, e.g. `/category/tech/speakers` |
@@ -36,6 +36,8 @@ All routes are defined in `client/src/App.jsx`.
 7. **Sidebar**: specs, alternatives and a second price button. An alternative with a `slug` of a published verdict gets a "Read our verdict" link with that verdict's score; one with an `asin` gets a small "Check price" button (placement `alternative`).
 8. **Sources**: every source with outlet, title, date and the date it was checked. Claims link to these as `[1]`, `[2]` (`components/Refs.jsx`).
 9. **Footer**: the AI and editor transparency note, and the affiliate disclosure again.
+
+Between the main columns and **Sources** sits **Related reading** (only when there is something to show): comparison articles that include the product, the `/best/<type>` guide for its subcategory, and up to 2 other verdicts of the same subcategory, highest score first. It is built in code from published data by `src/lib/related.js` (`components/RelatedReading.jsx`).
 
 If the slug matches an older review from `src/data/legacy/`, the page shows a short "being rebuilt" placeholder (`LegacyReview`, `noindex`) instead of a 404.
 

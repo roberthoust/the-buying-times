@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ComparisonArticle from '../components/ComparisonArticle';
 import { getAllComparisons, getComparison, sidesOf } from '../lib/comparisons';
+import ComparisonCard from '../components/ComparisonCard';
 import { absoluteUrl, SITE_NAME } from '../lib/site';
 import styles from './Compare.module.css';
 
@@ -55,22 +56,9 @@ function CompareIndex() {
       </header>
       {all.length ? (
         <ul className={styles.list}>
-          {all.map((c) => {
-            const v = sidesOf(c);
-            return (
-              <li key={c.slug}>
-                <Link to={`/compare/${c.slug}`} className={styles.card}>
-                  <span className={styles.pair}>
-                    {[v[c.a], v[c.b]].map((x) => x.image && <img key={x.slug} src={x.image} alt="" loading="lazy" width="72" height="72" />)}
-                  </span>
-                  <span>
-                    <strong>{v[c.a].productName} vs {v[c.b].productName}</strong>
-                    <span className={styles.headline}>{c.summary}</span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {all.map((c) => (
+            <li key={c.slug}><ComparisonCard c={c} /></li>
+          ))}
         </ul>
       ) : (
         <p className="muted">The first comparisons are on their way. Meanwhile, browse <Link to="/reviews">all verdicts</Link>.</p>
