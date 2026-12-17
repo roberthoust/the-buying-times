@@ -1,0 +1,152 @@
+{
+  "slug": "anker-soundcore-space-one-vs-sony-wh-1000xm5",
+  "a": "anker-soundcore-space-one",
+  "b": "sony-wh-1000xm5",
+  "headline": "Anker Soundcore Space One vs Sony WH-1000XM5",
+  "summary": "The Sony wins on noise cancelling and calls. The Anker wins on battery life and price, at about $99 at launch versus about $399 for the Sony. Both score 7 and both have real flaws, so the right pick depends on your budget and how much you talk on the phone.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You want noise cancelling on a budget. It was about $99 at launch, and owners mostly praise its ANC and value for money.",
+      "sources": [
+        "a:e1",
+        "a:o2",
+        "a:o3",
+        "a:o5"
+      ]
+    },
+    {
+      "text": "Battery life matters. It is rated at 40 hours with ANC on and 55 off, and two expert reviews list battery as a strength.",
+      "sources": [
+        "a:e1",
+        "a:e2"
+      ]
+    },
+    {
+      "text": "You don't mind tuning the sound. Eight owners say the app EQ, HearID, LDAC or the HQ setting improves it a lot.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "a:o5"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You take a lot of calls. Experts and several owners praise the microphones, even in wind or on noisy streets.",
+      "sources": [
+        "b:e1",
+        "b:e3",
+        "b:e4",
+        "b:o1",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "text": "You want strong noise cancelling with little effort. It is the feature owners praise most, and PC Gamer calls it the best it has heard.",
+      "sources": [
+        "b:e4",
+        "b:e2",
+        "b:o1",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "text": "You want a long-established reference pick. What Hi-Fi? still calls it highly recommendable after the XM6 launch.",
+      "sources": [
+        "b:e1"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "b",
+      "text": "The Sony's experts are near-unanimous: PC Gamer calls it the best it has heard and TechRadar calls it excellent, though What Hi-Fi? says the Bose QC Ultra blocks more. The Anker is good per Tom's Guide and TechRadar, but TechGearLab lists its ANC as poor. Sony owners do grumble that the adaptive system has no manual strength setting.",
+      "sources": [
+        "b:e4",
+        "b:e2",
+        "b:e1",
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "tie",
+      "text": "Neither gets a clean bill. The Anker needs EQ tweaks per TechRadar, and TechGearLab found the mids and highs unclear. The Sony gets 5/5 from What Hi-Fi?, but SoundGuys found a recessed midrange and owners split 11 to 11 on whether it sounds great or muddy.",
+      "sources": [
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e3",
+        "b:o1",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "a",
+      "text": "The Anker is rated at 40 hours with ANC on and 55 off, and two reviewers call it a strength. The Sony is rated at up to 30 hours with ANC on, and PC Gamer calls its battery average. SoundGuys did measure about 32 hours on the Sony, so it is fine, just not as long.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "b:s1",
+        "b:e4",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Calls",
+      "winner": "b",
+      "text": "This one isn't close. Tom's Guide calls the Anker's call quality weak, and most owners who mention the mic find it muffled with ANC on. The Sony's mics are praised by What Hi-Fi?, PC Gamer and SoundGuys, plus eight owners.",
+      "sources": [
+        "a:e1",
+        "a:o2",
+        "a:o3",
+        "a:o5",
+        "b:e1",
+        "b:e4",
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "heading": "Comfort and durability",
+      "winner": "tie",
+      "text": "Both have question marks. TechGearLab gave the Anker a 5.9 comfort sub-score and two owners say its cushions trap heat. The Sony gets 5/5 for comfort from What Hi-Fi?, but 14 owners report shallow cups or heat, and 11 report hinge breaks. Long-term data on the Anker is too thin to call it more durable.",
+      "sources": [
+        "a:e3",
+        "a:o1",
+        "b:e1",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o5",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Value",
+      "winner": "a",
+      "text": "The Anker launched at about $99, the Sony at about $399. Tom's Guide even found the Anker's LDAC comparable to the XM5 in its listening. For roughly a quarter of the launch price, the Anker covers most of the basics.",
+      "sources": [
+        "a:e1",
+        "b:e2"
+      ]
+    }
+  ],
+  "bottomLine": "Pick the Sony if calls and top-tier noise cancelling justify paying much more. Pick the Anker if you want long battery life and decent ANC for far less, and can live with a weak mic and some EQ fiddling.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
