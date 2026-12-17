@@ -33,6 +33,7 @@ export default function Home() {
           </p>
           <div className={styles.heroLinks}>
             <Link to="/reviews" className={styles.primary}>See the latest verdicts</Link>
+            <Link to="/finder" className={styles.secondary}>Find the right product</Link>
             <Link to="/how-we-make-verdicts" className={styles.secondary}>How we make verdicts</Link>
           </div>
         </div>

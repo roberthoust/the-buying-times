@@ -4,7 +4,9 @@ import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import CheckPriceButton from '../components/CheckPriceButton';
 import { AffiliateDisclosure } from '../components/Notices';
 import { getBestGuide, shortBestFor } from '../lib/best';
-import { formatDate } from '../lib/verdicts';
+import { formatDate, getAllVerdicts } from '../lib/verdicts';
+import { finderTypes } from '../lib/finder';
+import finderMapping from '../data/finder.json';
 import { sidesOf } from '../lib/comparisons';
 import { absoluteUrl, SITE_NAME } from '../lib/site';
 import PageNotFound from './PageNotFound';
@@ -56,6 +58,10 @@ export default function Best() {
           check who each one is best for before you pick the top of the list.
         </p>
         <p className={styles.meta}>Updated {formatDate(g.updated)}. Scores come from expert reviews and owner opinions. <Link to="/how-we-make-verdicts">How we score</Link></p>
+        <p className={styles.meta}>
+          Not sure which fits you?{' '}
+          <Link to={finderTypes(finderMapping, getAllVerdicts()).some((t) => t.slug === g.slug) ? `/finder?type=${g.slug}` : '/finder'}>Answer three questions in the product finder</Link>.
+        </p>
       </header>
 
       <section aria-labelledby="quick" className={styles.quick}>

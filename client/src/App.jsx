@@ -10,6 +10,8 @@ import VerdictsList from './pages/VerdictsList';
 import Verdict from './pages/Verdict';
 import Compare from './pages/Compare';
 import Problems from './pages/Problems';
+import Search from './pages/Search';
+import Finder from './pages/Finder';
 import Best from './pages/Best';
 import HowWeMakeVerdicts from './pages/HowWeMakeVerdicts';
 import PageNotFound from './pages/PageNotFound';
@@ -48,6 +50,8 @@ function App() {
             <Route path="/compare" element={<Compare />} />
             <Route path="/compare/:pair" element={<Compare />} />
             <Route path="/problems/:slug" element={<Problems />} />
+            <Route path="/search" element={<Search />} />
+            <Route path="/finder" element={<Finder />} />
             <Route path="/best/:slug" element={<Best />} />
             <Route path="/how-we-make-verdicts" element={<HowWeMakeVerdicts />} />
 

@@ -3,6 +3,7 @@
 .chip, .chipActive { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid var(--rule); text-decoration: none; color: var(--ink-soft); font-size: 0.9rem; }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chipActive { background: var(--accent); border-color: var(--accent); color: #fff; }
+.search { margin: 1rem 0 0.25rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
 
 .bestLink { margin: 0 0 1rem; font-weight: 500; }

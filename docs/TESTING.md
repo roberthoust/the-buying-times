@@ -236,6 +236,15 @@ All with a fake Claude, so no cost.
 - **Approve and reject**: a product without a live verdict can't be published; approving commits the page once; a draft can be rejected with a reason.
 - **Sources, title and IndexNow**: sources are numbered in citation order, titles fit in 65 characters, and freshly approved problem pages are sent to IndexNow.
 
+## Search and product finder (`search.test.js`)
+
+- **The index covers every kind of page**: verdicts, Best guides, comparisons and problem pages.
+- **Search finds things**: model numbers with or without the dash ("xm5", "WH1000XM6"), brands, product types (the Best guide comes first), comparisons and problem pages; nonsense and empty searches return nothing.
+- **The finder mapping is valid**: every pick points at a real "Best for" line of a verdict of the right product type.
+- **Only types with 3+ verdicts** are offered.
+- **Results** match the use, follow the chosen priority, show the matching "Best for" line and stop at 3.
+- **Click tracking** knows the finder and search pages.
+
 ---
 
 ## Fakes

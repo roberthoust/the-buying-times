@@ -6,7 +6,7 @@ const baseUrl = 'https://buyingverdict.com';
 const verdictDir = path.join(__dirname, '../src/data/verdicts');
 
 const staticRoutes = ['/', '/reviews', '/compare', '/how-we-make-verdicts', '/about', '/contact', '/privacy', '/terms', '/disclosure',
-  '/guides'];
+  '/guides', '/finder'];
 const categoryRoutes = [];
 const verdictRoutes = [];
 
