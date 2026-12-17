@@ -39,6 +39,16 @@
       "source": "/guides/:path+",
       "destination": "/guides",
       "permanent": true
+    },
+    {
+      "source": "/best/vacuums",
+      "destination": "/best/stick-vacuums",
+      "permanent": true
+    },
+    {
+      "source": "/category/home/vacuums",
+      "destination": "/category/home",
+      "permanent": true
     }
   ],
   "rewrites": [

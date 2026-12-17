@@ -28,7 +28,7 @@ export default function VerdictsList() {
         <h1>{heading}</h1>
         {cat && (
           <div className={styles.chips}>
-            {Object.entries(cat.subcategories).map(([key, name]) => (
+            {Object.entries(cat.subcategories).filter(([key]) => key === subcategory || getVerdictsIn(category, key).length).map(([key, name]) => (
               <Link key={key} to={`/category/${category}/${key}`} className={key === subcategory ? styles.chipActive : styles.chip}>{name}</Link>
             ))}
           </div>

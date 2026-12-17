@@ -212,3 +212,9 @@ input[type='password'], input[type='text'], input[type='url'] { padding: 10px 12
 .stoppedBox { border: 2px solid #9b1c1c; }
 
 .amazonCheck { font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+
+/* Photo upload: a file input styled as a button */
+.photoForm .uploadButton { position: relative; font-size: 0.95rem; display: inline-flex; align-items: center; justify-self: start; gap: 6px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); background: #fff; font-weight: 600; cursor: pointer; }
+.photoForm .uploadButton:hover { background: var(--accent-soft); }
+.uploadButton input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.uploadButton:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

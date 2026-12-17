@@ -85,6 +85,17 @@ export async function fetchOfficialImage(candidate, { fetchImpl = fetch, brand }
     if (Number(res.headers.get('content-length') || 0) > MAX_DOWNLOAD) return { image: null, reason: 'Image file is too large.' };
     const bytes = Buffer.from(await res.arrayBuffer());
     if (bytes.length > MAX_DOWNLOAD) return { image: null, reason: 'Image file is too large.' };
+    return await processImage(bytes, { sourceUrl: imageUrl, pageUrl, brand });
+  } catch (err) {
+    return { image: null, reason: `Could not use the image: ${err.message}` };
+  }
+}
+
+// Checks the bytes are a real JPEG, PNG or WebP of a usable size, and turns
+// them into a web-sized JPEG on white. Shared by links and uploaded files.
+export async function processImage(bytes, { sourceUrl = null, pageUrl = null, brand } = {}) {
+  try {
+    if (bytes.length > MAX_DOWNLOAD) return { image: null, reason: 'Image file is too large.' };
     const kind = sniffImage(bytes);
     if (!kind) return { image: null, reason: 'The file is not a JPEG, PNG or WebP image.' };
     const Jimp = await imageReader(); // decoding also proves it is a real image
@@ -101,7 +112,7 @@ export async function fetchOfficialImage(candidate, { fetchImpl = fetch, brand }
         base64: jpeg.toString('base64'),
         width: img.width,
         height: img.height,
-        sourceUrl: imageUrl,
+        sourceUrl,
         pageUrl: pageUrl || null,
         credit: brand ? `Image: ${brand}` : 'Image: manufacturer',
       },

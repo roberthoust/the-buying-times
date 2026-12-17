@@ -16,6 +16,7 @@ import { autoFix } from './review.js';
 import { settleChecks } from './autofix.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
+import { categoryOf } from '../src/lib/site.js';
 import { gateFor } from './gate.js';
 import { fetchOfficialImage, hasLocalImage } from './image.js';
 
@@ -55,7 +56,7 @@ export function assembleVerdict({ product, research, written, sources, ownerStat
     title: research.productName || product.name,
     headline: written.headline,
     brand: research.brand,
-    category: research.category,
+    category: categoryOf(research.subcategory) || research.category,
     subcategory: research.subcategory,
     image: `/images/reviews/${slug}/cover.jpg`,
     imageAlt: written.imageAlt,
