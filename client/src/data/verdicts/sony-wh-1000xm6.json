@@ -1,0 +1,689 @@
+{
+  "slug": "sony-wh-1000xm6",
+  "productName": "Sony WH-1000XM6",
+  "title": "Sony WH-1000XM6",
+  "headline": "Sony WH-1000XM6: Top-Tier Noise Cancelling, but Comfort and Durability Divide Opinion",
+  "brand": "Sony",
+  "category": "tech",
+  "subcategory": "headphones",
+  "image": "/images/reviews/sony-wh-1000xm6/cover.jpg",
+  "imageAlt": "Sony WH-1000XM6 over-ear wireless noise-cancelling headphones",
+  "amazon": {
+    "asin": "B0F3PQHWTZ"
+  },
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "verdict": {
+    "summary": "Experts widely recommend the WH-1000XM6 for class-leading noise cancellation and detailed sound. Comfort is the big question: several reviewers and many owners report snug, shallow ear cups. A handful of owners also report cracked headbands within months.",
+    "bestFor": [
+      {
+        "text": "Travelers and commuters who want some of the strongest noise cancellation available.",
+        "sources": [
+          "e2",
+          "e4",
+          "e6",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Listeners who want detailed, dynamic sound from a wireless headphone.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4",
+          "o1",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "People who want headphones that fold into a compact case for travel.",
+        "sources": [
+          "e2",
+          "o1",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Users who switch between devices and want multipoint plus LDAC and LC3 codec support.",
+        "sources": [
+          "e1",
+          "e4",
+          "e5",
+          "s1"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You have sensitive or larger ears, or you plan to wear headphones for hours at a time. Comfort is the most common owner complaint, and some reviewers flag it too.",
+        "sources": [
+          "e4",
+          "e5",
+          "e6",
+          "o1",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "You need sweat or water resistance for workouts. There is no ingress protection rating.",
+        "sources": [
+          "e2",
+          "e4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You want wired lossless audio over USB-C. It does not support USB audio.",
+        "sources": [
+          "e4",
+          "o1"
+        ]
+      },
+      {
+        "text": "Value matters most. Tom's Guide says the XM5 delivers much of the same performance for about two-thirds of the price.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Six expert reviews all recommend the XM6. Four call it highly recommended. Scores range from 4/5 at Tom's Guide to 5/5 at What Hi-Fi?. Noise cancellation and sound get near-universal praise. Reviewers split on comfort, call quality, hinge durability and battery life. Laptop Mag tested it at about $450 at launch and questioned whether it is worth that much.",
+    "points": [
+      {
+        "heading": "Noise cancellation leads the pack",
+        "text": "TechRadar calls the ANC class-leading and slightly better than the Bose QuietComfort Ultra at 60–70% volume. TechGearLab gives it 9.5 for noise cancellation, the best of the models it compared. SoundGuys scores it 8.7/10. In Tom's Guide's airplane-noise test, noise was barely noticeable at 70 dB but audible over music at 75–80 dB.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Sound is a highlight",
+        "text": "What Hi-Fi? calls it the best-sounding Sony flagship so far, praising its \"most detailed, dynamic, precise and open sound.\" SoundGuys gives audio 4.8/5 and TechRadar 4.5/5. TechGearLab describes the tuning as bass-forward. Tom's Guide praises vocal clarity but finds the soundstage narrow.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Battery beats the claim in testing",
+        "text": "Sony claims up to 30 hours with ANC on. SoundGuys measured 37 hours 14 minutes. Tom's Guide measured about 40 hours with ANC off and got about 3 hours of playback from a 3-minute charge. TechRadar still calls battery life nothing special.",
+        "sources": [
+          "s1",
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Comfort is mixed",
+        "text": "Tom's Guide, TechRadar and What Hi-Fi? praise the comfort, and What Hi-Fi? says it suits glasses wearers. SoundGuys calls comfort its main complaint. It cites thin pads and an ANC mic that sticks out about 2 mm and can touch the ear. TechGearLab scores comfort 6.8 and says \"don't expect top-tier comfort.\" Laptop Mag notes snug earcups.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Call quality is mostly strong",
+        "text": "What Hi-Fi? calls call quality class-leading. SoundGuys rates the mic excellent, and TechGearLab scores calls 8.8. Laptop Mag disagrees and calls the mic middling.",
+        "sources": [
+          "e3",
+          "e4",
+          "e5",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Missing features and quirks",
+        "text": "There is no water resistance rating and no USB audio. Laptop Mag found the ambient mode hit-or-miss. It also notes you need the app to turn ANC fully off.",
+        "sources": [
+          "e2",
+          "e4",
+          "e5"
+        ]
+      },
+      {
+        "heading": "Design and build",
+        "text": "TechRadar welcomes the return of the folding design and finds the hinges more durable than the XM5's. Tom's Guide lists hinges that feel fragile as a con. What Hi-Fi? notes the silver finish may show scuffs.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 118,
+    "positiveShare": 36,
+    "reliabilityDeductions": 3,
+    "summary": "Owner data comes only from six YouTube videos and their comment sections: 118 owner opinions, about 36% of them positive. That is a modest sample and may not represent all buyers. Sound and noise cancellation get the most praise. Comfort is by far the most frequent complaint, raised by 14 owners. A few owners also report build and software problems over months of use.",
+    "praises": [
+      {
+        "text": "About nine owners praise the sound as detailed, balanced and engaging. Some say they hear new details in familiar music.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "About seven owners call the noise cancellation excellent, including on flights and commutes.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About seven owners like the folding design and the compact magnetic carrying case.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About six owners find them light and comfortable. A few say they fit better than earlier Sony models.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About five owners describe battery life as long, and one highlights fast charging.",
+        "sources": [
+          "o1",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About four owners say ambient mode sounds natural and improves on the XM5.",
+        "sources": [
+          "o1",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About four owners value the app and its 10-band EQ.",
+        "sources": [
+          "o1",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners report no wear or reliability issues after six months to a year of daily use.",
+        "sources": [
+          "o3",
+          "o6"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Comfort is the top complaint, raised by about 14 owners. They describe shallow ear cups, ears touching internal parts, pressure on the right ear, and pain after 15 minutes to an hour.",
+        "sources": [
+          "o1",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About six owners report connectivity or software bugs. These include multipoint freezing, random disconnects, ANC getting stuck, random shutoffs and intermittent white noise.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "About six owners find the bass lacking or the sound muddy or dull compared with rivals or older Sony models.",
+        "sources": [
+          "o2",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About five owners say the touch controls are unresponsive, glitchy or trigger on their own.",
+        "sources": [
+          "o1",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About five owners say the matte finish shows oil and smudges. One owner's case stained.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "About four owners say the sealed ear cups get warm and make their ears sweat.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "About four owners say the build feels cheap or plasticky. One mentions squeaks.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners report call problems. They mention sounding muffled while reclining and background noise reaching callers.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners consider them overpriced.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "About four owners report the headband arms or the area near the hinges cracking or breaking within roughly 4 to 7 months.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "Two owners report ear pads absorbing sweat and developing an odor after about six months.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One heavy user reports failures after about six months: the proximity sensor, the touch controls and ANC in the right speaker.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner saw the touchpad become occasionally unresponsive over a year. The case also stained.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner says ANC still gets stuck after a year, with no firmware fix.",
+        "sources": [
+          "o6"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Comfort",
+      "text": "Tom's Guide, TechRadar and What Hi-Fi? praise the comfort. SoundGuys, TechGearLab and Laptop Mag flag thin pads, snug cups or middling comfort scores. Owners lean toward the critics: about 14 complain about comfort, while about six find the fit comfortable.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "o1",
+        "o2",
+        "o3",
+        "o5",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Microphone and call quality",
+      "text": "What Hi-Fi?, SoundGuys, TechGearLab and Tom's Guide praise call quality. Laptop Mag calls the mic middling. A few owners report muffled calls or background noise reaching callers.",
+      "sources": [
+        "e1",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "o1",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Hinge and build durability",
+      "text": "TechRadar finds the hinges more durable than the XM5's. Tom's Guide says they feel fragile. About four owners report cracks near the hinges or headband within months.",
+      "sources": [
+        "e1",
+        "e2",
+        "o1",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Battery life",
+      "text": "TechRadar calls battery life nothing special. Tom's Guide and SoundGuys measured results well above the 30-hour claim and count battery life as a strength.",
+      "sources": [
+        "e1",
+        "e2",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Soundstage and bass",
+      "text": "Tom's Guide finds the soundstage narrow, while What Hi-Fi? calls the sound open. TechGearLab calls it bass-forward, yet about six owners find the bass lacking or the sound dull.",
+      "sources": [
+        "e1",
+        "e3",
+        "e6",
+        "o2",
+        "o5",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Ambient mode",
+      "text": "Laptop Mag calls the ambient mode hit-or-miss. About four owners say it sounds natural and improves on the XM5.",
+      "sources": [
+        "e5",
+        "o1",
+        "o5",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Size of the upgrade",
+      "text": "Tom's Guide calls the changes minor. What Hi-Fi? calls it a sensational performance upgrade.",
+      "sources": [
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Versus Bose QuietComfort Ultra",
+      "text": "TechRadar finds the Sony's noise cancellation slightly better than the Bose QC Ultra. TechGearLab ranks the Bose QC Ultra (2nd Gen) higher overall, 88 to 83.",
+      "sources": [
+        "e2",
+        "e6"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Weight",
+      "value": "About 254 g",
+      "source": "s1"
+    },
+    {
+      "label": "Driver",
+      "value": "30 mm",
+      "source": "s1"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3, multipoint supported",
+      "source": "s1"
+    },
+    {
+      "label": "Codecs",
+      "value": "SBC, AAC, LDAC, LC3",
+      "source": "s1"
+    },
+    {
+      "label": "Battery (music)",
+      "value": "Up to 30 hours with NC on; up to 40 hours with NC off",
+      "source": "s1"
+    },
+    {
+      "label": "Battery (calls)",
+      "value": "Up to 24 hours with NC on; up to 28 hours with NC off",
+      "source": "s1"
+    },
+    {
+      "label": "Charge time",
+      "value": "About 3.5 hours over USB",
+      "source": "s1"
+    },
+    {
+      "label": "Frequency response",
+      "value": "4–40,000 Hz (JEITA)",
+      "source": "s1"
+    },
+    {
+      "label": "In the box",
+      "value": "Carrying case, 3.5 mm cable, USB cable, warranty card, reference guide",
+      "source": "s1"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bose QuietComfort Ultra Headphones (2nd Gen)",
+      "text": "The main rival. TechGearLab ranks it higher overall, and Tom's Guide calls it easily the best noise-cancelling headphones. TechRadar, however, found the Sony's ANC slightly better.",
+      "sources": [
+        "e1",
+        "e2",
+        "e4",
+        "e6"
+      ]
+    },
+    {
+      "name": "Bowers & Wilkins PX7 S3",
+      "text": "Tom's Guide recommends it for music on the go. TechRadar says it sounds even better for the price, though the XM6 is stronger on noise cancellation and features.",
+      "sources": [
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "name": "Sennheiser Momentum 4 Wireless",
+      "text": "Tom's Guide points to it for battery life, with 60 hours of non-stop listening.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Sony WH-1000XM5",
+      "text": "The previous model. Tom's Guide says it delivers much of the same performance for about two-thirds of the price, and TechRadar notes it is now widely available for less.",
+      "sources": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "I tested the Sony WH-1000XM6 for three weeks — here's my verdict",
+      "url": "https://www.tomsguide.com/audio/over-ear-headphones/sony-wh-1000xm6-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Nick Pino",
+      "published": "2025-05-15",
+      "quote": "They lack a wide soundstage, but they deliver crystal-clear vocals."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Sony WH-1000XM6 review: excellent headphones that meld the best parts of Sony's previous cans",
+      "url": "https://www.techradar.com/audio/wireless-headphones/sony-wh-1000xm6-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Harry Padoan",
+      "published": "2025-05-15",
+      "quote": "Class-leading noise cancellation."
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "What Hi-Fi?",
+      "title": "Sony WH-1000XM6 review: a sensational performance upgrade",
+      "url": "https://www.whathifi.com/headphones/sony-wh-1000xm6",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "author": "Andy Madden and Ketan Bharadia",
+      "published": "2025-05-15",
+      "quote": "most detailed, dynamic, precise and open sound"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "Sony WH-1000XM6 review: It (mostly) delivers",
+      "url": "https://www.soundguys.com/sony-wh-1000xm6-review-137397/",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 8.3,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8.3/10"
+      },
+      "author": "Christian Thomas",
+      "published": "2025-12-11",
+      "quote": "They sound very good, have excellent ANC."
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "Laptop Mag",
+      "title": "Sony WH-1000XM6 review: These wireless headphones wowed me",
+      "url": "https://www.laptopmag.com/headphones/noise-cancelling-headphones/sony-wh-1000xm6-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Rami Tabari",
+      "published": "2025-06-28",
+      "quote": "Overall microphone quality is middling"
+    },
+    {
+      "id": "e6",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Sony WH-1000XM6 Review",
+      "url": "https://www.techgearlab.com/reviews/audio/wireless-headphones/sony-wh-1000xm6",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 83,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 83/100"
+      },
+      "author": "Rachael Lamore",
+      "published": "2025-08-01",
+      "quote": "don't expect top-tier comfort"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Sony UK",
+      "title": "WH-1000XM6 Specifications",
+      "url": "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "Sony WH-1000XM6 Review - 6 Months Later (Owner video and 41 owner comments)",
+      "url": "https://www.youtube.com/watch?v=c7w9hkJTKR8",
+      "checked": "2026-12-17",
+      "published": "2025-11-26"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Austin Davis",
+      "title": "Sony WH-1000XM6 in 2026 - Still Worth It? (Owner video and 4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=b_fx4t8ESNc",
+      "checked": "2026-12-17",
+      "published": "2026-07-05"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Cruz",
+      "title": "Sony WH-1000XM6 Review One Year Later: Still Worth It? (Owner video)",
+      "url": "https://www.youtube.com/watch?v=SkjXk3jR3qU",
+      "checked": "2026-12-17",
+      "published": "2026-09-16"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Marques Brownlee",
+      "title": "Sony WH-1000XM6 Review: Back on the Throne! (11 owner comments)",
+      "url": "https://www.youtube.com/watch?v=XbXXKhfvSF0",
+      "checked": "2026-12-17",
+      "published": "2025-05-15"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "Sony WH-1000XM6 review - A BRUTALLY HONEST Take... (15 owner comments)",
+      "url": "https://www.youtube.com/watch?v=G6p8xIRgTLg",
+      "checked": "2026-12-17",
+      "published": "2025-05-15"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: RecordingNOW",
+      "title": "Sony WH-1000XM6 Review: 365 Days Later... (44 owner comments)",
+      "url": "https://www.youtube.com/watch?v=ORbaKZhb1iE",
+      "checked": "2026-12-17",
+      "published": "2026-05-15"
+    }
+  ],
+  "imageCredit": "Image: Sony"
+}
