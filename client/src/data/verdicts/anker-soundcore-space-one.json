@@ -1,0 +1,507 @@
+{
+  "slug": "anker-soundcore-space-one",
+  "productName": "Anker Soundcore Space One",
+  "title": "Anker Soundcore Space One",
+  "headline": "Anker Soundcore Space One: Strong ANC and Battery for the Money, but Reviewers Split on Sound",
+  "brand": "Anker",
+  "category": "tech",
+  "subcategory": "headphones",
+  "image": "/images/reviews/anker-soundcore-space-one/cover.jpg",
+  "imageAlt": "Anker Soundcore Space One over-ear wireless noise-cancelling headphones",
+  "amazon": {
+    "asin": "B0C6KKQ7ND"
+  },
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "verdict": {
+    "summary": "Two of three expert reviews recommend the Space One as a budget noise-canceller with long battery life. Weak call quality and sound that may need EQ tweaking are the main catches, and TechGearLab does not recommend it at all.",
+    "bestFor": [
+      {
+        "text": "Shoppers on a budget who want noise cancelling and long battery life. It was about $99 at launch.",
+        "sources": [
+          "e1",
+          "e2",
+          "o1",
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Listeners willing to tune the sound in the app. Eight owners say the EQ, HearID, LDAC or the HQ audio setting improves it a lot.",
+        "sources": [
+          "e2",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "People who switch between devices or use LDAC-capable phones. It supports multipoint and LDAC.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You take a lot of calls. Tom's Guide calls call quality weak, and four owners mostly find the mic underwhelming, especially with ANC on.",
+        "sources": [
+          "e1",
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "You want clear, detailed sound without tweaking. TechGearLab found the mids and highs lacking, and six owners call the out-of-box sound mediocre.",
+        "sources": [
+          "e3",
+          "e2",
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You wear headphones for long stretches in warm weather. Two owners say the cushions trap heat and moisture.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Tom's Guide and TechRadar both gave it 4/5 and recommend it, mainly for its ANC, battery life and value. TechGearLab scored it 49 and ranked it 17th of 21. It criticized the sound and called the ANC poor.",
+    "points": [
+      {
+        "heading": "Noise cancelling",
+        "text": "Tom's Guide found the adaptive mode better than the five-level manual mode, with low and mid frequencies largely blocked. TechRadar calls the ANC good. TechGearLab lists poor ANC as a con, though it gave noise cancellation a 6.2 sub-score.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Sound quality",
+        "text": "TechRadar says the sound is not the best on the market but strong for the price, and needs EQ tweaks to sound its best. Tom's Guide heard a balanced mids-and-highs tuning, with less bass when ANC is on. TechGearLab found strong bass but said it was \"underwhelmed by the clarity in the mids and highs.\"",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Battery life",
+        "text": "Rated at 40 hours with ANC on and 55 hours with it off, with fast charging. Tom's Guide and TechRadar both list battery life as a strength.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Features and codecs",
+        "text": "Tom's Guide praises the many useful features and found LDAC reliable, comparable to the Sony WH-1000XM5 in its listening. It also found wind noise reduction did little.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "heading": "Calls and controls",
+        "text": "Tom's Guide lists weak call quality and an outdated control scheme as cons. TechRadar reports wear-detection problems.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Design and comfort",
+        "text": "Tom's Guide calls the design stylish but cumbersome. TechRadar rates design 4/5 but says the headphones feel a little cheap. TechGearLab gave comfort a 5.9 sub-score and rated comfortable listening time at 6 hours.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 76,
+    "positiveShare": 57,
+    "reliabilityDeductions": 1,
+    "summary": "The owner data covers 76 opinions from comments and videos across six YouTube reviews, about 57% of them positive. Owners mostly praise the ANC, comfort and value. Many say the sound needs tuning. Long-term data is thin: only two single-owner reports cover problems over time.",
+    "praises": [
+      {
+        "text": "Eight owners say the sound gets much better after tuning with the app EQ, HearID, LDAC or the HQ audio setting.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Six owners call the ANC good or very good for the money. One compares it favorably to a much pricier Sony model.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Five owners find the headphones comfortable and lightweight.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Five owners see strong value, with many features for the price.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners praise the long battery life. One adds that the folding design helps portability.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners single out Easy Chat (hand-over-ear transparency) and wear detection.",
+        "sources": [
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two long-term owner videos call the build excellent or premium-feeling, though another owner finds it flimsy.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Six owners find the out-of-box sound mediocre. They mention highs lacking detail, weak instrument separation, an overly warm tuning and limited maximum volume.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Four owners comment on the mic. Most find it underwhelming, especially muffled with ANC on, while one finds it decent at blocking background noise.",
+        "sources": [
+          "o2",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Four owners discuss workouts. Some say the headphones slide or fall off, while others say they stay put.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "Three owners disagree on bass. One finds them bassy, others call the bass modest.",
+        "sources": [
+          "o1",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners say the cushions trap heat and moisture. One reports ear fatigue after about an hour.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Two owners say pairing can take several attempts, on Android and on a computer.",
+        "sources": [
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Single owners report Bluetooth latency with streaming video, a wired mic that fails with a PS5 controller, and a transparency mode weaker than some rivals.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners mention no hard case, a somewhat flimsy feel and no water resistance.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One six-month owner says multi-device connection was buggy at first.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One owner returned the headphones after a firmware update stopped ambient sound from working in wired mode.",
+        "sources": [
+          "o3"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Noise cancellation",
+      "text": "Tom's Guide and TechRadar rate the ANC effective or good. TechGearLab lists it as poor.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Sound signature",
+      "text": "Tom's Guide hears a balanced mids-and-highs tuning with modest bass under ANC. TechGearLab finds strong bass but unbalanced sound, unclear mids and highs, and a narrow soundstage. Owners also split on how bassy they are.",
+      "sources": [
+        "e1",
+        "e3",
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "topic": "Overall recommendation",
+      "text": "Tom's Guide and TechRadar recommend it at 4/5. TechGearLab does not, scoring it 49 and ranking it 17th of 21.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Build and design",
+      "text": "Tom's Guide calls it stylish but cumbersome. TechRadar says it feels a little cheap. Two long-term owner videos describe the build as premium-feeling.",
+      "sources": [
+        "e1",
+        "e2",
+        "o1",
+        "o2"
+      ]
+    },
+    {
+      "topic": "Fit during workouts",
+      "text": "Some owners say the headphones slip during exercise, while others say they stay put at the gym or while running.",
+      "sources": [
+        "o3"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Launch price",
+      "value": "About $99 at launch",
+      "source": "e1"
+    },
+    {
+      "label": "Rated battery",
+      "value": "40 hours with ANC on, 55 hours with ANC off",
+      "source": "e1"
+    },
+    {
+      "label": "Charging",
+      "value": "Fast charging",
+      "source": "e2"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3 with SBC, AAC and LDAC codecs",
+      "source": "e1"
+    },
+    {
+      "label": "Connection",
+      "value": "Multipoint",
+      "source": "e1"
+    },
+    {
+      "label": "Size",
+      "value": "6.38 x 3.62 x 7.32 in",
+      "source": "e1"
+    },
+    {
+      "label": "Weight",
+      "value": "9.1 oz",
+      "source": "e1"
+    },
+    {
+      "label": "Colours",
+      "value": "Jet black, latte cream, sky blue",
+      "source": "e1"
+    },
+    {
+      "label": "ANC and modes",
+      "value": "Adaptive and five-level customizable ANC, transparency mode, Safe Volume, HearID EQ",
+      "source": "e1"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Sony WH-CH520",
+      "text": "TechRadar calls it more tempting in some ways, but it has no noise cancelling.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "JBL Tune 750BTNC",
+      "text": "TechRadar describes it as an ageing option that does offer ANC, but with only about 15 hours of battery.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "1More SonoFlow Pro",
+      "text": "It scored 70 overall in TechGearLab's comparison, well above the Space One's 49.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Tozo HT3",
+      "text": "It scored 66 overall in TechGearLab's comparison, also ahead of the Space One.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "$99 Soundcore Space One headphones are budget noise-cancelers with style",
+      "url": "https://www.tomsguide.com/reviews/anker-soundcore-space-one",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Alex Bracetti",
+      "published": "2023-10-17",
+      "quote": "bargain for shoppers wanting strong audio, ANC, and playtimes"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Anker Soundcore Space One review: a bargain Beats alternative with ANC",
+      "url": "https://www.techradar.com/audio/headphones/anker-soundcore-space-one-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Jennifer Allen",
+      "published": "2023-09-01",
+      "quote": "an easy recommendation to make"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Soundcore Space One Review",
+      "url": "https://www.techgearlab.com/reviews/audio/wireless-headphones/soundcore-space-one",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 49,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 49/100"
+      },
+      "author": "Rachael Lamore",
+      "published": "2025-12-12",
+      "quote": "We were underwhelmed by the clarity in the mids and highs"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: TechTablets",
+      "title": "Soundcore Space One Review - One Year Later Still A Great Buy? (Owner video and 2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Vs7mLjAXxkM",
+      "checked": "2026-12-17",
+      "published": "2024-08-19"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Pirated Sardar",
+      "title": "Soundcore Space One Headphones Review: 6 Months Later… (Owner video and 3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=9L_lfRB9mzQ",
+      "checked": "2026-12-17",
+      "published": "2024-03-23"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: GearUP with Aaron",
+      "title": "Things to know before you buy // SOUNDCORE SPACE ONE (Full Review) (26 owner comments)",
+      "url": "https://www.youtube.com/watch?v=WUWNtP3Bflo",
+      "checked": "2026-12-17",
+      "published": "2023-08-28"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: CEONTHEMAKING",
+      "title": "Soundcore Space One VS Space Q45 - [The TRUTH] (24 owner comments)",
+      "url": "https://www.youtube.com/watch?v=OHLKuEUg86M",
+      "checked": "2026-12-17",
+      "published": "2023-09-01"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: CEONTHEMAKING",
+      "title": "Soundcore Space One - Budget WH-1000XM5 KILLER!? (16 owner comments)",
+      "url": "https://www.youtube.com/watch?v=7zY_3lDmIF0",
+      "checked": "2026-12-17",
+      "published": "2023-08-28"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Droid Head",
+      "title": "Soundcore Space One Review | Overloaded Features (3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=tKl69XaCBAE",
+      "checked": "2026-12-17",
+      "published": "2025-01-15"
+    }
+  ],
+  "imageCredit": "Image: Anker"
+}
