@@ -1,0 +1,120 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones",
+  "headline": "Bose QuietComfort Ultra Headphones problems: what owners and experts report",
+  "summary": "Owner complaints are spread widely. The most mentioned are confusing controls, Bluetooth and pairing trouble, a tight fit, thumping during movement and background hiss. Experts mostly praise the noise cancelling, sound and comfort, and point instead to middling battery life and no USB-C audio. Two of the owner videos (o2, o3) cover the second-generation model, so some feedback may not apply to the original.",
+  "titleTopics": [
+    "controls",
+    "bluetooth"
+  ],
+  "problems": [
+    {
+      "heading": "Confusing, fiddly controls",
+      "text": "Owners call the controls confusing, fiddly or not customizable. Several say they prefer the buttons on the older QC35 and QC45. Three owners also say firmware updates removed spoken battery prompts and the button for cycling paired devices.",
+      "owners": "about 10 owners",
+      "whoItMatters": "Buyers who change settings often or want customizable buttons.",
+      "experts": "no",
+      "expertNote": "Tom's Guide calls the controls intuitive.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o6",
+        "e1"
+      ]
+    },
+    {
+      "heading": "Bluetooth and pairing problems",
+      "text": "Owners report trouble with Bluetooth, pairing or connecting to the app, including brief dropouts. Single owners describe dropouts lasting 18 months and pairing that failed after three months.",
+      "owners": "about 9 owners",
+      "whoItMatters": "Anyone who switches between devices or relies on the app for settings.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "heading": "Tight or pressing fit",
+      "text": "Some owners found the headphones tight or pressing on their ears, and some returned them. Two owners with small heads report the opposite, a loose fit. About 16 owners do find them comfortable.",
+      "owners": "about 9 owners",
+      "whoItMatters": "Buyers with larger heads or anyone sensitive to clamping pressure.",
+      "experts": "no",
+      "expertNote": "TechRadar scores design 5/5 and What Hi-Fi? gives comfort 5/5.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o6",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Thumping when moving",
+      "text": "Owners hear thumping, popping or distortion while walking, running or riding on bumpy roads. Some returned their units. About 4 owners say warranty replacements had the same kinds of issues.",
+      "owners": "about 8 owners",
+      "whoItMatters": "People who wear headphones while walking, running or commuting on buses.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o6"
+      ]
+    },
+    {
+      "heading": "Hiss and white noise",
+      "text": "Owners hear hiss or white noise, mostly in quiet rooms or in Aware mode. Some warranty replacements reportedly had hiss as well.",
+      "owners": "about 8 owners",
+      "whoItMatters": "Listeners who use them in quiet spaces or rely on Aware mode.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o6"
+      ]
+    },
+    {
+      "heading": "Limited EQ and divisive tuning",
+      "text": "About 7 owners want a more flexible EQ. About 7 more are split on the tuning: some find it too bass-heavy, others say it lacks bass. Three owners also report the EQ not applying because of app or firmware problems.",
+      "owners": "about 7 owners",
+      "whoItMatters": "Listeners who like to fine-tune their sound or prefer a neutral balance.",
+      "experts": "mixed",
+      "expertNote": "TechRadar and What Hi-Fi? give sound top marks, while Tom's Guide needed EQ changes and SoundGuys flags channel-matching issues.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Awkward wired listening",
+      "text": "Owners dislike that the cable only works when the headphones are powered on. Three report low volume or distortion when wired. There is also no USB-C audio.",
+      "owners": "about 5 owners",
+      "whoItMatters": "Anyone who wants to listen wired, such as on flights or with a dead battery.",
+      "experts": "yes",
+      "expertNote": "TechRadar and What Hi-Fi? fault the lack of USB-C audio.",
+      "sources": [
+        "o1",
+        "o6",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "bottomLine": "These problems should give pause to active commuters, people who want detailed controls or EQ, and anyone who listens wired or needs long battery life, which three outlets call middling. Buyers who mainly want top-tier noise cancelling and rich sound for sitting still, and who find the fit comfortable, can largely set them aside.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
