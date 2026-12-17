@@ -47,6 +47,17 @@ If research finds fewer than 3 expert reviews, or classification finds fewer tha
 
 The writer only sees the two verdicts' own claims, specs and sources. Every reason and round must cite sources as `a:e1` (source e1 of product A) or `b:o2`. Code checks every citation against the two verdicts (`client/src/lib/comparisonSchema.js`), and an article with a citation that doesn't exist can't be published. The draft waits in `/admin` under **Comparisons**. Approving it checks again against the verdicts live at that moment and commits `client/src/data/comparisons/<a>-vs-<b>.json`.
 
+## Common problems pages
+
+`npm run problems -- <verdict-slug>` writes a "<Product> problems: what owners and experts report" article from **one published** verdict (`client/pipeline/problems.js`). Like comparisons, it is one Claude call with no web searches, about $0.10.
+
+- **Gate first.** The verdict must have at least 3 scored expert reviews, at least 20 owner opinions, and at least 3 complaints and problems-over-time entries combined (`problemsGate` in `client/src/lib/problemSchema.js`). Otherwise the script prints why and exits without calling the API.
+- **What the writer sees.** Only that verdict's owner complaints, problems over time, *Skip it if* lines, expert points, disagreements and source list, with the verdict's own source ids (`o1`, `e2`).
+- **What it writes.** 3 to 7 problems, each with what it is, how many owners mention it (only a count the verdict already states, such as "about 4 owners"), who it matters to, and whether experts saw it too; plus a summary, a bottom line and 1 or 2 short topics for the page title.
+- **Checked in code.** Every citation must be a source of the verdict. Every owner count must be a count the verdict's owner text states, and any other number must appear in the verdict's text. First-person or testing claims are refused (quoted reviewer words are allowed). A draft with any of these problems can't be published.
+
+The draft waits in `/admin` under **Problem pages**. Approving checks everything again against the verdict live at that moment and commits `client/src/data/problems/<verdict-slug>.json`. The build check (`npm run check:verdicts`) re-checks that the verdict is live and every citation exists; counts and numbers are checked on approval only, so a later verdict update can't stop the site from building.
+
 ## Cost
 
 Every Claude and Gemini call is logged with its tokens and price (`client/pipeline/cost.js`). The total and per-step costs are saved on the draft and shown in `/admin`.

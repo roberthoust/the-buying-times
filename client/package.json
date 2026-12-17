@@ -13,6 +13,7 @@
     "prebuild": "node scripts/validateVerdicts.js",
     "verdict": "node scripts/verdict.js",
     "compare": "node scripts/compare.js",
+    "problems": "node scripts/problems.js",
     "test": "node --test tests/*.test.js",
     "queue": "node scripts/runQueue.js",
     "scout": "node scripts/scout.js",

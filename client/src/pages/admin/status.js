@@ -16,6 +16,7 @@ export const BUCKETS = [
   { key: 'stopped', label: 'Stopped' },
   { key: 'queue', label: 'Research queue' },
   { key: 'comparisons', label: 'Comparisons' },
+  { key: 'problems', label: 'Problem pages' },
 ];
 
 // One line under a draft's name: what it rests on.

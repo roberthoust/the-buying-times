@@ -114,8 +114,15 @@ export const breadcrumbLd = (items) => ({
 // 65 characters, so the site name is added only when it fits, then the label
 // is dropped, then a trailing "with ..." clause of a long product name.
 export const MAX_TITLE_LENGTH = 65;
+const fullName = (productName, brand) => (brand && !productName.toLowerCase().startsWith(brand.toLowerCase()) ? `${brand} ${productName}` : productName);
+const fitTitle = (options) => {
+  const withSite = `${options[0]} | ${SITE_NAME}`;
+  if (withSite.length <= MAX_TITLE_LENGTH) return withSite;
+  return options.find((t) => t.length <= MAX_TITLE_LENGTH) || options[options.length - 1];
+};
+
 export function verdictTitle({ productName, brand, score, label }) {
-  const name = brand && !productName.toLowerCase().startsWith(brand.toLowerCase()) ? `${brand} ${productName}` : productName;
+  const name = fullName(productName, brand);
   const shortName = name.replace(/\s+with\s+.*$/i, '');
   const rating = typeof score === 'number' ? `${score.toFixed(1)}/10` : null;
   const options = [];
@@ -126,7 +133,20 @@ export function verdictTitle({ productName, brand, score, label }) {
       options.push(`${n} review: ${rating}`);
     }
   }
-  const withSite = `${options[0]} | ${SITE_NAME}`;
-  if (withSite.length <= MAX_TITLE_LENGTH) return withSite;
-  return options.find((t) => t.length <= MAX_TITLE_LENGTH) || options[options.length - 1];
+  return fitTitle(options);
+}
+
+// The <title> of a "common problems" page: "Sony WH-1000XM6 problems:
+// comfort, touch controls and more", fitted the same way as verdictTitle
+// (site name only if it fits, then fewer topics, then a shorter name).
+export function problemsTitle({ productName, brand, topics = [] }) {
+  const name = fullName(productName, brand);
+  const shortName = name.replace(/\s+with\s+.*$/i, '');
+  const options = [];
+  for (const n of shortName === name ? [name] : [name, shortName]) {
+    if (topics.length > 1) options.push(`${n} problems: ${topics[0]}, ${topics[1]} and more`);
+    if (topics.length > 0) options.push(`${n} problems: ${topics[0]} and more`);
+    options.push(`${n} problems`);
+  }
+  return fitTitle(options);
 }

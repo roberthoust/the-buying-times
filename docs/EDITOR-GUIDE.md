@@ -61,6 +61,10 @@ A new product can't be approved without a photo unless it already has one on the
 
 The **Comparisons** tab lists "A vs B" articles waiting for approval. Open one to read it exactly as it will appear on the site, then **Publish comparison** or **Reject**. An article can't be published while one of its products has no live verdict, or if it cites a source neither verdict lists. To get a new article, run `npm run compare -- <slug-a> <slug-b>` on the Mac, using the slugs from the verdict page addresses.
 
+## Problem pages
+
+The **Problem pages** tab lists "common problems" articles waiting for approval, one per product. Open one to read it exactly as it will appear at `/problems/<slug>`, then **Publish problems page** or **Reject**. Check that each problem matches what the verdict says and that the owner counts read fairly. A page can't be published while its verdict isn't live, or if it cites a source the verdict doesn't list, states an owner count the verdict doesn't, or has a number that isn't in the verdict. To get a new one, run `npm run problems -- <verdict-slug>` on the Mac; products without enough evidence are skipped before any cost.
+
 ## Unpublishing
 
 There is no unpublish button yet. To take a verdict down, delete `client/src/data/verdicts/<slug>.json` on `main` and set the draft back to `pending` in the drafts repo. See [OPERATIONS.md](OPERATIONS.md).

@@ -65,7 +65,7 @@
       "includeFiles": "node_modules/@jsquash/webp/codec/dec/*.wasm"
     },
     "api/cron/indexnow.js": {
-      "includeFiles": "src/data/verdicts/**"
+      "includeFiles": "src/data/**"
     }
   },
   "crons": [

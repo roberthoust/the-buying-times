@@ -47,8 +47,15 @@ Sends a contact form message by email (Nodemailer, through Zoho SMTP or Gmail).
 | `POST { name, asin, note }` | Adds a product. `400` for a bad name or ASIN, `409` if it's already queued or the queue is full (50) |
 | `DELETE ?id=<id>` | Removes a product. `409` if it's running right now |
 
+### `/api/admin/problems` (editor only)
+| Request | Does |
+| --- | --- |
+| `GET` | `{ problems: [drafts] }`: every "common problems" draft, newest first |
+| `POST { id, action: "approve" }` | Publishes it. `409` if the verdict isn't live, a citation, owner count or number doesn't check out, or the draft is not pending |
+| `POST { id, action: "reject", reason }` | Rejects the draft |
+
 ### `GET /api/cron/indexnow`
-Called by Vercel Cron every day at 15:00 UTC. It requires `Authorization: Bearer <CRON_SECRET>`. It sends the verdicts approved or updated in the last two days, plus `/reviews` and the home page, to IndexNow (Bing, Yandex, Seznam, Naver; Bing also feeds DuckDuckGo, Yahoo and ChatGPT search). It returns the URLs it sent; 502 if IndexNow refused them.
+Called by Vercel Cron every day at 15:00 UTC. It requires `Authorization: Bearer <CRON_SECRET>`. It sends the verdicts approved or updated in the last two days, plus `/reviews` and the home page, and any `/problems/<slug>` page approved or updated in the same window, to IndexNow (Bing, Yandex, Seznam, Naver; Bing also feeds DuckDuckGo, Yahoo and ChatGPT search). It returns the URLs it sent; 502 if IndexNow refused them.
 
 ### `GET /api/cron/check-links`
 Called by Vercel Cron every Monday at 13:00 UTC (`vercel.json`). It requires `Authorization: Bearer <CRON_SECRET>`, which Vercel sends automatically. It checks every source link on the published verdicts and saves the report to the drafts repo. It can run for up to 300 seconds.
@@ -62,6 +69,8 @@ The admin API reads and writes through `pipeline/store.js`:
 | Draft | `DRAFTS_REPO`: `drafts/<id>.json` | `client/.drafts/<id>.json` |
 | Draft photo | `DRAFTS_REPO`: `drafts/<id>.jpg` | `client/.drafts/<id>.jpg` |
 | Queue | `DRAFTS_REPO`: `queue.json` | `client/.drafts/queue.state` |
+| Problems page draft | `DRAFTS_REPO`: `problems/<id>.json` | `client/.drafts/problems/<id>.json` |
+| Published problems page | `SITE_REPO@main`: `client/src/data/problems/<slug>.json` | written into `client/src/data/problems/` |
 | Link report | `DRAFTS_REPO`: `reports/link-check.json` | `client/.drafts/link-check.report` |
 | Published verdict | `SITE_REPO@main`: `client/src/data/verdicts/<slug>.json` | written into `client/src/data/verdicts/` |
 | Published photo | `SITE_REPO@main`: `client/public/images/reviews/<slug>/cover.jpg` | written into `client/public/images/reviews/` |

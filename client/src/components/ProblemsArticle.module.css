@@ -1,0 +1,34 @@
+.article { max-width: var(--reading); margin: 0 auto; padding-bottom: 3rem; }
+.head { padding: 2.5rem 0 1.25rem; }
+.head h1 { font-family: var(--font-serif); font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0.4rem 0 0.6rem; color: var(--brand); }
+
+.answer { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+.answer h2 { margin: 0 0 0.4rem; font-size: 1.25rem; color: var(--brand); }
+.answer p { margin: 0; }
+
+.note { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface-tint); padding: 0.85rem 1.1rem; margin: 0 0 1.5rem; font-size: 0.92rem; color: var(--ink-soft); }
+.note p { margin: 0; }
+
+.problem { border-top: 1px solid var(--rule); padding: 1.1rem 0 0.5rem; }
+.problem h2 { font-size: 1.25rem; margin: 0 0 0.4rem; }
+.problem p { margin: 0 0 0.75rem; }
+.facts { display: grid; gap: 0.35rem; margin: 0 0 0.75rem; font-size: 0.92rem; }
+.facts div { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+
+.bottom { margin: 2rem 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.bottom h2 { font-family: var(--font-serif); color: var(--brand); }
+.product { display: flex; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); margin: 1rem 0; }
+.product img { width: 120px; height: 90px; object-fit: contain; background: #fff; flex: none; }
+.productText { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.productName { font-weight: 700; color: var(--ink); }
+.score { display: flex; align-items: center; gap: 0.6rem; }
+
+.sources { padding-left: 1.4rem; font-size: 0.92rem; }
+.sources li { margin-bottom: 0.6rem; scroll-margin-top: 100px; }
+
+@media (max-width: 640px) {
+  .facts div { grid-template-columns: 1fr; gap: 0; }
+  .product { flex-direction: column; align-items: flex-start; }
+}

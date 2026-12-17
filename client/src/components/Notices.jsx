@@ -6,11 +6,12 @@ export function AffiliateDisclosure() {
   return <p className={styles.affiliate}>{AFFILIATE_DISCLOSURE}</p>;
 }
 
-export function TransparencyNote() {
+// `text` replaces the standard note on pages that aren't verdicts.
+export function TransparencyNote({ text = TRANSPARENCY_NOTE }) {
   return (
-    <aside className={styles.transparency} aria-label="How this verdict was made">
+    <aside className={styles.transparency} aria-label="How this page was made">
       <p>
-        <strong>How this page was made.</strong> {TRANSPARENCY_NOTE}{' '}
+        <strong>How this page was made.</strong> {text}{' '}
         <Link to="/how-we-make-verdicts">How we make verdicts</Link>
       </p>
     </aside>

@@ -25,6 +25,14 @@ const comparisonRoutes = (fs.existsSync(comparisonDir) ? fs.readdirSync(comparis
   .filter((c) => live.has(c.a) && live.has(c.b))
   .map((c) => ({ loc: `/compare/${c.slug}`, lastmod: c.updated }));
 
+// "Common problems" articles, only while their verdict is live.
+const problemsDir = path.join(__dirname, '../src/data/problems');
+const problemsRoutes = (fs.existsSync(problemsDir) ? fs.readdirSync(problemsDir) : [])
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(problemsDir, f), 'utf-8')))
+  .filter((p) => live.has(p.slug))
+  .map((p) => ({ loc: `/problems/${p.slug}`, lastmod: p.updated }));
+
 // "Best X" guides: every subcategory with at least 2 verdicts (src/lib/best.js).
 const perSub = {};
 for (const file of fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))) {
@@ -41,6 +49,7 @@ const routes = [
   ...[...new Set(categoryRoutes)].map((loc) => ({ loc })),
   ...verdictRoutes,
   ...comparisonRoutes,
+  ...problemsRoutes,
   ...bestRoutes,
 ];
 

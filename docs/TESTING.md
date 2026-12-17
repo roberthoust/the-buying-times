@@ -225,6 +225,17 @@ Other errors (bad credentials, invalid requests) fail straight away.
 
 To preview the editor page without keys, put draft JSON files (and an optional `queue.json`) in a folder and run `ADMIN_MOCK_DIR=/path/to/folder npm run admin:preview`. It only works on the dev server and is never part of the build.
 
+## Common problems pages (`problems.test.js`)
+
+All with a fake Claude, so no cost.
+
+- **One call, no web searches, clean draft**: the writer sees only the one verdict, with its own source ids, and the draft has no issues.
+- **Made-up citations, owner counts and numbers are caught**: a citation to `o99`, "about 37 owners" (no such count in the verdict) and "12% of units" each block publishing.
+- **First-person claims are refused**: "in our testing" blocks it; a reviewer's words in quotation marks don't.
+- **The gate**: fewer than 3 complaints and problems, or too few owner opinions, stops the run before any API call.
+- **Approve and reject**: a product without a live verdict can't be published; approving commits the page once; a draft can be rejected with a reason.
+- **Sources, title and IndexNow**: sources are numbered in citation order, titles fit in 65 characters, and freshly approved problem pages are sent to IndexNow.
+
 ---
 
 ## Fakes
