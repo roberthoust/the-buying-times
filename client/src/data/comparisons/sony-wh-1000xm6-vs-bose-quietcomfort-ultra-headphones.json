@@ -1,0 +1,173 @@
+{
+  "slug": "sony-wh-1000xm6-vs-bose-quietcomfort-ultra-headphones",
+  "a": "sony-wh-1000xm6",
+  "b": "bose-quietcomfort-ultra-headphones",
+  "headline": "Sony WH-1000XM6 vs Bose QuietComfort Ultra Headphones",
+  "summary": "Both silence the world about equally well, so the choice comes down to your ears. The Sony has the edge in sound, battery and calls. The Bose is the one more people find comfortable for hours.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You want longer battery life. SoundGuys measured over 37 hours on the Sony, against about 27.5 hours on the Bose.",
+      "sources": [
+        "a:e4",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "Sound detail matters most. What Hi-Fi? calls it the best-sounding Sony flagship so far, and SoundGuys scores its audio 4.8/5.",
+      "sources": [
+        "a:e3",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You take a lot of calls. What Hi-Fi? calls the Sony's call quality class-leading, and SoundGuys rates the mic excellent. Laptop Mag disagrees and calls it middling.",
+      "sources": [
+        "a:e3",
+        "a:e4",
+        "a:e5"
+      ]
+    },
+    {
+      "text": "You want LDAC and LC3 support plus multipoint for switching between devices.",
+      "sources": [
+        "a:e1",
+        "a:e4",
+        "a:s1"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "Comfort over long sessions is your priority. What Hi-Fi? gives comfort 5/5, and about 16 owners call them light and comfortable.",
+      "sources": [
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o6"
+      ]
+    },
+    {
+      "text": "You have larger or sensitive ears. The Sony's most common owner complaint is shallow, snug cups that hurt after 15 minutes to an hour.",
+      "sources": [
+        "a:o1",
+        "a:o5",
+        "a:o6",
+        "a:e4",
+        "a:e6"
+      ]
+    },
+    {
+      "text": "Your phone supports Snapdragon Sound and you want aptX Lossless.",
+      "sources": [
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You want noise cancelling that every one of its expert reviewers rates at or near the best in class.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Both are called class-leading. TechRadar finds the Sony slightly better than the Bose QC Ultra. TechGearLab ranks the second-gen Bose higher overall, 88 to 83. Tom's Guide estimated the Bose silenced about 95% of unwanted sound on Max.",
+      "sources": [
+        "a:e2",
+        "a:e6",
+        "b:e1",
+        "b:e2",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Comfort",
+      "winner": "b",
+      "text": "The Bose gets 5/5 comfort from What Hi-Fi? and 5/5 design from TechRadar. About 16 owners praise its comfort, though about 9 found it tight. The Sony splits critics, and owners lean negative: about 14 complain about comfort and about six praise it.",
+      "sources": [
+        "b:e2",
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o6",
+        "a:e4",
+        "a:e6",
+        "a:o1",
+        "a:o5",
+        "a:o6"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "a",
+      "text": "What Hi-Fi? praises the Sony's \"most detailed, dynamic, precise and open sound,\" and SoundGuys scores it 4.8/5 against 4.6/5 for the Bose. The Bose also earns top marks from TechRadar and What Hi-Fi? for rich bass. Neither is flawless: about six Sony owners find the bass lacking, and Bose owners split on whether it has too much bass or too little.",
+      "sources": [
+        "a:e3",
+        "a:e4",
+        "b:e4",
+        "b:e2",
+        "b:e3",
+        "a:o2",
+        "a:o5",
+        "a:o6",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "a",
+      "text": "Sony claims up to 30 hours with ANC on, and SoundGuys measured over 37. The Bose is rated for 24 hours, and SoundGuys got about 27.5. Three outlets call the Bose battery middling or weak, while only TechRadar shrugs at the Sony's.",
+      "sources": [
+        "a:s1",
+        "a:e4",
+        "a:e2",
+        "b:e2",
+        "b:e4",
+        "b:e1",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Call quality",
+      "winner": "a",
+      "text": "What Hi-Fi? calls the Sony's calls class-leading. It gives the Bose 4/5 and found even the older Sony XM5 slightly clearer. Laptop Mag dissents on the Sony mic, and owners of both report background noise reaching callers.",
+      "sources": [
+        "a:e3",
+        "a:e5",
+        "b:e3",
+        "a:o1",
+        "a:o6",
+        "b:o2",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Long-term reliability",
+      "winner": "tie",
+      "text": "Neither looks bulletproof. About four Sony owners report cracked headbands or hinges within 4 to 7 months, plus software bugs. Bose owners report thumping while walking, hiss, earpads tearing within about 5 to 6 months, and warranty replacements with the same faults.",
+      "sources": [
+        "a:o1",
+        "a:o6",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o6"
+      ]
+    }
+  ],
+  "bottomLine": "If the Sony fits your head, it is the better all-rounder thanks to its sound, battery and calls. If you have sensitive ears or wear headphones all day, the Bose is the safer bet.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
