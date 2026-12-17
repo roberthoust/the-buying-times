@@ -34,9 +34,10 @@ All routes are defined in `client/src/App.jsx`.
 5. **From our editor** (optional): the editor's own first-hand notes when they own the product, clearly marked as not AI-written.
 6. **Where they disagree**.
 7. **Sidebar**: specs, alternatives and a second price button.
-8. **Related reading** (when there is any): comparison articles that include the product, the `/best/<type>` guide for its subcategory, and up to 2 other verdicts of the same subcategory, highest score first. Built in code by `src/lib/related.js` (`components/RelatedReading.jsx`).
-9. **Sources**: every source with outlet, title, date and the date it was checked. Claims link to these as `[1]`, `[2]` (`components/Refs.jsx`).
-10. **Footer**: the AI and editor transparency note, and the affiliate disclosure again.
+8. **Sources**: every source with outlet, title, date and the date it was checked. Claims link to these as `[1]`, `[2]` (`components/Refs.jsx`).
+9. **Footer**: the AI and editor transparency note, and the affiliate disclosure again.
+
+Between the main columns and **Sources** sits **Related reading** (only when there is something to show): comparison articles that include the product, the `/best/<type>` guide for its subcategory, and up to 2 other verdicts of the same subcategory, highest score first. It is built in code from published data by `src/lib/related.js` (`components/RelatedReading.jsx`).
 
 If the slug matches an older review from `src/data/legacy/`, the page shows a short "being rebuilt" placeholder (`LegacyReview`, `noindex`) instead of a 404.
 
