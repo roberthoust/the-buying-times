@@ -1,0 +1,174 @@
+{
+  "slug": "sony-wh-1000xm6-vs-sony-wh-1000xm5",
+  "a": "sony-wh-1000xm6",
+  "b": "sony-wh-1000xm5",
+  "headline": "Sony WH-1000XM6 vs Sony WH-1000XM5: Which Sony noise-cancelling headphone should you buy?",
+  "summary": "The XM6 edges the XM5 on noise cancellation, measured battery life and portability, and its sound earns stronger expert praise. The XM5 has better expert comfort ratings, strong call quality, and Tom's Guide says it offers much of the XM6's performance for about two-thirds of the price. Both have owner reports of comfort problems and cracked hinges, so neither is a clean win.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You want the stronger noise cancelling. TechRadar calls it class-leading, and SoundGuys scores it 8.7/10 against the XM5's 8.4/10.",
+      "sources": [
+        "a:e2",
+        "a:e4",
+        "b:e3"
+      ]
+    },
+    {
+      "text": "You travel a lot. The XM6 folds into a compact case. The XM5 only folds flat, and owners call its case bulky.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o3",
+        "b:e1",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "text": "You want the best-sounding Sony yet. What Hi-Fi? calls it the best-sounding Sony flagship so far.",
+      "sources": [
+        "a:e3",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You want LC3 codec support along with LDAC and multipoint.",
+      "sources": [
+        "a:s1",
+        "b:s1"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "Value matters. Tom's Guide says the XM5 delivers much of the XM6's performance for about two-thirds of the price.",
+      "sources": [
+        "a:e1"
+      ]
+    },
+    {
+      "text": "You take a lot of calls. What Hi-Fi? praises call quality even in wind, and PC Gamer says callers heard its reviewer clearly by noisy roads.",
+      "sources": [
+        "b:e1",
+        "b:e4",
+        "b:o1",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "text": "Experts rate its comfort higher. What Hi-Fi? gives comfort 5/5 and PC Gamer calls it very comfortable, while several XM6 reviewers flag snug cups.",
+      "sources": [
+        "b:e1",
+        "b:e4",
+        "a:e4",
+        "a:e5",
+        "a:e6"
+      ]
+    },
+    {
+      "text": "You still want a recommended pick. What Hi-Fi? updated its review after the XM6 launch and still calls the XM5 highly recommendable.",
+      "sources": [
+        "b:e1"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "a",
+      "text": "SoundGuys, which tested both, scores the XM6 at 8.7/10 and the XM5 at 8.4/10. TechRadar finds the XM6 slightly better than the Bose QC Ultra, while What Hi-Fi? says the Bose blocks more than the XM5. Owners praise both, so the gap is real but small.",
+      "sources": [
+        "a:e2",
+        "a:e4",
+        "b:e3",
+        "b:e1",
+        "a:o2",
+        "b:o1"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "a",
+      "text": "What Hi-Fi? calls the XM6 the best-sounding Sony flagship so far, and SoundGuys gives its audio 4.8/5. The XM5 gets 5/5 from What Hi-Fi?, but SoundGuys finds its midrange recessed and TechRadar says rivals now sound better. Owners grumble about both: about six find the XM6's bass lacking, and 11 call the XM5 muddy.",
+      "sources": [
+        "a:e3",
+        "a:e4",
+        "b:e1",
+        "b:e3",
+        "b:e2",
+        "a:o2",
+        "a:o5",
+        "b:o1",
+        "b:o3"
+      ]
+    },
+    {
+      "heading": "Comfort",
+      "winner": "b",
+      "text": "Neither is a sure thing for big ears. XM6 experts split, with TechGearLab warning \"don't expect top-tier comfort,\" and about 14 owners complaining versus six who like the fit. The XM5 gets 5/5 from What Hi-Fi? and its owners split almost evenly, 15 happy and 14 not.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e4",
+        "a:e6",
+        "a:o1",
+        "a:o5",
+        "a:o6",
+        "b:e1",
+        "b:e4",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "a",
+      "text": "Both claim up to 30 hours with noise cancelling on. SoundGuys measured about 37 hours for the XM6 and about 32 hours for the XM5. Both get about 3 hours from a 3-minute charge, and TechRadar calls neither standout.",
+      "sources": [
+        "a:s1",
+        "b:s1",
+        "a:e4",
+        "b:e3",
+        "a:e1",
+        "b:e2",
+        "a:e2"
+      ]
+    },
+    {
+      "heading": "Portability and design",
+      "winner": "a",
+      "text": "The XM6 brings back the folding design and a compact case, which owners like. The XM5 folds flat but not smaller, and TechRadar calls it less portable. Some XM5 owners do prefer its non-folding build, seeing folding hinges as a weak point.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o3",
+        "b:e1",
+        "b:e2",
+        "b:o1",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Long-term durability",
+      "winner": "tie",
+      "text": "Both have hinge trouble. About four XM6 owners report cracks near the headband or hinges within 4 to 7 months. Eleven XM5 owners report earcup hinge breaks, from a month to about two years, though others report years without issues.",
+      "sources": [
+        "a:o1",
+        "a:o6",
+        "b:o2",
+        "b:o3",
+        "b:o5",
+        "b:o6",
+        "b:o1",
+        "b:o4"
+      ]
+    }
+  ],
+  "bottomLine": "Pick the XM6 if you fly or commute a lot and want the best noise cancelling and a compact case. Pick the XM5 if you want most of that performance for less and care about calls. Try either on first if you have large or sensitive ears.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
