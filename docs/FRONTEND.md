@@ -84,6 +84,18 @@ Each verdict gets a `computed` field from `computeVerdict()` (score, label, prel
 
 Google Analytics 4 loads in `App.jsx` through react-helmet-async. The config lives in `public/analytics.js` instead of an inline script, so the Content Security Policy can block all inline JavaScript.
 
+### Store click tracking
+
+Every outbound store link on the site is a `CheckPriceButton`, and every click on one (including a middle-click to open a new tab) sends one GA4 event through `src/lib/analytics.js`:
+
+| Event | Parameter | Example | Meaning |
+|---|---|---|---|
+| `affiliate_click` | `product` | `jbl-flip-6` | Verdict slug of the product |
+| | `placement` | `header`, `verdict_box`, `after_owners`, `sidebar`, `sticky_bar`, `card`, `comparison`, `best` | Which button on the page |
+| | `page_type` | `verdict`, `verdict_list`, `comparison`, `best_guide`, `home`, `other` | Which kind of page, from the URL |
+
+The event is sent with `transport_type: 'beacon'`, so it still arrives after the visitor leaves for Amazon and never delays the link. If analytics isn't loaded (blocked, or during the prerender) the click goes through and nothing is sent. No personal data is in the event. To see `product`, `placement` and `page_type` in GA4 reports, register them once as event-scoped custom dimensions (Admin > Custom definitions).
+
 ## Accessibility
 
 - Semantic landmarks (`<main>`, `<article>`, `<aside>`, headed sections with `aria-labelledby`)

@@ -1,14 +1,10 @@
 import { amazonLink } from '../lib/site';
+import { trackStoreClick } from '../lib/analytics';
 import styles from './CheckPriceButton.module.css';
 
-// Tells Google Analytics which button was clicked, so we can see which
-// placement people actually use. Sends no personal data.
-function trackClick(slug, placement) {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', 'affiliate_click', { product: slug || 'unknown', placement });
-  }
-}
-
+// Every link to a store goes through this button, so every store click is
+// counted in Google Analytics (see lib/analytics.js). placement says which
+// button on the page it was.
 export default function CheckPriceButton({ amazon, slug, placement = 'page', small = false, label = 'Check price on Amazon', id }) {
   const href = amazonLink(amazon);
   if (!href) return null;
@@ -19,7 +15,8 @@ export default function CheckPriceButton({ amazon, slug, placement = 'page', sma
       href={href}
       target="_blank"
       rel="sponsored nofollow noopener"
-      onClick={() => trackClick(slug, placement)}
+      onClick={() => trackStoreClick({ slug, placement })}
+      onAuxClick={(e) => e.button === 1 && trackStoreClick({ slug, placement })}
     >
       {label}
       <span className={styles.arrow} aria-hidden="true">→</span>
