@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { CostLog, claudeCost, geminiCost } from '../pipeline/cost.js';
 import { isAllowed, parseRobots } from '../pipeline/robots.js';
 import { makeSession, passwordMatches, readCookie, sessionValid } from '../pipeline/auth.js';
@@ -8,13 +8,14 @@ import { gateFor } from '../pipeline/gate.js';
 import { NotEnoughSources, ownerStatsFrom, runPipeline, slugify } from '../pipeline/run.js';
 import { promptJson } from '../pipeline/prompts.js';
 import { fetchOfficialImage, safeImageUrl, sniffImage } from '../pipeline/image.js';
-import { approveDraft, editDraft, rejectDraft, setDraftPhoto } from '../pipeline/review.js';
+import { approveDraft, editDraft, rejectDraft, setDraftPhoto, setDraftPhotoUpload } from '../pipeline/review.js';
 import { checkVerdictLinks } from '../pipeline/links.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { fetchPageHtml, parsePageCheck, reconcile, scoreCheckIssues, structuredScore, withPageData } from '../pipeline/steps/scorecheck.js';
 import { keyWords, titleNamesProduct } from '../pipeline/owners.js';
 import { AGGREGATOR_SITES, BLOCKED_DOMAINS, NO_AI_OUTLETS } from '../pipeline/config.js';
-import { fakeClaude, fakeFetch, fakeGemini, memoryStore } from './fakes.js';
+import { fakeClaude, fakeFetch, fakeGemini, memoryStore, pressImage } from './fakes.js';
+import { SUBCATEGORIES, categoryOf } from '../src/lib/site.js';
 
 const jbl = JSON.parse(readFileSync(new URL('../src/data/verdicts/jbl-charge-5.json', import.meta.url)));
 const SECRET = 'x'.repeat(40);
@@ -247,6 +248,35 @@ test('photo link from the editor: checked like the pipeline photo, then approvab
   assert.equal(approved.imageUsed, true);
   assert.ok(store.images.get('acme-speaker-2').length > 1000);
   await assert.rejects(setDraftPhoto(store, draft.id, 'https://acme.test/press/speaker-2.jpg', { fetchImpl }), /already approved/);
+});
+
+test('photo upload from the editor: checked like a link, then approvable', async () => {
+  const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
+  const made = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
+  const { imageCandidate, ...draft } = made;
+  assert.ok(imageCandidate);
+  const store = memoryStore();
+  await store.saveDraft(draft);
+  await assert.rejects(setDraftPhotoUpload(store, draft.id, ''), (err) => err.status === 400);
+  await assert.rejects(setDraftPhotoUpload(store, draft.id, Buffer.from('not a photo').toString('base64')), (err) => err.status === 422);
+  const data = `data:image/jpeg;base64,${(await pressImage()).toString('base64')}`;
+  const withPhoto = await setDraftPhotoUpload(store, draft.id, data, { now: new Date('2026-12-17T00:00:00Z') });
+  assert.equal(withPhoto.imageCandidate.addedBy, 'editor');
+  assert.equal(withPhoto.imageCandidate.credit, 'Image: Acme');
+  const approved = await approveDraft(store, draft.id, { useImage: true });
+  assert.equal(approved.imageUsed, true);
+});
+
+test('categories: every subcategory belongs to one category, and published verdicts use listed ones', () => {
+  const subs = SUBCATEGORIES.map((s) => s.sub);
+  assert.equal(new Set(subs).size, subs.length);
+  assert.equal(categoryOf('air-fryers'), 'kitchen');
+  assert.equal(categoryOf('stick-vacuums'), 'home');
+  assert.equal(categoryOf('nope'), null);
+  for (const f of readdirSync(new URL('../src/data/verdicts/', import.meta.url))) {
+    const v = JSON.parse(readFileSync(new URL(`../src/data/verdicts/${f}`, import.meta.url)));
+    assert.equal(categoryOf(v.subcategory), v.category, `${f}: ${v.category}/${v.subcategory}`);
+  }
 });
 
 test('score check: a missed published score is corrected from the page, and the editor is told', async () => {

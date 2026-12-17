@@ -363,6 +363,21 @@ function ExpertScores({ sources = [], checks = [], onChangeScore, onDropScore })
   );
 }
 
+// Shrinks a photo the editor picked to at most 2000px and turns it into a JPEG
+// on white, so it uploads quickly (the server checks it again).
+async function fileToJpeg(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.9);
+}
+
 function DraftPage({ id, onBack, onChanged, onOpen }) {
   const [draft, setDraft] = useState(null);
   const [json, setJson] = useState('');
@@ -471,6 +486,53 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
     });
   };
 
+  const uploadPhoto = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    let data;
+    try {
+      data = await fileToJpeg(file);
+    } catch {
+      setMessage({ tone: 'bad', text: 'That file could not be opened as a photo. Use a JPEG, PNG or WebP.' });
+      return;
+    }
+    if (await act({ action: 'photoUpload', data, pageUrl: photoPage }, 'Photo added. Check it below.')) setUseImage(true);
+  };
+
+  // Add or replace the photo: upload a file, or paste the image link.
+  const photoForm = (
+    <div className={styles.photoForm}>
+      <label className={styles.uploadButton}>
+        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} disabled={busy} />
+        Upload a photo from your computer
+      </label>
+      <form onSubmit={addPhoto} className={styles.inline}>
+        <input type="url" placeholder="…or paste the image link: https://www.brand.com/…/product.jpg" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} required aria-label="Image link" />
+        <button type="submit" className={styles.secondary} disabled={busy}>Add photo</button>
+      </form>
+      <p className={styles.hint}>JPEG, PNG or WebP, at least 800px wide. Use the maker’s own product photo.</p>
+    </div>
+  );
+
+  const photoSection = (
+    <section className={styles.section}>
+      <h2>{draft.editOf ? 'Change the photo' : 'Photo'}</h2>
+      {draft.imageCandidate ? (
+        <div className={styles.photoRow}>
+          <img className={styles.photo} src={photo} alt={`New photo of ${v.productName}`} />
+          <div>
+            <p>{draft.imageCandidate.addedBy === 'editor' ? 'The photo you added.' : 'Found on the maker’s website.'} {draft.imageCandidate.width && `${draft.imageCandidate.width}×${draft.imageCandidate.height} px.`}</p>
+            <p className={styles.hint}>Check it shows this exact product. {draft.editOf ? 'Publish to put it on the live page.' : ''}</p>
+          </div>
+        </div>
+      ) : (
+        <p className={styles.hint}>{draft.hasLocalImage || draft.status === 'approved' ? 'The live page’s current photo is kept unless you add a new one here.' : 'No photo yet.'}</p>
+      )}
+      {pending && photoForm}
+    </section>
+  );
+
   return (
     <article className={styles.draft}>
       <button type="button" className={styles.back} onClick={onBack}>← All drafts</button>
@@ -491,10 +553,10 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
           {draft.status === 'approved' && (
             <p className={styles.liveActions}>
               <a href={`/reviews/${v.slug}`} target="_blank" rel="noopener noreferrer">See it on the site →</a>
-              <button type="button" className={styles.secondary} disabled={busy} onClick={editLivePage}>Edit the live page</button>
+              <button type="button" className={styles.secondary} disabled={busy} onClick={editLivePage}>Edit the live page or change its photo</button>
             </p>
           )}
-          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change what you need (More tools → Change a sentence), then Publish to update the live page. Reject drops the changes.</p>}
+          {draft.editOf && pending && <p className={styles.hint}>This is a copy of the live page. Change the photo just below, or a sentence under More tools, then Publish to update the live page. Reject drops the changes.</p>}
         </div>
       </header>
 
@@ -530,15 +592,8 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
                       <label className={styles.choice}><input type="radio" name="photo" checked={!useImage} onChange={() => setUseImage(false)} /> Wrong product: I’ll add another</label>
                     </div>
                   </div>
-                ) : <p className={styles.taskReason}>No photo yet. Paste the image link from the maker’s website:</p>}
-                {(todo.photo.kind === 'missing' || !useImage) && (
-                  <form className={styles.photoForm} onSubmit={addPhoto}>
-                    <div className={styles.inline}>
-                      <input type="url" placeholder="https://www.brand.com/…/product.jpg" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} required aria-label="Image link" />
-                      <button type="submit" className={styles.secondary} disabled={busy}>Add photo</button>
-                    </div>
-                  </form>
-                )}
+                ) : <p className={styles.taskReason}>No photo yet. Upload one, or paste the image link from the maker’s website:</p>}
+                {(todo.photo.kind === 'missing' || !useImage) && photoForm}
               </li>
             )}
           </ol>
@@ -593,34 +648,13 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
 
       </details>
 
+      {draft.editOf && pending && photoSection}
+
       <details className={styles.fold}>
         <summary>More tools: change a sentence, expert scores, photo, re-check</summary>
         {pending && <EditAnyPart verdict={v} onSave={editAnyItem} />}
         <ExpertScores sources={v.sources} checks={draft.scoreChecks} onChangeScore={pending ? changeScore : null} onDropScore={pending ? dropScore : null} />
-      <section className={styles.section}>
-        <h2>Photo</h2>
-        {draft.imageCandidate ? (
-          <div className={styles.photoRow}>
-            <img className={styles.photo} src={photo} alt={`Suggested photo of ${v.productName}`} />
-            <div>
-              <p>{draft.imageCandidate.addedBy === 'editor' ? 'The photo you added.' : 'Found on the maker’s website.'} {draft.imageCandidate.width && `${draft.imageCandidate.width}×${draft.imageCandidate.height} px.`}</p>
-              <p className={styles.hint}>Check it shows this exact product. Credit: “{draft.imageCandidate.credit}”.</p>
-            </div>
-          </div>
-        ) : (
-          <p className={styles.hint}>{draft.hasLocalImage || draft.status === 'approved' ? 'This product already has a photo on the site, and it will be kept.' : 'No photo yet.'}</p>
-        )}
-        {pending && (
-          <form className={styles.photoForm} onSubmit={addPhoto}>
-            <label htmlFor="photo-url">{draft.imageCandidate || draft.hasLocalImage ? 'Use a different photo' : 'Add a photo'}: paste the image link from the maker’s site (JPEG, PNG or WebP, at least 800px)</label>
-            <div className={styles.inline}>
-              <input id="photo-url" type="url" placeholder="https://www.brand.com/…/product.jpg" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} required />
-              <button type="submit" className={styles.secondary} disabled={busy}>Add photo</button>
-            </div>
-            <input type="url" placeholder="Page it’s on (optional)" value={photoPage} onChange={(e) => setPhotoPage(e.target.value)} aria-label="Page the photo is on" />
-          </form>
-        )}
-      </section>
+      {!draft.editOf && photoSection}
 
         {pending && (
           <section className={styles.section}>

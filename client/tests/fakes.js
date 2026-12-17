@@ -99,7 +99,7 @@ const text = (body, status = 200) => ({ ok: status < 400, status, text: async ()
 
 // A real 800x600 JPEG, made once, for the fake manufacturer press image.
 let pressJpeg;
-async function pressImage() {
+export async function pressImage() {
   if (!pressJpeg) {
     const { Jimp } = await import('jimp');
     pressJpeg = await new Jimp({ width: 800, height: 600, color: 0x3366ccff }).getBuffer('image/jpeg');

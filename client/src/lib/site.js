@@ -15,20 +15,52 @@ export const CATEGORIES = {
   tech: {
     name: 'Tech',
     subcategories: {
-      laptops: 'Laptops',
-      speakers: 'Speakers',
       headphones: 'Headphones',
       earbuds: 'Earbuds',
+      speakers: 'Speakers',
+      laptops: 'Laptops',
+      tablets: 'Tablets',
+      phones: 'Phones',
+      smartwatches: 'Smartwatches',
       'e-readers': 'E-readers',
       monitors: 'Monitors',
+      tvs: 'TVs',
       keyboards: 'Keyboards',
       mice: 'Mice',
       storage: 'Storage',
     },
   },
-  home: { name: 'Home', subcategories: { printers: 'Printers', backpacks: 'Backpacks' } },
-  kitchen: { name: 'Kitchen', subcategories: { blenders: 'Blenders', 'air-fryers': 'Air fryers' } },
+  home: {
+    name: 'Home',
+    subcategories: {
+      'stick-vacuums': 'Stick vacuums',
+      'upright-vacuums': 'Upright vacuums',
+      'robot-vacuums': 'Robot vacuums',
+      'air-purifiers': 'Air purifiers',
+      humidifiers: 'Humidifiers',
+      printers: 'Printers',
+      backpacks: 'Backpacks',
+    },
+  },
+  kitchen: {
+    name: 'Kitchen',
+    subcategories: {
+      'air-fryers': 'Air fryers',
+      'pressure-cookers': 'Pressure cookers',
+      'espresso-machines': 'Espresso machines',
+      'coffee-makers': 'Coffee makers',
+      blenders: 'Blenders',
+      'ice-cream-makers': 'Ice cream makers',
+      'toaster-ovens': 'Toaster ovens',
+    },
+  },
 };
+
+// Every subcategory, and the category it belongs to. The research step must
+// pick one of these, so a product always lands on a real category page (an
+// air fryer can't end up as "air-fryer" or "kitchen-appliances").
+export const SUBCATEGORIES = Object.entries(CATEGORIES).flatMap(([category, c]) => Object.keys(c.subcategories).map((sub) => ({ category, sub })));
+export const categoryOf = (sub) => SUBCATEGORIES.find((s) => s.sub === sub)?.category || null;
 
 // Official social profiles. Shown in the footer, and search engines use the
 // URLs (schema.org sameAs) to connect the accounts to the site.

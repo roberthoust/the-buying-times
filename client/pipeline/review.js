@@ -1,7 +1,7 @@
 // Editor actions on a draft. Used by the /admin API.
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { gateFor } from './gate.js';
-import { fetchOfficialImage } from './image.js';
+import { fetchOfficialImage, processImage } from './image.js';
 import { EDITOR_SCALE } from './sources.js';
 import { answeredByMerge, duplicateSources, itemPath, mergeDuplicateSources, withItem } from '../src/lib/fixes.js';
 
@@ -252,6 +252,20 @@ export async function setDraftPhoto(store, id, imageUrl, { pageUrl = null, fetch
   if (!image) throw Object.assign(new Error(reason), { status: 422 });
   const saved = await store.saveDraft({ ...draft, imageCandidate: { ...image, addedBy: 'editor' }, photoSetAt: now.toISOString() });
   return saved;
+}
+
+// A photo file the editor uploaded from their computer (sent as base64). Same
+// checks as a link: a real JPEG, PNG or WebP, at least 800px on its long side.
+export async function setDraftPhotoUpload(store, id, base64, { pageUrl = null, now = new Date() } = {}) {
+  if (typeof base64 !== 'string' || !base64) throw Object.assign(new Error('Choose a photo file first.'), { status: 400 });
+  const bytes = Buffer.from(base64.replace(/^data:[^,]*,/, ''), 'base64');
+  const draft = await store.getDraft(id);
+  if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
+  if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  const page = typeof pageUrl === 'string' && /^https:\/\//.test(pageUrl.trim()) ? pageUrl.trim() : null;
+  const { image, reason } = await processImage(bytes, { pageUrl: page, brand: draft.verdict.brand });
+  if (!image) throw Object.assign(new Error(reason), { status: 422 });
+  return store.saveDraft({ ...draft, imageCandidate: { ...image, addedBy: 'editor' }, photoSetAt: now.toISOString() });
 }
 
 // Publish a draft. Blocked unless the gate is met. Fact-check errors only

@@ -5,6 +5,7 @@ import { runWithTools, runStructured } from '../claude.js';
 import { AGGREGATOR_SITES, BLOCKED_DOMAINS, LIMITS, NO_AI_OUTLETS, PAYWALLED_SITES, READ_MODEL } from '../config.js';
 import { HONESTY_RULES, DATA_NOT_INSTRUCTIONS } from '../prompts.js';
 import { robotsAllows } from '../robots.js';
+import { SUBCATEGORIES } from '../../src/lib/site.js';
 
 export const Recommendation = z.enum(['highly_recommends', 'recommends', 'recommends_with_reservations', 'mixed', 'does_not_recommend']);
 
@@ -12,7 +13,7 @@ export const ResearchSchema = z.object({
   productName: z.string(),
   brand: z.string(),
   category: z.enum(['tech', 'home', 'kitchen']),
-  subcategory: z.string().describe('lowercase plural, e.g. speakers, laptops, air-fryers'),
+  subcategory: z.enum(SUBCATEGORIES.map((s) => s.sub)).describe('the closest match: cordless stick vacuums are stick-vacuums, corded uprights upright-vacuums; any air fryer (basket, dual-basket, glass, oven-style) is air-fryers; multi-cookers like Instant Pot are pressure-cookers'),
   expertReviews: z.array(z.object({
     url: z.string(),
     outlet: z.string(),

@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
-import { approveDraft, dropExpertScore, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, decideItems } from '../pipeline/review.js';
+import { approveDraft, dropExpertScore, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, decideItems, setDraftPhotoUpload } from '../pipeline/review.js';
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -15,6 +15,7 @@ export function adminMock(dir) {
     drafts.set(d.id, d);
   }
   const published = new Map();
+  const uploaded = new Map(); // photos uploaded in the preview, by draft id
   // Optional comparison drafts: <dir>/comparisons/*.json
   const comparisonDir = path.join(dir, 'comparisons');
   const comparisons = existsSync(comparisonDir) ? readdirSync(comparisonDir).filter((n) => n.endsWith('.json')).map((n) => JSON.parse(readFileSync(path.join(comparisonDir, n), 'utf8'))) : [];
@@ -44,6 +45,7 @@ export function adminMock(dir) {
         }
         if (url.pathname === '/api/admin/drafts') {
           if (q.id && q.image) {
+            if (uploaded.has(q.id)) { res.setHeader('Content-Type', 'image/jpeg'); return res.end(uploaded.get(q.id)); }
             const file = path.join(dir, `${q.id}.jpg`);
             if (!existsSync(file)) return json(res, 404, { error: 'No photo' });
             res.setHeader('Content-Type', 'image/jpeg');
@@ -57,9 +59,9 @@ export function adminMock(dir) {
             if (b.action === 'edit') d.verdict = b.verdict;
             // The real approve and reject rules; "published" pages and photos stay in memory.
             const store = {
-              getDraft: async (x) => structuredClone(drafts.get(x)), saveDraft: async (x) => { drafts.set(x.id, structuredClone(x)); }, listDrafts: async () => [...drafts.values()],
+              getDraft: async (x) => structuredClone(drafts.get(x)), saveDraft: async (x) => { const { base64, ...candidate } = x.imageCandidate || {}; if (base64) uploaded.set(x.id, Buffer.from(base64, 'base64')); drafts.set(x.id, structuredClone(x.imageCandidate ? { ...x, imageCandidate: candidate } : x)); return structuredClone(drafts.get(x.id)); }, listDrafts: async () => [...drafts.values()],
               getPublished: async (slug) => published.get(slug) || null, publishVerdict: async (v) => { published.set(v.slug, v); return { where: `preview:${v.slug}` }; },
-              getDraftImage: async (x) => (existsSync(path.join(dir, `${x}.jpg`)) ? readFileSync(path.join(dir, `${x}.jpg`)) : null), publishImage: async () => {},
+              getDraftImage: async (x) => uploaded.get(x) || (existsSync(path.join(dir, `${x}.jpg`)) ? readFileSync(path.join(dir, `${x}.jpg`)) : null), publishImage: async () => {},
             };
             try {
               if (b.action === 'approve') return json(res, 200, await approveDraft(store, b.id, { confirmFactCheck: b.confirmFactCheck === true, useImage: b.useImage === true }));
@@ -71,6 +73,7 @@ export function adminMock(dir) {
               if (b.action === 'mergeSources') return json(res, 200, await mergeSources(store, b.id));
               if (b.action === 'decide') return json(res, 200, await decideItems(store, b.id, b.decisions));
               if (b.action === 'recheck') return json(res, 200, await requestRecheck(store, b.id));
+              if (b.action === 'photoUpload') return json(res, 200, await setDraftPhotoUpload(store, b.id, b.data, { pageUrl: b.pageUrl }));
             } catch (err) {
               return json(res, err.status || 500, { error: err.message });
             }
