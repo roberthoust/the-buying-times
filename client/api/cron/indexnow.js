@@ -5,6 +5,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { recentUrls, submitUrls } from '../../pipeline/indexnow.js';
+import { bestUsePages } from '../../src/lib/bestUse.js';
 
 export default async function handler(req, res) {
   if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -16,7 +17,8 @@ export default async function handler(req, res) {
   const problemsDir = path.join(process.cwd(), 'src', 'data', 'problems');
   const problemFiles = (await readdir(problemsDir).catch(() => [])).filter((f) => f.endsWith('.json'));
   const problems = await Promise.all(problemFiles.map(async (f) => JSON.parse(await readFile(path.join(problemsDir, f), 'utf8'))));
-  const urls = recentUrls(verdicts, { problems });
+  const mapping = JSON.parse(await readFile(path.join(process.cwd(), 'src', 'data', 'finder.json'), 'utf8'));
+  const urls = recentUrls(verdicts, { problems, usePages: bestUsePages(mapping, verdicts) });
   try {
     return res.status(200).json({ urls, ...(await submitUrls(urls)) });
   } catch (err) {

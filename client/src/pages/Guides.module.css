@@ -8,3 +8,7 @@
 .thumbs img { width: 64px; height: 64px; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px; box-sizing: border-box; }
 .thumbs img + img { margin-left: -16px; }
 .sub { color: var(--ink-soft); font-size: 0.92rem; }
+
+.byUse { margin: 2.5rem 0 3rem; }
+.useList { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+.useList a { font-weight: 600; }
