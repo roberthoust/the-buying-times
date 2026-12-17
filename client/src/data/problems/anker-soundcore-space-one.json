@@ -1,0 +1,108 @@
+{
+  "slug": "anker-soundcore-space-one",
+  "headline": "Anker Soundcore Space One problems: what owners and experts report",
+  "summary": "The complaints that come up most are mediocre out-of-box sound and a weak microphone for calls, and expert reviews back up both to a degree. Smaller groups of owners mention fit during workouts, heat buildup, pairing hiccups and a build that some find flimsy. Most of these look like trade-offs rather than defects, and long-term reports are thin.",
+  "titleTopics": [
+    "sound quality",
+    "mic"
+  ],
+  "problems": [
+    {
+      "heading": "Sound needs tuning",
+      "text": "Owners find the default sound mediocre. They mention highs lacking detail, weak instrument separation, an overly warm tuning and limited maximum volume. Owners also split on bass: one finds the headphones bassy, others call the bass modest.",
+      "owners": "Six owners",
+      "whoItMatters": "Buyers who want clear, detailed sound without adjusting an EQ.",
+      "experts": "mixed",
+      "expertNote": "TechGearLab was \"underwhelmed by the clarity in the mids and highs\" and TechRadar says the sound needs EQ tweaks, while Tom's Guide heard a balanced mids-and-highs tuning.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Underwhelming microphone",
+      "text": "Most owners who comment on the mic find it underwhelming, especially muffled with ANC on. One owner finds it decent at blocking background noise.",
+      "owners": "Four owners",
+      "whoItMatters": "People who take a lot of calls on their headphones.",
+      "experts": "yes",
+      "expertNote": "Tom's Guide lists weak call quality as a con.",
+      "sources": [
+        "o2",
+        "o3",
+        "o5",
+        "e1"
+      ]
+    },
+    {
+      "heading": "Fit during workouts",
+      "text": "Owners disagree on whether the headphones stay on during exercise. Some say they slide or fall off, while others say they stay put at the gym or while running.",
+      "owners": "Four owners",
+      "whoItMatters": "Buyers who plan to wear them for running or gym sessions.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o3"
+      ]
+    },
+    {
+      "heading": "Cushions trap heat",
+      "text": "Owners say the ear cushions trap heat and moisture. One reports ear fatigue after about an hour.",
+      "owners": "Two owners",
+      "whoItMatters": "People who wear headphones for long stretches, especially in warm weather.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1"
+      ]
+    },
+    {
+      "heading": "Pairing and connection hiccups",
+      "text": "Owners say pairing can take several attempts, on Android and on a computer. Separately, a six-month owner says multi-device connection was buggy at first.",
+      "owners": "Two owners",
+      "whoItMatters": "Buyers who switch often between phones, computers and other devices.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "heading": "Build and extras",
+      "text": "Owners mention no hard case, a somewhat flimsy feel and no water resistance. Two long-term owner videos, however, describe the build as premium-feeling.",
+      "owners": "Two owners",
+      "whoItMatters": "Buyers who travel a lot or are hard on their gear.",
+      "experts": "mixed",
+      "expertNote": "TechRadar says the headphones feel a little cheap and Tom's Guide calls the design stylish but cumbersome.",
+      "sources": [
+        "o2",
+        "o4",
+        "o1",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "heading": "Isolated software and mode issues",
+      "text": "Single owners report Bluetooth latency with streaming video, a wired mic that fails with a PS5 controller, and a transparency mode weaker than some rivals. One owner returned the headphones after a firmware update stopped ambient sound from working in wired mode.",
+      "owners": null,
+      "whoItMatters": "Gamers, video watchers and anyone who relies on wired mode or transparency mode.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o3"
+      ]
+    }
+  ],
+  "bottomLine": "Frequent callers and listeners who want detailed sound straight out of the box should look elsewhere or expect to tweak the EQ. Buyers mainly after ANC, comfort and value, who don't mind adjusting the sound, can likely live with these issues.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
