@@ -1,0 +1,578 @@
+{
+  "slug": "dyson-gen5detect",
+  "productName": "Dyson Gen5detect",
+  "title": "Dyson Gen5detect",
+  "headline": "Dyson Gen5detect: Top-tier suction and runtime, but heavy, pricey and mixed on reliability",
+  "brand": "Dyson",
+  "category": "home",
+  "subcategory": "vacuums",
+  "image": "/images/reviews/dyson-gen5detect/cover.jpg",
+  "imageAlt": "Dyson Gen5detect cordless stick vacuum with its Fluffy Optic floor head",
+  "amazon": {
+    "asin": "B0C2JD5H7D"
+  },
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "verdict": {
+    "summary": "Expert reviewers rate the Gen5detect among the most powerful cordless vacuums, with long runtimes on low power and a useful laser head. Its weight and price draw criticism, and owner comments are more mixed, with several reports of service problems and early faults.",
+    "bestFor": [
+      {
+        "text": "People who want some of the strongest suction in a cordless stick vacuum.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "Homes with lots of hard floor, where the laser head shows fine dust that is otherwise hard to see.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "Larger cleans on lower power settings, where several reviewers report runtimes of around 67 to 70 minutes.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "text": "Homes with pet hair. TechRadar notes effective hair pickup.",
+        "sources": [
+          "e3"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want a light, easy-to-handle cordless vacuum. Two reviewers call it heavy.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "text": "You are watching your budget. TechRadar says cheaper models clean about as well, and Tom's Guide holds back a fifth star over price.",
+        "sources": [
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "text": "You mostly clean thick carpet and want easy pushing. TechGearLab says the strong suction makes it hard to push on carpet.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "You hope to reuse attachments or chargers from an older Dyson. Two owners say they are not backward compatible.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Four expert outlets reviewed it. TechGearLab, Tom's Guide and Vacuum Wars highly recommend it. TechRadar recommends it with reservations because of its weight and price.",
+    "points": [
+      {
+        "heading": "Very strong suction",
+        "text": "TechGearLab ranks it #1 of 20 cordless stick vacuums and calls it \"one of the most powerful cordless vacuums we've ever tested.\" It says the motor out-pulls the V15 Detect. Vacuum Wars gave it perfect marks for deep cleaning and filtration in its studio tests.",
+        "sources": [
+          "e1",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Long runtime on low power",
+        "text": "Tom's Guide measured about 68 minutes in eco mode, and TechGearLab measured 67 minutes on low. TechRadar slightly beat Dyson's 70-minute claim in some tests. Vacuum Wars calls its battery runtimes class-leading.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Short runtime at full power",
+        "text": "TechGearLab measured only 7 minutes in max mode and scored the battery 5.0 out of 10. Tom's Guide got about 15 minutes in boost.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Laser head helps on hard floors",
+        "text": "The green-lit Fluffy Optic head reveals fine dust on hard floors, according to three outlets. TechGearLab's hardwood subscore of 9.3 is its highest.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Heavy and hard to push on carpet",
+        "text": "TechGearLab and TechRadar both call it heavy. TechGearLab also says it is hard to push on carpet and gives it 6.4 for ease of use.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Weak at edges",
+        "text": "TechRadar says the floorhead does not clean well along edges.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "heading": "Quiet for its power",
+        "text": "Tom's Guide measured 66 dB in Eco and 85 dB in Boost and calls the cleaning quiet. TechRadar also describes a powerful yet quiet clean.",
+        "sources": [
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Price is the main knock",
+        "text": "Every outlet notes the high price. TechRadar left it out of its best cordless vacuum guide because of weight and price.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 20,
+    "positiveShare": 35,
+    "reliabilityDeductions": 1,
+    "summary": "Owner data is limited to 20 opinions from six YouTube videos and their comments, and only about 35% are positive. Several owners praise the suction. Complaints focus on price, weight, customer service and early faults, and three single owners describe failures over time.",
+    "praises": [
+      {
+        "text": "Four owners describe strong suction and effective cleaning, including heavy pet hair. One of them reports repeated breakdowns but says it works very well when running.",
+        "sources": [
+          "o1",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners who have used other Dysons, including the V16, prefer the Gen5detect. One calls it the best vacuum they have owned.",
+        "sources": [
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners like the single on/off button. It stays on without being held and makes switching hands easy.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners like the convenience features: the built-in crevice tool, easy bin emptying and a carpet head that resists hair tangling.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners report long, trouble-free use. One has used it for almost a year and says it survived several drops; another has used one for over two years.",
+        "sources": [
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "One owner praises the laser light for showing dust on both light and dark floors.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Four owners report early problems with new units. These include the Fluffy Optic head appearing to blow dust around, a noisier carpet head than their old V11, a brush that would not spin and a stiff slider.",
+        "sources": [
+          "o1",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners complain about customer service and spare parts. They mention a two-month wait for a carpet head part and an out-of-stock wand section.",
+        "sources": [
+          "o1",
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners call it expensive, and some only bought it discounted or refurbished.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners find it heavy or bulky compared with older or lighter Dysons.",
+        "sources": [
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners note that attachments and chargers do not fit older Dysons. They also say the built-in crevice tool cannot attach to the end of the hose.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "One owner says boost-mode battery life is short.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner calls the particle display a gimmick that clutters the screen and uses battery.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One owner prefers the trigger on earlier Dyson models to the new button.",
+        "sources": [
+          "o3"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One owner reports the unit started pulsing, then died after about three months.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner says the wand was dented and scratched after seven months and calls it weak.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner reports frequent breakdowns: the machine was replaced twice and repaired at least three times.",
+        "sources": [
+          "o3"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Is it worth the price?",
+      "text": "TechGearLab ranks it first of 20, Tom's Guide gives it an Editor's Choice and Vacuum Wars highly recommends it. TechRadar says cheaper models clean similarly and left it out of its best-of guide over weight and price.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Particle-size display",
+      "text": "Tom's Guide counts the live particle monitor as a plus. Vacuum Wars says it is not particularly useful, and one owner calls it a gimmick.",
+      "sources": [
+        "e2",
+        "e4",
+        "o2"
+      ]
+    },
+    {
+      "topic": "Full-power runtime",
+      "text": "TechGearLab measured about 7 minutes in max mode. Tom's Guide got about 15 minutes in boost.",
+      "sources": [
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "topic": "Weight",
+      "text": "TechGearLab and TechRadar call it heavy, and two owners agree. Vacuum Wars picked it partly for being lighter, but only compared with the larger Gen5outsize. One owner video calls it lightweight.",
+      "sources": [
+        "e1",
+        "e3",
+        "e4",
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "topic": "Handling on carpet",
+      "text": "TechGearLab says strong suction makes it hard to push on carpet. TechRadar reports a powerful, quiet clean on all floor types.",
+      "sources": [
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "topic": "On/off button versus trigger",
+      "text": "Two owners like the button that replaces the trigger. One owner prefers the old trigger.",
+      "sources": [
+        "o1",
+        "o3",
+        "o4"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Weight",
+      "value": "5.0 lbs",
+      "source": "e1"
+    },
+    {
+      "label": "Suction",
+      "value": "2388 Pa",
+      "source": "e1"
+    },
+    {
+      "label": "Motor power",
+      "value": "About 280AW",
+      "source": "e2"
+    },
+    {
+      "label": "Motor speed",
+      "value": "135,000 rpm",
+      "source": "e2"
+    },
+    {
+      "label": "Claimed battery life",
+      "value": "Up to 70 min",
+      "source": "e3"
+    },
+    {
+      "label": "Measured low-mode runtime",
+      "value": "67 min",
+      "source": "e1"
+    },
+    {
+      "label": "Measured max-mode runtime",
+      "value": "7 min",
+      "source": "e1"
+    },
+    {
+      "label": "Charge time",
+      "value": "3.5 hrs",
+      "source": "e1"
+    },
+    {
+      "label": "Noise",
+      "value": "66 dB (Eco) to 85 dB (Boost)",
+      "source": "e2"
+    },
+    {
+      "label": "Filtration",
+      "value": "HEPA filter",
+      "source": "e1"
+    },
+    {
+      "label": "Storage",
+      "value": "Wall-mount storage",
+      "source": "e1"
+    },
+    {
+      "label": "Launch",
+      "value": "Australia October 2022; US and UK May 2023",
+      "source": "e3"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dyson Gen5outsize",
+      "text": "Vacuum Wars treats it as the direct alternative. It picked the Gen5detect, citing its lighter weight and performance.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Dyson V15 Detect",
+      "text": "TechGearLab compares it with the Gen5detect and says the Gen5detect's motor produces more suction.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Shark PowerDetect Cordless",
+      "text": "TechGearLab compares it against the Gen5detect in its review.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Shark Clean and Empty",
+      "text": "Tom's Guide names it one of the best-value cordless vacuums.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Ultenic U12",
+      "text": "Tom's Guide names it the cheapest model it has reviewed, an option for tight budgets.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Bissell PowerClean FurFinder",
+      "text": "TechGearLab compares it against the Gen5detect in its review.",
+      "sources": [
+        "e1"
+      ]
+    },
+    {
+      "name": "Levoit LVAC-300",
+      "text": "TechGearLab compares it against the Gen5detect in its review.",
+      "sources": [
+        "e1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Dyson Gen5detect Review",
+      "url": "https://www.techgearlab.com/reviews/floor-cleaning/cordless-stick-vacuum/dyson-gen5detect",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 79,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 79/100"
+      },
+      "author": "Rachael Lamore",
+      "published": "2025-07-17",
+      "quote": "one of the most powerful cordless vacuums we've ever tested"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Dyson Gen5Detect Review: The ultimate vacuum",
+      "url": "https://www.tomsguide.com/home/home-appliances/dyson-gen5detect-vacuum-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Erin Bashford",
+      "published": "2025-02-14",
+      "quote": "It works like a dream"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Dyson Gen5detect review: a heavy-duty vacuum in more ways than one",
+      "url": "https://www.techradar.com/reviews/dyson-gen5-detect-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Sharmishta Sarkar",
+      "published": "2024-07-30",
+      "quote": "delivered a powerful yet quiet clean on all types of floors"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Vacuum Wars",
+      "title": "Dyson Gen5detect vs Gen5outsize Cordless Vacuums: Which One is Better?",
+      "url": "https://vacuumwars.com/dyson-gen5detect-vs-gen5outsize-review-and-comparison/",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 9,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Highly recommends"
+      },
+      "author": "Christopher White",
+      "published": "2023-06-26",
+      "quote": "class-leading airflow and battery runtimes"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Liessshy",
+      "title": "Dyson Gen5Detect Absolute Stick Vacuum 7 MONTHS LATER... (Owner video and 4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=01Ad_vtI1Rw",
+      "checked": "2026-12-17",
+      "published": "2024-03-21"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: unfilterd.",
+      "title": "Dyson Cordless Vacuum Comparison: Which Dyson Should You Buy? (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=SS3-1cKoErI",
+      "checked": "2026-12-17",
+      "published": "2025-02-15"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Walt's Reviews",
+      "title": "The Good and Bad About the Dyson Gen5detect Vacuum #dyson #amazon #homeappliances #vacuum (6 owner comments)",
+      "url": "https://www.youtube.com/watch?v=yGskpfY1AQ8",
+      "checked": "2026-12-17",
+      "published": "2023-06-24"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Unsharpen",
+      "title": "Dyson V15 Detect vs Gen5detect Vacuum Comparison (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=R6vXFDW9QuA",
+      "checked": "2026-12-17",
+      "published": "2025-05-25"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Just A Dad Approved",
+      "title": "Dyson Gen5detect Cordless Vacuum Cleaner REVIEW  *Built in Crevis Tool!*  WORKS GREAT (3 owner comments)",
+      "url": "https://www.youtube.com/watch?v=PZVYvFpDAd0",
+      "checked": "2026-12-17",
+      "published": "2024-05-05"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Brutal Reviews",
+      "title": "STOP! Don’t Buy the Dyson Gen5detect Cordless Vacuum Before Watching This! (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=K4Om3novfjg",
+      "checked": "2026-12-17",
+      "published": "2026-02-13"
+    }
+  ],
+  "imageCredit": "Image: Dyson"
+}
