@@ -54,6 +54,13 @@ Sends a contact form message by email (Nodemailer, through Zoho SMTP or Gmail).
 | `POST { id, action: "approve" }` | Publishes it. `409` if the verdict isn't live, a citation, owner count or number doesn't check out, or the draft is not pending |
 | `POST { id, action: "reject", reason }` | Rejects the draft |
 
+### `/api/admin/put-live` (editor only)
+- `GET` returns `{ waiting: [{ kind, slug }], last }`: approved files (verdict, photo, comparison, problems page) waiting in the drafts repo's `outbox/`, and the last put-live report.
+- `POST` commits everything waiting to `main` in one commit through the GitHub Git Data API (blobs, one tree, one commit, then the branch moves). If `main` moved in between, it builds the commit again on the new tip. It returns `{ committed, commit, items }`. Files approved again while it ran stay in the outbox for the next update.
+
+### `GET /api/cron/put-live`
+Called by Vercel Cron every day at 13:00 UTC, before the IndexNow cron. It requires `Authorization: Bearer <CRON_SECRET>` and does the same as `POST /api/admin/put-live`.
+
 ### `GET /api/cron/indexnow`
 Called by Vercel Cron every day at 15:00 UTC. It requires `Authorization: Bearer <CRON_SECRET>`. It sends the verdicts approved or updated in the last two days, plus `/reviews` and the home page, and any `/problems/<slug>` page approved or updated in the same window, to IndexNow (Bing, Yandex, Seznam, Naver; Bing also feeds DuckDuckGo, Yahoo and ChatGPT search). It returns the URLs it sent; 502 if IndexNow refused them.
 

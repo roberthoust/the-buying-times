@@ -4,6 +4,14 @@
       "NPM_CONFIG_LEGACY_PEER_DEPS": "true"
     }
   },
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true,
+      "preview-**": true
+    }
+  },
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)tests' ':(exclude)*.md' ':(exclude)scripts/schedule.sh'",
   "redirects": [
     {
       "source": "/reviews/dell-latitude-5420",
@@ -72,6 +80,10 @@
     {
       "path": "/api/cron/check-links",
       "schedule": "0 13 * * 1"
+    },
+    {
+      "path": "/api/cron/put-live",
+      "schedule": "0 13 * * *"
     },
     {
       "path": "/api/cron/indexnow",

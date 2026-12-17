@@ -15,6 +15,8 @@ export function adminMock(dir) {
     drafts.set(d.id, d);
   }
   const published = new Map();
+  const live = new Set(); // slugs put live in this preview
+  let lastPutLive = null;
   const uploaded = new Map(); // photos uploaded in the preview, by draft id
   // Optional comparison drafts: <dir>/comparisons/*.json
   const comparisonDir = path.join(dir, 'comparisons');
@@ -81,6 +83,16 @@ export function adminMock(dir) {
             return json(res, 200, d);
           }
           return json(res, 200, { store: 'mock', drafts: [...drafts.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(summary), linkReport: null });
+        }
+        // Approved pages wait here until "Put live now" (in memory only).
+        if (url.pathname === '/api/admin/put-live') {
+          if (req.method === 'POST') {
+            const items = [...published.keys()].filter((slug) => !live.has(slug)).map((slug) => ({ kind: 'verdict', slug }));
+            items.forEach((i) => live.add(i.slug));
+            lastPutLive = { committed: items.length > 0, items, at: new Date().toISOString() };
+            return json(res, 200, lastPutLive);
+          }
+          return json(res, 200, { store: 'mock', waiting: [...published.keys()].filter((slug) => !live.has(slug)).map((slug) => ({ kind: 'verdict', slug })), last: lastPutLive });
         }
         if (url.pathname === '/api/admin/comparisons') {
           if (req.method === 'POST') {

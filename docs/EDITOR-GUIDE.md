@@ -32,7 +32,7 @@ What's left is one box, **What you need to do**, with only real decisions:
 - **Expert scores** we couldn't read on the review page: keep it, use how the review sounds, or don't use it. The recommended choice is already picked, with a one-line reason; "Why?" shows the details.
 - **The product photo:** use the one found, or add another.
 
-Then one green **Publish** button: it saves your choices and puts the page live in about 2 minutes. Everything handled automatically is one folded line ("✓ 22 things were checked and handled automatically. Show"). The visitor preview and the extra tools (change a sentence, expert scores, re-check) are folded below.
+Then one green **Publish** button: it saves your choices and approves the page. It goes live at the next update (see "Going live" below). Everything handled automatically is one folded line ("✓ 22 things were checked and handled automatically. Show"). The visitor preview and the extra tools (change a sentence, expert scores, re-check) are folded below.
 
 **Re-check this draft** (in More tools, about $0.15–0.45) runs the fact-check and these rules again on an older draft. Your Mac runs it at its next scheduled run, or right away with `npm run recheck`.
 
@@ -42,7 +42,7 @@ Then one green **Publish** button: it saves your choices and puts the page live 
 
 | Action | What happens |
 | --- | --- |
-| **Publish** | Saves your choices in "What you need to do", then commits the verdict to `main`; the site redeploys in about 2 minutes. Allowed only when nothing blocks it and the draft has a photo. |
+| **Publish** | Saves your choices in "What you need to do", then approves the verdict. It goes live with everything else approved at the next update. Allowed only when nothing blocks it and the draft has a photo. |
 | **Save choices without publishing** | Saves your choices; the draft stays waiting. |
 | **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |
 | **Add photo** | Paste the link of the maker's own product image (.jpg, .png or .webp). The server downloads it with the same checks as the pipeline: public https host only, robots.txt, a real image at least 800px on its long side, shrunk to fit 1200×1200, any transparent background put on white. |
@@ -56,6 +56,17 @@ Then one green **Publish** button: it saves your choices and puts the page live 
 Only a *pending* draft can be edited, approved or rejected. Re-approving a product that's already live keeps its original publish date and sets the update date to today. Every rule here is enforced on the server (`pipeline/review.js`), not only by the buttons.
 
 A new product can't be approved without a photo unless it already has one on the site. If the pipeline found none, use **Add photo**.
+
+## Going live
+
+Publishing a verdict, photo, comparison or problem page approves it; it doesn't change the site on its own. The bar at the top of `/admin` lists what is approved but not on the site yet, and items show "Approved, goes live at the next update" until then.
+
+Everything approved goes live together, in one site update:
+
+- every day around 13:00 UTC, automatically, or
+- when you press **Put live now** in that bar. The site updates about 2 minutes later.
+
+Each site update is a Vercel deploy, and the free plan allows 100 a day. Approving ten things and pressing the button once is one deploy.
 
 ## Comparisons
 
