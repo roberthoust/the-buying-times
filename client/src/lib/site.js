@@ -108,3 +108,25 @@ export const breadcrumbLd = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluteUrl(path) })),
 });
+
+// The <title> of a verdict page: "<Product> review: 7.5/10, Consider", from
+// the score and label the code computes. Search results cut titles at about
+// 65 characters, so the site name is added only when it fits, then the label
+// is dropped, then a trailing "with ..." clause of a long product name.
+export const MAX_TITLE_LENGTH = 65;
+export function verdictTitle({ productName, brand, score, label }) {
+  const name = brand && !productName.toLowerCase().startsWith(brand.toLowerCase()) ? `${brand} ${productName}` : productName;
+  const shortName = name.replace(/\s+with\s+.*$/i, '');
+  const rating = typeof score === 'number' ? `${score.toFixed(1)}/10` : null;
+  const options = [];
+  for (const n of shortName === name ? [name] : [name, shortName]) {
+    if (!rating) options.push(`${n} review: the verdict`);
+    else {
+      if (label) options.push(`${n} review: ${rating}, ${label}`);
+      options.push(`${n} review: ${rating}`);
+    }
+  }
+  const withSite = `${options[0]} | ${SITE_NAME}`;
+  if (withSite.length <= MAX_TITLE_LENGTH) return withSite;
+  return options.find((t) => t.length <= MAX_TITLE_LENGTH) || options[options.length - 1];
+}

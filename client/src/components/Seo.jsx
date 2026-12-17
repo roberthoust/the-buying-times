@@ -2,9 +2,10 @@ import { Helmet } from 'react-helmet-async';
 import { SITE_NAME, absoluteUrl } from '../lib/site';
 
 // Title, description, canonical, Open Graph and Twitter tags for one page.
-// jsonLd can be one schema.org object or a list of them.
-export default function Seo({ title, description, path = '/', image = '/images/og-default.png', type = 'website', noindex = false, jsonLd }) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: Every review, one verdict`;
+// jsonLd can be one schema.org object or a list of them. `title` gets the site
+// name added; `fullTitle` is used exactly as given (verdict pages build their own).
+export default function Seo({ title, fullTitle: exactTitle, description, path = '/', image = '/images/og-default.png', type = 'website', noindex = false, jsonLd }) {
+  const fullTitle = exactTitle || (title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: Every review, one verdict`);
   const url = absoluteUrl(path);
   const img = image.startsWith('http') ? image : absoluteUrl(image);
   return (

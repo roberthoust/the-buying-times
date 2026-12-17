@@ -73,6 +73,7 @@ Each verdict gets a `computed` field from `computeVerdict()` (score, label, prel
 
 - **Prerendering**: `scripts/prerender.js` renders every route in the sitemap through `src/entry-server.jsx` (`renderToString` + `StaticRouter`) and writes `dist/<route>/index.html` with that page's own head tags. Search engines and link previews get the full content without running JavaScript. The build fails if a page renders empty.
 - **Per-page tags**: `Seo` sets the title, description, canonical URL and social cards through react-helmet-async.
+- **Verdict page titles**: `verdictTitle()` in `src/lib/site.js` builds the `<title>` and Open Graph/Twitter title as "<Product> review: 7.5/10, Consider" from the computed score and label, adding the brand if the product name lacks it. It stays within 65 characters: the " | Buying Verdict" suffix is added only if it fits, then the label is dropped, then a trailing "with ..." clause of a long product name. The visible H1 stays "<Product>: the verdict".
 - **Structured data (JSON-LD)**:
   - Home: `WebSite` and `Organization` (with social profiles as `sameAs`)
   - Verdict: `Review` of a `Product`, and a `BreadcrumbList`. `reviewRating` is only included when the score is not preliminary.
