@@ -245,6 +245,16 @@ All with a fake Claude, so no cost.
 - **Results** match the use, follow the chosen priority, show the matching "Best for" line and stop at 3.
 - **Click tracking** knows the finder and search pages.
 
+## Batched publishing (`putLive.test.js`)
+
+These use a fake GitHub with both repos (contents API and Git Data API) that counts commits to the site's `main`, since each one is a Vercel deploy.
+
+- **Approvals wait, then go live in one commit**: approving a photo, a verdict, a problems page and a comparison makes no commit to the site; put-live commits all four in one commit, empties the outbox, and a second put-live with nothing waiting commits nothing. The next approval step already sees an approved verdict before it is live.
+- **A PR merged mid-way is kept**: if `main` moves between reading it and moving it, the commit is rebuilt on the new tip.
+- **An item approved again while put-live runs** stays in the outbox and goes out at the next update.
+- **Names and wording**: outbox file names are parsed strictly, and the commit message and `/admin` text count each kind.
+- **`vercel.json`** deploys `main` only and runs put-live before IndexNow.
+
 ---
 
 ## Fakes

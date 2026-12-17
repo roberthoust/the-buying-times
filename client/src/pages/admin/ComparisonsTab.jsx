@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { call } from './useComparisons.js';
 import ComparisonArticle from '../../components/ComparisonArticle';
 import { getVerdict } from '../../lib/verdicts';
+import { putLiveTime } from './status.js';
+import { usePutLiveState } from './usePutLive.js';
 import styles from '../Admin.module.css';
 
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
@@ -12,12 +14,14 @@ const nameOf = (slug) => getVerdict(slug)?.productName || slug;
 export default function ComparisonsTab({ comparisons }) {
   const { items, error, refresh } = comparisons;
   const [open, setOpen] = useState(null);
+  const { isWaiting, refresh: refreshWaiting } = usePutLiveState();
+  const refreshAll = () => Promise.all([refresh(), refreshWaiting()]);
   const pending = (items || []).filter((d) => d.status === 'pending');
   const live = (items || []).filter((d) => d.status === 'approved');
 
   if (open) {
     const draft = (items || []).find((d) => d.id === open);
-    if (draft) return <ComparisonDraft draft={draft} onBack={() => setOpen(null)} onChanged={refresh} />;
+    if (draft) return <ComparisonDraft draft={draft} onBack={() => setOpen(null)} onChanged={refreshAll} />;
   }
 
   return (
@@ -45,7 +49,7 @@ export default function ComparisonsTab({ comparisons }) {
               <li key={d.id}>
                 <span>
                   <strong>{nameOf(d.comparison.a)} vs {nameOf(d.comparison.b)}</strong>
-                  <span className={styles.meta}>Published {day(d.approvedAt)}</span>
+                  <span className={styles.meta}>{isWaiting('comparison', d.comparison.slug) ? `Approved ${day(d.approvedAt)}, goes live at the next update` : `Published ${day(d.approvedAt)}`}</span>
                 </span>
                 <a className={styles.secondary} style={{ textDecoration: 'none' }} href={`/compare/${d.comparison.slug}`} target="_blank" rel="noopener">View</a>
               </li>
@@ -70,7 +74,7 @@ function ComparisonDraft({ draft, onBack, onChanged }) {
     setMessage(null);
     try {
       await call('/api/admin/comparisons', { method: 'POST', body: JSON.stringify({ id: draft.id, action, reason }) });
-      setMessage({ good: true, text: action === 'approve' ? 'Published. The site updates in about 2 minutes.' : 'Rejected.' });
+      setMessage({ good: true, text: action === 'approve' ? `Approved. It goes live at the next update (daily around ${putLiveTime()}), or press “Put live now” at the top.` : 'Rejected.' });
       await onChanged();
     } catch (err) {
       setMessage({ good: false, text: err.message });

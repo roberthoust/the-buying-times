@@ -5,12 +5,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
-import { BUCKETS, basisLine, bucketOf, photoFor, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
+import { BUCKETS, basisLine, bucketOf, photoFor, putLiveTime, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
 import { editableItems } from '../lib/fixes.js';
 import ComparisonsTab from './admin/ComparisonsTab.jsx';
 import { useComparisons } from './admin/useComparisons.js';
 import ProblemsTab from './admin/ProblemsTab.jsx';
 import { useProblems } from './admin/useProblems.js';
+import { PutLiveContext, usePutLive, usePutLiveState } from './admin/usePutLive.js';
+import PutLiveBar from './admin/PutLiveBar';
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -58,7 +60,8 @@ function ScorePill({ score, label }) {
 }
 
 function Badge({ draft }) {
-  const b = statusBadge(draft);
+  const { isWaiting } = usePutLiveState();
+  const b = statusBadge(draft, { waiting: isWaiting('verdict', draft.slug || draft.verdict?.slug) });
   return <span className={`${styles.badge} ${styles[`badge_${b.tone}`]}`}>{b.text}</span>;
 }
 
@@ -78,6 +81,8 @@ function AmazonCheck({ asin, children = 'Open on Amazon' }) {
 
 function DraftCard({ d, onOpen }) {
   const photo = photoFor(d);
+  const { isWaiting } = usePutLiveState();
+  const approved = isWaiting('verdict', d.slug) ? 'Approved' : 'Published';
   return (
     <button type="button" className={styles.card} onClick={() => onOpen(d.id)}>
       <div className={styles.cardPhoto}><Photo src={photo} /></div>
@@ -91,7 +96,7 @@ function DraftCard({ d, onOpen }) {
             Check {d.ratingChecks.length === 1 ? '1 rating' : `${d.ratingChecks.length} ratings`}: {d.ratingChecks.map((r) => `${r.outlet} ${r.short}`).join(', ')}
           </p>
         )}
-        <p className={styles.meta}>{d.status === 'approved' ? `Published ${day(d.approvedAt)}` : `Made ${day(d.createdAt)}`} · cost {money(d.costUsd)}</p>
+        <p className={styles.meta}>{d.status === 'approved' ? `${approved} ${day(d.approvedAt)}` : `Made ${day(d.createdAt)}`} · cost {money(d.costUsd)}</p>
       </div>
     </button>
   );
@@ -474,7 +479,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   const decisions = () => todo.tasks.map((t) => ({ index: t.index, ...choiceFor(t) }));
   const publish = async () => {
     if (todo.tasks.length && !(await act({ action: 'decide', decisions: decisions() }, 'Your choices are saved.'))) return;
-    await act({ action: 'approve', useImage: Boolean(draft.imageCandidate) && useImage }, `Published. ${v.productName} is live in about 1–2 minutes.`);
+    await act({ action: 'approve', useImage: Boolean(draft.imageCandidate) && useImage }, `Approved. ${v.productName} goes live at the next update (daily around ${putLiveTime()}), or press “Put live now” at the top.`);
   };
   const saveChoices = () => act({ action: 'decide', decisions: decisions() }, 'Your choices are saved. Nothing is published yet.');
 
@@ -606,7 +611,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
             </button>
             <p className={styles.publishNote}>
               {todo.publish.recommend === 'publish'
-                ? <>{todo.tasks.length ? `Saves your ${todo.tasks.length === 1 ? 'choice' : `${todo.tasks.length} choices`} above, then ${draft.editOf ? 'updates' : 'puts'}` : draft.editOf ? 'Updates' : 'Puts'} the page {draft.editOf ? '' : 'live '}at buyingverdict.com/reviews/{v.slug} in about 2 minutes. You can still change it later from the Live tab.</>
+                ? <>{todo.tasks.length ? `Saves your ${todo.tasks.length === 1 ? 'choice' : `${todo.tasks.length} choices`} above, then ${draft.editOf ? 'updates' : 'puts'}` : draft.editOf ? 'Updates' : 'Puts'} the page {draft.editOf ? '' : 'live '}at buyingverdict.com/reviews/{v.slug} at the next update (daily around {putLiveTime()}, or “Put live now” at the top). You can still change it later from the Live tab.</>
                 : todo.publish.recommend === 'reject' ? <strong>Recommended: reject it. {todo.publish.reason}</strong> : todo.publish.reason}
             </p>
             <div className={styles.secondaryActions}>
@@ -906,15 +911,18 @@ function Admin() {
   const queue = useQueue();
   const comparisons = useComparisons(signedIn);
   const problemPages = useProblems(signedIn);
+  const putLive = usePutLive(signedIn);
+  const refreshWaiting = putLive.refresh;
 
   const refresh = useCallback(async () => {
     try {
       setList(await api('/api/admin/drafts'));
+      refreshWaiting();
     } catch (err) {
       if (err.status === 401) setSignedIn(false);
       else setError(err.message);
     }
-  }, []);
+  }, [refreshWaiting]);
 
   useEffect(() => {
     api('/api/admin/session').then((d) => setSignedIn(d.signedIn)).catch(() => setSignedIn(false));
@@ -952,7 +960,7 @@ function Admin() {
       {signedIn === null && <p className={styles.hint}>Loading...</p>}
       {signedIn === false && <SignIn onSignedIn={() => setSignedIn(true)} />}
       {signedIn && (
-        <>
+        <PutLiveContext.Provider value={putLive}>
           <header className={styles.topBar}>
             <div>
               <p className={styles.brandMark}>Buying Verdict</p>
@@ -961,6 +969,7 @@ function Admin() {
             <button type="button" className={styles.quiet} onClick={signOut}>Sign out</button>
           </header>
           {error && <p className={styles.error}>{error}</p>}
+          <PutLiveBar state={putLive} onDone={() => Promise.all([refresh(), comparisons.refresh(), problemPages.refresh()])} />
 
           {selected ? (
             <DraftPage key={selected} id={selected} onBack={() => setSelected(null)} onChanged={refresh} onOpen={setSelected} />
@@ -992,7 +1001,7 @@ function Admin() {
               {tab === 'problems' && <ProblemsTab problems={problemPages} />}
             </>
           )}
-        </>
+        </PutLiveContext.Provider>
       )}
     </div>
   );

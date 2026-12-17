@@ -27,9 +27,27 @@ export function basisLine(gate) {
   return `Based on ${experts} and ${owners}`;
 }
 
-// The single status badge on a card or draft page.
-export function statusBadge(draft) {
-  if (draft.status === 'approved') return { text: 'Live', tone: 'live' };
+// Approved files waiting for the next put-live, as "verdict:<slug>" keys.
+export const waitingKeys = (waiting = []) => new Set((waiting || []).map((w) => `${w.kind}:${w.slug}`));
+
+const KIND_WORDS = { verdict: ['verdict', 'verdicts'], photo: ['photo', 'photos'], comparison: ['comparison', 'comparisons'], problems: ['problems page', 'problems pages'] };
+// "2 verdicts and 1 photo"
+export function putLiveSummary(waiting = []) {
+  const counts = {};
+  for (const w of waiting) counts[w.kind] = (counts[w.kind] || 0) + 1;
+  const parts = Object.entries(counts).map(([k, n]) => `${n} ${(KIND_WORDS[k] || [k, `${k}s`])[n === 1 ? 0 : 1]}`);
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0] || 'Nothing';
+}
+
+// The daily put-live cron runs at 13:00 UTC (Vercel may start it up to 59 minutes late), shown in the editor's time.
+export const putLiveTime = (zone) => new Date(Date.UTC(2026, 0, 15, 13)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', ...(zone ? { timeZone: zone } : {}) });
+
+export const WAITING_TEXT = 'Approved, goes live at the next update';
+
+// The single status badge on a card or draft page. `waiting`: approved but
+// not on the site until the next put-live.
+export function statusBadge(draft, { waiting = false } = {}) {
+  if (draft.status === 'approved') return draft.supersededBy || !waiting ? { text: 'Live', tone: 'live' } : { text: WAITING_TEXT, tone: 'check' };
   if (draft.status === 'rejected') return { text: 'Rejected', tone: 'muted' };
   if (draft.status === 'stopped') return { text: 'Stopped', tone: 'blocked' };
   const gate = draft.gate || {};
