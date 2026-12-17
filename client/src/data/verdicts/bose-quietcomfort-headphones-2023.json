@@ -1,0 +1,562 @@
+{
+  "slug": "bose-quietcomfort-headphones-2023",
+  "productName": "Bose QuietComfort Headphones (2023)",
+  "title": "Bose QuietComfort Headphones (2023)",
+  "headline": "Bose QuietComfort Headphones (2023): Comfortable, Strong ANC, but Not Everyone's Best Value",
+  "brand": "Bose",
+  "category": "tech",
+  "subcategory": "headphones",
+  "image": "/images/reviews/bose-quietcomfort-headphones-2023/cover.jpg",
+  "imageAlt": "Bose QuietComfort Headphones (2023), over-ear wireless noise-cancelling headphones",
+  "amazon": {
+    "asin": "B0CCZC9J1V"
+  },
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "verdict": {
+    "summary": "Three of four expert reviews recommend these headphones for their comfort, light build and strong noise cancelling. SoundGuys disagrees on value and hardware, and owner opinion is mixed, with about 46% of 120 owner opinions positive.",
+    "bestFor": [
+      {
+        "text": "People who want very comfortable, light headphones for long wear.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "Listeners who rank noise cancelling above extra features.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "text": "Buyers who can get them on sale. Four owners called them strong value at a discount.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want to switch noise cancelling fully off. That isn't possible.",
+        "sources": [
+          "e1",
+          "o1"
+        ]
+      },
+      {
+        "text": "You want detailed EQ controls in the app.",
+        "sources": [
+          "e2",
+          "e3",
+          "o2"
+        ]
+      },
+      {
+        "text": "You want codecs beyond SBC and AAC.",
+        "sources": [
+          "e4"
+        ]
+      },
+      {
+        "text": "You want Bose's best flagship tech. TechRadar says the QC Ultra is better.",
+        "sources": [
+          "e2"
+        ]
+      },
+      {
+        "text": "You need water resistance or spatial audio.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Tom's Guide, TechRadar and HeadphoneCheck recommend the headphones with scores around 4 out of 5. SoundGuys scores them 7.5/10 but does not recommend them, saying they \"aren't a value buy.\" Reviewers agree on comfort and portability. They split on noise cancelling, battery life and sound tuning.",
+    "points": [
+      {
+        "heading": "Comfort and portability",
+        "text": "All four reviews praise comfort. TechRadar and SoundGuys also highlight portability, and HeadphoneCheck notes the compact design. SoundGuys scores comfort 9/10.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Noise cancelling",
+        "text": "Tom's Guide calls the ANC outstanding. TechRadar calls it great, and HeadphoneCheck calls it very good. SoundGuys lists ANC as a pro but scores it 7.8/10, below average in its lab section.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Sound",
+        "text": "Tom's Guide likes the updated sound profile. SoundGuys scores audio quality 4.8/5 but lists the default tuning and limited EQ as cons. TechRadar also flags limited EQ. HeadphoneCheck notes up to four sound modes.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Battery",
+        "text": "Battery life is rated at up to 24 hours. Tom's Guide says that beats earlier models. TechRadar calls it below average.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Missing features and hardware",
+        "text": "Tom's Guide notes that ANC can't be turned off and there is no spatial audio or touch control. HeadphoneCheck flags SBC and AAC as the only codecs. SoundGuys calls the hardware outdated. TechRadar notes there is no waterproofing.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Price",
+        "text": "TechRadar, SoundGuys and HeadphoneCheck all list cost as a drawback. TechRadar says the QC Ultra is better for those who want flagship tech.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 120,
+    "positiveShare": 46,
+    "reliabilityDeductions": 3,
+    "summary": "The owner data comes from comments on six YouTube videos, about 120 opinions in total. These are unverified comments, not verified purchases. About 46% were positive, so owner opinion is mixed. Sound tuning was the most-discussed complaint, raised by seven owners who disagreed with each other. Most other themes come from only a handful of owners.",
+    "praises": [
+      {
+        "text": "Four owners describe the noise cancelling as strong. One who switched from AirPods Max called it a level above.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "Four owners rate the sound highly. They cite mids, highs, vocals and nicer tuning than the QC45.",
+        "sources": [
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Four owners see them as strong value when bought on sale.",
+        "sources": [
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners prefer the physical buttons to the QC Ultra's touch controls, including for finer volume control.",
+        "sources": [
+          "o1",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners are happy with battery life. One reported about two days of heavy use per charge.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners find them comfortable for hours. One reaches for them over Sony 1000-series headphones.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners appreciate the wind block feature.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "Two owners describe them as well made and durable.",
+        "sources": [
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "One owner praised the Bluetooth multipoint connection.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Seven owners disliked the sound, but for different reasons. Some found it bass-heavy and sibilant, others found the bass weak, and some said it lacked detail.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "Four owners reported fit issues. These included too much clamping force, a slightly loose fit and warm ear cups.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners found the noise cancelling underwhelming. One was upgrading from a Sony 1000XM3, and one found it poor in wind.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Three owners said the materials feel cheap or plasticky.",
+        "sources": [
+          "o1",
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners found battery life weaker than the QC45 or rivals.",
+        "sources": [
+          "o1",
+          "o2",
+          "o6"
+        ]
+      },
+      {
+        "text": "Two owners missed features such as auto-pause on removal and fuller EQ.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "One owner returned them because ANC can't be switched off.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner felt marketing oversold the upgrade over the QC45.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "Three owners reported audio cutting out or connection problems within weeks to a few months, sometimes with crackling.",
+        "sources": [
+          "o2",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "After more than a year, one owner traced a pinging noise on the right side to a vibrating power switch.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Overall recommendation",
+      "text": "Tom's Guide, TechRadar and HeadphoneCheck recommend them. SoundGuys does not, citing cost and outdated hardware.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Noise cancelling",
+      "text": "Tom's Guide calls the ANC outstanding, and TechRadar and HeadphoneCheck rate it highly. SoundGuys scores it 7.8/10, below average in its lab section. Owners are also split: four praised it, while three found it underwhelming.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "o1",
+        "o2",
+        "o3"
+      ]
+    },
+    {
+      "topic": "Battery life",
+      "text": "Tom's Guide says battery life improves on earlier models. TechRadar calls it below average despite the same 24-hour rating. Owners split three and three on this.",
+      "sources": [
+        "e1",
+        "e2",
+        "o1",
+        "o2",
+        "o6"
+      ]
+    },
+    {
+      "topic": "Sound tuning",
+      "text": "Tom's Guide counts the updated sound as a pro. SoundGuys lists the default tuning as a con while still scoring audio quality 4.8/5. Among owners, four praised the sound and seven criticized it in conflicting ways.",
+      "sources": [
+        "e1",
+        "e3",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Battery life",
+      "value": "Up to 24 hours",
+      "source": "s2"
+    },
+    {
+      "label": "Quick charge",
+      "value": "15 minutes gives 2.5 hours",
+      "source": "s2"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.1, range up to 33 feet (10 m)",
+      "source": "s1"
+    },
+    {
+      "label": "Bluetooth profiles",
+      "value": "A2DP, AVRCP, BLE, HFP, HSP",
+      "source": "s1"
+    },
+    {
+      "label": "Codecs",
+      "value": "SBC and AAC only",
+      "source": "e4"
+    },
+    {
+      "label": "Driver size",
+      "value": "40mm",
+      "source": "e2"
+    },
+    {
+      "label": "Weight",
+      "value": "240g",
+      "source": "e2"
+    },
+    {
+      "label": "Water resistance",
+      "value": "None",
+      "source": "e2"
+    },
+    {
+      "label": "Materials",
+      "value": "Metal, plastic, leather (protein)",
+      "source": "s1"
+    },
+    {
+      "label": "Other",
+      "value": "Built-in microphone, rechargeable battery",
+      "source": "s1"
+    },
+    {
+      "label": "In the box",
+      "value": "Carry case, 3.5 mm to 2.5 mm cable, USB-C cable",
+      "source": "s2"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bose QuietComfort Ultra Headphones",
+      "text": "TechRadar says the Ultra is better and suits buyers who want flagship tech. Some owners prefer the cheaper QC's physical buttons to the Ultra's touch controls.",
+      "sources": [
+        "e2",
+        "o1",
+        "o6"
+      ]
+    },
+    {
+      "name": "Bose QuietComfort 45",
+      "text": "HeadphoneCheck suggests it as another option. Tom's Guide frames the 2023 model as a QC45 upgrade with better sound and battery.",
+      "sources": [
+        "e4",
+        "e1"
+      ]
+    },
+    {
+      "name": "More affordable options",
+      "text": "TechRadar notes that cheaper headphones exist for buyers who care most about one specific feature.",
+      "sources": [
+        "e2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Bose QuietComfort Headphones review: A QC45 upgrade with better sound and battery life",
+      "url": "https://www.tomsguide.com/reviews/bose-quietcomfort-headphones",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Alex Bracetti",
+      "published": "2023-10-18",
+      "quote": "Looking like a refreshed QC45, the new design has enough to impress"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Bose QuietComfort Headphones review: flagship noise-cancelling for less, but they're not the best choice for everyone",
+      "url": "https://www.techradar.com/audio/wireless-headphones/bose-quietcomfort-headphones-review",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Becca Caddy",
+      "published": "2025-01-30",
+      "quote": "they're not top-tier, but still solid"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "Bose QuietComfort Headphones review",
+      "url": "https://www.soundguys.com/bose-quietcomfort-headphones-review-99695/",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 7.5,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 7.5/10"
+      },
+      "author": "Christian Thomas",
+      "published": "2025-03-31",
+      "quote": "aren't a value buy"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "HeadphoneCheck",
+      "title": "Bose QuietComfort Headphones Review",
+      "url": "https://www.headphonecheck.com/test/bose-quietcomfort-headphones/",
+      "checked": "2026-12-17",
+      "score": {
+        "value": 4.1,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.1/5"
+      },
+      "author": "Ralf Willke",
+      "published": "2023-09-22",
+      "quote": "Very good noise cancelling"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Bose Support",
+      "title": "QuietComfort Headphones specifications",
+      "url": "https://support.bose.com/article/quietcomfort-headphones-specifications?language=en_US",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "s2",
+      "type": "spec",
+      "outlet": "Bose",
+      "title": "QuietComfort Headphones product page (excerpt)",
+      "url": "https://www.bose.com/p/headphones/quietcomfort-acoustic-noise-cancelling-headphones/QC-HEADPHONEARN.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Vladimir Kostek",
+      "title": "New Bose QuietComfort - Long Term Review (Owner video and 16 owner comments)",
+      "url": "https://www.youtube.com/watch?v=fRbDtZDeXI0",
+      "checked": "2026-12-17",
+      "published": "2024-05-14"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "Bose QuietComfort Headphones Review in FIVE MINUTES! (32 owner comments)",
+      "url": "https://www.youtube.com/watch?v=0viAlaTIT60",
+      "checked": "2026-12-17",
+      "published": "2023-09-30"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Tech Bandicoot",
+      "title": "Bose QuietComfort vs QuietComfort Ultra: Best ANC Headphones? (24 owner comments)",
+      "url": "https://www.youtube.com/watch?v=mVcwygZ34p0",
+      "checked": "2026-12-17",
+      "published": "2024-08-12"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: RecordingNOW",
+      "title": "Bose QuietComfort Review: WORTH IT in 2025? (15 owner comments)",
+      "url": "https://www.youtube.com/watch?v=Yk7cLjAkfyk",
+      "checked": "2026-12-17",
+      "published": "2025-03-22"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "Bose FINALLY made the headphones I've been waiting for... (17 owner comments)",
+      "url": "https://www.youtube.com/watch?v=fEpBchO5bKM",
+      "checked": "2026-12-17",
+      "published": "2026-08-06"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Pauly Perry",
+      "title": "Bose QuietComfort Wireless Headphones Review (15 owner comments)",
+      "url": "https://www.youtube.com/watch?v=t1_pZFj4nJM",
+      "checked": "2026-12-17",
+      "published": "2024-12-05"
+    }
+  ],
+  "imageCredit": "Image: Bose"
+}
