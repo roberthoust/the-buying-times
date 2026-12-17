@@ -1,0 +1,121 @@
+{
+  "slug": "bose-quietcomfort-headphones-2023",
+  "headline": "Bose QuietComfort Headphones (2023) problems: what owners and experts report",
+  "summary": "Sound tuning draws the most owner complaints, though owners disagree on what is wrong with it. Fit, noise cancelling, battery life, build feel and connection dropouts each come from a handful of owners. Experts mostly praise comfort and noise cancelling, but several flag limited EQ, missing features, price and dated hardware.",
+  "titleTopics": [
+    "sound",
+    "fit"
+  ],
+  "problems": [
+    {
+      "heading": "Divisive sound tuning",
+      "text": "Seven owners disliked the sound, but for conflicting reasons. Some found it bass-heavy and sibilant, others found the bass weak, and some said it lacked detail. Four other owners praised the sound, so opinion is split.",
+      "owners": "seven owners",
+      "whoItMatters": "Listeners who are picky about tuning and want to adjust it in detail.",
+      "experts": "mixed",
+      "expertNote": "Tom's Guide counts the updated sound as a pro, while SoundGuys scores audio quality highly but lists the default tuning and limited EQ as cons.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o6",
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Fit and clamping",
+      "text": "Four owners reported fit issues. Complaints include too much clamping force, a slightly loose fit and ear cups that get warm.",
+      "owners": "four owners",
+      "whoItMatters": "People with larger heads or who wear headphones for long sessions in warm conditions.",
+      "experts": "no",
+      "expertNote": "All four expert reviews praise the comfort, and SoundGuys rates it highly.",
+      "sources": [
+        "o1",
+        "o2",
+        "o4",
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Audio cutting out over time",
+      "text": "Three owners reported audio cutting out or connection problems within weeks to a few months, sometimes with crackling. Separately, one owner traced a pinging noise on the right side to a vibrating power switch after more than a year.",
+      "owners": "three owners",
+      "whoItMatters": "Buyers who plan to keep the headphones for a long time and rely on a stable connection.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o2",
+        "o4",
+        "o6"
+      ]
+    },
+    {
+      "heading": "Noise cancelling falls short for some",
+      "text": "Three owners found the noise cancelling underwhelming. One was upgrading from an older Sony model, and one found it poor in wind. Four other owners praised it.",
+      "owners": "three owners",
+      "whoItMatters": "Buyers who choose headphones mainly for the strongest possible noise cancelling, especially outdoors.",
+      "experts": "mixed",
+      "expertNote": "Tom's Guide calls the ANC outstanding and TechRadar and HeadphoneCheck rate it highly, but SoundGuys scores it below average in its lab section.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "text": "Three owners found battery life weaker than the QC45 or rival headphones. Another three owners disagreed, so owners are split on this.",
+      "owners": "three owners",
+      "whoItMatters": "Frequent travelers who go long stretches between charges.",
+      "experts": "mixed",
+      "expertNote": "Tom's Guide says battery life beats earlier models, while TechRadar calls it below average.",
+      "sources": [
+        "o1",
+        "o2",
+        "o6",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "heading": "Plasticky materials",
+      "text": "Three owners said the materials feel cheap or plasticky. This stands out to some given the price.",
+      "owners": "three owners",
+      "whoItMatters": "Buyers who expect a premium feel at this price.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o6"
+      ]
+    },
+    {
+      "heading": "Missing features",
+      "text": "Two owners missed features such as auto-pause when the headphones are removed and a fuller EQ. One more owner returned them because noise cancelling can't be switched off. Experts also note there is no spatial audio, no water resistance and only SBC and AAC codecs.",
+      "owners": "two owners",
+      "whoItMatters": "Buyers who want a full feature set, including an ANC-off mode, detailed EQ or higher-quality codecs.",
+      "experts": "yes",
+      "expertNote": "Tom's Guide notes ANC can't be turned off, TechRadar and SoundGuys flag limited EQ, HeadphoneCheck flags the codec limits and SoundGuys calls the hardware outdated.",
+      "sources": [
+        "o1",
+        "o2",
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    }
+  ],
+  "bottomLine": "Buyers who want precise sound control, an ANC-off option, top codecs or Bose's best flagship tech may be better served elsewhere, and TechRadar points to the QC Ultra for flagship features. Those who mainly want comfortable, portable noise-cancelling headphones can weigh these complaints lightly, since most come from only a handful of owners.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
