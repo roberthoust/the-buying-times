@@ -255,6 +255,12 @@ These use a fake GitHub with both repos (contents API and Git Data API) that cou
 - **Names and wording**: outbox file names are parsed strictly, and the commit message and `/admin` text count each kind.
 - **`vercel.json`** deploys `main` only and runs put-live before IndexNow.
 
+## Best for a use pages (`bestUse.test.js`)
+
+- **The 3-verdict rule**: a page exists only for a use with 3 or more published verdicts, and goes away when one of the three is unpublished.
+- **Ranking and lines**: picks are ranked by score, and each shows its own verdict's "Best for" line with sources that exist.
+- **Slugs, tracking and IndexNow**: addresses are unique, clicks count as `best_use`, and a page is sent to IndexNow when one of its picks is fresh.
+
 ---
 
 ## Fakes
