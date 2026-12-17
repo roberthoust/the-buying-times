@@ -1,0 +1,160 @@
+{
+  "slug": "dyson-v15-detect-cordless-vacuum-vs-dyson-gen5detect",
+  "a": "dyson-v15-detect-cordless-vacuum",
+  "b": "dyson-gen5detect",
+  "headline": "Dyson V15 Detect vs Dyson Gen5detect: Which Dyson Cordless Vacuum Should You Buy?",
+  "summary": "Experts say the Gen5detect has stronger suction, longer low-power runtime and a power button you don't have to hold down. The V15 Detect has far more owner feedback, and that feedback is noticeably happier. Pick the Gen5detect for performance and comfort, or the V15 Detect for a better-documented track record.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "Owner sentiment is stronger. 58% of 129 owner opinions are positive, and 5 long-term owners report years of trouble-free use.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o5"
+      ]
+    },
+    {
+      "text": "It still has class-leading suction. Vacuum Wars gave it a perfect 100 in its sand carpet test, and TechGearLab measured nearly three times its group's average suction.",
+      "sources": [
+        "a:e1",
+        "a:e2"
+      ]
+    },
+    {
+      "text": "TechRadar measured about 18 minutes in Boost. TechGearLab got only 7 minutes at max power from the Gen5detect, and Tom's Guide got about 15 minutes.",
+      "sources": [
+        "a:e3",
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "text": "Reviewers praise its tool kit. Vacuum Wars calls the attachments excellent, and owners like the handheld use and easy-to-clean parts.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o5"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "TechGearLab ranks it #1 of 20 cordless sticks and says its motor out-pulls the V15 Detect.",
+      "sources": [
+        "b:e1"
+      ]
+    },
+    {
+      "text": "It has a single on/off button that stays on, so there is no trigger to hold. Owners of the V15 Detect complain that its hold-down trigger is tiring.",
+      "sources": [
+        "b:o1",
+        "b:o4",
+        "a:o1",
+        "a:o4"
+      ]
+    },
+    {
+      "text": "Testers measured 67 to 70 minutes on low power, and TechGearLab lists a 3.5-hour charge.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3"
+      ]
+    },
+    {
+      "text": "Reviewers call it quiet for its power. Tom's Guide measured 66 dB in Eco.",
+      "sources": [
+        "b:e2",
+        "b:e3"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Suction and deep cleaning",
+      "winner": "b",
+      "text": "Both are among the strongest cordless vacuums the sources have measured. TechGearLab calls the Gen5detect \"one of the most powerful cordless vacuums we've ever tested\" and says it out-pulls the V15 Detect. That direct comparison gives the Gen5detect the edge. The V15 Detect's perfect sand carpet score from Vacuum Wars shows the gap is small.",
+      "sources": [
+        "b:e1",
+        "b:e4",
+        "a:e1",
+        "a:e2"
+      ]
+    },
+    {
+      "heading": "Battery and runtime",
+      "winner": "tie",
+      "text": "The Gen5detect runs longer on low power: 67 to 70 minutes in tests, against about an hour for the V15 Detect. It also charges faster, in 3.5 hours versus four to five. At full power the V15 Detect looks better, with 18 minutes in Boost against 7 to 15 minutes for the Gen5detect. TechGearLab scores the two batteries almost the same, 5.1 for the V15 Detect and 5.0 for the Gen5detect.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "a:e3",
+        "a:e1"
+      ]
+    },
+    {
+      "heading": "Comfort and handling",
+      "winner": "b",
+      "text": "Reviewers call both vacuums heavy, and both are hard to push on carpet. The Gen5detect is listed at 5.0 lb and the V15 Detect at about 6.8 lb, though those figures come from different outlets. The bigger difference is the Gen5detect's stay-on button, which replaces the V15 Detect's hold-down trigger that experts and owners find tiring.",
+      "sources": [
+        "b:e1",
+        "b:e3",
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "b:o1",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Hard floors and the laser",
+      "winner": "tie",
+      "text": "Both use the laser-lit Fluffy Optic head, and multiple outlets praise it on each vacuum. Both also have edge complaints. TechRadar says the Gen5detect's floorhead is weak along edges, and 2 V15 Detect owners say its head leaves debris along baseboards.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:o1",
+        "a:o1",
+        "a:o5"
+      ]
+    },
+    {
+      "heading": "Owner reports and reliability",
+      "winner": "a",
+      "text": "The V15 Detect has 129 owner opinions and 58% are positive. The Gen5detect has only 20 and about 35% are positive, with complaints about customer service, slow parts and early faults. One Gen5detect owner says the unit was replaced twice and repaired at least three times. The V15 Detect is not spotless either: owners report loose bin seals, worn head wheels and early failures.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o4",
+        "a:o5",
+        "b:o1",
+        "b:o3",
+        "b:o5"
+      ]
+    },
+    {
+      "heading": "Value",
+      "winner": "tie",
+      "text": "Price is a knock on both. Every outlet flags the Gen5detect's high price, and TechRadar says cheaper models clean about as well. Two V15 Detect owners found its price hard to justify, even though they liked the vacuum. The Gen5detect also won't reuse attachments or chargers from older Dysons, according to two owners.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "a:o1",
+        "a:o5",
+        "b:o4",
+        "b:o5"
+      ]
+    }
+  ],
+  "bottomLine": "On expert test results, the Gen5detect is the stronger and more comfortable vacuum. The V15 Detect has a much larger and happier owner base, so pick it if a proven track record matters more than the last bit of suction.</br>",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
