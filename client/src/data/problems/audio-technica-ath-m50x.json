@@ -1,0 +1,110 @@
+{
+  "slug": "audio-technica-ath-m50x",
+  "headline": "Audio-Technica ATH-M50x problems: what owners and experts report",
+  "summary": "Owners most often report peeling pads and headband covering, small and shallow earcups, and broken plastic hinges or yokes. Others mention exaggerated bass, strong clamping and weak isolation. Only about half of the 77 owner opinions are positive, though many owners still like the sound and long life.",
+  "titleTopics": [
+    "peeling pads",
+    "small earcups"
+  ],
+  "problems": [
+    {
+      "heading": "Peeling pads and headband",
+      "text": "The synthetic leather on the pads and headband peels and flakes. Some owners saw this within a month, while many saw it after a few years. One owner says Audio-Technica would not help when the pair was just outside the warranty.",
+      "owners": "about 13 owners",
+      "whoItMatters": "Buyers who plan to keep the headphones for years and use them daily.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Small, shallow earcups",
+      "text": "Owners say the earcups are small and shallow, so ears press against the driver. This causes pain after one to two hours. Two owners who wear glasses find them especially uncomfortable.",
+      "owners": "about 10 owners",
+      "whoItMatters": "Glasses wearers, people with larger ears and anyone planning long sessions.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Broken hinges and yokes",
+      "text": "Owners report broken plastic hinges, yokes or fold-stop pieces. The timing ranges from months to years. Some saw the same failure on more than one pair.",
+      "owners": "about 8 owners",
+      "whoItMatters": "Buyers who fold the headphones often or carry them around.",
+      "experts": "no",
+      "expertNote": "The Audio Magazine and SoundGuys praise the folding design and rotating earcups and do not flag breakage.",
+      "sources": [
+        "o4",
+        "o5",
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "heading": "Bass and tuning not neutral",
+      "text": "Some owners find the bass exaggerated or not ideal for mixing, and one found the treble harsh on some songs. Experts disagree on the balance. TechRadar warns not to expect \"the totally neutral sound of a studio monitor.\"",
+      "owners": "about 7",
+      "whoItMatters": "Buyers who want a strictly neutral reference for mixing.",
+      "experts": "mixed",
+      "expertNote": "TechRadar hears lively, brighter upper mids and What Hi-Fi? notes a slight lean to the low end, while SoundGuys lists too little low end and The Audio Magazine calls the balance sensible.",
+      "sources": [
+        "o4",
+        "o5",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "heading": "Strong clamping and heavy feel",
+      "text": "Owners report a strong clamp and thin headband padding, leading to soreness or headaches. A few owners also find the headphones heavy.",
+      "owners": "about 6 owners",
+      "whoItMatters": "Anyone sensitive to head pressure or wearing headphones for hours at a time.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o3",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Weak isolation",
+      "text": "Experts find the isolation weak, with some sound leakage. SoundGuys measures no isolation in the lows.",
+      "owners": null,
+      "whoItMatters": "Commuters, office users and drummers or others near loud sources.",
+      "experts": "yes",
+      "expertNote": "The Audio Magazine advises against them where very high isolation is needed.",
+      "sources": [
+        "e4",
+        "e5"
+      ]
+    },
+    {
+      "heading": "Proprietary cable, no mic",
+      "text": "TechRadar and SoundGuys list the proprietary cable connection as a downside. One owner notes there is no mic and the carry bag offers little protection.",
+      "owners": null,
+      "whoItMatters": "Buyers who want standard cables, a mic or a protective case.",
+      "experts": "yes",
+      "expertNote": "Both TechRadar and SoundGuys name the proprietary cable connection as a con.",
+      "sources": [
+        "e2",
+        "e4",
+        "o1"
+      ]
+    }
+  ],
+  "bottomLine": "Glasses wearers, long-session users, travelers needing isolation and anyone wanting a neutral mixing reference should look elsewhere. Buyers after a lively sound for shorter sessions may accept the trade-offs, but should watch the pads and hinges over time.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
