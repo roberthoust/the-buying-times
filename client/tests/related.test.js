@@ -28,6 +28,6 @@ test('related: comparisons with this product, its guide, and the 2 best other ve
 test('related: a comparison whose other product is unpublished is left out; nothing at all shows nothing', () => {
   const lonely = { slug: 'lonely', subcategory: 'nothing-else', productName: 'Lonely', computed: { score: 7 } };
   const r = relatedReading(lonely, { verdicts: [lonely], comparisons: [{ slug: 'lonely-vs-gone', a: 'lonely', b: 'gone' }], guides });
-  assert.deepEqual(r, { comparisons: [], guide: null, verdicts: [] });
+  assert.deepEqual(r, { problems: null, comparisons: [], guide: null, verdicts: [] });
   assert.equal(hasRelated(r), false);
 });

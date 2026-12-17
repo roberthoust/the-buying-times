@@ -16,6 +16,8 @@ const LOCAL_VERDICTS = path.join(ROOT, 'src', 'data', 'verdicts');
 const VERDICT_PATH = (slug) => `client/src/data/verdicts/${slug}.json`;
 const LOCAL_COMPARISONS = path.join(ROOT, 'src', 'data', 'comparisons');
 const COMPARISON_PATH = (slug) => `client/src/data/comparisons/${slug}.json`;
+const LOCAL_PROBLEMS = path.join(ROOT, 'src', 'data', 'problems');
+const PROBLEMS_PATH = (slug) => `client/src/data/problems/${slug}.json`;
 
 const SAFE_ID = /^[a-z0-9-]+$/;
 const checkId = (id) => {
@@ -193,6 +195,27 @@ export function createStore({ fetchImpl = fetch } = {}) {
       async getPublishedComparison(slug) {
         return (await ghGetFile(siteRepo, COMPARISON_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
       },
+      // "Common problems" articles: drafts in the drafts repo under problems/,
+      // published ones in client/src/data/problems/ on the site.
+      async saveProblems(draft) {
+        await ghPutFile(draftsRepo, `problems/${checkId(draft.id)}.json`, draft, `Problems page: ${draft.problems.slug} (${draft.status})`, fetchImpl);
+        return draft;
+      },
+      async getProblems(id) {
+        return (await ghGetFile(draftsRepo, `problems/${checkId(id)}.json`, fetchImpl))?.data || null;
+      },
+      async listProblems() {
+        const files = (await gh('GET', `/repos/${draftsRepo}/contents/problems`, null, fetchImpl)) || [];
+        const all = await Promise.all(files.filter((f) => f.name.endsWith('.json')).map((f) => this.getProblems(f.name.slice(0, -5))));
+        return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      },
+      async publishProblems(p) {
+        await ghPutFile(siteRepo, PROBLEMS_PATH(checkId(p.slug)), p, `Publish problems page: ${p.slug}`, fetchImpl, branch);
+        return { where: `${siteRepo}@${branch}/${PROBLEMS_PATH(p.slug)}` };
+      },
+      async getPublishedProblems(slug) {
+        return (await ghGetFile(siteRepo, PROBLEMS_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
+      },
       async getQueue() {
         return (await ghGetFile(draftsRepo, 'queue.json', fetchImpl))?.data || [];
       },
@@ -278,6 +301,28 @@ export function createStore({ fetchImpl = fetch } = {}) {
     },
     async getPublishedComparison(slug) {
       return readJson(path.join(LOCAL_COMPARISONS, `${checkId(slug)}.json`));
+    },
+    async saveProblems(draft) {
+      await mkdir(path.join(LOCAL_DRAFTS, 'problems'), { recursive: true });
+      await writeFile(path.join(LOCAL_DRAFTS, 'problems', `${checkId(draft.id)}.json`), toJson(draft));
+      return draft;
+    },
+    async getProblems(id) {
+      return readJson(path.join(LOCAL_DRAFTS, 'problems', `${checkId(id)}.json`));
+    },
+    async listProblems() {
+      const names = await readdir(path.join(LOCAL_DRAFTS, 'problems')).catch(() => []);
+      const all = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => this.getProblems(n.slice(0, -5))));
+      return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    },
+    async publishProblems(p) {
+      await mkdir(LOCAL_PROBLEMS, { recursive: true });
+      const file = path.join(LOCAL_PROBLEMS, `${checkId(p.slug)}.json`);
+      await writeFile(file, toJson(p));
+      return { where: file };
+    },
+    async getPublishedProblems(slug) {
+      return readJson(path.join(LOCAL_PROBLEMS, `${checkId(slug)}.json`));
     },
     async getQueue() {
       try {

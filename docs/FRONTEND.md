@@ -15,6 +15,7 @@ All routes are defined in `client/src/App.jsx`.
 | `/compare`, `/compare/:a-vs-:b` | `Compare` | `/compare` lists the published comparison articles; `/compare/<a>-vs-<b>` shows one (`ComparisonArticle`). The same pair written the other way round redirects to the article, and a pair with no article redirects to the list. Data: `src/data/comparisons/*.json` |
 | `/how-we-make-verdicts` | `HowWeMakeVerdicts` | The method, the score formula, the honesty rules and how the site makes money |
 | `/guides` | `Guides` | Lists the "Best X" guides |
+| `/problems/:slug` | `Problems` | "Common problems" article for one product (`ProblemsArticle`): each problem with owner count (out of the verdict's total owner opinions), who it matters to and whether experts saw it, a note that these are owner reports and not failure statistics, then a link to the verdict and its price button. `Article` + `BreadcrumbList` JSON-LD; title from `problemsTitle()` (65 characters max). A product without one redirects to its verdict. Data: `src/data/problems/*.json` |
 | `/best/:subcategory` | `Best` | Every verdict of one product type, ranked by score, with a quick-picks list, best for / skip if, and links to comparisons between them. Built by `src/lib/best.js` for any subcategory with at least 2 verdicts |
 | `/about`, `/contact`, `/privacy` | `About`, `Contact`, `Privacy` | Static pages. The contact form posts to `/api/contact` |
 | `/admin` | `Admin` (lazy-loaded) | The editor page. See [Editor guide](EDITOR-GUIDE.md) and [API reference](API.md) |
@@ -30,14 +31,14 @@ All routes are defined in `client/src/App.jsx`.
 1. **Header**: category breadcrumb, headline, evidence line ("Based on 5 expert reviews and 23 owner opinions"), update date, affiliate disclosure, the **Check price on Amazon** button, and the product photo with its credit.
 2. **The Verdict**: score badge, Buy / Consider / Skip label, summary, *Best for* and *Skip if*. When the score is preliminary, the page says so and shows how many owner opinions are still needed.
 3. **What experts say**: points with source references, plus each review's score and how it was read (published score, or the editor's reading of the review).
-4. **What owners say**: summary, praises, complaints and problems over time, with the share of positive opinions once there are at least 20.
+4. **What owners say**: summary, praises, complaints and problems over time, with the share of positive opinions once there are at least 20. When the product has a common problems page, a link to it follows.
 5. **From our editor** (optional): the editor's own first-hand notes when they own the product, clearly marked as not AI-written.
 6. **Where they disagree**.
 7. **Sidebar**: specs, alternatives and a second price button. An alternative with a `slug` of a published verdict gets a "Read our verdict" link with that verdict's score; one with an `asin` gets a small "Check price" button (placement `alternative`).
 8. **Sources**: every source with outlet, title, date and the date it was checked. Claims link to these as `[1]`, `[2]` (`components/Refs.jsx`).
 9. **Footer**: the AI and editor transparency note, and the affiliate disclosure again.
 
-Between the main columns and **Sources** sits **Related reading** (only when there is something to show): comparison articles that include the product, the `/best/<type>` guide for its subcategory, and up to 2 other verdicts of the same subcategory, highest score first. It is built in code from published data by `src/lib/related.js` (`components/RelatedReading.jsx`).
+Between the main columns and **Sources** sits **Related reading** (only when there is something to show): the product's common problems page, comparison articles that include the product, the `/best/<type>` guide for its subcategory, and up to 2 other verdicts of the same subcategory, highest score first. It is built in code from published data by `src/lib/related.js` (`components/RelatedReading.jsx`).
 
 If the slug matches an older review from `src/data/legacy/`, the page shows a short "being rebuilt" placeholder (`LegacyReview`, `noindex`) instead of a 404.
 
@@ -94,8 +95,8 @@ Every outbound store link on the site is a `CheckPriceButton`, and every click o
 | Event | Parameter | Example | Meaning |
 |---|---|---|---|
 | `affiliate_click` | `product` | `jbl-flip-6` | Verdict slug of the product |
-| | `placement` | `header`, `verdict_box`, `after_owners`, `sidebar`, `sticky_bar`, `card`, `comparison`, `best` | Which button on the page |
-| | `page_type` | `verdict`, `verdict_list`, `comparison`, `best_guide`, `home`, `other` | Which kind of page, from the URL |
+| | `placement` | `header`, `verdict_box`, `after_owners`, `sidebar`, `sticky_bar`, `card`, `comparison`, `best`, `alternative`, `problems_end` | Which button on the page |
+| | `page_type` | `verdict`, `verdict_list`, `comparison`, `best_guide`, `problems`, `home`, `other` | Which kind of page, from the URL |
 
 The event is sent with `transport_type: 'beacon'`, so it still arrives after the visitor leaves for Amazon and never delays the link. If analytics isn't loaded (blocked, or during the prerender) the click goes through and nothing is sent. No personal data is in the event. To see `product`, `placement` and `page_type` in GA4 reports, register them once as event-scoped custom dimensions (Admin > Custom definitions).
 

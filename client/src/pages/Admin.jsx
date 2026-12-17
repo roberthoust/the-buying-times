@@ -1,5 +1,5 @@
 // /admin: the editor's review page. Nothing publishes without an approval here.
-// Layout: tabs (Ready for you / Live / Stopped / Research queue / Comparisons) with cards;
+// Layout: tabs (Ready for you / Live / Stopped / Research queue / Comparisons / Problem pages) with cards;
 // a card opens the draft page, which leads with a "before you publish"
 // checklist and one obvious action. Technical details sit under "Details".
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -9,6 +9,8 @@ import { BUCKETS, basisLine, bucketOf, photoFor, statusBadge, stoppedReason, tas
 import { editableItems } from '../lib/fixes.js';
 import ComparisonsTab from './admin/ComparisonsTab.jsx';
 import { useComparisons } from './admin/useComparisons.js';
+import ProblemsTab from './admin/ProblemsTab.jsx';
+import { useProblems } from './admin/useProblems.js';
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -903,6 +905,7 @@ function Admin() {
   const [error, setError] = useState('');
   const queue = useQueue();
   const comparisons = useComparisons(signedIn);
+  const problemPages = useProblems(signedIn);
 
   const refresh = useCallback(async () => {
     try {
@@ -935,6 +938,7 @@ function Admin() {
     stopped: (queue.items || []).filter((q) => q.status === 'failed').length + drafts.filter((d) => bucketOf(d) === 'stopped').length,
     queue: (queue.items || []).filter((q) => q.status === 'queued' || q.status === 'running').length,
     comparisons: (comparisons.items || []).filter((d) => d.status === 'pending').length,
+    problems: (problemPages.items || []).filter((d) => d.status === 'pending').length,
   };
   const shown = drafts.filter((d) => bucketOf(d) === tab);
 
@@ -985,6 +989,7 @@ function Admin() {
               {tab === 'stopped' && <StoppedTab queue={queue} drafts={drafts.filter((d) => bucketOf(d) === 'stopped')} onChanged={refresh} />}
               {tab === 'queue' && <QueueTab queue={queue} />}
               {tab === 'comparisons' && <ComparisonsTab comparisons={comparisons} />}
+              {tab === 'problems' && <ProblemsTab problems={problemPages} />}
             </>
           )}
         </>

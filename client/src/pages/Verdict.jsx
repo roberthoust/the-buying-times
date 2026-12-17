@@ -9,6 +9,7 @@ import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement, redirectFor } from '../lib/verdicts';
 import { bestGuideFor } from '../lib/best';
 import { comparisonsFor, otherSide } from '../lib/comparisons';
+import { getProblems } from '../lib/problems';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
 import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd, subcategoryName, verdictTitle } from '../lib/site';
 import LegacyReview from './LegacyReview';
@@ -198,6 +199,11 @@ export default function Verdict() {
                 <h3>Common problems over time</h3>
                 <ClaimList items={v.owners.problemsOverTime} index={index} />
               </>
+            )}
+            {getProblems(v.slug) && (
+              <p className={styles.problemsLink}>
+                <Link to={`/problems/${v.slug}`}>Read every common {v.productName} problem owners report, and who it matters to →</Link>
+              </p>
             )}
           </section>
 

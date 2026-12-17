@@ -23,6 +23,7 @@
 
 ## Built from the verdicts
 
+- **Common problems pages** (`/problems/<slug>`): `npm run problems` writes what owners and experts report going wrong with one product, from its published verdict only (about $0.10). Owner counts are shown next to the total owner opinions, and code rejects any citation, count or number the verdict doesn't contain. Only products with enough evidence qualify, and an editor approves each one in `/admin`.
 - **Comparison articles** (`/compare/<a>-vs-<b>`): `npm run compare` writes an "A vs B" article from two published verdicts in one Claude call (about $0.10). Every reason cites a source from the two verdicts, and code rejects any citation that doesn't exist. An editor approves each one in `/admin`.
 - **Best picks** (`/best/<type>`): every product type with two or more verdicts gets a ranked guide, built by code from the verdicts alone, so it updates itself as verdicts are published.
 
