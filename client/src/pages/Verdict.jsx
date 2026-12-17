@@ -9,7 +9,7 @@ import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement,
 import { bestGuideFor } from '../lib/best';
 import { comparisonsFor, otherSide } from '../lib/comparisons';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
-import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd, subcategoryName } from '../lib/site';
+import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd, subcategoryName, verdictTitle } from '../lib/site';
 import LegacyReview from './LegacyReview';
 import PageNotFound from './PageNotFound';
 import styles from './Verdict.module.css';
@@ -73,7 +73,7 @@ export default function Verdict() {
 
   return (
     <article className={`page ${styles.article}`}>
-      <Seo title={`${v.productName} review: the verdict`} description={description} path={path} image={v.image} type="article" jsonLd={[jsonLd, breadcrumbs]} />
+      <Seo fullTitle={verdictTitle({ productName: v.productName, brand: v.brand, score: c.score, label: c.label })} description={description} path={path} image={v.image} type="article" jsonLd={[jsonLd, breadcrumbs]} />
 
       {/* 1. Headline, image, price button */}
       <header className={styles.header}>
