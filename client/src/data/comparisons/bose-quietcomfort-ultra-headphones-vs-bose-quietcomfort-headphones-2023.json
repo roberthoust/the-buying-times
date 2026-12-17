@@ -1,0 +1,197 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones-vs-bose-quietcomfort-headphones-2023",
+  "a": "bose-quietcomfort-ultra-headphones",
+  "b": "bose-quietcomfort-headphones-2023",
+  "headline": "Bose QuietComfort Ultra Headphones vs Bose QuietComfort Headphones (2023)",
+  "summary": "The QC Ultra has the stronger noise cancelling and more features, including aptX Lossless support. The cheaper-positioned QuietComfort (2023) is about as comfortable, keeps physical buttons and gets warmer owner feedback, but drops extras like spatial audio and better codecs. Neither wins for everyone: the right pick depends on how much the best noise cancelling is worth to you.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You want the strongest noise cancelling. Every expert review rates it at or near best in class, and Tom's Guide estimated about 95% of unwanted sound silenced.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You commute or fly a lot. SoundGuys measured bus, train and plane noise cut by about 87%.",
+      "sources": [
+        "a:e4"
+      ]
+    },
+    {
+      "text": "Your phone supports Snapdragon Sound. The Ultra can use aptX Lossless, while the QuietComfort is limited to SBC and AAC.",
+      "sources": [
+        "a:e4",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You want spatial audio. The Ultra has Immersive Audio, though most experts call it a weakness for music. The QuietComfort has no spatial audio at all.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e1"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You want light, comfortable headphones without paying for flagship extras. All four expert reviews praise its comfort.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You prefer physical buttons. Three owners like them better than the QC Ultra's touch controls, and about 10 Ultra owners criticize the Ultra's controls.",
+      "sources": [
+        "b:o1",
+        "b:o6",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o6"
+      ]
+    },
+    {
+      "text": "You can catch a sale. Four owners call it strong value at a discount.",
+      "sources": [
+        "b:o2",
+        "b:o4"
+      ]
+    },
+    {
+      "text": "You care about owner satisfaction. About 46% of its owner opinions are positive, against about 34% for the Ultra.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:o6",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "a:o5",
+        "a:o6"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "a",
+      "text": "All four Ultra reviews rate its noise cancelling best in class or close to it. The QuietComfort gets high marks from Tom's Guide, TechRadar and HeadphoneCheck. SoundGuys, however, scores it 7.8/10, below average in its lab section, and owners split four to three on it. The Ultra wins with no expert dissent.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "b:o1",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "heading": "Comfort and fit",
+      "winner": "tie",
+      "text": "Experts love the comfort of both. What Hi-Fi? gives the Ultra 5/5, and SoundGuys gives the QuietComfort 9/10. The two weigh about the same at 250 g and 240 g. Each also draws owner complaints about clamping or loose fit, so no clear winner.",
+      "sources": [
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o6",
+        "b:o1",
+        "b:o2",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Sound and EQ",
+      "winner": "tie",
+      "text": "TechRadar and What Hi-Fi? give the Ultra top marks for sound, but Tom's Guide needed EQ tweaks. SoundGuys scores the QuietComfort 4.8/5 for audio while disliking its default tuning. Both are criticized for limited EQ, and owners of both argue about too much or too little bass.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "tie",
+      "text": "Both are rated at 24 hours, and critics call that middling for each. SoundGuys measured the Ultra at 27 hours 37 minutes. Tom's Guide says the QuietComfort beats earlier Bose models, while TechRadar calls it below average. Same rating, same grumbling.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "heading": "Features and connectivity",
+      "winner": "a",
+      "text": "The Ultra adds Snapdragon Sound with aptX Lossless, Immersive Audio and multipoint, though it lacks USB-C audio. The QuietComfort sticks to SBC and AAC, has no spatial audio, and its noise cancelling can't be switched fully off. SoundGuys calls its hardware outdated.",
+      "sources": [
+        "a:e4",
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e3",
+        "b:e4"
+      ]
+    },
+    {
+      "heading": "Owner experience",
+      "winner": "b",
+      "text": "About 46% of QuietComfort owner opinions are positive, against about 34% for the Ultra. Ultra owners report thumping while walking, hiss, and controls they dislike, and some warranty replacements had the same issues. Note that part of the Ultra owner data covers the second-generation model.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:o6",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "a:o5",
+        "a:o6"
+      ]
+    }
+  ],
+  "bottomLine": "Buy the QC Ultra if top-tier noise cancelling and aptX Lossless matter most and you can live with its quirks. Buy the QuietComfort, ideally on sale, if you mainly want comfortable, quiet headphones with real buttons and fewer owner complaints.",
+  "published": "2026-12-17",
+  "updated": "2026-12-17"
+}
