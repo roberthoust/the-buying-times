@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
+import ComparisonCard from '../components/ComparisonCard';
 import { AffiliateDisclosure } from '../components/Notices';
 import { LogoMark } from '../components/Logo';
 import { getAllVerdicts } from '../lib/verdicts';
 import { getBestGuides } from '../lib/best';
+import { getAllComparisons } from '../lib/comparisons';
 import { CATEGORIES, ORGANIZATION_LD, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from '../lib/site';
 import styles from './Home.module.css';
 
 export default function Home() {
   const verdicts = getAllVerdicts();
+  const comparisons = getAllComparisons();
   const counts = verdicts.reduce((acc, v) => ({ ...acc, [v.category]: (acc[v.category] || 0) + 1 }), {});
 
   return (
@@ -60,6 +63,18 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {comparisons.length > 0 && (
+        <section className="page">
+          <div className={styles.sectionHead}>
+            <h2>Head to head</h2>
+            <Link to="/compare">All comparisons</Link>
+          </div>
+          <ul className={styles.comparisons}>
+            {comparisons.slice(0, 4).map((c) => <li key={c.slug}><ComparisonCard c={c} /></li>)}
+          </ul>
         </section>
       )}
 

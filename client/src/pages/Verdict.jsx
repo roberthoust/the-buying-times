@@ -4,6 +4,7 @@ import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import Refs from '../components/Refs';
 import CheckPriceButton from '../components/CheckPriceButton';
 import StickyPriceBar from '../components/StickyPriceBar';
+import RelatedReading from '../components/RelatedReading';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement, redirectFor } from '../lib/verdicts';
 import { bestGuideFor } from '../lib/best';
@@ -294,6 +295,9 @@ export default function Verdict() {
           </div>
         </aside>
       </div>
+
+      {/* Related reading: comparisons, the Best guide, similar verdicts */}
+      <RelatedReading v={v} />
 
       {/* 7. Sources */}
       <section className={styles.section} aria-labelledby="sources">

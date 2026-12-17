@@ -1,10 +1,3 @@
 .head { padding: 2.5rem 0 1.5rem; }
 .head h1 { font-family: var(--font-serif); color: var(--brand); margin: 0.4rem 0 0.5rem; }
 .list { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
-.card { display: flex; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; height: 100%; box-sizing: border-box; }
-.card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-.card strong { display: block; margin-bottom: 0.25rem; }
-.pair { display: flex; flex: none; }
-.pair img { width: 72px; height: 72px; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px; box-sizing: border-box; }
-.pair img + img { margin-left: -14px; }
-.headline { color: var(--ink-soft); font-size: 0.92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
