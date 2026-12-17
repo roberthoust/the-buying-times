@@ -19,7 +19,7 @@ Every published product is a JSON file in `client/src/data/verdicts/<slug>.json`
 | `owners` | object | `opinionsCount`, `positiveShare` (0 to 100, or `null`), `reliabilityDeductions` (0 to 10), `summary`, `praises[]`, `complaints[]`, `problemsOverTime[]` |
 | `disagreements` | array | `{ topic, text, sources }` |
 | `specs` | array | `{ label, value, source }` |
-| `alternatives` | array | `{ name, text, sources, slug? }` |
+| `alternatives` | array | `{ name, text, sources, slug?, asin? }`. `slug` is the alternative's own verdict on this site: when that verdict is published the page links its name and shows "Read our verdict" with its score. `asin` (10 characters, from Amazon) adds a small "Check price" button with the affiliate tag. Both are optional and filled in by hand; the pipeline doesn't write them, so a rebuilt verdict needs them added again |
 | `sources` | array (at least 1) | See below |
 | `editorNotes` | optional | The editor's first-hand notes. Allowed through by `.passthrough()` |
 

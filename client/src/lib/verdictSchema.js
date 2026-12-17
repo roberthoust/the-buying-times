@@ -51,7 +51,15 @@ export const VerdictSchema = z.object({
   }),
   disagreements: z.array(z.object({ topic: z.string(), text: z.string(), sources: z.array(z.string()).min(1) })),
   specs: z.array(z.object({ label: z.string(), value: z.string(), source: z.string() })),
-  alternatives: z.array(z.object({ name: z.string(), text: z.string(), sources: z.array(z.string()).min(1), slug: z.string().optional() })),
+  // slug: the alternative's own verdict on this site, linked when published.
+  // asin: its Amazon product, for a small "Check price" link. Both optional.
+  alternatives: z.array(z.object({
+    name: z.string(),
+    text: z.string(),
+    sources: z.array(z.string()).min(1),
+    slug: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    asin: z.string().regex(/^[A-Z0-9]{10}$/).optional(),
+  })),
   sources: z.array(SourceSchema).min(1),
 }).passthrough();
 

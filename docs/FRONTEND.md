@@ -33,7 +33,7 @@ All routes are defined in `client/src/App.jsx`.
 4. **What owners say**: summary, praises, complaints and problems over time, with the share of positive opinions once there are at least 20.
 5. **From our editor** (optional): the editor's own first-hand notes when they own the product, clearly marked as not AI-written.
 6. **Where they disagree**.
-7. **Sidebar**: specs, alternatives and a second price button.
+7. **Sidebar**: specs, alternatives and a second price button. An alternative with a `slug` of a published verdict gets a "Read our verdict" link with that verdict's score; one with an `asin` gets a small "Check price" button (placement `alternative`).
 8. **Sources**: every source with outlet, title, date and the date it was checked. Claims link to these as `[1]`, `[2]` (`components/Refs.jsx`).
 9. **Footer**: the AI and editor transparency note, and the affiliate disclosure again.
 
