@@ -532,7 +532,8 @@
       "sources": [
         "e1",
         "e3"
-      ]
+      ],
+      "slug": "sony-wh-1000xm6"
     },
     {
       "name": "Bose QuietComfort Ultra",
@@ -540,7 +541,8 @@
       "sources": [
         "e1",
         "e2"
-      ]
+      ],
+      "slug": "bose-quietcomfort-ultra-headphones"
     },
     {
       "name": "Sennheiser Momentum 4 Wireless",

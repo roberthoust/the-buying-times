@@ -259,15 +259,29 @@ export default function Verdict() {
           </section>
           <section className={styles.card} aria-labelledby="alts">
             <h2 id="alts" className={styles.sideHeading}>Alternatives to consider</h2>
-            {v.alternatives.map((a) => (
-              <div key={a.name} className={styles.alt}>
-                <h3>{a.slug ? <Link to={`/reviews/${a.slug}`}>{a.name}</Link> : a.name}</h3>
-                <p>
-                  {a.text}
-                  <Refs ids={a.sources} index={index} />
-                </p>
-              </div>
-            ))}
+            {v.alternatives.map((a) => {
+              // Linked only while that verdict is published, so a link never 404s.
+              const ours = a.slug && getVerdict(a.slug);
+              return (
+                <div key={a.name} className={styles.alt}>
+                  <h3>{ours ? <Link to={`/reviews/${a.slug}`}>{a.name}</Link> : a.name}</h3>
+                  <p>
+                    {a.text}
+                    <Refs ids={a.sources} index={index} />
+                  </p>
+                  {(ours || a.asin) && (
+                    <div className={styles.altLinks}>
+                      {ours && (
+                        <Link to={`/reviews/${a.slug}`} className={styles.altVerdict}>
+                          Read our verdict ({ours.computed.score !== null ? `${ours.computed.score.toFixed(1)}/10, ` : ''}{ours.computed.label || 'no score yet'}) →
+                        </Link>
+                      )}
+                      {a.asin && <CheckPriceButton amazon={{ asin: a.asin }} slug={a.slug || a.name} placement="alternative" small />}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </section>
           {bestGuideFor(v) && (
             <section className={styles.card} aria-labelledby="best">
