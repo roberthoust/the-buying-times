@@ -1,5 +1,6 @@
 import { NavLink, Link } from 'react-router-dom';
 import Logo from './Logo';
+import SearchBox from './SearchBox';
 import styles from './NavBar.module.css';
 
 const links = [
@@ -17,17 +18,20 @@ export default function NavBar() {
         <Link to="/" className={styles.brand} aria-label="Buying Verdict home">
           <Logo />
         </Link>
-        <nav aria-label="Main">
-          <ul className={styles.links}>
-            {links.map((l) => (
-              <li key={l.to}>
-                <NavLink to={l.to} className={({ isActive }) => (isActive ? styles.active : undefined)}>
-                  {l.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={styles.right}>
+          <nav aria-label="Main">
+            <ul className={styles.links}>
+              {links.map((l) => (
+                <li key={l.to}>
+                  <NavLink to={l.to} className={({ isActive }) => (isActive ? styles.active : undefined)}>
+                    {l.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <SearchBox clearOnGo />
+        </div>
       </div>
     </header>
   );

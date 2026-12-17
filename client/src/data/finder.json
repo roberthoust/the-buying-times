@@ -1,0 +1,38 @@
+{
+  "_about": "Product finder use tags, assigned by hand. Each pick names a verdict and the index of the 'Best for' line that supports the tag; tests check that every line exists. Edit when verdicts are added or rebuilt.",
+  "headphones": {
+    "question": "What will you use them for most?",
+    "uses": [
+      { "id": "travel", "label": "Commuting and travel", "picks": { "bose-quietcomfort-ultra-headphones": 1, "sony-wh-1000xm5": 0, "sony-wh-1000xm6": 0 } },
+      { "id": "noise", "label": "Blocking out noise", "picks": { "bose-quietcomfort-ultra-headphones": 0, "bose-quietcomfort-headphones-2023": 1, "anker-soundcore-space-one": 0 } },
+      { "id": "comfort", "label": "Long listening sessions", "picks": { "bose-quietcomfort-headphones-2023": 0, "bose-quietcomfort-ultra-headphones": 2 } },
+      { "id": "sound", "label": "Music and sound quality", "picks": { "sony-wh-1000xm6": 1, "audio-technica-ath-m50x": 1, "sony-wh-1000xm5": 3, "anker-soundcore-space-one": 1 } },
+      { "id": "calls", "label": "Lots of calls", "picks": { "sony-wh-1000xm5": 1 } },
+      { "id": "devices", "label": "Switching between devices", "picks": { "sony-wh-1000xm6": 3, "sony-wh-1000xm5": 2, "anker-soundcore-space-one": 2 } },
+      { "id": "studio", "label": "Recording and studio work", "picks": { "audio-technica-ath-m50x": 0 } },
+      { "id": "budget", "label": "Spending less", "picks": { "anker-soundcore-space-one": 0, "bose-quietcomfort-headphones-2023": 2 } }
+    ]
+  },
+  "air-fryers": {
+    "question": "What matters most in your kitchen?",
+    "uses": [
+      { "id": "family", "label": "Cooking for a family", "picks": { "cosori-turboblaze-air-fryer-6-qt": 0 } },
+      { "id": "small", "label": "One or two people, or a small kitchen", "picks": { "ninja-crispi-4-in-1-glass-air-fryer-fn101": 0, "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase": 2 } },
+      { "id": "cleanup", "label": "Easy cleanup", "picks": { "ninja-crispi-4-in-1-glass-air-fryer-fn101": 1, "cosori-turboblaze-air-fryer-6-qt": 3 } },
+      { "id": "quiet", "label": "Quiet cooking", "picks": { "cosori-turboblaze-air-fryer-6-qt": 1, "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase": 3 } },
+      { "id": "crispy", "label": "Crispy, evenly browned food", "picks": { "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase": 1 } },
+      { "id": "versatile", "label": "More than air frying", "picks": { "cosori-turboblaze-air-fryer-6-qt": 2, "ninja-crispi-4-in-1-glass-air-fryer-fn101": 2 } }
+    ]
+  },
+  "speakers": {
+    "question": "Where will you use it?",
+    "uses": [
+      { "id": "outdoor", "label": "Outdoors, beach or pool", "picks": { "jbl-flip-6": 0, "jbl-charge-5": 1 } },
+      { "id": "party", "label": "Room-filling sound to carry around", "picks": { "jbl-charge-5": 0 } },
+      { "id": "battery", "label": "Long battery life", "picks": { "jbl-charge-5": 2 } },
+      { "id": "small", "label": "Clear sound from a small speaker", "picks": { "jbl-flip-6": 1 } },
+      { "id": "stereo", "label": "Pairing two speakers", "picks": { "jbl-flip-6": 2, "jbl-charge-5": 4 } },
+      { "id": "studio", "label": "Mixing and recording at a desk", "picks": { "yamaha-hs8": 0 } }
+    ]
+  }
+}

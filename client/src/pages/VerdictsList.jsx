@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
+import SearchBox from '../components/SearchBox';
 import { AffiliateDisclosure } from '../components/Notices';
 import { getAllVerdicts, getVerdictsIn } from '../lib/verdicts';
 import { getBestGuide } from '../lib/best';
@@ -31,6 +32,11 @@ export default function VerdictsList() {
             {Object.entries(cat.subcategories).filter(([key]) => key === subcategory || getVerdictsIn(category, key).length).map(([key, name]) => (
               <Link key={key} to={`/category/${category}/${key}`} className={key === subcategory ? styles.chipActive : styles.chip}>{name}</Link>
             ))}
+          </div>
+        )}
+        {!cat && (
+          <div className={styles.search}>
+            <SearchBox large />
           </div>
         )}
         {!cat && (
