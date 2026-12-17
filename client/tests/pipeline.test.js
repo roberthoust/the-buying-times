@@ -551,3 +551,13 @@ test('"hands-on" is only a testing claim when it says so', async () => {
   assert.ok(!verdictProblems(withSummary('Hands-on tinkerers may outgrow it.')).some((p) => p.includes('first-person')));
   assert.ok(verdictProblems(withSummary('Our hands-on testing found it loud.')).some((p) => p.includes('first-person')));
 });
+
+test('a reviewer quote in quotation marks is not a first-person claim', async () => {
+  const { verdictProblems } = await import('../src/lib/verdictSchema.js');
+  const fs = await import('node:fs');
+  const base = JSON.parse(fs.readFileSync(new URL('../src/data/verdicts/jbl-flip-6.json', import.meta.url)));
+  const withSummary = (summary) => ({ ...base, verdict: { ...base.verdict, summary } });
+  assert.ok(!verdictProblems(withSummary('Its reviewer wrote, "I didn\'t expect to love it."')).some((p) => p.includes('first-person')));
+  assert.ok(!verdictProblems(withSummary('Its reviewer wrote, “I didn’t expect to love it.”')).some((p) => p.includes('first-person')));
+  assert.ok(verdictProblems(withSummary('I didn\'t expect to love it.')).some((p) => p.includes('first-person')));
+});

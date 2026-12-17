@@ -88,7 +88,10 @@ export function verdictProblems(data, fileName) {
   const firstPerson = /\b(I|I've|I'm|I'd|my|me|we tested|we tried|our testing|hands-on (?:test|testing|tests|review|time|use|experience))\b/;
   const generated = [data.verdict.summary, data.experts.summary, data.owners.summary,
     ...data.experts.points.map((p) => p.text)].join(' ');
-  if (firstPerson.test(generated)) problems.push('first-person or testing claim in AI-written text');
+  // A reviewer's own words in quotation marks ("I didn't expect to love it")
+  // are a quote, not the AI claiming to have tested the product.
+  const unquoted = generated.replace(/"[^"]*"|“[^”]*”/g, ' ');
+  if (firstPerson.test(unquoted)) problems.push('first-person or testing claim in AI-written text');
   if (fileName && `${data.slug}.json` !== fileName) problems.push(`slug ${data.slug} does not match file name`);
   return problems;
 }
