@@ -14,6 +14,7 @@
     "verdict": "node scripts/verdict.js",
     "compare": "node scripts/compare.js",
     "problems": "node scripts/problems.js",
+    "best-uses": "node scripts/bestUses.js",
     "test": "node --test tests/*.test.js",
     "queue": "node scripts/runQueue.js",
     "scout": "node scripts/scout.js",

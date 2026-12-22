@@ -7,6 +7,7 @@ import { getBestGuide, shortBestFor } from '../lib/best';
 import { formatDate, getAllVerdicts } from '../lib/verdicts';
 import { finderTypes } from '../lib/finder';
 import finderMapping from '../data/finder.json';
+import { getUseFits } from '../lib/useFit';
 import { sidesOf } from '../lib/comparisons';
 import { absoluteUrl, SITE_NAME } from '../lib/site';
 import PageNotFound from './PageNotFound';
@@ -63,10 +64,11 @@ export default function Best() {
           Every {lower.replace(/s$/, '')} we&apos;ve rated, ranked by verdict score. They don&apos;t all do the same job, so
           check who each one is best for before you pick the top of the list.
         </p>
+        <p className={styles.scope}>Ranked by our overall score among the {plural(g.verdicts.length, `${lower.replace(/s$/, '')} we've reviewed`, `${lower} we've reviewed`)}. Products we haven&apos;t reviewed aren&apos;t included.</p>
         <p className={styles.meta}>Updated {formatDate(g.updated)}. Scores come from expert reviews and owner opinions. <Link to="/how-we-make-verdicts">How we score</Link></p>
         <p className={styles.meta}>
           Not sure which fits you?{' '}
-          <Link to={finderTypes(finderMapping, getAllVerdicts()).some((t) => t.slug === g.slug) ? `/finder?type=${g.slug}` : '/finder'}>Answer three questions in the product finder</Link>.
+          <Link to={finderTypes(finderMapping, getUseFits(), getAllVerdicts()).some((t) => t.slug === g.slug) ? `/finder?type=${g.slug}` : '/finder'}>Answer three questions in the product finder</Link>.
         </p>
         {byUse.length > 0 && (
           <p className={styles.byUse}>

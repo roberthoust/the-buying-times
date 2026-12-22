@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { computeVerdict } from '../src/lib/score.js';
 import { buildSearchIndex, searchIndex } from '../src/lib/search.js';
-import { finderProblems, finderTypes, findProducts, MIN_FINDER_VERDICTS } from '../src/lib/finder.js';
+import { finderTypes, findProducts, MIN_FINDER_VERDICTS } from '../src/lib/finder.js';
 import { pageTypeFromPath } from '../src/lib/analytics.js';
 
 const readDir = (sub) => {
@@ -15,6 +15,8 @@ const verdicts = readDir('verdicts').map((v) => ({ ...v, computed: computeVerdic
 const comparisons = readDir('comparisons');
 const problems = readDir('problems');
 const mapping = JSON.parse(readFileSync(new URL('../src/data/finder.json', import.meta.url)));
+// Real AI rankings (the drafts written on 2026-12-17), kept as fixtures so the tests don't depend on what is approved.
+const useFits = ['headphones', 'air-fryers', 'speakers'].map((t) => JSON.parse(readFileSync(new URL(`./fixtures/useFit-${t}.json`, import.meta.url))));
 const guides = [{ slug: 'headphones', name: 'Headphones', verdicts: verdicts.filter((v) => v.subcategory === 'headphones') }];
 const index = buildSearchIndex({ verdicts, comparisons, guides, problems, categoryName: (v) => (v.category === 'home' ? 'Home' : 'Tech'), subName: (v) => v.subcategory.replace(/-/g, ' ') });
 
@@ -39,37 +41,39 @@ test('search: names, model numbers, brands and product types all find things', (
   assert.deepEqual(searchIndex(index, '   '), []);
 });
 
-test('finder: the mapping points at real "Best for" lines of the right product type', () => {
-  assert.deepEqual(finderProblems(mapping, verdicts), []);
-  const broken = structuredClone(mapping);
-  broken.headphones.uses[0].picks['sony-wh-1000xm5'] = 99;
-  broken.headphones.uses[0].picks['jbl-flip-6'] = 0;
-  assert.equal(finderProblems(broken, verdicts).length, 2);
-});
-
-test('finder: only product types with 3+ verdicts are offered', () => {
-  const types = finderTypes(mapping, verdicts);
+test('finder: only product types with 3+ verdicts and an approved ranking are offered', () => {
+  const types = finderTypes(mapping, useFits, verdicts);
   assert.ok(types.length > 0);
   assert.ok(types.every((t) => t.count >= MIN_FINDER_VERDICTS));
   const two = verdicts.filter((v) => v.subcategory !== 'speakers' || v.slug !== 'yamaha-hs8');
-  assert.ok(!finderTypes(mapping, two).some((t) => t.slug === 'speakers'));
+  assert.ok(!finderTypes(mapping, useFits, two).some((t) => t.slug === 'speakers'));
+  assert.ok(!finderTypes(mapping, useFits.filter((f) => f.type !== 'headphones'), verdicts).some((t) => t.slug === 'headphones'), 'no ranking, no finder');
+  // A use no product fits well is left out (headphones: studio has one pick, so it stays; speakers: yamaha only fits studio).
+  assert.ok(types.every((t) => t.uses.length > 0));
 });
 
-test('finder: results match the use, follow the priority, show the matching line, and stop at 3', () => {
-  const overall = findProducts(mapping, verdicts, { type: 'headphones', use: 'sound', priority: 'overall' });
-  assert.ok(overall.length >= 1 && overall.length <= 3);
-  for (let i = 1; i < overall.length; i++) assert.ok(overall[i - 1].v.computed.score >= overall[i].v.computed.score);
-  const use = mapping.headphones.uses.find((u) => u.id === 'sound');
-  for (const r of overall) assert.equal(r.bestFor, r.v.verdict.bestFor[use.picks[r.v.slug]].text);
+test('finder: results fit the use best first, then follow the priority, show the first reason, and stop at 3', () => {
+  const overall = findProducts(mapping, useFits, verdicts, { type: 'headphones', use: 'sound', priority: 'overall' });
+  assert.equal(overall.length, 3);
+  for (let i = 1; i < overall.length; i++) {
+    const [a, b] = [overall[i - 1], overall[i]];
+    assert.ok(a.fit > b.fit || (a.fit === b.fit && a.v.computed.score >= b.v.computed.score));
+  }
+  assert.equal(overall[0].v.slug, 'sony-wh-1000xm6');
+  const rated = useFits.find((f) => f.type === 'headphones').uses.sound;
+  for (const r of overall) assert.equal(r.reason, rated.find((x) => x.slug === r.v.slug).reasons[0].text);
 
-  const owners = findProducts(mapping, verdicts, { type: 'headphones', use: 'sound', priority: 'owners' });
-  for (let i = 1; i < owners.length; i++) assert.ok(owners[i - 1].v.owners.positiveShare >= owners[i].v.owners.positiveShare);
+  const owners = findProducts(mapping, useFits, verdicts, { type: 'headphones', use: 'sound', priority: 'owners' });
+  for (let i = 1; i < owners.length; i++) {
+    const [a, b] = [owners[i - 1], owners[i]];
+    assert.ok(a.fit > b.fit || a.v.owners.positiveShare >= b.v.owners.positiveShare);
+  }
+  // A product rated below 3 for the use is never a result.
+  const studio = findProducts(mapping, useFits, verdicts, { type: 'headphones', use: 'studio' });
+  assert.deepEqual(studio.map((r) => r.v.slug), ['audio-technica-ath-m50x']);
 
-  const reliable = findProducts(mapping, verdicts, { type: 'air-fryers', use: 'cleanup', priority: 'reliable' });
-  for (let i = 1; i < reliable.length; i++) assert.ok((reliable[i - 1].v.owners.reliabilityDeductions ?? 0) <= (reliable[i].v.owners.reliabilityDeductions ?? 0));
-
-  assert.deepEqual(findProducts(mapping, verdicts, { type: 'headphones', use: 'nope' }), []);
-  assert.deepEqual(findProducts(mapping, verdicts, { type: 'mice', use: 'sound' }), []);
+  assert.deepEqual(findProducts(mapping, useFits, verdicts, { type: 'headphones', use: 'nope' }), []);
+  assert.deepEqual(findProducts(mapping, useFits, verdicts, { type: 'mice', use: 'sound' }), []);
 });
 
 test('click tracking knows the finder and search pages', () => {

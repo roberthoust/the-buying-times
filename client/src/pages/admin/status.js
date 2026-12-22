@@ -17,6 +17,7 @@ export const BUCKETS = [
   { key: 'queue', label: 'Research queue' },
   { key: 'comparisons', label: 'Comparisons' },
   { key: 'problems', label: 'Problem pages' },
+  { key: 'bestuses', label: 'Best-for pages' },
 ];
 
 // One line under a draft's name: what it rests on.
@@ -30,7 +31,7 @@ export function basisLine(gate) {
 // Approved files waiting for the next put-live, as "verdict:<slug>" keys.
 export const waitingKeys = (waiting = []) => new Set((waiting || []).map((w) => `${w.kind}:${w.slug}`));
 
-const KIND_WORDS = { verdict: ['verdict', 'verdicts'], photo: ['photo', 'photos'], comparison: ['comparison', 'comparisons'], problems: ['problems page', 'problems pages'] };
+const KIND_WORDS = { verdict: ['verdict', 'verdicts'], photo: ['photo', 'photos'], comparison: ['comparison', 'comparisons'], problems: ['problems page', 'problems pages'], usefit: ['best-for ranking', 'best-for rankings'] };
 // "2 verdicts and 1 photo"
 export function putLiveSummary(waiting = []) {
   const counts = {};

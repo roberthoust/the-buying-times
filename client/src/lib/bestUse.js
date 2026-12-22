@@ -1,11 +1,14 @@
-// "Best X for a use" pages (/best/headphones-for-travel), built from the
-// hand-reviewed use tags in src/data/finder.json. A page exists only for a
-// use with at least MIN_USE_PICKS published verdicts whose "Best for" line
-// supports it, ranked by verdict score. No AI and nothing written by hand
-// about a product: every sentence comes from its verdict. Pure functions of
-// the data they are given, so they can be tested without a build (and used
-// by the sitemap script and the IndexNow cron).
+// "Best X for a use" pages (/best/headphones-for-travel). The uses of each
+// product type are a fixed list (src/data/finder.json). How well each reviewed
+// product fits each use is written by AI from the published verdicts' own
+// research and approved in /admin (src/data/useFit/<type>.json, see
+// useFitSchema.js): a 1-5 rating with cited reasons and a weak spot. Picks are
+// ranked by that rating, then by the overall score. A page exists only for a
+// use with at least MIN_USE_PICKS picks. Pure functions of the data they are
+// given, so they can be tested without a build (and used by the sitemap
+// script and the IndexNow cron).
 import { computeVerdict } from './score.js';
+import { MIN_PICK_FIT } from './useFitSchema.js';
 
 export const MIN_USE_PICKS = 3;
 
@@ -13,25 +16,37 @@ export const bestUseSlug = (type, use) => `${type}-for-${use.page || use.id}`;
 
 const scoreOf = (v) => v.computed?.score ?? -1;
 
-// Every use of every product type, with its published picks (best first) and
-// whether it has enough for a page.
-export function bestUseCandidates(mapping, verdicts) {
+// Ratings for one use of one type, joined to the published verdicts (best first).
+export function ratedFor(useFits, verdicts, type, useId) {
+  const f = useFits.find((x) => x.type === type);
   const list = verdicts.map((v) => (v.computed ? v : { ...v, computed: computeVerdict(v) }));
+  const bySlug = new Map(list.filter((v) => v.subcategory === type).map((v) => [v.slug, v]));
+  return (f?.uses[useId] || [])
+    .filter((r) => bySlug.has(r.slug))
+    .map((r) => ({ ...r, v: bySlug.get(r.slug) }))
+    .sort((a, b) => b.fit - a.fit || scoreOf(b.v) - scoreOf(a.v) || a.v.productName.localeCompare(b.v.productName));
+}
+
+// Every use of every product type, with its picks (rated MIN_PICK_FIT or
+// better), the products rated below that, and whether it has enough picks for a page.
+export function bestUseCandidates(mapping, useFits, verdicts) {
   const out = [];
   for (const [type, t] of Object.entries(mapping)) {
     if (type.startsWith('_')) continue;
+    const f = useFits.find((x) => x.type === type);
+    const rankedOn = f?.updated || f?.generated || null;
+    const reviewed = ratedFor(useFits, verdicts, type, t.uses[0]?.id).length;
     for (const use of t.uses) {
-      const picks = list
-        .filter((v) => v.subcategory === type && use.picks[v.slug] !== undefined && v.verdict.bestFor[use.picks[v.slug]])
-        .sort((a, b) => scoreOf(b) - scoreOf(a) || a.productName.localeCompare(b.productName))
-        .map((v) => ({ v, bestFor: v.verdict.bestFor[use.picks[v.slug]] }));
-      out.push({ slug: bestUseSlug(type, use), type, useId: use.id, label: use.label, for: use.for || use.label.toLowerCase(), picks, live: picks.length >= MIN_USE_PICKS });
+      const rated = ratedFor(useFits, verdicts, type, use.id);
+      const picks = rated.filter((r) => r.fit >= MIN_PICK_FIT);
+      const notFor = rated.filter((r) => r.fit < MIN_PICK_FIT);
+      out.push({ slug: bestUseSlug(type, use), type, useId: use.id, label: use.label, for: use.for || use.label.toLowerCase(), picks, notFor, reviewed, rankedOn, live: picks.length >= MIN_USE_PICKS });
     }
   }
   return out;
 }
 
-export const bestUsePages = (mapping, verdicts) => bestUseCandidates(mapping, verdicts).filter((c) => c.live);
+export const bestUsePages = (mapping, useFits, verdicts) => bestUseCandidates(mapping, useFits, verdicts).filter((c) => c.live);
 
-// The newest "updated" date among a page's picks.
-export const pageUpdated = (page) => page.picks.map((p) => p.v.updated || p.v.published || '').sort().pop();
+// The newest of the ranking's date and its picks' "updated" dates.
+export const pageUpdated = (page, useFit) => [useFit?.updated || useFit?.generated || '', ...page.picks.map((p) => p.v.updated || p.v.published || '')].sort().pop();

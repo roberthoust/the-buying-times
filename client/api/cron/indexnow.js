@@ -18,7 +18,10 @@ export default async function handler(req, res) {
   const problemFiles = (await readdir(problemsDir).catch(() => [])).filter((f) => f.endsWith('.json'));
   const problems = await Promise.all(problemFiles.map(async (f) => JSON.parse(await readFile(path.join(problemsDir, f), 'utf8'))));
   const mapping = JSON.parse(await readFile(path.join(process.cwd(), 'src', 'data', 'finder.json'), 'utf8'));
-  const urls = recentUrls(verdicts, { problems, usePages: bestUsePages(mapping, verdicts) });
+  const useFitDir = path.join(process.cwd(), 'src', 'data', 'useFit');
+  const useFitFiles = (await readdir(useFitDir).catch(() => [])).filter((f) => f.endsWith('.json'));
+  const useFits = await Promise.all(useFitFiles.map(async (f) => JSON.parse(await readFile(path.join(useFitDir, f), 'utf8'))));
+  const urls = recentUrls(verdicts, { problems, usePages: bestUsePages(mapping, useFits, verdicts) });
   try {
     return res.status(200).json({ urls, ...(await submitUrls(urls)) });
   } catch (err) {

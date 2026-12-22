@@ -1,9 +1,10 @@
 // The site's "Best X for a use" pages, built once from the published data.
 import { getAllVerdicts } from './verdicts';
 import { bestUsePages } from './bestUse';
+import { getUseFits } from './useFit';
 import mapping from '../data/finder.json';
 
-const pages = bestUsePages(mapping, getAllVerdicts());
+const pages = bestUsePages(mapping, getUseFits(), getAllVerdicts());
 
 export const getBestUsePages = () => pages;
 export const getBestUsePage = (slug) => pages.find((p) => p.slug === slug);

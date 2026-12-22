@@ -19,7 +19,7 @@ export function recentUrls(verdicts, { now = new Date(), days = 2, problems = []
   const isFresh = (x) => x.slug && (x.updated || x.published || '') >= since;
   const fresh = verdicts.filter(isFresh);
   const freshProblems = problems.filter(isFresh).map((p) => `${SITE_URL}/problems/${p.slug}`);
-  const freshUses = usePages.filter((p) => p.picks.some((x) => isFresh(x.v))).map((p) => `${SITE_URL}/best/${p.slug}`);
+  const freshUses = usePages.filter((p) => p.picks.some((x) => isFresh(x.v)) || (p.rankedOn || '') >= since).map((p) => `${SITE_URL}/best/${p.slug}`);
   if (!fresh.length) return [...freshProblems, ...freshUses];
   return [...fresh.map((v) => `${SITE_URL}/reviews/${v.slug}`), `${SITE_URL}/reviews`, `${SITE_URL}/`, ...freshProblems, ...freshUses];
 }

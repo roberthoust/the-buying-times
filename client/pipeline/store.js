@@ -22,6 +22,8 @@ const LOCAL_COMPARISONS = path.join(ROOT, 'src', 'data', 'comparisons');
 const COMPARISON_PATH = (slug) => `client/src/data/comparisons/${slug}.json`;
 const LOCAL_PROBLEMS = path.join(ROOT, 'src', 'data', 'problems');
 const PROBLEMS_PATH = (slug) => `client/src/data/problems/${slug}.json`;
+const LOCAL_USEFIT = path.join(ROOT, 'src', 'data', 'useFit');
+const USEFIT_PATH = (type) => `client/src/data/useFit/${type}.json`;
 
 // What can wait in the outbox, and where each kind goes on the site.
 export const OUTBOX_KINDS = {
@@ -29,6 +31,7 @@ export const OUTBOX_KINDS = {
   photo: { ext: 'jpg', sitePath: (slug) => `client/public/images/reviews/${slug}/cover.jpg`, label: 'photo' },
   comparison: { ext: 'json', sitePath: COMPARISON_PATH, label: 'comparison' },
   problems: { ext: 'json', sitePath: PROBLEMS_PATH, label: 'problems page' },
+  usefit: { ext: 'json', sitePath: USEFIT_PATH, label: 'best-for ranking' },
 };
 const outboxName = (kind, slug) => `${kind}.${slug}.${OUTBOX_KINDS[kind].ext}`;
 export function parseOutboxName(name) {
@@ -249,6 +252,27 @@ export function createStore({ fetchImpl = fetch } = {}) {
       async getPublishedProblems(slug) {
         return waitingOrLive('problems', slug);
       },
+      // AI rankings of how well each product fits each use, one per product
+      // type: drafts under usefit/, published in client/src/data/useFit/.
+      async saveUseFit(draft) {
+        await ghPutFile(draftsRepo, `usefit/${checkId(draft.id)}.json`, draft, `Best-for ranking: ${draft.useFit.type} (${draft.status})`, fetchImpl);
+        return draft;
+      },
+      async getUseFit(id) {
+        return (await ghGetFile(draftsRepo, `usefit/${checkId(id)}.json`, fetchImpl))?.data || null;
+      },
+      async listUseFits() {
+        const files = (await gh('GET', `/repos/${draftsRepo}/contents/usefit`, null, fetchImpl)) || [];
+        const all = await Promise.all(files.filter((f) => f.name.endsWith('.json')).map((f) => this.getUseFit(f.name.slice(0, -5))));
+        return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      },
+      async publishUseFit(f) {
+        await stage('usefit', f.type, f, `Approved best-for ranking: ${f.type}`);
+        return { where: `${siteRepo}@${branch}/${USEFIT_PATH(f.type)}`, waiting: true };
+      },
+      async getPublishedUseFit(type) {
+        return waitingOrLive('usefit', type);
+      },
       // Approved files waiting to go live: [{ kind, slug, name, sha }].
       async listOutbox() {
         const files = (await gh('GET', `/repos/${draftsRepo}/contents/outbox`, null, fetchImpl)) || [];
@@ -404,6 +428,28 @@ export function createStore({ fetchImpl = fetch } = {}) {
     },
     async getPublishedProblems(slug) {
       return readJson(path.join(LOCAL_PROBLEMS, `${checkId(slug)}.json`));
+    },
+    async saveUseFit(draft) {
+      await mkdir(path.join(LOCAL_DRAFTS, 'usefit'), { recursive: true });
+      await writeFile(path.join(LOCAL_DRAFTS, 'usefit', `${checkId(draft.id)}.json`), toJson(draft));
+      return draft;
+    },
+    async getUseFit(id) {
+      return readJson(path.join(LOCAL_DRAFTS, 'usefit', `${checkId(id)}.json`));
+    },
+    async listUseFits() {
+      const names = await readdir(path.join(LOCAL_DRAFTS, 'usefit')).catch(() => []);
+      const all = await Promise.all(names.filter((n) => n.endsWith('.json')).map((n) => this.getUseFit(n.slice(0, -5))));
+      return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    },
+    async publishUseFit(f) {
+      await mkdir(LOCAL_USEFIT, { recursive: true });
+      const file = path.join(LOCAL_USEFIT, `${checkId(f.type)}.json`);
+      await writeFile(file, toJson(f));
+      return { where: file };
+    },
+    async getPublishedUseFit(type) {
+      return readJson(path.join(LOCAL_USEFIT, `${checkId(type)}.json`));
     },
     // Locally, publishing writes straight into this folder; you commit it yourself.
     async listOutbox() {

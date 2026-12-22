@@ -9,6 +9,8 @@ import { PRIORITIES, findProducts, finderTypes } from '../lib/finder';
 import { subcategoryName, categoryOf } from '../lib/site';
 import mapping from '../data/finder.json';
 import { bestUsePageFor } from '../lib/bestUsePages';
+import { getUseFits } from '../lib/useFit';
+import { FIT_LABELS } from '../lib/useFitSchema';
 import styles from './Finder.module.css';
 
 const nameOf = (sub) => subcategoryName(categoryOf(sub), sub) || sub;
@@ -19,11 +21,11 @@ const nameOf = (sub) => subcategoryName(categoryOf(sub), sub) || sub;
 export default function Finder() {
   const [params] = useSearchParams();
   const verdicts = getAllVerdicts();
-  const types = finderTypes(mapping, verdicts);
+  const types = finderTypes(mapping, getUseFits(), verdicts);
   const type = types.find((t) => t.slug === params.get('type'));
   const use = type?.uses.find((u) => u.id === params.get('use'));
   const priority = PRIORITIES.find((p) => p.id === params.get('priority')) || (use ? PRIORITIES[0] : null);
-  const results = type && use ? findProducts(mapping, verdicts, { type: type.slug, use: use.id, priority: priority.id }) : [];
+  const results = type && use ? findProducts(mapping, getUseFits(), verdicts, { type: type.slug, use: use.id, priority: priority.id }) : [];
   const guide = type ? getBestGuide(type.slug) : null;
   const href = (next) => {
     const p = new URLSearchParams({ ...(type ? { type: type.slug } : {}), ...(use ? { use: use.id } : {}), ...(params.get('priority') ? { priority: params.get('priority') } : {}), ...next });
@@ -37,7 +39,7 @@ export default function Finder() {
       <header className={styles.head}>
         <p className="eyebrow">Product finder</p>
         <h1>Find the right one in three questions</h1>
-        <p className="muted">Picks come from our published verdicts: each match is a product whose verdict lists your use under &ldquo;Best for&rdquo;. We don&apos;t show prices, so there is no &ldquo;best value&rdquo; option.</p>
+        <p className="muted">Picks come from our published verdicts only: for each use, our AI read each product&apos;s expert reviews and owner opinions and rated how well it fits; every reason must cite that product&apos;s own sources, and an editor approves each ranking. Products we haven&apos;t reviewed aren&apos;t included. We don&apos;t show prices, so there is no &ldquo;best value&rdquo; option.</p>
       </header>
 
       <section className={styles.step} aria-labelledby="step-type">
@@ -82,7 +84,7 @@ export default function Finder() {
             <p>Nothing we&apos;ve published fits this well yet.{guide && <> See <Link to={`/best/${guide.slug}`}>the best {guide.name.toLowerCase()}, ranked</Link> instead.</>}</p>
           )}
           <ol className={styles.list}>
-            {results.map(({ v, bestFor }, i) => (
+            {results.map(({ v, fit, reason }, i) => (
               <li key={v.slug} className={styles.card}>
                 {v.image && <img src={v.image} alt={v.imageAlt || v.productName} loading="lazy" width="120" height="90" />}
                 <div className={styles.cardBody}>
@@ -93,7 +95,7 @@ export default function Finder() {
                     <VerdictLabel label={v.computed.label} />
                     {priority.id === 'owners' && typeof v.owners.positiveShare === 'number' && <span className="muted">{v.owners.positiveShare}% of owner opinions positive</span>}
                   </div>
-                  <p className={styles.bestFor}><strong>Best for:</strong> {bestFor}</p>
+                  <p className={styles.bestFor}><strong>{FIT_LABELS[fit]}:</strong> {reason}</p>
                   <div className={styles.actions}>
                     <Link to={`/reviews/${v.slug}`}>Read the verdict</Link>
                     <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="finder" small label="Check price" />
@@ -105,7 +107,7 @@ export default function Finder() {
           {type && use && bestUsePageFor(type.slug, use.id) && (
             <p><Link to={`/best/${bestUsePageFor(type.slug, use.id).slug}`}>See all picks for {bestUsePageFor(type.slug, use.id).for}, with their sources →</Link></p>
           )}
-          {results.length === 1 && <p className="muted">Only one of our verdicts lists this use. {guide && <>Compare it with the rest in <Link to={`/best/${guide.slug}`}>the best {guide.name.toLowerCase()}</Link>.</>}</p>}
+          {results.length === 1 && <p className="muted">Only one product we&apos;ve reviewed fits this use well. {guide && <>Compare it with the rest in <Link to={`/best/${guide.slug}`}>the best {guide.name.toLowerCase()}</Link>.</>}</p>}
         </section>
       )}
     </div>

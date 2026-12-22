@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { comparisonProblems } from '../src/lib/comparisonSchema.js';
 import { problemsArticleProblems } from '../src/lib/problemSchema.js';
+import { staleUseFit, rankingProblems } from '../src/lib/useFitSchema.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/verdicts');
 
@@ -47,6 +48,25 @@ for (const file of (fs.existsSync(problemsDir) ? fs.readdirSync(problemsDir) : [
     console.error(`✗ ${file}\n  - ${problems.join('\n  - ')}`);
   } else {
     console.log(`✓ problems/${file}`);
+  }
+}
+// AI use rankings ("best for a use" pages and the finder): every product
+// rated must be a published verdict of that type and every citation one of
+// its sources. Numbers are checked again on approval. A verdict added or
+// updated since the ranking only gives a warning: run npm run best-uses again.
+const useFitDir = path.resolve(dir, '../useFit');
+const finder = JSON.parse(fs.readFileSync(path.resolve(dir, '../finder.json'), 'utf-8'));
+for (const file of (fs.existsSync(useFitDir) ? fs.readdirSync(useFitDir) : []).filter((f) => f.endsWith('.json'))) {
+  const f = JSON.parse(fs.readFileSync(path.join(useFitDir, file), 'utf-8'));
+  const uses = (finder[f.type]?.uses || []).map((u) => u.id);
+  const problems = rankingProblems(f, { uses, verdicts: Object.values(verdicts), numbers: false, file: `useFit/${file}` });
+  if (`${f.type}.json` !== file) problems.push(`useFit/${file}: file name should be ${f.type}.json`);
+  if (problems.length) {
+    failed++;
+    console.error(`✗ useFit/${file}\n  - ${problems.join('\n  - ')}`);
+  } else {
+    const stale = staleUseFit(f, Object.values(verdicts));
+    console.log(`✓ useFit/${file}${stale.length ? ` (out of date for ${stale.join(', ')}: run npm run best-uses -- ${f.type})` : ''}`);
   }
 }
 process.exit(failed ? 1 : 0);
