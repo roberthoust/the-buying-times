@@ -3,9 +3,9 @@
 // (Opus) opens that one page and answers four narrow questions: the published
 // score (copied exactly as printed), whether the reviewer recommends the
 // product, the publish date and the author. Where the page and the research
-// notes disagree, the page wins and the editor is told. A score that could not
-// be checked becomes a fact-check error, which blocks approval until the
-// editor confirms they checked it.
+// notes disagree, the page wins and the draft says so. A score that could not
+// be checked becomes a fact-check error, which blocks approval until it
+// is confirmed by hand.
 import { z } from 'zod';
 import { runWithTools } from '../claude.js';
 import { BLOCKED_DOMAINS, LIMITS, WRITE_MODEL } from '../config.js';
@@ -164,7 +164,7 @@ export function reconcile(review, page) {
   }
   // Star ratings are often images or page data that a text fetch doesn't
   // show, so "no score in the page text" is not proof the outlet has none.
-  // The research score is kept, and the editor checks it.
+  // The research score is kept and checked by hand.
   if (review.publishedScore && !page.publishedScore) {
     const was = `${review.publishedScore.value}/${review.publishedScore.scale}`;
     return { review: { ...review, ...(page.published ? { published: page.published } : {}), ...(page.author && !review.author ? { author: page.author } : {}) },
@@ -216,9 +216,9 @@ export async function checkScores(expertReviews, { costLog, client, fetchImpl = 
   return { expertReviews: results.map((r) => r.review).filter(Boolean), checks: results.map((r) => r.check) };
 }
 
-// Turns the checks into fact-check issues: corrections are warnings (the
-// editor should know), unchecked scores are errors (they block approval
-// until the editor confirms them).
+// Turns the checks into fact-check issues: corrections are warnings (worth
+// knowing), unchecked scores are errors (they block approval
+// until confirmed in /admin).
 export function scoreCheckIssues(checks) {
   return checks.filter((c) => c.status !== 'verified').map((c) => ({
     where: `sources (${c.outlet})`,

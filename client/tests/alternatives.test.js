@@ -1,6 +1,6 @@
 // Alternatives can point at our own verdict (slug) and at Amazon (asin).
-// Both are optional, checked by the schema, and kept when the editor edits
-// the alternative's text in /admin.
+// Both are optional, checked by the schema, and kept when
+// the alternative's text is edited in /admin.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';

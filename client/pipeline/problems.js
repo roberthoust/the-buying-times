@@ -2,7 +2,7 @@
 // experts report"), written from ONE published verdict. One Claude call, no
 // web searches: the verdict already holds the research, so an article costs
 // about $0.10. Every citation and number is checked in code, and the article
-// waits in /admin until the editor approves it.
+// waits in /admin until it is approved.
 import { z } from 'zod';
 import { runStructured } from './claude.js';
 import { CostLog } from './cost.js';

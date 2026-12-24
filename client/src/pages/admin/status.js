@@ -39,7 +39,7 @@ export function putLiveSummary(waiting = []) {
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0] || 'Nothing';
 }
 
-// The daily put-live cron runs at 13:00 UTC (Vercel may start it up to 59 minutes late), shown in the editor's time.
+// The daily put-live cron runs at 13:00 UTC (Vercel may start it up to 59 minutes late), shown in the browser's local time.
 export const putLiveTime = (zone) => new Date(Date.UTC(2026, 0, 15, 13)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', ...(zone ? { timeZone: zone } : {}) });
 
 export const WAITING_TEXT = 'Approved, goes live at the next update';
@@ -56,7 +56,7 @@ export function statusBadge(draft, { waiting = false } = {}) {
   if (draft.factCheckErrors > 0 || (gate.reasons || []).some((r) => /fact-check error/i.test(r))) {
     return { text: 'Needs your decision', tone: 'check' };
   }
-  // A page can't go live without a photo (cards don't know about an editor-added one until it's saved).
+  // A page can't go live without a photo (cards don't know about one added in /admin until it's saved).
   if (draft.status === 'pending' && !draft.imageCandidate && !draft.hasImageCandidate && !draft.hasLocalImage) return { text: 'Needs a photo', tone: 'check' };
   return { text: 'Ready to publish', tone: 'ready' };
 }
@@ -70,7 +70,7 @@ function plainReason(reason) {
   return reason;
 }
 
-// What the editor must look at before approving, in plain words.
+// What to look at before approving, in plain words.
 // kind: "must" items block approval until ticked; "fyi" items are worth a look.
 export function checklistFor(draft) {
   const items = [];
@@ -83,7 +83,7 @@ export function checklistFor(draft) {
 
   const issues = draft.factCheck?.issues || [];
   const byId = Object.fromEntries((draft.verdict?.sources || []).map((s) => [s.id, s]));
-  // What each source says on the point, so the editor needn't open every link.
+  // What each source says on the point, so there's no need to open every link.
   const evidenceOf = (i) => (i.evidence || []).map((e) => ({
     ...e,
     outlet: byId[e.source]?.outlet || e.source,
@@ -108,7 +108,7 @@ export function checklistFor(draft) {
         ...(i.secondCheck ? { secondCheck: i.secondCheck } : {}),
         ...(editable ? { editable } : {}),
         ...(editable && i.fix ? { fix: { before: editable.text, after: i.fix.text, sources: i.fix.sources } } : {}),
-        // The edit form starts from the suggested fix when there is one, so the editor only tweaks it.
+        // The edit form starts from the suggested fix when there is one, so it only needs a tweak.
         ...(editable ? { editStart: i.fix ? { ...editable, text: i.fix.text, sources: i.fix.sources, now: editable.text } : editable } : {}),
         ...(answeredByMerge(i, dups) ? { merge: dups } : {}),
       });
@@ -162,7 +162,7 @@ export function photoFor(draft) {
   return draft.image || null; // the site's photo; the card hides it if the file doesn't exist yet
 }
 
-// The score an editor is asked to confirm for one outlet: the one the draft
+// The score to confirm for one outlet: the one the draft
 // uses (from its sources), else the one named in the fact-check note.
 export function ratingToCheck(draft, outlet, link, problem = '') {
   const experts = (draft.verdict?.sources || []).filter((x) => x.type === 'expert');
@@ -179,13 +179,13 @@ export function ratingToCheck(draft, outlet, link, problem = '') {
   return { value, scale, text: `${value}/${scale}${stars}`, short: `${value} / ${scale}` };
 }
 
-// For the list card: the ratings a pending draft asks the editor to confirm.
+// For the list card: the ratings to confirm on a pending draft.
 export function ratingChecksFor(draft) {
   if (draft.status !== 'pending') return [];
   return checklistFor(draft).filter((i) => i.rating).map((i) => ({ outlet: i.outlet, short: `${i.rating.value}/${i.rating.scale}` }));
 }
 
-// A copy of the verdict with one expert's score set to what the editor read
+// A copy of the verdict with one expert's score set to the one read
 // on the review page. Found by its URL, else by outlet name.
 export function withExpertScore(verdict, { url, outlet }, value, scale) {
   const experts = verdict.sources.filter((x) => x.type === 'expert');

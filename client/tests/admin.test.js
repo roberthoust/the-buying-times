@@ -179,7 +179,7 @@ test('fixes: one page listed as review and specs is merged automatically, and th
   assert.ok(!auto.verdict.sources.some((s) => s.id === 's1'));
   assert.equal(auto.issues[0].severity, 'warning');
   assert.match(auto.issues[0].problem, /^Auto-fixed: /);
-  assert.equal(auto.issues[1], specIssue); // not mechanical: left for the editor
+  assert.equal(auto.issues[1], specIssue); // not mechanical: left for manual review
   assert.ok(auto.issues.some((i) => /listed twice/.test(i.problem)));
 
   // In /admin, for a draft made before: the checklist offers the merge, the

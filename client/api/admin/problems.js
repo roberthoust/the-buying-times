@@ -2,7 +2,7 @@
 //   GET                                  -> every problems-page draft (they are small)
 //   POST { id, action: "approve" }       -> publish it (the verdict must be live, every citation and number must check out)
 //   POST { id, action: "reject", reason }
-// Articles are written on the editor's Mac: npm run problems -- <verdict-slug>
+// Articles are written locally: npm run problems -- <verdict-slug>
 import { isAdmin } from '../../pipeline/auth.js';
 import { approveProblems, rejectProblems } from '../../pipeline/problems.js';
 import { createStore } from '../../pipeline/store.js';

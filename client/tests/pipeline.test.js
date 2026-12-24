@@ -144,7 +144,7 @@ test('pipeline: thin owner data stops before the writing steps and reports what 
 test('gate: a draft with thin owner data cannot be approved', async () => {
   const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
   const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds }), ai: fakeGemini(), fetchImpl: fakeFetch() });
-  draft.verdict.owners.opinionsCount = 3; // as if an editor removed most owner opinions
+  draft.verdict.owners.opinionsCount = 3; // as if most owner opinions were removed in /admin
   const store = memoryStore();
   await store.saveDraft(draft);
   await assert.rejects(approveDraft(store, draft.id), (err) => err.status === 422 && /owner opinions/.test(err.message));
@@ -170,7 +170,7 @@ test('photo links: only public https hosts', () => {
 
 test('review: fact-check errors block until the editor confirms; approve publishes; reject', async () => {
   const ownerIds = Array.from({ length: 12 }, (_, i) => `vid1-c${i}`).concat(Array.from({ length: 10 }, (_, i) => `vid2-c${i}`));
-  // Only expert scores are left for the editor; wording is settled automatically.
+  // Only expert scores are left for manual review; wording is settled automatically.
   const issue = { where: 'sources (Reviews A)', claim: 'Expert score for Reviews A', problem: 'Not confirmed on the page.', severity: 'error' };
   const draft = await runPipeline({ name: 'Acme Speaker 2', asin: 'B000TEST01' }, { client: fakeClaude({ ownerOpinionIds: ownerIds, factCheckIssues: [issue] }), ai: fakeGemini(), fetchImpl: fakeFetch(), now: new Date('2026-12-16T12:00:00Z') });
   const store = memoryStore();
@@ -455,7 +455,7 @@ test('score check reads star ratings the page states as data, never readers’ r
   const checked = reconcile(review, withPageData(textOnly, TOMS_LIKE));
   assert.equal(checked.check.status, 'verified');
   assert.match(checked.check.scoreText, /^4 out of 5 \(from the page’s review data\)$/);
-  // The data disagrees with research: the page wins and the editor is told.
+  // The data disagrees with research: the page wins and the draft says so.
   const corrected = reconcile({ ...review, publishedScore: { value: 3, scale: 5 } }, withPageData(textOnly, TOMS_LIKE));
   assert.equal(corrected.check.status, 'corrected');
   assert.deepEqual(corrected.review.publishedScore, { value: 4, scale: 5 });
@@ -475,7 +475,7 @@ test('expert reviews: pages that average other people’s reviews are never used
   // Blocked up front: HiFiRated's "4.5 / 5" was the average of four YouTube reviews.
   assert.ok(AGGREGATOR_SITES.includes('hifirated.com') && BLOCKED_DOMAINS.includes('hifirated.com'));
 
-  // Any other summary page is dropped by the score check, and the editor is told.
+  // Any other summary page is dropped by the score check, and the draft says so.
   const review = { outlet: 'HiFiRated', url: 'https://summary.test/hs8', publishedScore: { value: 4.5, scale: 5 }, recommendation: 'highly_recommends' };
   const page = { pageLoaded: true, ownReview: false, publishedScore: null, scoreText: null, recommendation: 'highly_recommends', published: null, author: null };
   const out = reconcile(review, page);

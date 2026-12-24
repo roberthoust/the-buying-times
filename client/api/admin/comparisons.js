@@ -2,7 +2,7 @@
 //   GET                                  -> every comparison draft (they are small)
 //   POST { id, action: "approve" }       -> publish it (both verdicts must be live, every citation must check out)
 //   POST { id, action: "reject", reason }
-// Articles are written on the editor's Mac: npm run compare -- <slug-a> <slug-b>
+// Articles are written locally: npm run compare -- <slug-a> <slug-b>
 import { isAdmin } from '../../pipeline/auth.js';
 import { approveComparison, rejectComparison } from '../../pipeline/compare.js';
 import { createStore } from '../../pipeline/store.js';

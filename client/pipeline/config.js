@@ -45,8 +45,8 @@ export const NO_AI_OUTLETS = [
 // uses them. The score check also drops any other page that turns out to be
 // a summary (see steps/scorecheck.js).
 export const AGGREGATOR_SITES = ['hifirated.com', 'versus.com', 'kagoo.com', 'kagoo.co.uk', 'reviewmeta.com', 'slant.co'];
-// Reviews the editor can't open (members-only), so nothing they say can be
-// checked. The editor chose to stop using RTINGS on 2026-12-16.
+// Members-only reviews: nothing they say can be checked, so they aren't used
+// (RTINGS since 2026-12-16).
 export const PAYWALLED_SITES = ['rtings.com'];
 // Established review outlets the scout counts (npm run scout). The full run
 // can still use other sites, but the scout only counts these, so a product it

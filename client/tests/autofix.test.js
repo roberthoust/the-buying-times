@@ -1,4 +1,4 @@
-// The editor never has to read a review: wording fixes a second check agrees
+// Approving a draft never requires reading a review: wording fixes a second check agrees
 // with are applied, what can't be confirmed is removed (or the draft stops),
 // and the draft page shows only real decisions. Also "Re-check this draft".
 import { test } from 'node:test';
@@ -153,7 +153,7 @@ test('re-check: asked for in /admin, run on the Mac; settles items, keeps editor
   assert.equal(after.cost.totalUsd, Math.round((draft.cost.totalUsd + spentUsd) * 10000) / 10000);
   assert.equal(after.evidence.research.pages.length, 4, 'older drafts: the pages are read again');
 
-  // Too much unconfirmed: the draft stops instead of reaching the editor.
+  // Too much unconfirmed: the draft stops instead of going to review.
   const r = await recheckDraft(store, old.id, { client: fakeClaude({ factCheckIssues: [skipUnconfirmed] }), fetchImpl: fakeFetch(), now });
   assert.match(r.stopped, /“Skip if” would have nothing left/);
   assert.equal((await store.getDraft(old.id)).status, 'stopped');

@@ -1,5 +1,5 @@
 // Runs "Re-check this draft" now, instead of waiting for the scheduled run.
-//   npm run recheck            -> every draft the editor asked to re-check in /admin
+//   npm run recheck            -> every draft marked for a re-check in /admin
 //   npm run recheck -- <id>    -> that draft (asked for or not)
 // About $0.15-0.25 a draft. Stops once RECHECK_MAX_USD (default $2) is spent.
 import { createStore } from '../pipeline/store.js';

@@ -2,7 +2,7 @@
 // what a fix changes) and the server (to apply it). Pure functions on the
 // verdict object.
 
-// The parts of a verdict an editor can fix one item at a time. A fact-check
+// The parts of a verdict that can be fixed one item at a time. A fact-check
 // "where" such as "verdict.bestFor[1]", "bestFor[0], experts.points[2]" or
 // "specs[2] (Battery)" points at the first of these it names.
 const ITEM = /\b(?:verdict\.)?(bestFor|skipIf)\[(\d+)\]|\b(experts\.points|owners\.(?:praises|complaints|problemsOverTime)|disagreements|specs|alternatives)\[(\d+)\]/;
@@ -81,7 +81,7 @@ export function mergeDuplicateSources(verdict) {
 // A fact-check item that the duplicate-source fix answers: it names both ids.
 export const answeredByMerge = (issue, dups) => dups.some((d) => new RegExp(`\\b${d.from}\\b`).test(issue.problem) && new RegExp(`\\b${d.to}\\b`).test(issue.problem));
 
-// Every sentence and spec row an editor can change, in page order.
+// Every sentence and spec row that can be changed in /admin, in page order.
 const SECTIONS = [
   ['verdict.bestFor', 'Best for'], ['verdict.skipIf', 'Skip if'], ['experts.points', 'What experts say'],
   ['owners.praises', 'Owners like'], ['owners.complaints', 'Owners complain about'], ['owners.problemsOverTime', 'Problems over time'],

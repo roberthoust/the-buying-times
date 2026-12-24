@@ -1,4 +1,4 @@
-// /admin: the editor's review page. Nothing publishes without an approval here.
+// /admin: the review page. Nothing publishes without an approval here.
 // Layout: tabs (Ready for you / Live / Stopped / Research queue / Comparisons / Problem pages) with cards;
 // a card opens the draft page, which leads with a "before you publish"
 // checklist and one obvious action. Technical details sit under "Details".
@@ -70,8 +70,8 @@ function Photo({ src, alt = '' }) {
   return src && !failed ? <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} /> : <span>No photo yet</span>;
 }
 
-// Opens the product on Amazon so the editor can confirm the ASIN is the right
-// product. No affiliate tag: the editor's own visits shouldn't count as clicks.
+// Opens the product on Amazon to confirm the ASIN is the right
+// product. No affiliate tag: visits from /admin shouldn't count as clicks.
 const VALID_ASIN = /^[A-Z0-9]{10}$/;
 function AmazonCheck({ asin, children = 'Open on Amazon' }) {
   const code = (asin || '').trim().toUpperCase();
@@ -370,7 +370,7 @@ function ExpertScores({ sources = [], checks = [], onChangeScore, onDropScore })
   );
 }
 
-// Shrinks a photo the editor picked to at most 2000px and turns it into a JPEG
+// Shrinks the picked photo to at most 2000px and turns it into a JPEG
 // on white, so it uploads quickly (the server checks it again).
 async function fileToJpeg(file) {
   const bitmap = await createImageBitmap(file);
@@ -431,7 +431,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
 
   const v = draft.verdict;
   const pending = draft.status === 'pending';
-  // Each task starts on its recommended choice; the editor only changes what they disagree with.
+  // Each task starts on its recommended choice; only the ones that look wrong need changing.
   const choiceFor = (t) => choices[t.key] || { choice: t.recommended, recommendation: 'recommends' };
   const photoOk = todo.photo.kind === 'existing' || (todo.photo.kind === 'choose' && useImage);
   const canApprove = pending && !todo.blockers.length && photoOk && !busy;

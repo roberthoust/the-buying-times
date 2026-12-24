@@ -6,7 +6,7 @@ export const MAX_QUOTE_WORDS = 15;
 
 // Links on the site must be plain https pages (no javascript:, data: or http: links).
 const HttpsUrl = z.string().regex(/^https:\/\/[^\s"<>]+$/, 'must be an https:// link');
-// A source can also point at a section of the same page (the editor's own notes).
+// A source can also point at a section of the same page (the first-hand notes).
 const SourceUrl = z.string().regex(/^(https:\/\/[^\s"<>]+|#[a-z0-9-]+)$/, 'must be an https:// link or a #section');
 
 const Claim = z.object({ text: z.string().min(1), sources: z.array(z.string()).min(1) });

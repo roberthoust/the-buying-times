@@ -1,5 +1,5 @@
 // Vercel serverless function: POST /api/contact
-// Emails contact form submissions to the site owner through Gmail (Nodemailer).
+// Emails contact form submissions through Gmail (Nodemailer).
 //
 // Environment variables (set in Vercel, or in client/.env for `vercel dev`):
 //   EMAIL_USER  address that sends the email (e.g. hello@buyingverdict.com)

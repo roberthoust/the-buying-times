@@ -1,5 +1,5 @@
-// The "To research" queue: products the editor wants verdict drafts for.
-// The editor adds products in /admin; a scheduled job on the editor's Mac
+// The "To research" queue: products waiting for verdict drafts.
+// Products are added in /admin; a scheduled local job
 // (scripts/runQueue.js) turns the next ones into drafts. Approving a draft
 // stays a manual step in /admin.
 import { randomUUID } from 'node:crypto';
@@ -20,8 +20,8 @@ export function validateItem({ name, asin, note, slug }) {
 }
 
 // Every change is a small step applied to the latest queue ("remove item X",
-// "mark item X done"), never a save of a list read earlier, so the editor and
-// the Mac can change the queue at the same time. The store re-applies the step
+// "mark item X done"), never a save of a list read earlier, so /admin and
+// the scheduled job can change the queue at the same time. The store re-applies the step
 // if the file changed in between.
 async function changeQueue(store, step) {
   if (store.updateQueue) return store.updateQueue(step);

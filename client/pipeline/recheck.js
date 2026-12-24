@@ -1,7 +1,7 @@
 // "Re-check this draft": runs the fact-check and the automatic fixes again on
 // a draft that already exists (about $0.15-0.25), so drafts made before the
-// fact-check gave evidence and fixes get them too. The editor asks for it in
-// /admin; the editor's Mac runs it (npm run recheck, or the queue run).
+// fact-check gave evidence and fixes get them too. Requested in
+// /admin and run locally (npm run recheck, or the queue run).
 import { CostLog } from './cost.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { fetchPageHtml } from './steps/scorecheck.js';
@@ -36,7 +36,7 @@ export async function evidenceFromPages(verdict, { fetchImpl = fetch } = {}) {
   };
 }
 
-// Editor actions and the score check's own items are kept; the fact-check's
+// Manual changes and the score check's own items are kept; the fact-check's
 // earlier items are replaced by the new ones.
 const KEEP = /^(Auto-fixed|Removed: couldn’t confirm|Edited by the editor|Suggested fix applied|Printed score not used|Score not shown|Confirmed by the editor)/;
 const kept = (issues = []) => issues.filter((i) => /^Expert score for /.test(i.claim || '') || (i.severity === 'warning' && KEEP.test(i.problem || '')));
@@ -59,7 +59,7 @@ export async function recheckDraft(store, id, { client, fetchImpl = fetch, now =
   const { recheckRequestedAt: _asked, ...rest } = draft;
   const updated = {
     ...rest,
-    // Can't be settled without the editor reading reviews: it stops instead.
+    // Can't be settled without reading the reviews by hand: it stops instead.
     ...(worded.stopped ? { status: 'stopped', stoppedReason: worded.stopped, stoppedAt: now.toISOString() } : {}),
     verdict: worded.verdict,
     factCheck,
@@ -74,7 +74,7 @@ export async function recheckDraft(store, id, { client, fetchImpl = fetch, now =
   return { draft: updated, costUsd: spent.totalUsd, autoFixed: worded.autoFixed, removed: worded.removed, stopped: worded.stopped };
 }
 
-// The editor's Mac runs the re-checks asked for in /admin, oldest first,
+// Runs the re-checks asked for in /admin, oldest first,
 // stopping once maxUsd is spent.
 export async function processRechecks(store, { maxUsd = 2, log = () => {}, ...options } = {}) {
   const asked = (await store.listDrafts()).filter((d) => d.status === 'pending' && d.recheckRequestedAt)
