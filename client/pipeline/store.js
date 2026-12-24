@@ -2,8 +2,12 @@
 //
 // With GITHUB_TOKEN set (Vercel and normally on your computer too):
 //   drafts  -> private repo DRAFTS_REPO, file drafts/<id>.json
-//   publish -> commits client/src/data/verdicts/<slug>.json to SITE_REPO main,
-//              which makes Vercel rebuild and deploy the site
+//   publish -> the approved file (verdict, photo, comparison, problems page)
+//              waits in DRAFTS_REPO outbox/. putLive() then commits everything
+//              waiting to SITE_REPO main in ONE commit, which is one Vercel
+//              deploy. It runs from the "Put live now" button in /admin and
+//              from the daily cron (api/cron/put-live.js). Each commit to main
+//              is a deploy, and the free Vercel plan allows 100 a day.
 // Without GITHUB_TOKEN (local testing): drafts go to client/.drafts/ and
 // publishing writes the verdict file into this folder; you commit it yourself.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -18,6 +22,28 @@ const LOCAL_COMPARISONS = path.join(ROOT, 'src', 'data', 'comparisons');
 const COMPARISON_PATH = (slug) => `client/src/data/comparisons/${slug}.json`;
 const LOCAL_PROBLEMS = path.join(ROOT, 'src', 'data', 'problems');
 const PROBLEMS_PATH = (slug) => `client/src/data/problems/${slug}.json`;
+
+// What can wait in the outbox, and where each kind goes on the site.
+export const OUTBOX_KINDS = {
+  verdict: { ext: 'json', sitePath: VERDICT_PATH, label: 'verdict' },
+  photo: { ext: 'jpg', sitePath: (slug) => `client/public/images/reviews/${slug}/cover.jpg`, label: 'photo' },
+  comparison: { ext: 'json', sitePath: COMPARISON_PATH, label: 'comparison' },
+  problems: { ext: 'json', sitePath: PROBLEMS_PATH, label: 'problems page' },
+};
+const outboxName = (kind, slug) => `${kind}.${slug}.${OUTBOX_KINDS[kind].ext}`;
+export function parseOutboxName(name) {
+  const m = name.match(/^([a-z]+)\.([a-z0-9-]+)\.(json|jpg)$/);
+  if (!m || !OUTBOX_KINDS[m[1]] || OUTBOX_KINDS[m[1]].ext !== m[3]) return null;
+  return { kind: m[1], slug: m[2] };
+}
+
+// "Put live: 2 verdicts, 1 photo" and one line per item.
+export function putLiveMessage(items) {
+  const counts = {};
+  for (const i of items) counts[i.kind] = (counts[i.kind] || 0) + 1;
+  const parts = Object.entries(counts).map(([k, n]) => `${n} ${OUTBOX_KINDS[k].label}${n === 1 ? '' : 's'}`);
+  return `Put live: ${parts.join(', ')}\n\n${items.map((i) => `- ${OUTBOX_KINDS[i.kind].label}: ${i.slug}`).join('\n')}\n`;
+}
 
 const SAFE_ID = /^[a-z0-9-]+$/;
 const checkId = (id) => {
@@ -96,7 +122,6 @@ function splitImage(draft) {
   const { base64, ...meta } = draft.imageCandidate;
   return { draft: { ...draft, imageCandidate: { ...meta, file: `${draft.id}.jpg` } }, bytes: Buffer.from(base64, 'base64') };
 }
-const IMAGE_PATH = (slug) => `client/public/images/reviews/${slug}/cover.jpg`;
 
 async function ghGetFile(repo, filePath, fetchImpl, ref) {
   const file = await gh('GET', `/repos/${repo}/contents/${filePath}${ref ? `?ref=${ref}` : ''}`, null, fetchImpl);
@@ -139,6 +164,12 @@ export function createStore({ fetchImpl = fetch } = {}) {
   }
 
   if (token) {
+    const stage = (kind, slug, data, message) => ghPutFile(draftsRepo, `outbox/${outboxName(kind, checkId(slug))}`, data, message, fetchImpl);
+    const waitingOrLive = async (kind, slug) => {
+      const waiting = await ghGetFile(draftsRepo, `outbox/${outboxName(kind, checkId(slug))}`, fetchImpl);
+      if (waiting) return waiting.data;
+      return (await ghGetFile(siteRepo, OUTBOX_KINDS[kind].sitePath(slug), fetchImpl, branch))?.data || null;
+    };
     return {
       kind: 'github',
       async saveDraft(input) {
@@ -151,7 +182,7 @@ export function createStore({ fetchImpl = fetch } = {}) {
         return ghGetRaw(draftsRepo, `drafts/${checkId(id)}.jpg`, fetchImpl);
       },
       async publishImage(slug, bytes) {
-        await ghPutRaw(siteRepo, IMAGE_PATH(checkId(slug)), bytes, `Product photo: ${slug}`, fetchImpl, branch);
+        await ghPutRaw(draftsRepo, `outbox/${outboxName('photo', checkId(slug))}`, bytes, `Approved photo: ${slug}`, fetchImpl);
       },
       async getDraft(id) {
         return (await ghGetFile(draftsRepo, `drafts/${checkId(id)}.json`, fetchImpl))?.data || null;
@@ -162,11 +193,13 @@ export function createStore({ fetchImpl = fetch } = {}) {
         return drafts.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       },
       async publishVerdict(verdict) {
-        await ghPutFile(siteRepo, VERDICT_PATH(checkId(verdict.slug)), verdict, `Publish verdict: ${verdict.productName}`, fetchImpl, branch);
-        return { where: `${siteRepo}@${branch}/${VERDICT_PATH(verdict.slug)}` };
+        await stage('verdict', verdict.slug, verdict, `Approved verdict: ${verdict.productName}`);
+        return { where: `${siteRepo}@${branch}/${VERDICT_PATH(verdict.slug)}`, waiting: true };
       },
+      // What the site will show after the next put-live: the approved
+      // version if one is waiting, else what is live now.
       async getPublished(slug) {
-        return (await ghGetFile(siteRepo, VERDICT_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
+        return waitingOrLive('verdict', slug);
       },
       async saveReport(report) {
         await ghPutFile(draftsRepo, 'reports/link-check.json', report, `Link check ${report.checkedAt.slice(0, 10)}`, fetchImpl);
@@ -189,11 +222,11 @@ export function createStore({ fetchImpl = fetch } = {}) {
         return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       },
       async publishComparison(c) {
-        await ghPutFile(siteRepo, COMPARISON_PATH(checkId(c.slug)), c, `Publish comparison: ${c.slug}`, fetchImpl, branch);
-        return { where: `${siteRepo}@${branch}/${COMPARISON_PATH(c.slug)}` };
+        await stage('comparison', c.slug, c, `Approved comparison: ${c.slug}`);
+        return { where: `${siteRepo}@${branch}/${COMPARISON_PATH(c.slug)}`, waiting: true };
       },
       async getPublishedComparison(slug) {
-        return (await ghGetFile(siteRepo, COMPARISON_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
+        return waitingOrLive('comparison', slug);
       },
       // "Common problems" articles: drafts in the drafts repo under problems/,
       // published ones in client/src/data/problems/ on the site.
@@ -210,11 +243,59 @@ export function createStore({ fetchImpl = fetch } = {}) {
         return all.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       },
       async publishProblems(p) {
-        await ghPutFile(siteRepo, PROBLEMS_PATH(checkId(p.slug)), p, `Publish problems page: ${p.slug}`, fetchImpl, branch);
-        return { where: `${siteRepo}@${branch}/${PROBLEMS_PATH(p.slug)}` };
+        await stage('problems', p.slug, p, `Approved problems page: ${p.slug}`);
+        return { where: `${siteRepo}@${branch}/${PROBLEMS_PATH(p.slug)}`, waiting: true };
       },
       async getPublishedProblems(slug) {
-        return (await ghGetFile(siteRepo, PROBLEMS_PATH(checkId(slug)), fetchImpl, branch))?.data || null;
+        return waitingOrLive('problems', slug);
+      },
+      // Approved files waiting to go live: [{ kind, slug, name, sha }].
+      async listOutbox() {
+        const files = (await gh('GET', `/repos/${draftsRepo}/contents/outbox`, null, fetchImpl)) || [];
+        return files.map((f) => ({ ...parseOutboxName(f.name), name: f.name, sha: f.sha })).filter((f) => f.kind);
+      },
+      // Commit everything waiting to the site in one commit (one deploy).
+      async putLive({ now = new Date() } = {}) {
+        const items = await this.listOutbox();
+        if (!items.length) return { committed: false, items: [] };
+        // Copy each file's bytes into the site repo.
+        const tree = await Promise.all(items.map(async (i) => {
+          const blob = await gh('GET', `/repos/${draftsRepo}/git/blobs/${i.sha}`, null, fetchImpl);
+          const made = await gh('POST', `/repos/${siteRepo}/git/blobs`, { content: blob.content.replace(/\n/g, ''), encoding: 'base64' }, fetchImpl);
+          return { path: OUTBOX_KINDS[i.kind].sitePath(i.slug), mode: '100644', type: 'blob', sha: made.sha };
+        }));
+        // One commit on top of main. If main moved in between (a merge), build it again on the new tip.
+        let commit = null;
+        for (let n = 0; ; n++) {
+          const head = await gh('GET', `/repos/${siteRepo}/git/ref/heads/${branch}`, null, fetchImpl);
+          const parent = await gh('GET', `/repos/${siteRepo}/git/commits/${head.object.sha}`, null, fetchImpl);
+          const newTree = await gh('POST', `/repos/${siteRepo}/git/trees`, { base_tree: parent.tree.sha, tree }, fetchImpl);
+          if (newTree.sha === parent.tree.sha) break; // already live: nothing to commit
+          commit = await gh('POST', `/repos/${siteRepo}/git/commits`, { message: putLiveMessage(items), tree: newTree.sha, parents: [head.object.sha] }, fetchImpl);
+          try {
+            await gh('PATCH', `/repos/${siteRepo}/git/refs/heads/${branch}`, { sha: commit.sha, force: false }, fetchImpl);
+            break;
+          } catch (err) {
+            if (err.githubStatus !== 422 || n >= 4) throw err;
+            commit = null;
+            await pause(300 * (n + 1));
+          }
+        }
+        // Empty the outbox. A file approved again while this ran has a new sha:
+        // GitHub refuses to delete it (409), so it waits for the next put-live.
+        for (const i of items) {
+          try {
+            await gh('DELETE', `/repos/${draftsRepo}/contents/outbox/${i.name}`, { message: `Live: ${i.name}`, sha: i.sha }, fetchImpl);
+          } catch (err) {
+            if (!isShaConflict(err)) throw err;
+          }
+        }
+        const result = { committed: Boolean(commit), commit: commit?.sha || null, items: items.map(({ kind, slug }) => ({ kind, slug })), at: now.toISOString() };
+        await ghPutFile(draftsRepo, 'reports/put-live.json', result, 'Put-live report', fetchImpl);
+        return result;
+      },
+      async getPutLiveReport() {
+        return (await ghGetFile(draftsRepo, 'reports/put-live.json', fetchImpl))?.data || null;
       },
       async getQueue() {
         return (await ghGetFile(draftsRepo, 'queue.json', fetchImpl))?.data || [];
@@ -323,6 +404,16 @@ export function createStore({ fetchImpl = fetch } = {}) {
     },
     async getPublishedProblems(slug) {
       return readJson(path.join(LOCAL_PROBLEMS, `${checkId(slug)}.json`));
+    },
+    // Locally, publishing writes straight into this folder; you commit it yourself.
+    async listOutbox() {
+      return [];
+    },
+    async putLive() {
+      return { committed: false, items: [] };
+    },
+    async getPutLiveReport() {
+      return null;
     },
     async getQueue() {
       try {
