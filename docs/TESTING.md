@@ -240,9 +240,8 @@ All with a fake Claude, so no cost.
 
 - **The index covers every kind of page**: verdicts, Best guides, comparisons and problem pages.
 - **Search finds things**: model numbers with or without the dash ("xm5", "WH1000XM6"), brands, product types (the Best guide comes first), comparisons and problem pages; nonsense and empty searches return nothing.
-- **The finder mapping is valid**: every pick points at a real "Best for" line of a verdict of the right product type.
-- **Only types with 3+ verdicts** are offered.
-- **Results** match the use, follow the chosen priority, show the matching "Best for" line and stop at 3.
+- **Only types with 3+ verdicts and an approved ranking** are offered.
+- **Results** are the products rated a decent fit or better for the use, best fit first, then by the chosen priority, each with its first reason, and stop at 3.
 - **Click tracking** knows the finder and search pages.
 
 ## Batched publishing (`putLive.test.js`)
@@ -254,6 +253,17 @@ These use a fake GitHub with both repos (contents API and Git Data API) that cou
 - **An item approved again while put-live runs** stays in the outbox and goes out at the next update.
 - **Names and wording**: outbox file names are parsed strictly, and the commit message and `/admin` text count each kind.
 - **`vercel.json`** deploys `main` only and runs put-live before IndexNow.
+
+## Best for a use pages (`bestUse.test.js`)
+
+These use the real AI rankings written on 2026-12-17, kept in `tests/fixtures/useFit-*.json`.
+
+- **The real rankings pass every check**: citations, numbers, every product and use rated.
+- **Bad rankings are refused**: a made-up source id, a number not in the verdict, a first-person claim ("We tested…", any capitalization), a product left unrated, a product of another type, a missing use, a rating outside 1 to 5.
+- **Ranked by fit for the use, not overall score**: picks are rated 3 or more, ranked by rating then overall score; products rated 1 or 2 are listed apart; a page needs 3 picks; no approved ranking, no pages.
+- **One call per type, approved as a whole**: no web searches, saved as a pending draft, approval re-checks against the verdicts live now and refuses a citation a verdict no longer has, and the cost estimate the budget check uses is in range.
+- **Out of date**: a verdict added or updated after the ranking marks it out of date.
+- **Slugs, tracking and IndexNow**: addresses are unique, clicks count as `best_use`, and a page is sent to IndexNow when one of its picks or its ranking is fresh.
 
 ---
 

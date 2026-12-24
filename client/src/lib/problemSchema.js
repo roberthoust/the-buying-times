@@ -44,16 +44,25 @@ export function problemsGate(v) {
   return reasons;
 }
 
-const FIRST_PERSON = /\b(I|I've|I'm|I'd|my|me|we tested|we tried|our testing|hands-on (?:test|testing|tests|review|time|use|experience))\b/;
-const unquoted = (text) => text.replace(/"[^"]*"|“[^”]*”/g, ' ');
+export const FIRST_PERSON = /\b(I|I've|I'm|I'd|my|me|we tested|we tried|our testing|hands-on (?:test|testing|tests|review|time|use|experience))\b/i;
+export const unquoted = (text) => text.replace(/"[^"]*"|“[^”]*”/g, ' ');
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
   'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-const digitsIn = (text) => (String(text).match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(',', ''));
+export const digitsIn = (text) => (String(text).match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(',', ''));
 // Numbers written as digits or words ("about six owners" -> 6).
 const countsIn = (text) => [
   ...digitsIn(text).map(Number),
   ...(String(text).toLowerCase().match(new RegExp(`\\b(${WORDS.join('|')})\\b`, 'g')) || []).map((w) => WORDS.indexOf(w)),
 ];
+
+// The verdict's own words (not its links, ids or dates), for number checks.
+export function verdictWords(verdict) {
+  const words = (x) => (x ? [x.heading, x.topic, x.text, x.label, x.value].filter(Boolean).join(' ') : '');
+  return [verdict.productName, verdict.title, verdict.verdict.summary, verdict.experts.summary, verdict.owners.summary,
+    ...verdict.verdict.bestFor, ...verdict.verdict.skipIf, ...verdict.experts.points, ...verdict.owners.praises,
+    ...verdict.owners.complaints, ...verdict.owners.problemsOverTime, ...(verdict.disagreements || []), ...verdict.specs]
+    .map((x) => (typeof x === 'string' ? x : words(x))).join(' ');
+}
 
 // Problems that stop an article from being published. `verdict` is the
 // published verdict it was written from (or null when it isn't live).
@@ -78,13 +87,7 @@ export function problemsArticleProblems(p, verdict, file = p?.slug, { numbers = 
   const ownerText = [verdict.owners.summary, ...verdict.owners.complaints, ...verdict.owners.problemsOverTime, ...verdict.owners.praises, ...(verdict.disagreements || [])]
     .map((x) => (typeof x === 'string' ? x : x.text)).join(' ');
   const ownerCounts = new Set(countsIn(ownerText));
-  // The verdict's own words (not its links, ids or dates).
-  const words = (x) => (x ? [x.heading, x.topic, x.text, x.label, x.value].filter(Boolean).join(' ') : '');
-  const verdictText = [verdict.productName, verdict.title, verdict.verdict.summary, verdict.experts.summary, verdict.owners.summary,
-    ...verdict.verdict.bestFor, ...verdict.verdict.skipIf, ...verdict.experts.points, ...verdict.owners.praises,
-    ...verdict.owners.complaints, ...verdict.owners.problemsOverTime, ...(verdict.disagreements || []), ...verdict.specs]
-    .map((x) => (typeof x === 'string' ? x : words(x))).join(' ');
-  const allDigits = new Set(digitsIn(verdictText));
+  const allDigits = new Set(digitsIn(verdictWords(verdict)));
   p.problems.forEach((x, i) => {
     if (x.owners) {
       for (const n of countsIn(x.owners)) {

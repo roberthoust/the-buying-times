@@ -12,7 +12,7 @@ const compact = (text) => words(text).join('');
 
 // `verdicts` need .computed; `categoryName(v)` and `subName(v)` give a
 // verdict's category and product-type names.
-export function buildSearchIndex({ verdicts = [], comparisons = [], guides = [], problems = [], categoryName = () => '', subName = () => '' }) {
+export function buildSearchIndex({ verdicts = [], comparisons = [], guides = [], usePages = [], problems = [], categoryName = () => '', subName = () => '' }) {
   const bySlug = new Map(verdicts.map((v) => [v.slug, v]));
   const entry = (type, title, url, meta, keywords) => {
     const text = [title, ...keywords].join(' ');
@@ -24,6 +24,8 @@ export function buildSearchIndex({ verdicts = [], comparisons = [], guides = [],
       v.computed?.score != null ? `${v.computed.score.toFixed(1)}/10, ${v.computed.label}` : 'Verdict', [...about(v), 'review verdict'])),
     ...guides.map((g) => entry('guide', `The best ${g.name.toLowerCase()}`, `/best/${g.slug}`, `${g.verdicts.length} ranked`,
       [g.name, g.slug, ...g.verdicts.flatMap((v) => [categoryName(v)]), 'best guide ranked'])),
+    ...usePages.map((p) => entry('guide', `Best ${(subName(p.picks[0].v) || p.type).toLowerCase()} for ${p.for}`, `/best/${p.slug}`, `${p.picks.length} picks`,
+      [p.label, p.for, p.type, ...p.picks.map((x) => categoryName(x.v)), 'best guide'])),
     ...comparisons.filter((c) => bySlug.has(c.a) && bySlug.has(c.b)).map((c) => {
       const [a, b] = [bySlug.get(c.a), bySlug.get(c.b)];
       return entry('comparison', `${a.productName} vs ${b.productName}`, `/compare/${c.slug}`, 'Head to head', [...about(a), ...about(b), 'vs versus compare']);

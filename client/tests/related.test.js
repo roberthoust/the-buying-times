@@ -16,7 +16,10 @@ const guides = [{ slug: 'headphones', name: 'Headphones', verdicts: verdicts.fil
 
 test('related: comparisons with this product, its guide, and the 2 best other verdicts of its type', () => {
   const r = relatedReading(get('sony-wh-1000xm5'), { verdicts, comparisons, guides });
-  assert.deepEqual(r.comparisons.map((c) => c.other.slug).sort(), ['apple-airpods-pro-3', 'bose-quietcomfort-ultra-headphones']);
+  // Every published comparison that includes the XM5 (more are added over time).
+  const expected = comparisons.filter((c) => c.a === 'sony-wh-1000xm5' || c.b === 'sony-wh-1000xm5').map((c) => (c.a === 'sony-wh-1000xm5' ? c.b : c.a)).sort();
+  assert.ok(expected.includes('bose-quietcomfort-ultra-headphones'));
+  assert.deepEqual(r.comparisons.map((c) => c.other.slug).sort(), expected);
   assert.equal(r.guide.slug, 'headphones');
   assert.equal(r.verdicts.length, 2);
   assert.ok(r.verdicts.every((v) => v.subcategory === 'headphones' && v.slug !== 'sony-wh-1000xm5'));

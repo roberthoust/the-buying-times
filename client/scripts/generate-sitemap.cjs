@@ -44,6 +44,31 @@ const bestRoutes = Object.entries(perSub)
   .filter(([, dates]) => dates.length >= 2)
   .map(([sub, dates]) => ({ loc: `/best/${sub}`, lastmod: dates.sort().pop() }));
 
+// "Best X for a use" pages: a use in src/data/finder.json with at least 3
+// published verdicts rated a decent fit or better in the approved AI ranking
+// (src/data/useFit/<type>.json). Same rule as src/lib/bestUse.js.
+const MIN_USE_PICKS = 3;
+const MIN_PICK_FIT = 3;
+const useFitDir = path.join(__dirname, '../src/data/useFit');
+const useFits = Object.fromEntries((fs.existsSync(useFitDir) ? fs.readdirSync(useFitDir) : []).filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(useFitDir, f), 'utf-8'))).map((u) => [u.type, u]));
+const finder = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/finder.json'), 'utf-8'));
+const published = Object.fromEntries(fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(verdictDir, f), 'utf-8'))).map((v) => [v.slug, v]));
+const useRoutes = [];
+for (const [type, t] of Object.entries(finder)) {
+  if (type.startsWith('_')) continue;
+  for (const use of t.uses) {
+    const ranked = useFits[type];
+    const picks = (ranked?.uses[use.id] || [])
+      .filter((r) => r.fit >= MIN_PICK_FIT && published[r.slug]?.subcategory === type)
+      .map((r) => published[r.slug]);
+    if (picks.length >= MIN_USE_PICKS) {
+      useRoutes.push({ loc: `/best/${type}-for-${use.page || use.id}`, lastmod: [ranked.updated || ranked.generated, ...picks.map((v) => v.updated || v.published)].sort().pop() });
+    }
+  }
+}
+
 const routes = [
   ...staticRoutes.map((loc) => ({ loc })),
   ...[...new Set(categoryRoutes)].map((loc) => ({ loc })),
@@ -51,6 +76,7 @@ const routes = [
   ...comparisonRoutes,
   ...problemsRoutes,
   ...bestRoutes,
+  ...useRoutes,
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
