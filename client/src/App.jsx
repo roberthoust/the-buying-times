@@ -25,7 +25,7 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Disclosure from './pages/Disclosure';
 
-// The editor page is only for the site owner, so it loads on its own.
+// The /admin page isn't for visitors, so it loads on its own.
 const Admin = lazy(() => import('./pages/Admin'));
 function App() {
   return (

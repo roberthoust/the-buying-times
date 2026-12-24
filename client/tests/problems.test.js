@@ -1,6 +1,6 @@
 // "Common problems" pages: written from one published verdict, every citation
 // and number checked in code, gated on evidence, and nothing publishes
-// without the editor's approval.
+// without approval in /admin.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

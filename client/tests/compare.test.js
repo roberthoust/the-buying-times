@@ -1,5 +1,5 @@
 // Comparison articles: written from two published verdicts, every citation
-// checked in code, and nothing publishes without the editor's approval.
+// checked in code, and nothing publishes without approval in /admin.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

@@ -1,5 +1,5 @@
-// Runs the whole verdict pipeline for one product and returns a draft for the
-// editor to review in /admin. Nothing here publishes anything.
+// Runs the whole verdict pipeline for one product and returns a draft to
+// review in /admin. Nothing here publishes anything.
 //
 //   research -> owner data -> classify comments -> analysis -> sources
 //   -> writer -> checks (schema + fact-check) -> publish gate -> draft
@@ -154,7 +154,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   verdict = fixed.verdict;
   factCheck.issues = fixed.issues;
   // Wording fixes a second check agrees with are applied; whatever still can't
-  // be confirmed is removed. The editor never has to read a review.
+  // be confirmed is removed, so approving a draft never requires reading a review.
   const worded = await settleChecks({ verdict, issues: factCheck.issues, research, analysis }, { costLog, client });
   if (worded.stopped) throw new NotEnoughSources(`Stopped after checking: ${worded.stopped}`, costLog.summary());
   verdict = worded.verdict;
@@ -175,7 +175,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     // What the fact-check read, kept so "Re-check this draft" can run again later.
     evidence: { research: { ...research, droppedByRobots: undefined, notUsed: undefined }, analysis },
     hasLocalImage: localImage,
-    // The photo bytes are saved next to the draft (see store.saveDraft); the editor decides in /admin.
+    // The photo bytes are saved next to the draft (see store.saveDraft); accepted or replaced in /admin.
     ...(photo.image ? { imageCandidate: photo.image } : {}),
     notes: [
       ...owners.notes,

@@ -1,7 +1,7 @@
 // Turns the next products in the "To research" queue into verdict drafts.
 //   npm run queue   -> up to QUEUE_BATCH products (default 2)
 // Stops early once the run has spent QUEUE_MAX_USD (default $5).
-// Meant to run on a schedule on the editor's Mac (npm run schedule:install).
+// Meant to run on a local schedule (npm run schedule:install).
 // Drafts still need approval in /admin; nothing is published here.
 import { runPipeline } from '../pipeline/run.js';
 import { createStore } from '../pipeline/store.js';
@@ -26,7 +26,7 @@ if (missing.length) {
 
 const batch = Number(process.env.QUEUE_BATCH || 2);
 const maxUsd = Number(process.env.QUEUE_MAX_USD || 5);
-// Re-checks asked for in /admin go first: they are cheap and someone is waiting.
+// Re-checks asked for in /admin go first: they are cheap and were asked for directly.
 const rechecks = await processRechecks(createStore(), { maxUsd: Math.min(2, maxUsd), log });
 const { results, spentUsd } = await processQueue(createStore(), runPipeline, { batch, maxUsd: maxUsd - rechecks.spentUsd, log });
 

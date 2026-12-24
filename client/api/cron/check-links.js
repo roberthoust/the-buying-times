@@ -1,5 +1,5 @@
 // Weekly Vercel cron (see vercel.json): checks every source link on the
-// published verdicts and saves a report the editor sees in /admin.
+// published verdicts and saves a report shown in /admin.
 // Vercel sends "Authorization: Bearer <CRON_SECRET>" with cron requests.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';

@@ -1,12 +1,12 @@
-// After the fact-check, settle every wording item so the editor never has to
-// read a review:
+// After the fact-check, settle every wording item automatically, so approving a
+// draft never requires reading a review:
 // - A wrong or overstated sentence (or spec row) is corrected when a second,
 //   independent check re-reads the sources and agrees: "Auto-fixed".
 // - Anything that still can't be confirmed (paywalled or unreadable page,
 //   unclear source) is removed: "Removed: couldn't confirm".
 // - If that would empty a required section, or leave fewer than 3 expert
-//   reviews cited, the draft stops instead of reaching the editor.
-// Expert scores stay with the editor.
+//   reviews cited, the draft stops instead of going to review.
+// Expert score items are left for manual review.
 import { editableItem, itemPath, sectionOf, withItem } from '../src/lib/fixes.js';
 import { MIN_EXPERTS } from '../src/lib/score.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';

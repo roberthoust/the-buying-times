@@ -1,4 +1,4 @@
-// Step 5: fact-check the draft against the research before an editor sees it,
+// Step 5: fact-check the draft against the research before it reaches review,
 // then fix wording problems automatically where a second check agrees.
 import { z } from 'zod';
 import { runStructured } from '../claude.js';

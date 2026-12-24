@@ -1,4 +1,4 @@
-// Editor actions on a draft. Used by the /admin API.
+// Review actions on a draft. Used by the /admin API.
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { gateFor } from './gate.js';
 import { fetchOfficialImage, processImage } from './image.js';
@@ -8,8 +8,8 @@ import { answeredByMerge, duplicateSources, itemPath, mergeDuplicateSources, wit
 const stamp = (d) => d.toISOString().replace(/[-:T]/g, '').slice(0, 12);
 
 // "Edit the live page": copies what is live now into a new pending draft, so
-// the editor fixes it with the same buttons as any draft. Approving it
-// updates the live page (same slug; the publish date, editor's notes and
+// it can be fixed with the same buttons as any draft. Approving it
+// updates the live page (same slug; the publish date, first-hand notes and
 // photo stay). One open edit per product: asking again returns it.
 export async function editLive(store, id, { now = new Date() } = {}) {
   const source = await store.getDraft(id);
@@ -95,7 +95,7 @@ export async function mergeSources(store, id) {
   return saveChecked(store, draft, verdict, issues);
 }
 
-// The editor fixed one fact-check item in /admin: by editing that sentence
+// Fixes one fact-check item from /admin: by editing that sentence
 // (or spec row) and its sources, or by applying the fact-check's suggested
 // fix. The item becomes a note saying what was done.
 export async function fixItem(store, id, { index, text, sources, suggested = false } = {}) {
@@ -117,8 +117,8 @@ export async function fixItem(store, id, { index, text, sources, suggested = fal
   return saveChecked(store, draft, verdict, issues);
 }
 
-// "Re-check this draft": marks it; the editor's Mac runs the fact-check again
-// (pipeline/recheck.js), because the API keys live there, not on the site.
+// "Re-check this draft": marks it; the fact-check runs again locally
+// (pipeline/recheck.js), because that's where the API keys live.
 export async function requestRecheck(store, id, { now = new Date() } = {}) {
   const draft = await pendingDraft(store, id);
   if (draft.recheckRequestedAt) return draft;
@@ -127,7 +127,7 @@ export async function requestRecheck(store, id, { now = new Date() } = {}) {
   return updated;
 }
 
-// The editor's choices on the draft page, applied together:
+// Applies the choices made on the draft page together:
 //   { index, choice: 'keep' }                   -> the item is fine as it is (a score: it matches the review)
 //   { index, choice: 'fix' }                    -> use the suggested fix
 //   { index, choice: 'remove' }                 -> take that line off the page
@@ -184,7 +184,7 @@ export async function decideItems(store, id, decisions = []) {
 
 const today = (now) => now.toISOString().slice(0, 10);
 
-// "Can't check this score": the editor couldn't confirm an expert's score
+// "Can't check this score": an expert's score couldn't be confirmed
 // (the review is paywalled, or prints no score). The review stays in the
 // source list, but its score is removed, so it no longer counts toward the
 // verdict score or the number of scored expert reviews; the gate says so if
@@ -223,8 +223,8 @@ export async function dropExpertScore(store, id, { url, outlet, recommendation =
   return updated;
 }
 
-// Save the editor's changes to the verdict text. Re-checks the format and the
-// gate; the fact-check result stays as it was, so the editor still sees it.
+// Save changes to the verdict text. Re-checks the format and the
+// gate; the fact-check result stays as it was, so it still shows in /admin.
 export async function editDraft(store, id, verdict) {
   if (!verdict || typeof verdict !== 'object' || Array.isArray(verdict)) throw Object.assign(new Error('verdict must be an object'), { status: 400 });
   const draft = await store.getDraft(id);
@@ -237,7 +237,7 @@ export async function editDraft(store, id, verdict) {
   return updated;
 }
 
-// The editor pastes the link of the manufacturer's official product image
+// Takes a pasted link to the manufacturer's official product image
 // (for when the pipeline found none, or found the wrong one). It goes through
 // the same checks as the pipeline's own photo: public https host, robots.txt,
 // a real JPEG or PNG of a sensible size, shrunk to web size. It becomes the
@@ -254,7 +254,7 @@ export async function setDraftPhoto(store, id, imageUrl, { pageUrl = null, fetch
   return saved;
 }
 
-// A photo file the editor uploaded from their computer (sent as base64). Same
+// An uploaded photo file (sent as base64). Same
 // checks as a link: a real JPEG, PNG or WebP, at least 800px on its long side.
 export async function setDraftPhotoUpload(store, id, base64, { pageUrl = null, now = new Date() } = {}) {
   if (typeof base64 !== 'string' || !base64) throw Object.assign(new Error('Choose a photo file first.'), { status: 400 });
@@ -269,7 +269,7 @@ export async function setDraftPhotoUpload(store, id, base64, { pageUrl = null, n
 }
 
 // Publish a draft. Blocked unless the gate is met. Fact-check errors only
-// block until the editor confirms they checked and fixed each one.
+// block until each one is confirmed as checked and fixed.
 export async function approveDraft(store, id, { confirmFactCheck = false, useImage = false, now = new Date() } = {}) {
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
@@ -282,13 +282,13 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
 
   const existing = await store.getPublished(draft.verdict.slug);
   const verdict = { ...draft.verdict, published: existing?.published || today(now), updated: today(now) };
-  // The editor's own first-hand notes are never written by the pipeline, so a
+  // First-hand notes are never written by the pipeline, so a
   // rebuilt verdict keeps the ones already on the site (and the photo credit,
   // unless a new photo replaces it below).
   if (existing?.editorNotes && !verdict.editorNotes) verdict.editorNotes = existing.editorNotes;
   if (existing?.imageCredit && !verdict.imageCredit) verdict.imageCredit = existing.imageCredit;
 
-  // A verdict needs a photo: the site's existing one, or the official image the editor accepted.
+  // A verdict needs a photo: the site's existing one, or the accepted official image.
   const photo = useImage && draft.imageCandidate ? await store.getDraftImage(id) : null;
   if (useImage && !photo) throw Object.assign(new Error('The suggested photo could not be loaded.'), { status: 422 });
   if (!photo && !draft.hasLocalImage && !existing) {

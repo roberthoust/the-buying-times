@@ -1,7 +1,7 @@
 // Comparison articles ("AirPods Pro 3 vs Sony WH-1000XM5"), written from two
 // published verdicts. One Claude call, no web searches: the verdicts already
 // hold the research, so an article costs about $0.20. Every citation is
-// checked in code, and the article waits in /admin until the editor approves it.
+// checked in code, and the article waits in /admin until it is approved.
 import { z } from 'zod';
 import { runStructured } from './claude.js';
 import { CostLog } from './cost.js';

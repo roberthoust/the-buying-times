@@ -7,13 +7,13 @@
 //   POST { id, action: "edit", verdict }            -> save editor changes
 //   POST { id, action: "editLive" }    -> copy a published verdict into a new pending draft (returns it)
 //   POST { id, action: "editItem", path, text, sources } -> change one sentence or spec row
-//   POST { id, action: "photoUpload", data, pageUrl } -> use a photo file uploaded from the editor's computer (base64)
+//   POST { id, action: "photoUpload", data, pageUrl } -> use an uploaded photo file (base64)
 //   POST { id, action: "fixItem", index, text, sources, suggested } -> fix one fact-check item (edit it, or apply its suggested fix)
 //   POST { id, action: "mergeSources" }  -> one page listed as review and spec source: point everything at the review
-//   POST { id, action: "dropScore", url, outlet } -> the editor couldn't check that expert's score: don't show or count it
+//   POST { id, action: "dropScore", url, outlet } -> that expert's score couldn't be checked: don't show or count it
 //   POST { id, action: "photo", imageUrl, pageUrl } -> use this official image as the draft's photo
-//   POST { id, action: "decide", decisions: [{ index, choice, recommendation }] } -> the editor's choices on the draft page
-//   POST { id, action: "recheck" } -> ask the editor's Mac to run the fact-check and auto-fixes again
+//   POST { id, action: "decide", decisions: [{ index, choice, recommendation }] } -> apply the choices made on the draft page
+//   POST { id, action: "recheck" } -> ask for the fact-check and auto-fixes to run again (locally)
 import { isAdmin } from '../../pipeline/auth.js';
 import { approveDraft, dropExpertScore, editDraft, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, setDraftPhoto, setDraftPhotoUpload, decideItems } from '../../pipeline/review.js';
 import { createStore } from '../../pipeline/store.js';

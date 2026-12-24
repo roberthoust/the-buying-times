@@ -126,7 +126,7 @@ Write your notes with the URL of every page you used.`;
   };
   structured.expertReviews = (await Promise.all(structured.expertReviews.map(async (r) => ((await keep(r)) ? r : null)))).filter(Boolean);
   structured.specSources = (await Promise.all(structured.specSources.map(async (s) => ((await keep(s)) ? s : null)))).filter(Boolean);
-  // Pages that can't count as expert reviews, and why (shown to the editor as notes).
+  // Pages that can't count as expert reviews, and why (shown in /admin as notes).
   const notUsed = [];
   structured.expertReviews = structured.expertReviews.filter((r) => {
     const reason = unusableReason(r);
