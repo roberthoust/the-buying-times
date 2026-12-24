@@ -3,7 +3,7 @@
 // each product for each use on the type's fixed list (src/data/finder.json),
 // with 1 to 3 cited reasons and a weak spot. No web searches: the verdicts
 // already hold the research. Code checks every citation and number, and the
-// ranking waits in /admin until the editor approves or rejects it as a whole.
+// ranking waits in /admin until it is approved or rejected as a whole.
 // The best-for-a-use pages and the product finder rank from it.
 import { z } from 'zod';
 import { runStructured } from './claude.js';

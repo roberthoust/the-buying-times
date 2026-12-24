@@ -3,7 +3,7 @@
 //   GET                              -> every ranking draft
 //   POST { id, action: "approve" }   -> approve it as a whole (every citation and number must check out)
 //   POST { id, action: "reject", reason }
-// Rankings are written on the editor's Mac: npm run best-uses -- <type>
+// Rankings are written locally: npm run best-uses -- <type>
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { isAdmin } from '../../pipeline/auth.js';
