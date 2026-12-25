@@ -7,8 +7,9 @@ import { formatDate } from '../lib/verdicts';
 import styles from './ComparisonArticle.module.css';
 
 // One "X vs Y" article. `verdicts` maps each side's slug to its verdict (with
-// .computed). Used on the site (/compare/<a>-vs-<b>) and as the preview in /admin.
-export default function ComparisonArticle({ c, verdicts }) {
+// .computed); `related` is the links shown before the sources. Used on the
+// site (/compare/<a>-vs-<b>) and as the preview in /admin.
+export default function ComparisonArticle({ c, verdicts, related = null }) {
   const side = { a: verdicts[c.a], b: verdicts[c.b] };
   if (!side.a || !side.b) return <p className="muted">Both products need a published verdict before this article can show.</p>;
   const sources = citedSources(c, verdicts);
@@ -79,6 +80,8 @@ export default function ComparisonArticle({ c, verdicts }) {
           Full verdicts: <Link to={`/reviews/${side.a.slug}`}>{name('a')}</Link> · <Link to={`/reviews/${side.b.slug}`}>{name('b')}</Link>
         </p>
       </section>
+
+      {related}
 
       <section aria-labelledby="sources">
         <h2 id="sources">Sources</h2>

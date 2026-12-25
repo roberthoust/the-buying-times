@@ -8,9 +8,10 @@ import styles from './ProblemsArticle.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-// One "common problems" article. `v` is its verdict (with .computed).
+// One "common problems" article. `v` is its verdict (with .computed);
+// `related` is the links shown before the sources.
 // Used on the site (/problems/<slug>) and as the preview in /admin.
-export default function ProblemsArticle({ p, v }) {
+export default function ProblemsArticle({ p, v, related = null }) {
   if (!v) return <p className="muted">The product needs a published verdict before this page can show.</p>;
   const c = v.computed;
   const sources = citedProblemSources(p, v);
@@ -78,6 +79,8 @@ export default function ProblemsArticle({ p, v }) {
         </div>
         <AffiliateDisclosure />
       </section>
+
+      {related}
 
       <section aria-labelledby="sources">
         <h2 id="sources">Sources</h2>
