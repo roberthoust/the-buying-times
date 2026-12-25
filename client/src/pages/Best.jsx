@@ -11,8 +11,9 @@ import { getUseFits } from '../lib/useFit';
 import { sidesOf } from '../lib/comparisons';
 import { absoluteUrl, SITE_NAME } from '../lib/site';
 import PageNotFound from './PageNotFound';
+import { TypeUseLinks } from '../components/UseLinks';
 import BestUse from './BestUse';
-import { bestUsePagesFor, getBestUsePage } from '../lib/bestUsePages';
+import { getBestUsePage } from '../lib/bestUsePages';
 import styles from './Best.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -25,7 +26,6 @@ export default function Best() {
     const page = getBestUsePage(slug);
     return page ? <BestUse page={page} /> : <PageNotFound />;
   }
-  const byUse = bestUsePagesFor(g.slug);
 
   const path = `/best/${g.slug}`;
   const lower = g.name.toLowerCase();
@@ -70,12 +70,7 @@ export default function Best() {
           Not sure which fits you?{' '}
           <Link to={finderTypes(finderMapping, getUseFits(), getAllVerdicts()).some((t) => t.slug === g.slug) ? `/finder?type=${g.slug}` : '/finder'}>Answer three questions in the product finder</Link>.
         </p>
-        {byUse.length > 0 && (
-          <p className={styles.byUse}>
-            <span className={styles.byUseLabel}>By use:</span>
-            {byUse.map((p) => <Link key={p.slug} to={`/best/${p.slug}`} className={styles.useChip}>{p.for}</Link>)}
-          </p>
-        )}
+        <TypeUseLinks type={g.slug} />
       </header>
 
       <section aria-labelledby="quick" className={styles.quick}>

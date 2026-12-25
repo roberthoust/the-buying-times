@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import VerdictCard from '../components/VerdictCard';
+import { TypeUseLinks } from '../components/UseLinks';
 import SearchBox from '../components/SearchBox';
 import { AffiliateDisclosure } from '../components/Notices';
 import { getAllVerdicts, getVerdictsIn } from '../lib/verdicts';
@@ -50,6 +51,7 @@ export default function VerdictsList() {
       {subcategory && getBestGuide(subcategory) && (
         <p className={styles.bestLink}>Not sure which to get? See <Link to={`/best/${subcategory}`}>the best {subName.toLowerCase()}, ranked</Link>.</p>
       )}
+      {subcategory && <TypeUseLinks type={subcategory} />}
       {verdicts.length ? (
         <>
         <AffiliateDisclosure />

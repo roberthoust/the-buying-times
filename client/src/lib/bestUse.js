@@ -48,5 +48,20 @@ export function bestUseCandidates(mapping, useFits, verdicts) {
 
 export const bestUsePages = (mapping, useFits, verdicts) => bestUseCandidates(mapping, useFits, verdicts).filter((c) => c.live);
 
+// The pages grouped by product type, in the order they come: [{ type, pages }].
+export function groupByType(pages) {
+  const groups = new Map();
+  for (const p of pages) groups.set(p.type, [...(groups.get(p.type) || []), p]);
+  return [...groups].map(([type, list]) => ({ type, pages: list }));
+}
+
+// Where one product is ranked: the pages that list it as a pick, with its
+// position there, best position first. Products a page lists as "not the best
+// choice" have no rank, so that page is left out.
+export const ranksForProduct = (pages, slug) => pages
+  .map((page) => ({ page, rank: page.picks.findIndex((p) => p.slug === slug) + 1, total: page.picks.length }))
+  .filter((r) => r.rank > 0)
+  .sort((a, b) => a.rank - b.rank);
+
 // The newest of the ranking's date and its picks' "updated" dates.
 export const pageUpdated = (page, useFit) => [useFit?.updated || useFit?.generated || '', ...page.picks.map((p) => p.v.updated || p.v.published || '')].sort().pop();

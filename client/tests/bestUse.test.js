@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { computeVerdict } from '../src/lib/score.js';
-import { MIN_USE_PICKS, bestUsePages, bestUseCandidates } from '../src/lib/bestUse.js';
+import { MIN_USE_PICKS, bestUsePages, bestUseCandidates, groupByType, ranksForProduct } from '../src/lib/bestUse.js';
 import { MIN_PICK_FIT, staleUseFit, rankingProblems } from '../src/lib/useFitSchema.js';
 import { approveUseFit, estimateUsd, rankingPrompt, rejectUseFit, writeUseFit } from '../pipeline/bestUses.js';
 import { recentUrls } from '../pipeline/indexnow.js';
@@ -124,4 +124,31 @@ test('use ranking: a verdict added or updated since the ranking marks it out of 
   assert.deepEqual(staleUseFit(f, verdicts), []);
   const newer = verdicts.map((v) => (v.slug === 'sony-wh-1000xm5' ? { ...v, updated: '2099-01-01' } : v));
   assert.deepEqual(staleUseFit(f, newer), ['sony-wh-1000xm5']);
+});
+
+test('links to use pages: grouped by type, and a product gets only the pages that rank it, with its real position', () => {
+  const pages = bestUsePages(mapping, useFits, verdicts);
+  const groups = groupByType(pages);
+  assert.deepEqual(groups.map((g) => g.type), [...new Set(pages.map((p) => p.type))]);
+  assert.deepEqual(groups.flatMap((g) => g.pages), pages);
+  assert.ok(groups.every((g) => g.pages.every((p) => p.type === g.type)));
+  assert.deepEqual(groupByType([]), []);
+
+  for (const v of verdicts) {
+    const ranks = ranksForProduct(pages, v.slug);
+    for (const { page, rank, total } of ranks) {
+      assert.equal(page.picks[rank - 1].slug, v.slug);
+      assert.equal(total, page.picks.length);
+    }
+    assert.deepEqual(ranks.map((r) => r.rank), ranks.map((r) => r.rank).sort((a, b) => a - b));
+    assert.equal(ranks.length, pages.filter((p) => p.picks.some((x) => x.slug === v.slug)).length);
+  }
+
+  // Listed on the travel page as "not the best choice", so it has no rank there.
+  const travel = pages.find((p) => p.slug === 'headphones-for-travel');
+  assert.ok(travel.notFor.some((p) => p.slug === 'audio-technica-ath-m50x'));
+  assert.ok(!ranksForProduct(pages, 'audio-technica-ath-m50x').some((r) => r.page === travel));
+  // No use page for speakers yet, and none for a type without a ranking.
+  assert.deepEqual(ranksForProduct(pages, 'jbl-flip-6'), []);
+  assert.deepEqual(ranksForProduct(pages, 'dyson-v15-detect-cordless-vacuum'), []);
 });

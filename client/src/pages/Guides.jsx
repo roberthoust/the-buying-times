@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
+import BestUseCard from '../components/BestUseCard';
 import { getBestGuides } from '../lib/best';
-import { getBestUsePages } from '../lib/bestUsePages';
-import { categoryOf, subcategoryName } from '../lib/site';
+import { bestUsePagesByType, typeName } from '../lib/bestUsePages';
 import { absoluteUrl } from '../lib/site';
 import styles from './Guides.module.css';
 
 // /guides: the "Best X" guides, one per product type with enough verdicts.
 export default function Guides() {
   const guides = getBestGuides();
+  const byUse = bestUsePagesByType();
   return (
     <div className="page">
       <Seo
@@ -42,18 +43,18 @@ export default function Guides() {
           </li>
         ))}
       </ul>
-      {getBestUsePages().length > 0 && (
+      {byUse.length > 0 && (
         <section aria-labelledby="by-use" className={styles.byUse}>
-          <h2 id="by-use">By use</h2>
-          <p className="muted">Picks for one job, from verdicts that list it under &ldquo;Best for&rdquo;. A page appears once three of our verdicts fit.</p>
-          <ul className={styles.useList}>
-            {getBestUsePages().map((p) => (
-              <li key={p.slug}>
-                <Link to={`/best/${p.slug}`}>Best {(subcategoryName(categoryOf(p.type), p.type) || p.type).toLowerCase()} for {p.for}</Link>
-                <span className="muted"> · {p.picks.length} picks</span>
-              </li>
-            ))}
-          </ul>
+          <h2 id="by-use">Best picks by use</h2>
+          <p className="muted">The same products, ranked by how well they fit one use, then by verdict score. A page appears once three products fit.</p>
+          {byUse.map(({ type, pages }) => (
+            <div key={type}>
+              <h3 className={styles.type}>{typeName(type)}</h3>
+              <ul className={styles.list}>
+                {pages.map((p) => <li key={p.slug}><BestUseCard page={p} /></li>)}
+              </ul>
+            </div>
+          ))}
         </section>
       )}
     </div>
