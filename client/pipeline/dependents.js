@@ -51,11 +51,13 @@ const key = (x) => `${x.kind}:${x.slug}`;
 
 // What the next update can put live. `waiting` is everything approved
 // ([{ kind, slug, data }], photos without data), `liveVerdicts` maps a slug to
-// the verdict on the site, `livePages` is every page on the site.
-// Held back: a verdict that would break a live page with no rewritten version
+// the verdict on the site, `livePages` is every page on the site, `onHold`
+// maps "kind:slug" to the reason the editor put that item on hold.
+// Held back: what is on hold, a verdict that would break a live page with no rewritten version
 // waiting, its photo, and the waiting pages that were written from it.
-export function planUpdate({ waiting, liveVerdicts, livePages }) {
-  const held = new Map(); // key -> { kind, slug, breaks } or { kind, slug, because }
+export function planUpdate({ waiting, liveVerdicts, livePages, onHold = new Map() }) {
+  const held = new Map(); // key -> { kind, slug, breaks | because | hold }
+  for (const w of waiting) if (onHold.has(key(w))) held.set(key(w), { kind: w.kind, slug: w.slug, hold: onHold.get(key(w)) });
   const newVerdicts = waiting.filter((w) => w.kind === 'verdict');
   const waitingPages = waiting.filter((w) => PAGE_KINDS.includes(w.kind));
   for (let changed = true; changed;) {

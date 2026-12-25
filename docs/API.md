@@ -39,6 +39,8 @@ Sends a contact form message by email (Nodemailer, through Zoho SMTP or Gmail).
 | `POST { id, action: "edit", verdict }` | Saves the editor's changes and re-runs the checks |
 | `POST { id, action: "approve", confirmFactCheck, useImage }` | Publishes if the gate is met. `422` with `gate` if not, `409` if the draft is not pending |
 | `POST { id, action: "reject", reason }` | Rejects the draft |
+| `POST { id, action: "hold", reason }` | Puts a pending draft, or an approved one that isn't live yet, on hold. `400` without a reason, `409` if it's already live |
+| `POST { id, action: "release" }` | Ends the hold. Approving a held draft returns `409` |
 
 ### `/api/admin/queue` (editor only)
 | Request | Does |
@@ -53,9 +55,10 @@ Sends a contact form message by email (Nodemailer, through Zoho SMTP or Gmail).
 | `GET` | `{ problems: [drafts] }`: every "common problems" draft, newest first |
 | `POST { id, action: "approve" }` | Publishes it. `409` if the verdict isn't live, a citation, owner count or number doesn't check out, or the draft is not pending |
 | `POST { id, action: "reject", reason }` | Rejects the draft |
+| `POST { id, action: "hold", reason }`, `POST { id, action: "release" }` | The same as for verdict drafts |
 
 ### `/api/admin/put-live` (editor only)
-- `GET` returns `{ waiting: [{ kind, slug }], held, last }`: approved files in the drafts repo's `outbox/` that go live next, the ones held back (a verdict has `breaks: [{ kind, slug, sources }]`, the live pages it would break; its photo and pages have `because: <verdict slug>`), and the last put-live report.
+- `GET` returns `{ waiting: [{ kind, slug }], held, last }`: approved files in the drafts repo's `outbox/` that go live next, the ones held back (a verdict has `breaks: [{ kind, slug, sources }]`, the live pages it would break; an item the editor put on hold has `hold: <reason>`; its photo and pages have `because: <verdict slug>`), and the last put-live report.
 - `POST` commits everything waiting to `main` in one commit through the GitHub Git Data API (blobs, one tree, one commit, then the branch moves). If `main` moved in between, it builds the commit again on the new tip. Held items stay in the outbox. It returns `{ committed, commit, items, held }`. Files approved again while it ran stay in the outbox for the next update.
 
 ### `GET /api/cron/put-live`

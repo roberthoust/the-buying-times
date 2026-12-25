@@ -58,6 +58,7 @@ export const brokenPage = ({ kind, slug }) => ({ label: `${(KIND_WORDS[kind] || 
 // The single status badge on a card or draft page. `waiting`: approved but
 // not on the site until the next put-live.
 export function statusBadge(draft, { waiting = false, held = false } = {}) {
+  if (draft.hold && !draft.supersededBy && ['pending', 'approved'].includes(draft.status)) return { text: 'On hold', tone: 'blocked' };
   if (draft.status === 'approved' && held && !draft.supersededBy) return { text: HELD_TEXT, tone: 'blocked' };
   if (draft.status === 'approved') return draft.supersededBy || !waiting ? { text: 'Live', tone: 'live' } : { text: WAITING_TEXT, tone: 'check' };
   if (draft.status === 'rejected') return { text: 'Rejected', tone: 'muted' };

@@ -3,6 +3,7 @@
 // web searches: the verdict already holds the research, so an article costs
 // about $0.10. Every citation and number is checked in code, and the article
 // waits in /admin until it is approved.
+import { checkNotOnHold } from './hold.js';
 import { z } from 'zod';
 import { runStructured } from './claude.js';
 import { CostLog } from './cost.js';
@@ -96,6 +97,7 @@ async function pending(store, id) {
 // cites a source or a count the verdict no longer has.
 export async function approveProblems(store, id, { now = new Date() } = {}) {
   const draft = await pending(store, id);
+  checkNotOnHold(draft);
   const p = draft.problems;
   const [verdict, live] = await Promise.all([store.getPublished(p.slug), store.getPublishedProblems(p.slug)]);
   const day = now.toISOString().slice(0, 10);

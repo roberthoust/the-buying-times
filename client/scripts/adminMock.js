@@ -7,6 +7,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
 import { approveDraft, dropExpertScore, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, decideItems, setDraftPhotoUpload } from '../pipeline/review.js';
+import { putOnHold, releaseHold } from '../pipeline/hold.js';
+import { approveProblems, rejectProblems } from '../pipeline/problems.js';
 import { PAGE_KINDS, pagesBrokenBy, planUpdate } from '../pipeline/dependents.js';
 
 // This checkout's own pages stand in for the live site.
@@ -32,7 +34,7 @@ export function adminMock(dir) {
   let lastPutLive = null;
   const plan = () => {
     const waiting = [...published.values()].filter((v) => !live.has(v.slug)).map((v) => ({ kind: 'verdict', slug: v.slug, data: v }));
-    const { go, held } = planUpdate({ waiting, liveVerdicts: new Map(waiting.map((w) => [w.slug, siteVerdict(w.slug)])), livePages: sitePages() });
+    const { go, held } = planUpdate({ waiting, liveVerdicts: new Map(waiting.map((w) => [w.slug, siteVerdict(w.slug)])), livePages: sitePages(), onHold: new Map(waiting.flatMap((w) => { const d = [...drafts.values()].find((x) => x.verdict.slug === w.slug && x.status === 'approved' && x.hold); return d ? [[`verdict:${w.slug}`, d.hold.reason]] : []; })) });
     return { go: go.map(({ kind, slug }) => ({ kind, slug })), held };
   };
   const withBreaks = (d) => ({ ...d, breaks: d.status === 'pending' ? pagesBrokenBy(siteVerdict(d.verdict.slug), d.verdict, sitePages()) : [] });
@@ -40,11 +42,13 @@ export function adminMock(dir) {
   // Optional comparison drafts: <dir>/comparisons/*.json
   const comparisonDir = path.join(dir, 'comparisons');
   const comparisons = existsSync(comparisonDir) ? readdirSync(comparisonDir).filter((n) => n.endsWith('.json')).map((n) => JSON.parse(readFileSync(path.join(comparisonDir, n), 'utf8'))) : [];
+  const problemsDir = path.join(dir, 'problems');
+  const problems = new Map((existsSync(problemsDir) ? readdirSync(problemsDir).filter((n) => n.endsWith('.json')) : []).map((n) => JSON.parse(readFileSync(path.join(problemsDir, n), 'utf8'))).map((d) => [d.id, d]));
   let queue = existsSync(path.join(dir, 'queue.json')) ? JSON.parse(readFileSync(path.join(dir, 'queue.json'), 'utf8')) : [];
   const summary = (d) => ({
     id: d.id, status: d.status, createdAt: d.createdAt, productName: d.verdict.productName, slug: d.verdict.slug, gate: d.gate,
     factCheckErrors: (d.factCheck?.issues || []).filter((i) => i.severity === 'error').length, costUsd: d.cost?.totalUsd ?? null,
-    brand: d.verdict.brand, headline: d.verdict.headline || null, image: d.verdict.image || null,
+    hold: d.hold || null, brand: d.verdict.brand, headline: d.verdict.headline || null, image: d.verdict.image || null,
     hasImageCandidate: Boolean(d.imageCandidate), hasLocalImage: Boolean(d.hasLocalImage), photoSetAt: d.photoSetAt || null, approvedAt: d.approvedAt || null, supersededBy: d.supersededBy || null, editOf: d.editOf || null, ratingChecks: ratingChecksFor(d), stoppedReason: d.stoppedReason || null, stoppedAt: d.stoppedAt || null, product: d.product || null,
   });
   const json = (res, code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
@@ -81,12 +85,14 @@ export function adminMock(dir) {
             // The real approve and reject rules; "published" pages and photos stay in memory.
             const store = {
               getDraft: async (x) => structuredClone(drafts.get(x)), saveDraft: async (x) => { const { base64, ...candidate } = x.imageCandidate || {}; if (base64) uploaded.set(x.id, Buffer.from(base64, 'base64')); drafts.set(x.id, structuredClone(x.imageCandidate ? { ...x, imageCandidate: candidate } : x)); return structuredClone(drafts.get(x.id)); }, listDrafts: async () => [...drafts.values()],
-              getPublished: async (slug) => published.get(slug) || null, publishVerdict: async (v) => { published.set(v.slug, v); return { where: `preview:${v.slug}` }; },
+              listOutbox: async () => [...published.keys()].filter((s) => !live.has(s)).map((s) => ({ kind: 'verdict', slug: s })), getPublished: async (slug) => published.get(slug) || null, publishVerdict: async (v) => { published.set(v.slug, v); return { where: `preview:${v.slug}` }; },
               getDraftImage: async (x) => uploaded.get(x) || (existsSync(path.join(dir, `${x}.jpg`)) ? readFileSync(path.join(dir, `${x}.jpg`)) : null), publishImage: async () => {},
             };
             try {
               if (b.action === 'approve') return json(res, 200, await approveDraft(store, b.id, { confirmFactCheck: b.confirmFactCheck === true, useImage: b.useImage === true }));
               if (b.action === 'reject') return json(res, 200, await rejectDraft(store, b.id, { reason: b.reason }));
+              if (b.action === 'hold') return json(res, 200, await putOnHold(store, 'verdict', b.id, { reason: b.reason }));
+              if (b.action === 'release') return json(res, 200, await releaseHold(store, 'verdict', b.id));
               if (b.action === 'dropScore') return json(res, 200, await dropExpertScore(store, b.id, { url: b.url, outlet: b.outlet, recommendation: b.recommendation || null }));
               if (b.action === 'editLive') return json(res, 200, await editLive(store, b.id));
               if (b.action === 'editItem') return json(res, 200, await editItem(store, b.id, b));
@@ -112,6 +118,21 @@ export function adminMock(dir) {
             return json(res, 200, lastPutLive);
           }
           return json(res, 200, { store: 'mock', waiting: plan().go, held: plan().held, last: lastPutLive });
+        }
+        // Optional problems pages: <dir>/problems/*.json (in memory only).
+        if (url.pathname === '/api/admin/problems') {
+          if (req.method !== 'POST') return json(res, 200, { problems: [...problems.values()] });
+          const b = await readBody(req);
+          const store = {
+            getProblems: async (x) => structuredClone(problems.get(x)), saveProblems: async (x) => { problems.set(x.id, x); }, listOutbox: async () => [],
+            getPublished: async (slug) => siteVerdict(slug), getPublishedProblems: async () => null, publishProblems: async () => {},
+          };
+          try {
+            const run = { approve: () => approveProblems(store, b.id), reject: () => rejectProblems(store, b.id, b), hold: () => putOnHold(store, 'problems', b.id, b), release: () => releaseHold(store, 'problems', b.id) }[b.action];
+            return json(res, 200, await run());
+          } catch (err) {
+            return json(res, err.status || 500, { error: err.message });
+          }
         }
         if (url.pathname === '/api/admin/comparisons') {
           if (req.method === 'POST') {

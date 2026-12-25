@@ -32,6 +32,9 @@ export default function PutLiveBar({ state, onDone }) {
           Everything you approved is live.{last?.committed ? ` Last update ${new Date(last.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}.` : ''}
         </span>
       )}
+      {held.filter((h) => h.hold).map((h) => (
+        <div key={`${h.kind}:${h.slug}`} className={styles.putLiveHeld}><strong>On hold: {brokenPage(h).label}.</strong> {h.hold} It’s approved, but it won’t go live until you open it and release the hold.</div>
+      ))}
       {held.filter((h) => h.breaks).map((h) => (
         <div key={h.slug} className={styles.putLiveHeld}>
           <strong>On hold: {h.slug}.</strong> These live pages cite sources its new version doesn’t have. Rewrite and approve them, and they all go live together:

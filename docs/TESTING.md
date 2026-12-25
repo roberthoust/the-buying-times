@@ -254,6 +254,7 @@ These use a fake GitHub with both repos (contents API and Git Data API) that cou
 - **An item approved again while put-live runs** stays in the outbox and goes out at the next update.
 - **A verdict that would break live pages waits**: a rebuilt verdict whose live comparison, problems page or ranking cites a missing or different source is held with its photo while everything else goes live. Pages rewritten for it wait with it, and when all are rewritten they go live in one commit. Holding one verdict also holds pages (and verdicts) that depend on it.
 - **Approving is refused** while approved pages written from the current version still wait.
+- **On hold**: a held verdict or problems page can't be approved until released; put-live skips an approved item that was put on hold (and its photo) while the rest goes live, and an older draft's hold doesn't affect a newer draft.
 - **Names and wording**: outbox file names are parsed strictly, and the commit message and `/admin` text count each kind.
 - **`vercel.json`** deploys `main` only and runs put-live before IndexNow.
 

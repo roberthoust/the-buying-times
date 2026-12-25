@@ -293,10 +293,29 @@ export function createStore({ fetchImpl = fetch } = {}) {
         }));
         return pages.flat();
       },
+      // Reasons for the waiting items the editor put on hold (hold.js), as
+      // "kind:slug" -> reason. The hold is on the draft the waiting file came
+      // from: the last one approved for that product.
+      async holdsOn(items) {
+        const holds = new Map();
+        for (const [kind, dir] of [['verdict', 'drafts'], ['problems', 'problems']]) {
+          const slugs = items.filter((i) => i.kind === kind).map((i) => i.slug);
+          if (!slugs.length) continue;
+          const files = (await gh('GET', `/repos/${draftsRepo}/contents/${dir}`, null, fetchImpl)) || [];
+          await Promise.all(slugs.map(async (slug) => {
+            const own = files.filter((f) => new RegExp(`^${slug}-(edit-)?\\d{12}\\.json$`).test(f.name));
+            const drafts = await Promise.all(own.map(async (f) => (await ghGetFile(draftsRepo, `${dir}/${f.name}`, fetchImpl))?.data));
+            const last = drafts.filter((d) => d?.status === 'approved').sort((a, b) => b.approvedAt.localeCompare(a.approvedAt))[0];
+            if (last?.hold) holds.set(`${kind}:${slug}`, last.hold.reason);
+          }));
+        }
+        return holds;
+      },
       // What the next update puts live and what it holds back (dependents.js).
       async planPutLive() {
         const items = await this.listOutbox();
-        if (!items.some((i) => i.kind === 'verdict')) return { go: items, held: [] };
+        if (!items.some((i) => ['verdict', 'problems'].includes(i.kind))) return { go: items, held: [] };
+        const onHold = await this.holdsOn(items);
         const waiting = await Promise.all(items.map(async (i) => {
           if (i.kind === 'photo') return i;
           const blob = await gh('GET', `/repos/${draftsRepo}/git/blobs/${i.sha}`, null, fetchImpl);
@@ -304,7 +323,7 @@ export function createStore({ fetchImpl = fetch } = {}) {
         }));
         const slugs = waiting.filter((w) => w.kind === 'verdict').map((w) => w.slug);
         const live = await Promise.all(slugs.map(async (slug) => [slug, (await ghGetFile(siteRepo, VERDICT_PATH(slug), fetchImpl, branch))?.data || null]));
-        return planUpdate({ waiting, liveVerdicts: new Map(live), livePages: await this.listSitePages() });
+        return planUpdate({ waiting, liveVerdicts: new Map(live), livePages: slugs.length ? await this.listSitePages() : [], onHold });
       },
       // For a draft of a verdict: the live pages it would break (shown in
       // /admin), and the approved pages still waiting that it would break.

@@ -6,6 +6,7 @@ Every push to `main` deploys to Production on Vercel. The free (Hobby) plan allo
 
 - **Approvals are batched.** Publishing in `/admin` marks a file approved. Everything approved goes to `main` in one commit (one deploy) from the **Put live now** button at the top of `/admin`, or from the daily cron at 13:00 UTC (`/api/cron/put-live`).
 - **A rebuilt verdict waits for the pages that cite it.** Comparisons, problems pages and best-for rankings cite a verdict's sources by id, and a rebuilt verdict numbers its sources again. If going live would leave a live page citing a missing or different source, that verdict (and its photo) stays in the outbox and everything else goes live. See "Replacing a verdict" below.
+- **Items on hold are skipped.** The hold is `hold: { reason, at }` on the draft in the drafts repo (`client/pipeline/hold.js`), set and released in `/admin`.
 - **Pull requests get no preview deploy.** `vercel.json` (`git.deploymentEnabled`) deploys `main` only. To check a pull request on your phone, push its branch under a name that starts with `preview-`, which does deploy: `git push origin <branch>:preview-<branch>`. Vercel shows the preview link on that branch's commit on GitHub. Delete the branch afterwards: `git push origin --delete preview-<branch>`.
 - **Commits that only change tests or `.md` files skip the build** (`ignoreCommand` in `vercel.json`). Vercel still counts a skipped build as a deploy, so this saves build time, not quota.
 
