@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ProblemsArticle from '../components/ProblemsArticle';
+import RelatedArticles from '../components/RelatedArticles';
 import { getProblems } from '../lib/problems';
 import { getVerdict } from '../lib/verdicts';
 import { CATEGORIES, articleLd, breadcrumbLd, metaDescription, problemsTitle } from '../lib/site';
@@ -35,7 +36,7 @@ export default function Problems() {
           ]),
         ]}
       />
-      <ProblemsArticle p={p} v={v} />
+      <ProblemsArticle p={p} v={v} related={<RelatedArticles problemsPage={p} />} />
     </div>
   );
 }

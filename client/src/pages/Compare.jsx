@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ComparisonArticle from '../components/ComparisonArticle';
+import RelatedArticles from '../components/RelatedArticles';
 import { getAllComparisons, getComparison, sidesOf } from '../lib/comparisons';
 import ComparisonCard from '../components/ComparisonCard';
 import { articleLd, comparisonTitle, metaDescription } from '../lib/site';
@@ -39,7 +40,7 @@ export default function Compare() {
           about: [verdicts[c.a].productName, verdicts[c.b].productName],
         })}
       />
-      <ComparisonArticle c={c} verdicts={verdicts} />
+      <ComparisonArticle c={c} verdicts={verdicts} related={<RelatedArticles comparison={c} />} />
     </div>
   );
 }
