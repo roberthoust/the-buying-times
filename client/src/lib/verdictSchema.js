@@ -38,6 +38,8 @@ export const VerdictSchema = z.object({
   amazon: z.object({ asin: z.string().regex(/^[A-Z0-9]{10}$/).optional(), url: HttpsUrl.optional() }),
   published: z.string(),
   updated: z.string(),
+  // For a page whose evidence covers more than one version of the product: shown near the top.
+  versionNote: Claim.optional(),
   verdict: z.object({ summary: z.string(), bestFor: z.array(Claim), skipIf: z.array(Claim) }),
   experts: z.object({ summary: z.string(), points: z.array(z.object({ heading: z.string(), text: z.string(), sources: z.array(z.string()).min(1) })) }),
   owners: z.object({

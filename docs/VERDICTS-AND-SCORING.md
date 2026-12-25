@@ -16,6 +16,7 @@ Every published product is a JSON file in `client/src/data/verdicts/<slug>.json`
 | `published`, `updated` | string | Dates (`YYYY-MM-DD`) |
 | `verdict` | `{ summary, bestFor[], skipIf[] }` | `bestFor` and `skipIf` are **claims** |
 | `experts` | `{ summary, points[] }` | Each point has `heading`, `text` and `sources` |
+| `versionNote` | object, optional | `text` and `sources[]`. For a page whose evidence covers more than one version of the product. Shown near the top of the verdict |
 | `owners` | object | `opinionsCount`, `positiveShare` (0 to 100, or `null`), `reliabilityDeductions` (0 to 10), `summary`, `praises[]`, `complaints[]`, `problemsOverTime[]` |
 | `disagreements` | array | `{ topic, text, sources }` |
 | `specs` | array | `{ label, value, source }` |
@@ -86,7 +87,7 @@ R = 10 − reliability deductions
 | Owners report | Deduction |
 | --- | --- |
 | No durability problems | 0 |
-| A minor problem | 1 |
+| A minor problem, or one owner's report | 1 |
 | The same problem from more than one owner | 3 |
 
 **Labels**: 8.0 and up is **Buy**, 6.0 to 7.9 is **Consider**, below 6.0 is **Skip**.
