@@ -3,7 +3,7 @@
 //   E = average expert score, each scaled to 0-10
 //   O = share of owner opinions that are positive, divided by 10
 //   R = reliability: 10 minus deductions for durability problems
-//       reported by more than one source
+//       owners report (1 minor or a single report, 3 repeated)
 // Until a product has MIN_EXPERTS expert reviews and MIN_OWNER_OPINIONS
 // owner opinions, the score is preliminary and uses E alone.
 

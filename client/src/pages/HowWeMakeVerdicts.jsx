@@ -34,7 +34,7 @@ export default function HowWeMakeVerdicts() {
       <ul>
         <li><strong>Experts</strong>: the average expert score on a 0 to 10 scale. When a review publishes a score we convert it (4.5 out of 5 becomes 9.0). When it does not, AI reads its conclusion and we convert that: highly recommends = 9, recommends = 8, recommends with reservations = 7, mixed = 6, does not recommend = 3. Each verdict page shows which method was used for each review.</li>
         <li><strong>Owners</strong>: the share of owner opinions that are positive, divided by 10 (80% positive becomes 8.0).</li>
-        <li><strong>Reliability</strong>: 10, minus deductions for durability problems reported by more than one source.</li>
+        <li><strong>Reliability</strong>: 10, minus deductions for durability problems owners report: 1 point for a minor problem or a single report, 3 points when more than one owner reports the same problem.</li>
       </ul>
       <p>
         <strong>Buy</strong> is 8.0 or higher, <strong>Consider</strong> is 6.0 to 7.9, and <strong>Skip</strong> is below 6.0.

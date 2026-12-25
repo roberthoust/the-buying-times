@@ -14,7 +14,7 @@ export const MAX_RESULTS = 3;
 export const PRIORITIES = [
   { id: 'overall', label: 'Best overall', explain: 'Best fit for your use first, then the highest Buying Verdict score: expert reviews, owner opinions and reliability together.' },
   { id: 'owners', label: 'Owners like it most', explain: 'Best fit for your use first, then the highest share of positive owner opinions.' },
-  { id: 'reliable', label: 'Fewest reliability problems', explain: 'Best fit for your use first, then the fewest durability problems reported by more than one source.' },
+  { id: 'reliable', label: 'Fewest reliability problems', explain: 'Best fit for your use first, then the fewest durability problems reported by owners.' },
 ];
 
 const scoreOf = (v) => v.computed?.score ?? -1;

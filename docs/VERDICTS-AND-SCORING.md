@@ -87,7 +87,7 @@ R = 10 − reliability deductions
 | Owners report | Deduction |
 | --- | --- |
 | No durability problems | 0 |
-| A minor problem | 1 |
+| A minor problem, or one owner's report | 1 |
 | The same problem from more than one owner | 3 |
 
 **Labels**: 8.0 and up is **Buy**, 6.0 to 7.9 is **Consider**, below 6.0 is **Skip**.
