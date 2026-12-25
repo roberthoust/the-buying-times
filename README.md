@@ -24,7 +24,7 @@ React 19 · Node.js serverless functions on Vercel · Claude and Gemini APIs · 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   Q[Research queue] --> R[Research: expert reviews and specs]
   Q --> O[Owner data: YouTube comments and videos]
   R --> W[Analyze and write]
