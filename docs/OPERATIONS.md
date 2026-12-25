@@ -5,6 +5,7 @@
 Every push to `main` deploys to Production on Vercel. The free (Hobby) plan allows 100 deploys a day, so:
 
 - **Approvals are batched.** Publishing in `/admin` marks a file approved. Everything approved goes to `main` in one commit (one deploy) from the **Put live now** button at the top of `/admin`, or from the daily cron at 13:00 UTC (`/api/cron/put-live`).
+- **A rebuilt verdict waits for the pages that cite it.** Comparisons, problems pages and best-for rankings cite a verdict's sources by id, and a rebuilt verdict numbers its sources again. If going live would leave a live page citing a missing or different source, that verdict (and its photo) stays in the outbox and everything else goes live. See "Replacing a verdict" below.
 - **Pull requests get no preview deploy.** `vercel.json` (`git.deploymentEnabled`) deploys `main` only. To check a pull request on your phone, push its branch under a name that starts with `preview-`, which does deploy: `git push origin <branch>:preview-<branch>`. Vercel shows the preview link on that branch's commit on GitHub. Delete the branch afterwards: `git push origin --delete preview-<branch>`.
 - **Commits that only change tests or `.md` files skip the build** (`ignoreCommand` in `vercel.json`). Vercel still counts a skipped build as a deploy, so this saves build time, not quota.
 
@@ -36,6 +37,15 @@ Vercel runs `/api/cron/put-live` every day at 13:00 UTC (Vercel may start it up 
 Vercel runs `/api/cron/indexnow` every day at 15:00 UTC. It tells IndexNow (Bing and the engines that share its pings) about verdicts approved or updated in the last two days, so they are crawled within hours. It runs on the live site, so the pages are already online when it sends them. The key is public by design and lives in `client/pipeline/indexnow.js`, with a matching `client/public/<key>.txt`; to change it, change both. Google doesn't use IndexNow; it reads `sitemap.xml`.
 
 Vercel runs `/api/cron/check-links` every Monday at 13:00 UTC. It checks each source link on every published verdict, skips pages that robots.txt disallows, and saves a report that shows up in `/admin`. It needs `CRON_SECRET`.
+
+## Replacing a verdict that other pages cite
+
+1. Open the draft in `/admin`. Above the Publish button it lists the live pages that need rewriting, each with its command.
+2. Publish the draft. It shows as on hold, and the current version stays on the site.
+3. Run the listed commands in `client/` (each is a paid AI call). They read the approved version from the outbox, not the live one.
+4. Approve the new pages in `/admin`. When the last one is approved, the verdict and all of its pages go live together at the next update.
+
+If approved pages written from the current version are still waiting to go live, `/admin` refuses the new verdict until they are live. The check is in `client/pipeline/dependents.js`. The build's own citation check (`npm run check:verdicts`) is unchanged.
 
 ## Unpublishing a verdict
 

@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
-import { BUCKETS, basisLine, bucketOf, photoFor, putLiveTime, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
+import { BUCKETS, basisLine, brokenPage, bucketOf, photoFor, putLiveTime, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
 import { editableItems } from '../lib/fixes.js';
 import ComparisonsTab from './admin/ComparisonsTab.jsx';
 import { useComparisons } from './admin/useComparisons.js';
@@ -62,8 +62,9 @@ function ScorePill({ score, label }) {
 }
 
 function Badge({ draft }) {
-  const { isWaiting } = usePutLiveState();
-  const b = statusBadge(draft, { waiting: isWaiting('verdict', draft.slug || draft.verdict?.slug) });
+  const { isWaiting, isHeld } = usePutLiveState();
+  const slug = draft.slug || draft.verdict?.slug;
+  const b = statusBadge(draft, { waiting: isWaiting('verdict', slug), held: isHeld('verdict', slug) });
   return <span className={`${styles.badge} ${styles[`badge_${b.tone}`]}`}>{b.text}</span>;
 }
 
@@ -481,7 +482,9 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   const decisions = () => todo.tasks.map((t) => ({ index: t.index, ...choiceFor(t) }));
   const publish = async () => {
     if (todo.tasks.length && !(await act({ action: 'decide', decisions: decisions() }, 'Your choices are saved.'))) return;
-    await act({ action: 'approve', useImage: Boolean(draft.imageCandidate) && useImage }, `Approved. ${v.productName} goes live at the next update (daily around ${putLiveTime()}), or press “Put live now” at the top.`);
+    await act({ action: 'approve', useImage: Boolean(draft.imageCandidate) && useImage }, draft.breaks?.length
+      ? `Approved, and on hold until the pages that use it are rewritten. The list is at the top.`
+      : `Approved. ${v.productName} goes live at the next update (daily around ${putLiveTime()}), or press “Put live now” at the top.`);
   };
   const saveChoices = () => act({ action: 'decide', decisions: decisions() }, 'Your choices are saved. Nothing is published yet.');
 
@@ -606,6 +609,13 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
               </li>
             )}
           </ol>
+
+          {draft.breaks?.length > 0 && (
+            <div className={styles.heldNote} role="note">
+              <strong>Publishing this waits for {draft.breaks.length === 1 ? 'one other page' : `${draft.breaks.length} other pages`}.</strong> They cite sources this version doesn’t have. Publish this first, then rewrite and approve them; everything goes live together, and the current page stays up until then.
+              <ul>{draft.breaks.map((b) => <li key={`${b.kind}:${b.slug}`}>{brokenPage(b).label}: <code>{brokenPage(b).command}</code></li>)}</ul>
+            </div>
+          )}
 
           <div className={styles.publishBox}>
             <button type="button" className={styles.bigPrimary} disabled={!canApprove} onClick={publish}>

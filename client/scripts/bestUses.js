@@ -48,6 +48,14 @@ if (!dryRun && !process.env.ANTHROPIC_API_KEY) {
 }
 
 const store = createStore();
+// An approved verdict that isn't live yet counts too: its ranking has to be
+// ready before it can go live (pipeline/dependents.js).
+for (const { kind, slug } of await store.listOutbox()) {
+  if (kind !== 'verdict') continue;
+  const v = await store.getPublished(slug);
+  const at = verdicts.findIndex((x) => x.slug === slug);
+  if (at >= 0) verdicts[at] = v; else verdicts.push(v);
+}
 let spent = 0;
 for (const type of types) {
   const list = verdicts.filter((v) => v.subcategory === type);

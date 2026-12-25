@@ -288,6 +288,12 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
   if (existing?.editorNotes && !verdict.editorNotes) verdict.editorNotes = existing.editorNotes;
   if (existing?.imageCredit && !verdict.imageCredit) verdict.imageCredit = existing.imageCredit;
 
+  // Pages approved but not live yet were written from the version this replaces.
+  const waitingPages = existing && store.pagesBrokenBy ? (await store.pagesBrokenBy(verdict)).waiting : [];
+  if (waitingPages.length) {
+    throw Object.assign(new Error(`Approved pages that use the current version of this verdict are still waiting to go live (${waitingPages.map((p) => p.slug).join(', ')}). Put those live first, then approve this.`), { status: 409 });
+  }
+
   // A verdict needs a photo: the site's existing one, or the accepted official image.
   const photo = useImage && draft.imageCandidate ? await store.getDraftImage(id) : null;
   if (useImage && !photo) throw Object.assign(new Error('The suggested photo could not be loaded.'), { status: 422 });

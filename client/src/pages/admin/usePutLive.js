@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { call } from './useComparisons.js';
 import { waitingKeys } from './status.js';
 
-export const PutLiveContext = createContext({ isWaiting: () => false, refresh: async () => {} });
+export const PutLiveContext = createContext({ isWaiting: () => false, isHeld: () => false, refresh: async () => {} });
 export const usePutLiveState = () => useContext(PutLiveContext);
 
 export function usePutLive(enabled) {
@@ -37,7 +37,9 @@ export function usePutLive(enabled) {
       setBusy(false);
     }
   }, [refresh]);
-  const keys = useMemo(() => waitingKeys(data?.waiting), [data]);
+  const keys = useMemo(() => waitingKeys([...(data?.waiting || []), ...(data?.held || [])]), [data]);
+  const heldKeys = useMemo(() => waitingKeys(data?.held), [data]);
   const isWaiting = useCallback((kind, slug) => keys.has(`${kind}:${slug}`), [keys]);
-  return { waiting: data?.waiting || [], last: data?.last || null, store: data?.store, error, busy, refresh, putLive, isWaiting };
+  const isHeld = useCallback((kind, slug) => heldKeys.has(`${kind}:${slug}`), [heldKeys]);
+  return { waiting: data?.waiting || [], held: data?.held || [], last: data?.last || null, store: data?.store, error, busy, refresh, putLive, isWaiting, isHeld };
 }

@@ -44,10 +44,21 @@ export function putLiveSummary(waiting = []) {
 export const putLiveTime = (zone) => new Date(Date.UTC(2026, 0, 15, 13)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', ...(zone ? { timeZone: zone } : {}) });
 
 export const WAITING_TEXT = 'Approved, goes live at the next update';
+export const HELD_TEXT = 'Approved, on hold: pages that use it need rewriting first';
+
+// How to rewrite a page that cites the old version of a verdict.
+const REWRITE = {
+  comparison: (slug) => `npm run compare -- ${slug.replace('-vs-', ' ')}`,
+  problems: (slug) => `npm run problems -- ${slug}`,
+  usefit: (slug) => `npm run best-uses -- ${slug}`,
+};
+// "comparison a-vs-b" and the command that writes it again.
+export const brokenPage = ({ kind, slug }) => ({ label: `${(KIND_WORDS[kind] || [kind])[0]} ${slug}`, command: REWRITE[kind]?.(slug) || '' });
 
 // The single status badge on a card or draft page. `waiting`: approved but
 // not on the site until the next put-live.
-export function statusBadge(draft, { waiting = false } = {}) {
+export function statusBadge(draft, { waiting = false, held = false } = {}) {
+  if (draft.status === 'approved' && held && !draft.supersededBy) return { text: HELD_TEXT, tone: 'blocked' };
   if (draft.status === 'approved') return draft.supersededBy || !waiting ? { text: 'Live', tone: 'live' } : { text: WAITING_TEXT, tone: 'check' };
   if (draft.status === 'rejected') return { text: 'Rejected', tone: 'muted' };
   if (draft.status === 'stopped') return { text: 'Stopped', tone: 'blocked' };

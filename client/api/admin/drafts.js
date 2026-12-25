@@ -67,7 +67,10 @@ export default async function handler(req, res) {
       }
       if (req.query?.id) {
         const draft = await store.getDraft(String(req.query.id));
-        return draft ? res.status(200).json(forAdmin(draft)) : res.status(404).json({ error: 'Draft not found' });
+        if (!draft) return res.status(404).json({ error: 'Draft not found' });
+        // Live pages that cite the version this draft would replace.
+        const breaks = draft.status === 'pending' ? (await store.pagesBrokenBy(draft.verdict)).live : [];
+        return res.status(200).json({ ...forAdmin(draft), breaks });
       }
       const [drafts, linkReport] = await Promise.all([store.listDrafts(), store.getReport()]);
       return res.status(200).json({ store: store.kind, drafts: drafts.map(summary), linkReport });
