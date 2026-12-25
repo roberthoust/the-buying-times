@@ -82,6 +82,22 @@ test('block list: the three Instant Vortex videos are never used, and checked vi
   assert.equal((await findOwnerVideos('Instant Vortex Plus', { fetchImpl: youtube(videos), asin: 'B07VHFMZHJ' })).length, 4);
 });
 
+test('block list: the checked Shark, Bose and Ninja videos are never used', async () => {
+  const products = [
+    ['Shark PowerDetect Cordless', 'B0DDZVKVNJ', ['0uHQZosnnzo', 'M1qhYWs_BsY']],
+    ['Bose QuietComfort Ultra Headphones (2nd Gen)', 'B0FDKR293G', ['EcQgJf9Bits', '0owNz-UCnew']],
+    ['Ninja Crispi Pro', 'B0FLG6D6Z3', ['VevelZoN6Cg', 'MzQtoZSNtIA']],
+  ];
+  for (const [name, asin, blocked] of products) {
+    const videos = [...blocked, 'other'].map((id) => ({ id, title: `${name} review` }));
+    const leftOut = [];
+    const found = await findOwnerVideos(name, { fetchImpl: youtube(videos), asin, leftOut });
+    assert.deepEqual(found.map((v) => v.id), ['other'], name);
+    assert.deepEqual(leftOut.map((v) => v.id), blocked, name);
+    assert.ok(leftOut.every((v) => /blocked by an editor/.test(v.reason)), name);
+  }
+});
+
 test('pipeline: a doubtful video is not read or counted, and the draft says why', async () => {
   const base = fakeFetch({ commentsPerVideo: 24 });
   const read = [];

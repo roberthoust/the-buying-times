@@ -4,6 +4,13 @@
 //          read, and the automatic model check (videoModel.js) is skipped.
 // The id is the part after "v=" in the video's address.
 export const OWNER_VIDEO_RULES = {
+  // Shark PowerDetect Cordless
+  B0DDZVKVNJ: {
+    block: [
+      { id: '0uHQZosnnzo', reason: 'reviews the PowerDetect Speed (IA3241), a different vacuum' },
+      { id: 'M1qhYWs_BsY', reason: 'compares it with the PowerDetect Speed, so its comments mix owners of both' },
+    ],
+  },
   // Bose QuietComfort Ultra Headphones (2nd Gen)
   B0FDKR293G: {
     block: [
