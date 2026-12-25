@@ -259,7 +259,7 @@ These use a fake GitHub with both repos (contents API and Git Data API) that cou
 
 ## Best for a use pages (`bestUse.test.js`)
 
-These use the real AI rankings written on 2026-12-17, kept in `tests/fixtures/useFit-*.json`.
+These use the real AI rankings written on 2026-12-17, kept in `tests/fixtures/useFit-*.json`, and the verdicts they were written from (`tests/fixtures/verdicts.json`), so publishing new content can't break them.
 
 - **The real rankings pass every check**: citations, numbers, every product and use rated.
 - **Bad rankings are refused**: a made-up source id, a number not in the verdict, a first-person claim ("We tested…", any capitalization), a product left unrated, a product of another type, a missing use, a rating outside 1 to 5.

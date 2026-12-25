@@ -4,7 +4,7 @@
 // editor approves as a whole.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { computeVerdict } from '../src/lib/score.js';
 import { MIN_USE_PICKS, bestUsePages, bestUseCandidates, groupByType, numberUseSources, ranksForProduct, shownUses } from '../src/lib/bestUse.js';
 import { MIN_PICK_FIT, staleUseFit, rankingProblems } from '../src/lib/useFitSchema.js';
@@ -13,8 +13,9 @@ import { recentUrls } from '../pipeline/indexnow.js';
 import { pageTypeFromPath } from '../src/lib/analytics.js';
 import { memoryStore } from './fakes.js';
 
-const dir = new URL('../src/data/verdicts/', import.meta.url);
-const verdicts = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, dir)))).map((v) => ({ ...v, computed: computeVerdict(v) }));
+// The verdicts these rankings were written from, kept as fixtures so publishing
+// a new verdict or ranking can't break the tests.
+const verdicts = JSON.parse(readFileSync(new URL('./fixtures/verdicts.json', import.meta.url))).map((v) => ({ ...v, computed: computeVerdict(v) }));
 const mapping = JSON.parse(readFileSync(new URL('../src/data/finder.json', import.meta.url)));
 const fixture = (t) => JSON.parse(readFileSync(new URL(`./fixtures/useFit-${t}.json`, import.meta.url)));
 const useFits = ['headphones', 'air-fryers', 'speakers'].map(fixture);
