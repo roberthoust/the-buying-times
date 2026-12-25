@@ -1,0 +1,563 @@
+{
+  "slug": "shark-powerdetect-cordless",
+  "productName": "Shark PowerDetect Cordless",
+  "title": "Shark PowerDetect Cordless",
+  "headline": "Shark PowerDetect Cordless review roundup: strong cleaner, but heavy and fussy to maintain",
+  "brand": "Shark",
+  "category": "home",
+  "subcategory": "stick-vacuums",
+  "image": "/images/reviews/shark-powerdetect-cordless/cover.jpg",
+  "imageAlt": "Shark PowerDetect Cordless stick vacuum standing in its self-emptying dock",
+  "amazon": {
+    "asin": "B0DDZVKVNJ"
+  },
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "verdict": {
+    "summary": "Six expert reviews recommend the Shark PowerDetect Cordless for strong suction and smart floor detection. The trade-offs are weight, stiff pushing on some carpets and regular upkeep. Five of the six tested the version with an auto-empty dock, which this listing does not include.",
+    "bestFor": [
+      {
+        "text": "Homes with a mix of hard floors and rugs that want one floorhead that adjusts on its own.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4",
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "People who don't mind emptying the bin by hand. TechRadar says that without the dock you take off the wand and press a button over the trash.",
+        "sources": [
+          "e1"
+        ]
+      },
+      {
+        "text": "People who want long runtime on low power. TechRadar got 67 minutes on Eco, though TechGearLab got 47 on low.",
+        "sources": [
+          "e1",
+          "e5"
+        ]
+      },
+      {
+        "text": "Pet owners who mainly need hair lifted off floors.",
+        "sources": [
+          "e5",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want a light, nimble stick. Reviewers call it heavier and bulkier than average.",
+        "sources": [
+          "e1",
+          "e2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You want easy pushing on every carpet. Expert Reviews and some owners found it stiff on some carpets.",
+        "sources": [
+          "e4",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "You want low upkeep. The sensors need cleaning, and TechGearLab and one owner had hair wrap on the roller.",
+        "sources": [
+          "e2",
+          "e5",
+          "o5"
+        ]
+      },
+      {
+        "text": "You clean a lot of upholstery. TechGearLab notes there is no motorized upholstery tool.",
+        "sources": [
+          "e5"
+        ]
+      },
+      {
+        "text": "You want a self-emptying dock. That is a different version, the IP3251.",
+        "sources": [
+          "e1",
+          "e6"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "All six expert reviews recommend it, and two highly recommend it. Scores sit between 4/5 and 4.5/5, plus 77/100 from TechGearLab. Five tested the version with the auto-empty dock, and Vacuum Wars tested both versions.",
+    "points": [
+      {
+        "heading": "Strong all-round pickup",
+        "text": "Tom's Guide saw debris of all sizes picked up in one pass. Expert Reviews measured 99% of flour off hard floor and 92% off carpet in a single pass. TechGearLab recorded 94% on low-pile carpet. Vacuum Wars says it delivered strong results \"in all critical areas.\"",
+        "sources": [
+          "e2",
+          "e4",
+          "e5",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Detection features work",
+        "text": "TechRadar says the detection features worked as advertised. Tom's Guide praises the automatic floor-type detection, but notes the sensors need regular maintenance.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      },
+      {
+        "heading": "Long battery life on low power",
+        "text": "TechRadar got 67 minutes on Eco, close to the listed 70. TechRadar's mixed-mode cleaning averaged about 47 minutes. Tom's Guide never ran out of battery and usually had half left after 30-minute sessions. Boost mode is much shorter: 14 minutes for TechRadar and 12 on high for TechGearLab.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e5"
+        ]
+      },
+      {
+        "heading": "The dock is not in this listing",
+        "text": "TechRadar says the version with the auto-empty dock is worth the extra money. Vacuum Wars and TechGearLab describe that dock holding about 45 days of debris. Homes & Gardens found its cradle finicky.",
+        "sources": [
+          "e1",
+          "e3",
+          "e5",
+          "e6"
+        ]
+      },
+      {
+        "heading": "Heavy and stiff on some carpets",
+        "text": "TechRadar and Tom's Guide call it heavier or bulkier than lighter sticks. Expert Reviews says rubber flaps behind the second roller made it hard to pull back on some carpets.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Smaller gripes",
+        "text": "Vacuum Wars notes above-average noise at max power and a minimal attachment set. TechGearLab says the bumper stops close cleaning along baseboards. TechRadar notes Eco mode does not work on soft floors.",
+        "sources": [
+          "e6",
+          "e5",
+          "e1"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 31,
+    "positiveShare": 68,
+    "reliabilityDeductions": 1,
+    "summary": "Owner data is limited: 31 owner opinions from YouTube videos and comments, about 68% positive. Many of these owners have the version with the dock. Most themes rest on a handful of owners, and long-term reports come from single owners.",
+    "praises": [
+      {
+        "text": "Strong suction was the most common praise, from about nine owners. Some said it beat their previous vacuums.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "About seven owners liked the self-emptying dock, which this listing does not include. One said they only empty its bin monthly.",
+        "sources": [
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "Four owners liked that one floorhead handles both hard floors and carpet.",
+        "sources": [
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners who have had other Shark vacuums preferred this one.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners with shedding pets said it handles pet hair well.",
+        "sources": [
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners said the edge-detection boost picks up debris along walls.",
+        "sources": [
+          "o3",
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "Two owners each praised the bendable wand for getting under furniture and the removable battery that charges separately.",
+        "sources": [
+          "o4",
+          "o5",
+          "o6"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Three owners found it hard to push across rugs and carpets in some directions. One said the brush bar stalls on a thick rug.",
+        "sources": [
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "Three owners called maintenance a burden, citing several filters, clogging and hair wrap. One returned it over this, naming the bin and the dock.",
+        "sources": [
+          "o5",
+          "o6"
+        ]
+      },
+      {
+        "text": "One owner of the dock version disliked having to empty the dock's bin by hand.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners raised handling quirks: one said it does not stand on its own, the other that it locked upright while vacuuming.",
+        "sources": [
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners called it heavy or awkward compared with Dyson sticks. One returned it.",
+        "sources": [
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners found the sensors and indicator lights inaccurate.",
+        "sources": [
+          "o3",
+          "o6"
+        ]
+      },
+      {
+        "text": "Two owners raised battery gripes: a short charging cable, no separate spare batteries and a vague battery display.",
+        "sources": [
+          "o4",
+          "o6"
+        ]
+      },
+      {
+        "text": "One owner found the mode button easy to press by accident.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "One owner said the dirt indicator lights got out of sync after about a year.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner said the battery drains quickly on carpet after 8 to 9 months.",
+        "sources": [
+          "o4"
+        ]
+      },
+      {
+        "text": "One owner found dust on the motor after about six months despite a clean HEPA filter.",
+        "sources": [
+          "o5"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Hair wrap",
+      "text": "Tom's Guide saw no hair wrap on the brushroll. TechGearLab says the roller tended to wrap hair, though it still scored pet hair pickup highly. TechRadar calls hair performance good but not amazing. One owner also had to clear a lot of dog hair from the roller.",
+      "sources": [
+        "e2",
+        "e5",
+        "e1",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Reverse-stroke pickup",
+      "text": "TechRadar says reverse-stroke pickup worked very well. Homes & Gardens calls it just okay.",
+      "sources": [
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Low-power battery life",
+      "text": "TechRadar got 67 minutes on Eco. TechGearLab got 47 minutes on low. Homes & Gardens says Eco gives the listed 70 minutes. Test conditions differed.",
+      "sources": [
+        "e1",
+        "e3",
+        "e5"
+      ]
+    },
+    {
+      "topic": "How strongly to recommend it",
+      "text": "Expert Reviews and Vacuum Wars highly recommend it. Homes & Gardens calls it \"the company's best cordless product to date.\" TechRadar, Tom's Guide and TechGearLab are more measured, and owners were 68% positive.",
+      "sources": [
+        "e4",
+        "e6",
+        "e3",
+        "e1",
+        "e2",
+        "e5"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Power draw while cleaning",
+      "value": "380 watts (as reported by Homes & Gardens)",
+      "source": "e3"
+    },
+    {
+      "label": "Dust cup",
+      "value": "0.74 qt",
+      "source": "e3"
+    },
+    {
+      "label": "Auto-empty dock",
+      "value": "Not included (sold with the IP3251)",
+      "source": "e1"
+    },
+    {
+      "label": "Runtime on Eco",
+      "value": "67 minutes in TechRadar's test",
+      "source": "e1"
+    },
+    {
+      "label": "Runtime on Boost",
+      "value": "About 14 minutes in TechRadar's test",
+      "source": "e1"
+    },
+    {
+      "label": "Model in this listing",
+      "value": "IP1251, no dock",
+      "source": "e1"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Shark Detect Pro",
+      "text": "TechRadar says it is lighter and more nimble than the PowerDetect Cordless. Homes & Gardens also compares the two.",
+      "sources": [
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "name": "Shark Stratos",
+      "text": "Homes & Gardens compares it with the PowerDetect Cordless.",
+      "sources": [
+        "e3"
+      ]
+    },
+    {
+      "name": "Tineco Pure ONE S20",
+      "text": "Part of TechGearLab's comparison set of cordless sticks.",
+      "sources": [
+        "e5"
+      ]
+    },
+    {
+      "name": "Levoit LVAC-300",
+      "text": "Part of TechGearLab's comparison set of cordless sticks.",
+      "sources": [
+        "e5"
+      ]
+    },
+    {
+      "name": "Bissell PowerClean",
+      "text": "Part of TechGearLab's comparison set of cordless sticks.",
+      "sources": [
+        "e5"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Shark PowerDetect Cordless Stick Vacuum review",
+      "url": "https://www.techradar.com/home/vacuums/shark-powerdetect-cordless-stick-vacuum-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Alex Temblador",
+      "published": "2025-02-13",
+      "quote": "worth investing in the version with the auto-empty dock"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Shark Cordless PowerDetect Clean & Empty Vacuum System review",
+      "url": "https://www.tomsguide.com/home/shark-cordless-powerdetect-clean-and-empty-vacuum-system-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Camryn Rabideau",
+      "published": "2024-09-23",
+      "quote": "a worthwhile option to consider"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "Homes & Gardens",
+      "title": "Shark Cordless PowerDetect Clean and Empty System review",
+      "url": "https://www.homesandgardens.com/solved/shark-cordless-powerdetect-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "James Holland",
+      "published": "2024-10-26",
+      "quote": "the company's best cordless product to date"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Expert Reviews (UK)",
+      "title": "Shark PowerDetect Clean & Empty Cordless Pet Vacuum (IP3251UKT) review",
+      "url": "https://www.expertreviews.co.uk/home-garden/vacuums-cleaning/shark-powerdetect-clean-and-empty-cordless-vacuum-ip3251ukt-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Andy Shaw",
+      "published": "2024-11-18"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Shark PowerDetect Cordless Review",
+      "url": "https://www.techgearlab.com/reviews/floor-cleaning/cordless-stick-vacuum/shark-powerdetect-cordless",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 77,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 77/100"
+      },
+      "author": "Rachael Lamore",
+      "published": "2025-05-01"
+    },
+    {
+      "id": "e6",
+      "type": "expert",
+      "outlet": "Vacuum Wars",
+      "title": "Shark PowerDetect Clean and Empty Vacuum Review: Exceptional Value and Performance",
+      "url": "https://vacuumwars.com/is-the-shark-powerdetect-clean-and-empty-any-good/",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4.02,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.02/5"
+      },
+      "author": "Christopher White",
+      "published": "2025-03-01",
+      "quote": "the vacuum delivered strong results in all critical areas"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: Just A Dad Approved",
+      "title": "The Best Cordless Vacuum for Mainly Hardwood Floors Shark Power Detect IP1251 (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=e1B0lJsMii8",
+      "checked": "2026-12-25",
+      "published": "2025-08-28"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Adrian Reviews It",
+      "title": "Is the Shark PowerDetect Still Worth It? (1 Year Update Review) (Owner video)",
+      "url": "https://www.youtube.com/watch?v=MLZNKR84vsM",
+      "checked": "2026-12-25",
+      "published": "2025-10-08"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Smart Home Tested",
+      "title": "Shark PowerDetect Clean & Empty Cordless Pet Vacuum Cleaner - 8 Month Review (Model IP3251UKT) (Owner video)",
+      "url": "https://www.youtube.com/watch?v=tz8zDNUtIcM",
+      "checked": "2026-12-25",
+      "published": "2026-08-04"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Vacuum Wars",
+      "title": "Shark Cordless Powerdetect Clean and Empty Vacuum Review - The BEST SHARK Cordless Vacuum EVER! (15 owner comments)",
+      "url": "https://www.youtube.com/watch?v=wuXUwo0Itxg",
+      "checked": "2026-12-25",
+      "published": "2025-02-21"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: The French Glow",
+      "title": "Shark PowerDetect Cordless vs Dyson V15 - Features, Performance, and Review (12 owner comments)",
+      "url": "https://www.youtube.com/watch?v=diYQcKzcPSM",
+      "checked": "2026-12-25",
+      "published": "2025-03-17"
+    }
+  ],
+  "versionNote": {
+    "text": "This listing is the IP1251, the vacuum without the auto-empty dock. TechRadar, Tom's Guide, Homes & Gardens, Expert Reviews and TechGearLab tested the version sold with the dock (IP3251, or IP3251UKT in the UK). Vacuum Wars bought both and says that, beyond the dock, the dust bin design is the only other difference. Praise and complaints about the dock do not apply to this listing.",
+    "sources": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ]
+  },
+  "imageCredit": "Image: Shark"
+}

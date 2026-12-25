@@ -1,0 +1,552 @@
+{
+  "slug": "sony-wf-1000xm6",
+  "productName": "Sony WF-1000XM6",
+  "title": "Sony WF-1000XM6",
+  "headline": "Sony WF-1000XM6: Top-tier sound, but critics and owners split on noise cancelling and fit",
+  "brand": "Sony",
+  "category": "tech",
+  "subcategory": "earbuds",
+  "image": "/images/reviews/sony-wf-1000xm6/cover.jpg",
+  "imageAlt": "Sony WF-1000XM6 wireless earbuds next to their charging case",
+  "amazon": {
+    "asin": "B0G6J6YNV9"
+  },
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "verdict": {
+    "summary": "All four expert reviews recommend the WF-1000XM6 for its sound, though two add reservations. Noise cancelling, fit and call quality are debated, and owner opinion is mixed, with 44% of 59 owner opinions positive.",
+    "bestFor": [
+      {
+        "text": "Listeners who put sound quality first. Every expert review lists the sound as a strength.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "Android users and people with mixed phone setups who want LDAC and wide codec support.",
+        "sources": [
+          "e2",
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "People who like to tweak the sound. Reviewers praise the feature set, and owners value the app's EQ.",
+        "sources": [
+          "e1",
+          "e4",
+          "o1",
+          "o2",
+          "o5"
+        ]
+      },
+      {
+        "text": "Long listening days. Tom's Guide rates the battery as strong, and SoundGuys measured about 10 hours.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want the strongest noise cancelling available. TechRadar and Engadget say rivals do better, and Tom's Guide gives Bose the ANC crown.",
+        "sources": [
+          "e3",
+          "e4",
+          "e2"
+        ]
+      },
+      {
+        "text": "You take a lot of calls. Engadget calls call quality subpar, and six owners criticize the mic.",
+        "sources": [
+          "e4",
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You have small ears or are sensitive to fit. Two reviews and five owners report fit problems.",
+        "sources": [
+          "e3",
+          "e4",
+          "o1",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "You use Apple devices only. Reviewers point Apple users to the AirPods Pro 3.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "All four expert outlets recommend the earbuds. SoundGuys and Tom's Guide do so strongly. TechRadar and Engadget add reservations. Scores run from 4/5 (Tom's Guide and TechRadar) to 8.4/10 (SoundGuys) and 84/100 (Engadget). Sound quality wins praise everywhere. Noise cancelling, fit, calls and price get mixed verdicts.",
+    "points": [
+      {
+        "heading": "Sound is the standout",
+        "text": "Reviewers describe the sound as balanced and crisp, neutral and expansive, or full and detailed. SoundGuys gave it a lab-measured audio score of 4.8/5 and called it \"Sony's best wireless earbuds to date.\"",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Noise cancelling is contested",
+        "text": "SoundGuys' lab tests put the ANC in the top group of earbuds it has measured. Tom's Guide calls it strong. TechRadar puts it below the elite level, and Engadget says it lags behind competitors.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Lots of features and codecs",
+        "text": "Reviewers highlight the many features, responsive touch controls and wide codec support, including LDAC and LC3. SoundGuys scored connectivity 9.5/10.",
+        "sources": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Gaps and weak spots",
+        "text": "TechRadar notes there is no hearing test and that support for 360 Reality Audio is waning. SoundGuys says the sound changes when ANC is off.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Price went up",
+        "text": "The earbuds launched at about $329. SoundGuys, Tom's Guide and Engadget list the price or the increase over the XM5 as a con. Engadget says it is \"still near the top of the heap.\"",
+        "sources": [
+          "e1",
+          "e2",
+          "e4"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 59,
+    "positiveShare": 44,
+    "reliabilityDeductions": 3,
+    "summary": "There are 59 owner opinions from YouTube videos and comments, and 44% are positive, so the reaction is mixed. Sound and noise cancelling get the most praise, but noise cancelling also splits owners: eight praise it and six find it underwhelming. The charging case, mic quality and fit draw repeated complaints. Long-term reports are few and come mainly from two owners who have used the buds for six to eight months.",
+    "praises": [
+      {
+        "text": "Nine owners describe the sound as detailed and clear. Some note better bass than earlier Sony buds or AirPods.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Eight owners call the noise cancelling strong. Some who upgraded from the XM5 or AirPods see a clear improvement.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Six owners like the battery life. They report about a full day of use and fast charging, and one reports close to 10 hours on AAC.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Five owners value the app's EQ and customization.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Five owners on Android or mixed setups like LDAC and cross-platform use.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "Four owners find the buds comfortable.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Seven owners dislike the charging case. They call it bulky, oddly shaped or sharp-cornered.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Six owners find the noise cancelling underwhelming and still hear voices. One says the XM4 was better, and another says wind gets amplified.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Six owners criticize mic and call quality, including voices that sound robotic.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Five owners report fit problems. They mention larger buds that stick out, soreness, or a poor fit for small ear canals.",
+        "sources": [
+          "o1",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Four owners have mixed feelings about the foam tips. Some find them stiff or miss having silicone tips.",
+        "sources": [
+          "o2",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Three owners question the value, and one sees little difference from the XM5.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "Single owners mention harsh treble, low maximum volume, about 5 hours of battery with DSEE and EQ on, and touch controls that trigger by accident.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "Four owners say the foam ear tips soften and wear out quickly and need regular replacement.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners report ear soreness during long listening sessions.",
+        "sources": [
+          "o1",
+          "o5"
+        ]
+      },
+      {
+        "text": "One long-term owner criticizes the limited water resistance: the buds are rated IPX4 and the case has no rating. Another long-term owner reports good durability in rain and wind.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Noise cancelling",
+      "text": "SoundGuys' lab tests and Tom's Guide rate the ANC highly. TechRadar and Engadget say it falls short of the best rivals. Owners split the same way: eight praise it and six are underwhelmed.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Fit and comfort",
+      "text": "SoundGuys and Tom's Guide call the fit comfortable. TechRadar and Engadget say fit can be an issue. Four owners find the buds comfortable, while five report fit problems.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "o1",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Microphone and calls",
+      "text": "SoundGuys lists mic quality as a pro. Engadget calls call quality subpar, and six owners agree with Engadget.",
+      "sources": [
+        "e1",
+        "e4",
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Price",
+      "text": "Three reviews treat the price as a con. TechRadar notes it costs less than some audiophile rivals.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Charging case",
+      "text": "Tom's Guide lists the case design as a con, and seven owners dislike it. TechRadar says the buds are much more secure to grab from the case.",
+      "sources": [
+        "e2",
+        "e3",
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "topic": "Battery figures",
+      "text": "SoundGuys measured about 10 hours. Sony's official figure, listed by Tom's Guide, is 8 hours with ANC on.",
+      "sources": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Launch price (US)",
+      "value": "About $329 at launch",
+      "source": "e2"
+    },
+    {
+      "label": "Weight per earbud",
+      "value": "6.4 g",
+      "source": "e2"
+    },
+    {
+      "label": "Case weight",
+      "value": "58 g",
+      "source": "e2"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IPX4",
+      "source": "e2"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3",
+      "source": "e2"
+    },
+    {
+      "label": "Multipoint",
+      "value": "Two devices",
+      "source": "e2"
+    },
+    {
+      "label": "Codecs",
+      "value": "LDAC, AAC/SBC with DSEE Extreme, LC3",
+      "source": "e2"
+    },
+    {
+      "label": "Battery life with ANC",
+      "value": "8 hours",
+      "source": "e2"
+    },
+    {
+      "label": "Battery life with case",
+      "value": "24 hours",
+      "source": "e2"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bose QuietComfort Ultra Earbuds 2nd Gen",
+      "text": "Tom's Guide says the Bose has the best ANC, while the Sony offers more customization and better sound.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "name": "Apple AirPods Pro 3",
+      "text": "Reviewers suggest these for people who use Apple devices.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "name": "Technics EAH-AZ100",
+      "text": "TechRadar says these offer better multipoint and call performance.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "Sony WF-1000XM6 review: Bigger and better",
+      "url": "https://www.soundguys.com/sony-wf-1000xm6-review-152013/",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 8.4,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8.4/10"
+      },
+      "author": "Adam Birney",
+      "published": "2026-04-02",
+      "quote": "Sony's best wireless earbuds to date"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "Sony WF-1000XM6 review: My dream earbuds are here",
+      "url": "https://www.tomsguide.com/audio/earbuds/sony-wf-1000xm6-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Ashley Thieme",
+      "published": "2026-02-12",
+      "quote": "highly recommended upgrade"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Sony WF-1000XM6 review: great audio, but imperfect elsewhere",
+      "url": "https://www.techradar.com/audio/earbuds-airpods/sony-wf-1000xm6-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Becky Scarrott",
+      "published": "2026-02-12",
+      "quote": "great audio, but imperfect elsewhere"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Engadget",
+      "title": "Sony WF-1000XM6 review: Facing tougher competition",
+      "url": "https://www.engadget.com/audio/headphones/sony-wf-1000xm6-review-facing-tougher-competition-160000652.html",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 84,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 84/100"
+      },
+      "author": "Billy Steele",
+      "published": "2026-02-12",
+      "quote": "still near the top of the heap"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "Sony WF-1000XM6 Earbuds Review - 6 Months Later (Owner video and 11 owner comments)",
+      "url": "https://www.youtube.com/watch?v=PquH0byjyJI",
+      "checked": "2026-12-25",
+      "published": "2026-09-04"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Tech It Easy",
+      "title": "Sony WF-1000XM6 Review – I Changed My Mind After 8 Months (Owner video)",
+      "url": "https://www.youtube.com/watch?v=obeSi2m4w8s",
+      "checked": "2026-12-25",
+      "published": "2026-12-25"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: ShortCircuit",
+      "title": "These have giant shoes to fill… - Sony WF-1000XM6 (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=DOZgQlFCK0w",
+      "checked": "2026-12-25",
+      "published": "2026-02-12"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: EL JEFE REVIEWS",
+      "title": "Sony WF-1000XM6 | Best ANC Ever But Is It Worth $329? (22 owner comments)",
+      "url": "https://www.youtube.com/watch?v=m1Jezh1cunQ",
+      "checked": "2026-12-25",
+      "published": "2026-03-07"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Tom’s Guide",
+      "title": "Sony WF-1000XM6 REVIEW: Should You Buy or Skip? (23 owner comments)",
+      "url": "https://www.youtube.com/watch?v=2pod4v_uYng",
+      "checked": "2026-12-25",
+      "published": "2026-02-12"
+    }
+  ],
+  "imageCredit": "Image: Sony"
+}

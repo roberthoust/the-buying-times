@@ -1,0 +1,502 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones-2nd-gen",
+  "productName": "Bose QuietComfort Ultra Headphones 2nd Gen",
+  "title": "Bose QuietComfort Ultra Headphones 2nd Gen",
+  "headline": "Bose QuietComfort Ultra Headphones (2nd Gen): Top-rated noise cancelling, mixed owner reports",
+  "brand": "Bose",
+  "category": "tech",
+  "subcategory": "headphones",
+  "image": "/images/reviews/bose-quietcomfort-ultra-headphones-2nd-gen/cover.jpg",
+  "imageAlt": "Bose QuietComfort Ultra Headphones 2nd Gen over-ear wireless headphones",
+  "amazon": {
+    "asin": "B0FDKR293G"
+  },
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "verdict": {
+    "summary": "All four expert reviews recommend these headphones, mainly for their class-leading noise cancelling and comfort. Owner comments are more mixed: only 45% of 110 owner opinions were positive, with recurring reports of connection problems, popping noises and hiss.",
+    "bestFor": [
+      {
+        "text": "People who want the strongest noise cancelling they can get in over-ear headphones.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "text": "Long listening sessions where comfort matters most.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Listeners who want lossless audio over a USB-C cable.",
+        "sources": [
+          "e3",
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You want detailed sound tweaking. Experts and owners criticize the limited in-app EQ.",
+        "sources": [
+          "e3",
+          "o4"
+        ]
+      },
+      {
+        "text": "You need water or sweat resistance. SoundGuys notes there is no IP rating.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "text": "Reliable Bluetooth pairing is a must. SoundGuys and 8 owners mention connection issues, though SoundGuys still rates connectivity 9.7/10.",
+        "sources": [
+          "e3",
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Value for money is your priority. Tom's Guide flags the price rise, and TechRadar says some rivals feel like better value.",
+        "sources": [
+          "e1",
+          "e2"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Experts agree the noise cancelling is excellent and the fit is very comfortable. Published scores range from 4/5 (Tom's Guide) to 5/5 (TechRadar), with SoundGuys at 8.2/10. TechRadar calls the update \"an evolution, not a revolution.\" Common gripes are the touch controls, the app and EQ, and value.",
+    "points": [
+      {
+        "heading": "Noise cancelling leads the pack",
+        "text": "Tom's Guide's reviewer wrote, \"I've never experienced ANC this good.\" Engadget says it beats Sony and Sennheiser rivals. TechRadar calls it predictably brilliant, and SoundGuys rated it 8.7/10 in lab tests.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Very comfortable",
+        "text": "Tom's Guide and TechRadar both call them very comfortable. SoundGuys rates comfort 9/10.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Good sound, improved over Gen 1",
+        "text": "TechRadar describes the sound as energetic and balanced. Engadget says sound has improved. SoundGuys is cooler and calls it decent.",
+        "sources": [
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Battery life around 30 hours",
+        "text": "Reviews cite about 30 hours with ANC on and up to 45 hours with it off. Using Immersive Audio with ANC drops that to about 23 hours.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Controls and app are weak spots",
+        "text": "Tom's Guide finds the touch controls weak. TechRadar calls the app humdrum, and SoundGuys lists the in-app EQ as a con.",
+        "sources": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Some connection issues, no IP rating",
+        "text": "SoundGuys lists some connection issues as a con, although its editor rates connectivity 9.7/10 overall. It also notes there is no IP rating for water resistance.",
+        "sources": [
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 110,
+    "positiveShare": 45,
+    "reliabilityDeductions": 3,
+    "summary": "There are 110 owner opinions from YouTube videos and comments, and only 45% are positive. Comfort and sound get the most praise. Connection trouble, popping noises and hiss are the most common complaints. Long-term data is thin: just one 6-month video plus a few scattered reports.",
+    "praises": [
+      {
+        "text": "Comfort is the most consistent praise, from about 10 owners. Several who compared them with the Sony XM6 or AirPods Max preferred the Bose for comfort.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 10 owners like the sound out of the box. Several found it clearer than the Sony XM6, and some fine-tuned it with small EQ changes.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 6 owners call the noise cancelling excellent and adaptive. Some rate it on par with or better than Sony and Apple rivals.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 5 owners value lossless USB-C audio without a separate DAC. One found the difference from wireless barely noticeable.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "The 6-month owner video praises the battery life and compact folding design.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "About 8 owners report Bluetooth pairing, app connection or dropout problems. One Gen 1 owner says the issues persist on Gen 2.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 6 owners hear popping or thumping when walking, running or on bumpy rides. One says Bose support called it normal vent behavior.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners report hiss, a shrill noise or loud white noise, and two of them returned their headphones over it.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 7 owners dislike the default tuning, but they disagree on why. Some find it too bass-heavy, while others find the bass weak or the sound hollow.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 4 owners have volume complaints: no precise control, a minimum that is too loud, a maximum that is too quiet, or low call volume.",
+        "sources": [
+          "o1",
+          "o4"
+        ]
+      },
+      {
+        "text": "About 3 owners each mention fit problems, dislike of the touch controls, or the price feeling too high. Two call the build plasticky.",
+        "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners say a software update removed useful features such as manual device cycling.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "After 6 months, the video owner says the EQ sometimes fails to update when adjusted.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner had a squeaking left hinge on two pairs and returned both.",
+        "sources": [
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners report features that stopped working: Immersion/Cinema mode for one, on-head detection for another.",
+        "sources": [
+          "o4"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Price and value",
+      "text": "SoundGuys lists price as a pro. Tom's Guide counts the price rise as a con, and TechRadar says some rivals offer better perceived value.",
+      "sources": [
+        "e3",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "topic": "How big an upgrade it is",
+      "text": "TechRadar gives 5/5 while calling it an evolution rather than a revolution. Tom's Guide gives 4/5. SoundGuys gives 8.2/10 and notes connection issues and no IP rating.",
+      "sources": [
+        "e2",
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Battery life",
+      "text": "Tom's Guide and Engadget describe battery life and power use as improved. SoundGuys calls about 30 hours typical for over-ear headphones.",
+      "sources": [
+        "e1",
+        "e4",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Experts versus owners",
+      "text": "All four experts recommend the headphones, but only 45% of owner opinions are positive. Owners raise connection, noise and hiss problems far more often than reviewers do.",
+      "sources": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "topic": "Default sound",
+      "text": "Experts generally like the sound. Owners split: about 10 praise it, while about 7 find it either too bass-heavy or too thin.",
+      "sources": [
+        "e2",
+        "e4",
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Battery life (ANC on)",
+      "value": "About 30 hours",
+      "source": "e1"
+    },
+    {
+      "label": "Battery life (ANC off)",
+      "value": "Up to 45 hours",
+      "source": "e2"
+    },
+    {
+      "label": "Battery life (ANC + Immersive Audio)",
+      "value": "Up to 23 hours",
+      "source": "e4"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.4",
+      "source": "e1"
+    },
+    {
+      "label": "Driver size",
+      "value": "35mm",
+      "source": "e1"
+    },
+    {
+      "label": "Frequency response",
+      "value": "10Hz–22kHz",
+      "source": "e1"
+    },
+    {
+      "label": "Weight",
+      "value": "About 250g",
+      "source": "e2"
+    },
+    {
+      "label": "Wired audio",
+      "value": "USB-C lossless audio",
+      "source": "e3"
+    },
+    {
+      "label": "Compatibility",
+      "value": "iOS and Android",
+      "source": "e1"
+    },
+    {
+      "label": "Water resistance",
+      "value": "No IP rating",
+      "source": "e3"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Sony WH-1000XM6",
+      "text": "TechRadar names it as a strong all-rounder. Owners who compared the two often preferred the Bose for comfort and clarity.",
+      "sources": [
+        "e2",
+        "o2"
+      ]
+    },
+    {
+      "name": "Bowers & Wilkins Px7 S3",
+      "text": "TechRadar points to it for perceived value and sound.",
+      "sources": [
+        "e2"
+      ]
+    },
+    {
+      "name": "Apple AirPods Max",
+      "text": "TechRadar names it as an alternative.",
+      "sources": [
+        "e2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Tom's Guide",
+      "title": "I just tested the Bose QuietComfort Ultra Headphones gen 2 — I've never experienced ANC this good.",
+      "url": "https://www.tomsguide.com/audio/over-ear-headphones/bose-quietcomfort-ultra-headphones-2nd-generation-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4/5"
+      },
+      "author": "Tammy Rogers",
+      "published": "2025-12",
+      "quote": "I've never experienced ANC this good."
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "TechRadar",
+      "title": "Bose QuietComfort Ultra Headphones (2nd Gen) review: an evolution, not a revolution.",
+      "url": "https://www.techradar.com/audio/headphones/bose-quietcomfort-ultra-headphones-2nd-gen-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "author": "Simon Lucas",
+      "published": "2025-10-22",
+      "quote": "an evolution, not a revolution"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "SoundGuys",
+      "title": "Bose QuietComfort Ultra Headphones (2nd Gen) review: Boring refresh or notable upgrade?",
+      "url": "https://www.soundguys.com/bose-quietcomfort-ultra-headphones-2nd-gen-review-boring-refresh-or-notable-upgrade-144545/",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 8.2,
+        "scale": 10,
+        "basis": "published",
+        "label": "Published score: 8.2/10"
+      },
+      "author": "Christian Thomas",
+      "published": "2026-11-25"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Engadget",
+      "title": "Bose QuietComfort Ultra Headphones (2nd gen) review: Impactful upgrades to a familiar formula.",
+      "url": "https://www.engadget.com/audio/headphones/bose-quietcomfort-ultra-headphones-2nd-gen-review-impactful-upgrades-to-a-familiar-formula-150000709.html",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 8,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Recommends"
+      },
+      "author": "Billy Steele",
+      "published": "2025-10-17"
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "Bose QuietComfort Ultra (Gen 2) Review - 6 Months Later (Owner video and 27 owner comments)",
+      "url": "https://www.youtube.com/watch?v=gQ0yDU3RHG4",
+      "checked": "2026-12-25",
+      "published": "2026-05-10"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "Bose QuietComfort Ultra (2nd Gen) vs Sony WH-1000XM6: Back for another title fight (31 owner comments)",
+      "url": "https://www.youtube.com/watch?v=hPWauNT7WVE",
+      "checked": "2026-12-25",
+      "published": "2025-10-11"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: RecordingNOW",
+      "title": "Bose QuietComfort Ultra 2nd Gen Review: Better than EVER! (13 owner comments)",
+      "url": "https://www.youtube.com/watch?v=VNYTapIX29E",
+      "checked": "2026-12-25",
+      "published": "2025-10-10"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: SoundGuys",
+      "title": "Bose QC Ultra Headphones (2nd Gen) review: Really? That's it...? (38 owner comments)",
+      "url": "https://www.youtube.com/watch?v=_YLQPS1UaDM",
+      "checked": "2026-12-25",
+      "published": "2025-10-08"
+    }
+  ],
+  "imageCredit": "Image: Bose"
+}
