@@ -109,3 +109,11 @@ test('links: every internal link leads to a page, and every #part exists on it',
     }
   }
 });
+
+test('wording: no page claims a person reads or fact-checks every draft', () => {
+  for (const [route, page] of html) {
+    const text = page.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(text, /editor (?:reads|reading|has checked|checked)|checked by an editor|(?:reads|read) every draft/i, route);
+  }
+  assert.match(html.get('/how-we-make-verdicts'), /Nothing publishes automatically\. An editor approves or rejects every verdict\./);
+});

@@ -8,14 +8,14 @@ export default function Terms() {
       <Seo title="Terms of use" description="The terms for using Buying Verdict: what the verdicts are, what they aren't, and who owns the content." path="/terms" />
       <p className="eyebrow">Legal</p>
       <h1>Terms of use</h1>
-      <p className="muted">Last updated December 16, 2026</p>
+      <p className="muted">Last updated December 25, 2026</p>
 
       <p className={styles.lead}>By using buyingverdict.com you agree to these terms. They&apos;re short and in plain English.</p>
 
       <h2>What the verdicts are</h2>
       <p>
         Each verdict summarizes what published expert reviews and product owners say, with every source linked. Verdicts
-        are drafted with AI and checked by an editor, as explained in <Link to="/how-we-make-verdicts">how we make verdicts</Link>.
+        are written with AI, checked automatically and approved by an editor, as explained in <Link to="/how-we-make-verdicts">how we make verdicts</Link>.
         They are opinions and summaries to help you decide, not guarantees. Products change, prices change, and sources can
         be wrong, so check the details that matter to you before you buy.
       </p>

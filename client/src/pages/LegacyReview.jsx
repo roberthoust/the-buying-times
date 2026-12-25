@@ -12,12 +12,12 @@ export default function LegacyReview({ title, slug, replacing = null }) {
       {replacing ? (
         <p>
           This model has been replaced by a newer one. We are writing a sourced verdict on the current model, which summarizes
-          expert reviews and owner opinions, and this page will point to it once an editor has checked it.
+          expert reviews and owner opinions, and this page will point to it once an editor has approved it.
         </p>
       ) : (
         <p>
           We are rebuilding this review as a sourced verdict that summarizes expert reviews and owner opinions, with every
-          source linked. It will be back once an editor has checked it.
+          source linked. It will be back once an editor has approved it.
         </p>
       )}
       <p><Link to="/reviews">See the latest verdicts</Link></p>

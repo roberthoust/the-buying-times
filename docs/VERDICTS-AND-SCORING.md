@@ -46,7 +46,7 @@ A **claim** is `{ "text": "...", "sources": ["e1", "o2"] }`, and every claim nee
 - `checked` is the date the link was last confirmed to work.
 - `score.basis` is `published` when the outlet gave a score (e.g. 4/5), or `editor` when it didn't and the review's recommendation was mapped to a number:
 
-| Review says | Editor score |
+| Review says (read by the AI) | Score used |
 | --- | --- |
 | Highly recommends | 9 / 10 |
 | Recommends | 8 / 10 |

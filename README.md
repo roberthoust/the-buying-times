@@ -1,6 +1,6 @@
 # Buying Verdict
 
-**Every review, one verdict.** Buying Verdict sums up what expert reviewers and real owners say about a product, shows where they agree and disagree, and links every source. Verdicts are drafted with AI from the listed sources and checked by an editor before they go live.
+**Every review, one verdict.** Buying Verdict sums up what expert reviewers and real owners say about a product, shows where they agree and disagree, and links every source. Verdicts are written with AI from the listed sources, checked against them automatically, and approved by an editor before they go live.
 
 **Live site:** https://buyingverdict.com
 
@@ -119,7 +119,7 @@ npx vercel dev
 3. **Analysis**: classify which comments are real owner opinions, then group praises, complaints, problems over time, and where experts disagree.
 4. **Writer**: the verdict page, with every claim tied to source ids.
 5. **Checks**: the schema and honesty checks in `src/lib/verdictSchema.js`, a separate fact-check pass, and a score check that re-reads every expert review page for its published score.
-6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and fact-check errors reviewed by the editor. Approving queues the verdict; everything approved is committed to `main` in one commit (one deploy) daily or from "Put live now" in `/admin`.
+6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and every open fact-check error settled in `/admin` (fixed, removed or kept). Approving queues the verdict; everything approved is committed to `main` in one commit (one deploy) daily or from "Put live now" in `/admin`.
 
 Products to research go into a queue in `/admin`; `npm run schedule:install` sets up a macOS launchd job that turns the next 2 into drafts twice a week, with a spending cap per run (`QUEUE_MAX_USD`). Every draft records its token use and cost per step. Drafts live in a private repository (`DRAFTS_REPO`). See `client/.env.example` for the keys.
 

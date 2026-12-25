@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION =
 export const AMAZON_TAG = 'rhoustee-20';
 
 export const TRANSPARENCY_NOTE =
-  'This verdict was written with AI from the expert and owner reviews listed below, then checked by an editor.';
+  'This verdict was written with AI from the expert and owner reviews listed below. Automated checks compare it with our notes from those sources, and an editor approves it before it goes live.';
 export const AFFILIATE_DISCLOSURE =
   'As an Amazon Associate, Buying Verdict earns from qualifying purchases. Buying through our links costs you nothing extra and never changes a verdict.';
 

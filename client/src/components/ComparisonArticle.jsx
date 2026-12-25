@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import ScoreBadge, { VerdictLabel } from './ScoreBadge';
 import CheckPriceButton from './CheckPriceButton';
-import { AffiliateDisclosure } from './Notices';
+import { AffiliateDisclosure, TransparencyNote } from './Notices';
 import { citedSources } from '../lib/comparisonRefs';
 import { formatDate } from '../lib/verdicts';
 import styles from './ComparisonArticle.module.css';
@@ -90,8 +90,9 @@ export default function ComparisonArticle({ c, verdicts }) {
             </li>
           ))}
         </ol>
-        <p className="muted"><Link to="/how-we-make-verdicts">How we make verdicts</Link></p>
       </section>
+
+      <TransparencyNote text="This comparison was written with AI from our two verdicts. Automated checks make sure its citations are sources of those verdicts, and an editor approves it before it goes live. We haven't tested these products side by side." />
     </article>
   );
 }

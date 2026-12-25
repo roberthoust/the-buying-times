@@ -28,7 +28,7 @@ export default function Home() {
           <p className="eyebrow">{TAGLINE}</p>
           <h1 className={styles.heroTitle}>What experts and owners really say, in one verdict.</h1>
           <p className={styles.heroText}>
-            We read the expert reviews and the owner reports, show you where they agree and disagree, and link every source.
+            We gather the expert reviews and the owner reports, show you where they agree and disagree, and link every source.
             No fake testing, no invented reviewers.
           </p>
           <div className={styles.heroLinks}>
@@ -102,7 +102,7 @@ export default function Home() {
               <li><strong>Gather</strong> expert reviews from trusted sites and owner opinions from sources that allow it.</li>
               <li><strong>Analyze</strong> every claim and flag where sources disagree.</li>
               <li><strong>Write</strong> the page with AI from those sources only, each claim linked.</li>
-              <li><strong>Check</strong>: an editor reads every draft and approves it before it goes live.</li>
+              <li><strong>Check</strong> each draft against its sources automatically. An editor approves it before it goes live.</li>
             </ol>
             <Link to="/how-we-make-verdicts">Read the full method and the score formula</Link>
           </div>

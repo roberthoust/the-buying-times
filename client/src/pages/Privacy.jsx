@@ -9,7 +9,7 @@ export default function Privacy() {
       <Seo title="Privacy policy" description="What Buying Verdict collects, why, who else sees it, and how to ask us to delete it." path="/privacy" />
       <p className="eyebrow">Legal</p>
       <h1>Privacy policy</h1>
-      <p className="muted">Last updated December 16, 2026</p>
+      <p className="muted">Last updated December 25, 2026</p>
 
       <p className={styles.lead}>
         Buying Verdict is a product review site. You don&apos;t need an account to use it, we don&apos;t sell personal
@@ -56,7 +56,7 @@ export default function Privacy() {
 
       <h2>AI</h2>
       <p>
-        Verdicts are drafted with AI from published reviews and owner opinions, then checked by an editor. No visitor
+        Verdicts are drafted with AI from published reviews and owner opinions, then checked automatically and approved by an editor. No visitor
         data is ever sent to an AI service.
       </p>
 

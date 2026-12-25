@@ -26,7 +26,7 @@ A full pipeline run takes several minutes, longer than a Vercel function is allo
 
 1. The editor adds a product (name and Amazon ASIN) to the queue in `/admin`, or runs `npm run verdict` directly.
 2. The pipeline researches it and saves a **draft** (`drafts/<id>.json`, plus `drafts/<id>.jpg` for the photo) in the private `buying-verdict-drafts` repo through the GitHub API.
-3. The editor opens `/admin`, reads the draft, edits it if needed and approves it.
+3. The editor opens the draft in `/admin`, settles any open items, edits it if needed, and approves or rejects it.
 4. Approving puts the photo and the verdict in the drafts repo's `outbox/` folder. Comparisons, problem pages and later approvals see the approved version right away.
 5. **Put live** commits everything waiting in the outbox to `main` of the public repo in one commit: the photo to `client/public/images/reviews/<slug>/cover.jpg` and the verdict to `client/src/data/verdicts/<slug>.json`. It runs from the **Put live now** button in `/admin` and from a daily cron at 13:00 UTC. A day of approvals is one deploy instead of one per file (the free Vercel plan allows 100 deploys a day).
 6. The commit triggers a Vercel deploy. The build validates every verdict, prerenders every page to static HTML, and writes `sitemap.xml`.

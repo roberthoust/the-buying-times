@@ -19,7 +19,8 @@ export default function About() {
         where they do not, and links every source so you can check.
       </p>
       <p>
-        Verdicts are drafted with AI from the listed sources and checked by an editor before they go live. When our editor
+        Verdicts are written with AI from the listed sources, checked against them automatically, and approved by an editor
+        before they go live. When our editor
         owns a product, the page includes their first-hand notes, clearly labeled. We do not pretend to have tested anything
         we have not.
       </p>

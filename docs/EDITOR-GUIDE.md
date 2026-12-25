@@ -1,6 +1,6 @@
 # Editor guide
 
-`/admin` (https://buyingverdict.com/admin) is where the editor reviews AI drafts. Nothing goes live without an approval here. Search engines are told not to index this page.
+`/admin` (https://buyingverdict.com/admin) is where the editor approves or rejects AI drafts. Nothing goes live without an approval here. Search engines are told not to index this page.
 
 ## Sign in
 

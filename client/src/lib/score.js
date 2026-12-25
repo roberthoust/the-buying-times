@@ -55,10 +55,11 @@ export function computeVerdict(v) {
 
 
 
-// "How we got it" for one expert review. Labels saved before the pipeline
-// prefixed them read "Recommends"; newer ones already say "Editor reading…".
+// "How we got it" for one expert review. Without a printed score, the AI reads
+// what the review concludes. Saved labels read "Recommends" or "Editor reading
+// of the review: Recommends"; the page shows neither prefix.
 export function scoreBasis(score) {
   if (!score) return 'Score not shown: we couldn’t check it on the review page';
   if (score.basis === 'published') return score.label;
-  return /^Editor reading/.test(score.label) ? score.label : `Editor reading of the review: ${score.label}`;
+  return `From the review’s conclusion: ${score.label.replace(/^Editor reading of the review: /, '')}`;
 }

@@ -53,7 +53,7 @@ export function NotForList({ items, number }) {
 
 export function RankingNote({ products, many = false }) {
   const [subject, verb] = many ? ['These rankings by use', 'were'] : ['This ranking', 'was'];
-  return <TransparencyNote text={`${subject} ${verb} written with AI from the expert reviews and owner opinions behind our verdicts, then checked: every reason has to cite its product's own sources, and an editor approved the ranking before it went live. We haven't tested these ${products} ourselves.`} />;
+  return <TransparencyNote text={`${subject} ${verb} written with AI from the expert reviews and owner opinions behind our verdicts. Automated checks make sure every reason cites its product's own sources, and an editor approves each ranking before it goes live. We haven't tested these ${products} ourselves.`} />;
 }
 
 export function UseSources({ sources, children }) {
