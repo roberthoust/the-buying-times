@@ -222,4 +222,8 @@ input[type='password'], input[type='text'], input[type='url'] { padding: 10px 12
 /* Approved files waiting for the next put-live, and the "Put live now" button. */
 .putLiveBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; margin: 0 0 18px; border: 1px solid var(--rule); border-radius: 10px; background: var(--accent-soft); line-height: 1.45; }
 .putLiveBar > span:first-child { flex: 1 1 320px; }
+.heldNote { margin: 16px 0; padding: 12px 14px; border: 1px solid var(--rule); border-left: 4px solid #b7791f; border-radius: 8px; }
+.heldNote ul { margin: 8px 0 0; }
+.putLiveHeld { flex-basis: 100%; }
+.putLiveHeld ul { margin: 0.35rem 0 0; }
 .putLiveBar .msgGood, .putLiveBar .error { flex-basis: 100%; margin: 0; }

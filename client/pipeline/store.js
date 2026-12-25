@@ -8,11 +8,15 @@
 //              deploy. It runs from the "Put live now" button in /admin and
 //              from the daily cron (api/cron/put-live.js). Each commit to main
 //              is a deploy, and the free Vercel plan allows 100 a day.
+//              A rebuilt verdict that would break the citations of a live page
+//              is held back in the outbox until that page is rewritten
+//              (dependents.js); everything else still goes live.
 // Without GITHUB_TOKEN (local testing): drafts go to client/.drafts/ and
 // publishing writes the verdict file into this folder; you commit it yourself.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PAGE_KINDS, pagesBrokenBy, planUpdate } from './dependents.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOCAL_DRAFTS = path.join(ROOT, '.drafts');
@@ -278,10 +282,48 @@ export function createStore({ fetchImpl = fetch } = {}) {
         const files = (await gh('GET', `/repos/${draftsRepo}/contents/outbox`, null, fetchImpl)) || [];
         return files.map((f) => ({ ...parseOutboxName(f.name), name: f.name, sha: f.sha })).filter((f) => f.kind);
       },
-      // Commit everything waiting to the site in one commit (one deploy).
-      async putLive({ now = new Date() } = {}) {
+      // Every page on the site that cites verdicts: [{ kind, slug, data }].
+      async listSitePages() {
+        const pages = await Promise.all(PAGE_KINDS.map(async (kind) => {
+          const dir = path.posix.dirname(OUTBOX_KINDS[kind].sitePath('x'));
+          const files = (await gh('GET', `/repos/${siteRepo}/contents/${dir}?ref=${branch}`, null, fetchImpl)) || [];
+          return Promise.all(files.filter((f) => f.name.endsWith('.json')).map(async (f) => ({
+            kind, slug: f.name.slice(0, -5), data: (await ghGetFile(siteRepo, `${dir}/${f.name}`, fetchImpl, branch)).data,
+          })));
+        }));
+        return pages.flat();
+      },
+      // What the next update puts live and what it holds back (dependents.js).
+      async planPutLive() {
         const items = await this.listOutbox();
-        if (!items.length) return { committed: false, items: [] };
+        if (!items.some((i) => i.kind === 'verdict')) return { go: items, held: [] };
+        const waiting = await Promise.all(items.map(async (i) => {
+          if (i.kind === 'photo') return i;
+          const blob = await gh('GET', `/repos/${draftsRepo}/git/blobs/${i.sha}`, null, fetchImpl);
+          return { ...i, data: JSON.parse(Buffer.from(blob.content, 'base64').toString('utf8')) };
+        }));
+        const slugs = waiting.filter((w) => w.kind === 'verdict').map((w) => w.slug);
+        const live = await Promise.all(slugs.map(async (slug) => [slug, (await ghGetFile(siteRepo, VERDICT_PATH(slug), fetchImpl, branch))?.data || null]));
+        return planUpdate({ waiting, liveVerdicts: new Map(live), livePages: await this.listSitePages() });
+      },
+      // For a draft of a verdict: the live pages it would break (shown in
+      // /admin), and the approved pages still waiting that it would break.
+      async pagesBrokenBy(verdict) {
+        const live = (await ghGetFile(siteRepo, VERDICT_PATH(checkId(verdict.slug)), fetchImpl, branch))?.data || null;
+        const outbox = await this.listOutbox();
+        const waiting = await Promise.all(outbox.filter((i) => PAGE_KINDS.includes(i.kind)).map(async (i) => ({
+          ...i, data: (await ghGetFile(draftsRepo, `outbox/${i.name}`, fetchImpl))?.data || {},
+        })));
+        return {
+          live: live ? pagesBrokenBy(live, verdict, await this.listSitePages()) : [],
+          waiting: pagesBrokenBy(await this.getPublished(verdict.slug), verdict, waiting),
+        };
+      },
+      // Commit everything waiting to the site in one commit (one deploy),
+      // except what planPutLive holds back.
+      async putLive({ now = new Date() } = {}) {
+        const { go: items, held } = await this.planPutLive();
+        if (!items.length) return { committed: false, items: [], held };
         // Copy each file's bytes into the site repo.
         const tree = await Promise.all(items.map(async (i) => {
           const blob = await gh('GET', `/repos/${draftsRepo}/git/blobs/${i.sha}`, null, fetchImpl);
@@ -314,7 +356,7 @@ export function createStore({ fetchImpl = fetch } = {}) {
             if (!isShaConflict(err)) throw err;
           }
         }
-        const result = { committed: Boolean(commit), commit: commit?.sha || null, items: items.map(({ kind, slug }) => ({ kind, slug })), at: now.toISOString() };
+        const result = { committed: Boolean(commit), commit: commit?.sha || null, items: items.map(({ kind, slug }) => ({ kind, slug })), held, at: now.toISOString() };
         await ghPutFile(draftsRepo, 'reports/put-live.json', result, 'Put-live report', fetchImpl);
         return result;
       },
@@ -455,8 +497,22 @@ export function createStore({ fetchImpl = fetch } = {}) {
     async listOutbox() {
       return [];
     },
+    async listSitePages() {
+      const dirs = { comparison: LOCAL_COMPARISONS, problems: LOCAL_PROBLEMS, usefit: LOCAL_USEFIT };
+      const pages = await Promise.all(PAGE_KINDS.map(async (kind) => {
+        const names = (await readdir(dirs[kind]).catch(() => [])).filter((n) => n.endsWith('.json'));
+        return Promise.all(names.map(async (n) => ({ kind, slug: n.slice(0, -5), data: await readJson(path.join(dirs[kind], n)) })));
+      }));
+      return pages.flat();
+    },
+    async planPutLive() {
+      return { go: [], held: [] };
+    },
+    async pagesBrokenBy(verdict) {
+      return { live: pagesBrokenBy(await this.getPublished(verdict.slug), verdict, await this.listSitePages()), waiting: [] };
+    },
     async putLive() {
-      return { committed: false, items: [] };
+      return { committed: false, items: [], held: [] };
     },
     async getPutLiveReport() {
       return null;

@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createStore, parseOutboxName, putLiveMessage } from '../pipeline/store.js';
-import { putLiveSummary, statusBadge, waitingKeys } from '../src/pages/admin/status.js';
+import { approveDraft } from '../pipeline/review.js';
+import { brokenCitations, planUpdate } from '../pipeline/dependents.js';
+import { brokenPage, HELD_TEXT, putLiveSummary, statusBadge, waitingKeys } from '../src/pages/admin/status.js';
 
 // A fake GitHub with the two repos: the contents API (read, save, delete,
 // list a folder) and the Git Data API (blobs, trees, commits, refs) the
@@ -210,4 +212,101 @@ test('put live: vercel.json deploys main only, and a daily put-live runs before 
   assert.equal(config.git.deploymentEnabled['**'], false);
   const hour = (p) => Number(config.crons.find((c) => c.path === p).schedule.split(' ')[1]);
   assert.ok(hour('/api/cron/put-live') < hour('/api/cron/indexnow'));
+});
+
+// A rebuilt verdict numbers its sources again: o1 is another video, o2 is gone.
+const src = (id, url) => ({ id, type: 'owner', outlet: 'YouTube', url });
+const oldV = { slug: 'acme-a', subcategory: 'speakers', productName: 'Acme A', sources: [src('e1', 'https://x.test/review'), src('o1', 'https://x.test/1'), src('o2', 'https://x.test/2')] };
+const newV = { ...oldV, sources: [src('e1', 'https://x.test/review'), src('o1', 'https://x.test/9')] };
+const otherV = { slug: 'acme-b', subcategory: 'speakers', productName: 'Acme B', sources: [src('e1', 'https://x.test/b')] };
+const comparison = (ref) => ({ slug: 'acme-a-vs-acme-b', a: 'acme-a', b: 'acme-b', chooseA: [{ text: 'x', sources: [ref] }], chooseB: [{ text: 'x', sources: ['b:e1'] }], rounds: [] });
+const problemsPage = (id) => ({ slug: 'acme-a', problems: [{ heading: 'x', sources: [id] }] });
+const ranking = (id) => ({ type: 'speakers', uses: { travel: [{ slug: 'acme-a', reasons: [{ text: 'x', sources: [id] }], weakSpot: { text: 'x', sources: ['e1'] } }] } });
+
+test('a rebuilt verdict: finds citations that are gone and ones that now mean another source', () => {
+  const page = (id) => ({ kind: 'problems', slug: 'acme-a', data: problemsPage(id) });
+  assert.deepEqual(brokenCitations(page('o2'), oldV, newV), ['o2'], 'gone');
+  assert.deepEqual(brokenCitations(page('o1'), oldV, newV), ['o1'], 'same id, different video');
+  assert.deepEqual(brokenCitations(page('e1'), oldV, newV), []);
+  assert.deepEqual(brokenCitations({ kind: 'usefit', slug: 'speakers', data: ranking('e1') }, oldV, { ...newV, subcategory: 'radios' }), ['e1'], 'moved to another type');
+  // A corrected link to the same review isn't a new source.
+  const dated = (url) => ({ ...oldV, sources: [{ ...src('e1', url), author: 'Ann', published: '2025-01-02' }] });
+  assert.deepEqual(brokenCitations(page('e1'), dated('https://x.test/old'), dated('https://x.test/new')), []);
+});
+
+test('put live: a verdict that would break live pages waits, the rest goes live, and all go together once rewritten', withToken(async () => {
+  const gh = fakeGitHub();
+  const store = createStore({ fetchImpl: gh.fetchImpl });
+  const at = (kind, slug) => `client/src/data/${kind}/${slug}.json`;
+  // The site: both verdicts and three pages that cite acme-a.
+  for (const v of [oldV, otherV]) await store.publishVerdict(v);
+  await store.publishComparison(comparison('a:o2'));
+  await store.publishProblems(problemsPage('o1'));
+  await store.publishUseFit(ranking('o2'));
+  assert.deepEqual((await store.putLive()).held, []);
+
+  const breaks = await store.pagesBrokenBy(newV);
+  assert.deepEqual(breaks.live.map((p) => `${p.kind}:${p.slug}`), ['comparison:acme-a-vs-acme-b', 'problems:acme-a', 'usefit:speakers']);
+
+  // The rebuilt verdict and its photo wait; an unrelated verdict goes live.
+  await store.publishImage('acme-a', Buffer.from([1, 2, 3]));
+  await store.publishVerdict(newV);
+  await store.publishVerdict({ ...otherV, slug: 'acme-c', productName: 'Acme C' });
+  let result = await store.putLive();
+  assert.deepEqual(result.items, [{ kind: 'verdict', slug: 'acme-c' }]);
+  assert.deepEqual(result.held.map((h) => `${h.kind}:${h.slug}`).sort(), ['photo:acme-a', 'verdict:acme-a']);
+  assert.equal(gh.json(SITE, at('verdicts', 'acme-a')).sources.length, 3, 'the live version stays');
+  assert.equal(gh.file(SITE, 'client/public/images/reviews/acme-a/cover.jpg'), null);
+  // The next pages are written from the approved version, not the live one.
+  assert.equal((await store.getPublished('acme-a')).sources.length, 2);
+
+  // One page rewritten isn't enough: that page waits with the verdict.
+  await store.publishComparison(comparison('a:o1'));
+  result = await store.putLive();
+  assert.equal(result.committed, false);
+  assert.deepEqual(result.held.find((h) => h.kind === 'verdict').breaks.map((b) => b.kind), ['problems', 'usefit']);
+  assert.deepEqual(gh.json(SITE, at('comparisons', 'acme-a-vs-acme-b')).chooseA[0].sources, ['a:o2']);
+
+  // All rewritten: everything goes live in one commit.
+  await store.publishProblems(problemsPage('o1'));
+  await store.publishUseFit(ranking('o1'));
+  const before = gh.repo(SITE).commits.length;
+  result = await store.putLive();
+  assert.deepEqual(result.held, []);
+  assert.equal(result.items.length, 5);
+  assert.equal(gh.repo(SITE).commits.length, before + 1);
+  assert.equal(gh.json(SITE, at('verdicts', 'acme-a')).sources.length, 2);
+  assert.deepEqual(await store.listOutbox(), []);
+}));
+
+test('put live: holding one verdict back also holds the pages that need it', () => {
+  // The comparison was rewritten for new versions of both products, but acme-a
+  // must wait for its problems page, so acme-b waits too.
+  const newB = { ...otherV, sources: [src('e1', 'https://x.test/b2')] };
+  const { go, held } = planUpdate({
+    waiting: [{ kind: 'verdict', slug: 'acme-a', data: newV }, { kind: 'verdict', slug: 'acme-b', data: newB }, { kind: 'comparison', slug: 'acme-a-vs-acme-b', data: comparison('a:o1') }],
+    liveVerdicts: new Map([['acme-a', oldV], ['acme-b', otherV]]),
+    livePages: [{ kind: 'comparison', slug: 'acme-a-vs-acme-b', data: comparison('a:o2') }, { kind: 'problems', slug: 'acme-a', data: problemsPage('o2') }],
+  });
+  assert.deepEqual(go, []);
+  assert.deepEqual(held.map((h) => `${h.kind}:${h.slug}`).sort(), ['comparison:acme-a-vs-acme-b', 'verdict:acme-a', 'verdict:acme-b']);
+});
+
+test('approving: refused while approved pages written from the current version still wait to go live', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const verdict = JSON.parse(await readFile(new URL('../src/data/verdicts/bose-quietcomfort-ultra-headphones.json', import.meta.url), 'utf8'));
+  let published = 0;
+  const store = {
+    getDraft: async () => ({ id: 'x', status: 'pending', verdict, hasLocalImage: true }), getPublished: async () => verdict,
+    pagesBrokenBy: async () => ({ live: [], waiting: [{ kind: 'problems', slug: verdict.slug, sources: ['o1'] }] }),
+    publishVerdict: async () => { published++; return { where: 'x' }; }, saveDraft: async (d) => d,
+  };
+  await assert.rejects(approveDraft(store, 'x', { confirmFactCheck: true }), (err) => err.status === 409 && /still waiting to go live/.test(err.message));
+  assert.equal(published, 0);
+});
+
+test('/admin: a held verdict says so, and each page to rewrite comes with its command', () => {
+  assert.equal(statusBadge({ status: 'approved' }, { waiting: true, held: true }).text, HELD_TEXT);
+  assert.deepEqual(brokenPage({ kind: 'comparison', slug: 'a-vs-b' }), { label: 'comparison a-vs-b', command: 'npm run compare -- a b' });
+  assert.equal(brokenPage({ kind: 'usefit', slug: 'headphones' }).command, 'npm run best-uses -- headphones');
 });

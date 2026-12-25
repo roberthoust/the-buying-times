@@ -55,8 +55,8 @@ Sends a contact form message by email (Nodemailer, through Zoho SMTP or Gmail).
 | `POST { id, action: "reject", reason }` | Rejects the draft |
 
 ### `/api/admin/put-live` (editor only)
-- `GET` returns `{ waiting: [{ kind, slug }], last }`: approved files (verdict, photo, comparison, problems page) waiting in the drafts repo's `outbox/`, and the last put-live report.
-- `POST` commits everything waiting to `main` in one commit through the GitHub Git Data API (blobs, one tree, one commit, then the branch moves). If `main` moved in between, it builds the commit again on the new tip. It returns `{ committed, commit, items }`. Files approved again while it ran stay in the outbox for the next update.
+- `GET` returns `{ waiting: [{ kind, slug }], held, last }`: approved files in the drafts repo's `outbox/` that go live next, the ones held back (a verdict has `breaks: [{ kind, slug, sources }]`, the live pages it would break; its photo and pages have `because: <verdict slug>`), and the last put-live report.
+- `POST` commits everything waiting to `main` in one commit through the GitHub Git Data API (blobs, one tree, one commit, then the branch moves). If `main` moved in between, it builds the commit again on the new tip. Held items stay in the outbox. It returns `{ committed, commit, items, held }`. Files approved again while it ran stay in the outbox for the next update.
 
 ### `GET /api/cron/put-live`
 Called by Vercel Cron every day at 13:00 UTC, before the IndexNow cron. It requires `Authorization: Bearer <CRON_SECRET>` and does the same as `POST /api/admin/put-live`.

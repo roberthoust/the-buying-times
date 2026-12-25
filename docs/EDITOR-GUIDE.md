@@ -66,6 +66,8 @@ Everything approved goes live together, in one site update:
 - every day around 13:00 UTC, automatically, or
 - when you press **Put live now** in that bar. The site updates about 2 minutes later.
 
+Some new versions have to wait: if other live pages (a comparison, a problems page, a ranking) cite sources the new version doesn't have, it shows "on hold" and the old version stays up. The bar lists the pages to rewrite and the command for each. Approve those pages and everything goes live together.
+
 Each site update is a Vercel deploy, and the free plan allows 100 a day. Approving ten things and pressing the button once is one deploy.
 
 ## Comparisons

@@ -7,6 +7,19 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ratingChecksFor } from '../src/pages/admin/status.js';
 import { approveDraft, dropExpertScore, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, decideItems, setDraftPhotoUpload } from '../pipeline/review.js';
+import { PAGE_KINDS, pagesBrokenBy, planUpdate } from '../pipeline/dependents.js';
+
+// This checkout's own pages stand in for the live site.
+const DATA = new URL('../src/data/', import.meta.url);
+const PAGE_DIRS = { comparison: 'comparisons/', problems: 'problems/', usefit: 'useFit/' };
+const sitePages = () => PAGE_KINDS.flatMap((kind) => {
+  const at = new URL(PAGE_DIRS[kind], DATA);
+  return (existsSync(at) ? readdirSync(at) : []).filter((n) => n.endsWith('.json')).map((n) => ({ kind, slug: n.slice(0, -5), data: JSON.parse(readFileSync(new URL(n, at), 'utf8')) }));
+});
+const siteVerdict = (slug) => {
+  const at = new URL(`verdicts/${slug}.json`, DATA);
+  return existsSync(at) ? JSON.parse(readFileSync(at, 'utf8')) : null;
+};
 
 export function adminMock(dir) {
   const drafts = new Map();
@@ -17,6 +30,12 @@ export function adminMock(dir) {
   const published = new Map();
   const live = new Set(); // slugs put live in this preview
   let lastPutLive = null;
+  const plan = () => {
+    const waiting = [...published.values()].filter((v) => !live.has(v.slug)).map((v) => ({ kind: 'verdict', slug: v.slug, data: v }));
+    const { go, held } = planUpdate({ waiting, liveVerdicts: new Map(waiting.map((w) => [w.slug, siteVerdict(w.slug)])), livePages: sitePages() });
+    return { go: go.map(({ kind, slug }) => ({ kind, slug })), held };
+  };
+  const withBreaks = (d) => ({ ...d, breaks: d.status === 'pending' ? pagesBrokenBy(siteVerdict(d.verdict.slug), d.verdict, sitePages()) : [] });
   const uploaded = new Map(); // photos uploaded in the preview, by draft id
   // Optional comparison drafts: <dir>/comparisons/*.json
   const comparisonDir = path.join(dir, 'comparisons');
@@ -53,7 +72,7 @@ export function adminMock(dir) {
             res.setHeader('Content-Type', 'image/jpeg');
             return res.end(readFileSync(file));
           }
-          if (q.id) return drafts.has(q.id) ? json(res, 200, drafts.get(q.id)) : json(res, 404, { error: 'Draft not found' });
+          if (q.id) return drafts.has(q.id) ? json(res, 200, withBreaks(drafts.get(q.id))) : json(res, 404, { error: 'Draft not found' });
           if (req.method === 'POST') {
             const b = await readBody(req);
             const d = drafts.get(b.id);
@@ -87,12 +106,12 @@ export function adminMock(dir) {
         // Approved pages wait here until "Put live now" (in memory only).
         if (url.pathname === '/api/admin/put-live') {
           if (req.method === 'POST') {
-            const items = [...published.keys()].filter((slug) => !live.has(slug)).map((slug) => ({ kind: 'verdict', slug }));
+            const { go: items, held } = plan();
             items.forEach((i) => live.add(i.slug));
-            lastPutLive = { committed: items.length > 0, items, at: new Date().toISOString() };
+            lastPutLive = { committed: items.length > 0, items, held, at: new Date().toISOString() };
             return json(res, 200, lastPutLive);
           }
-          return json(res, 200, { store: 'mock', waiting: [...published.keys()].filter((slug) => !live.has(slug)).map((slug) => ({ kind: 'verdict', slug })), last: lastPutLive });
+          return json(res, 200, { store: 'mock', waiting: plan().go, held: plan().held, last: lastPutLive });
         }
         if (url.pathname === '/api/admin/comparisons') {
           if (req.method === 'POST') {
