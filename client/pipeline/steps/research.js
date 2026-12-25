@@ -14,6 +14,7 @@ export const ResearchSchema = z.object({
   brand: z.string(),
   category: z.enum(['tech', 'home', 'kitchen']),
   subcategory: z.enum(SUBCATEGORIES.map((s) => s.sub)).describe('the closest match: cordless stick vacuums are stick-vacuums, corded uprights upright-vacuums; any air fryer (basket, dual-basket, glass, oven-style) is air-fryers; multi-cookers like Instant Pot are pressure-cookers'),
+  releaseDate: z.string().nullable().describe('when this exact model and generation first went on sale, YYYY-MM-DD, YYYY-MM or YYYY; null unless the notes say so'),
   expertReviews: z.array(z.object({
     url: z.string(),
     outlet: z.string(),
@@ -96,7 +97,7 @@ ${OUTLET_GUIDE}
    An expert review is the outlet's own hands-on test of the product. Never use a page that averages or summarizes other people's reviews (a "reviewer verdicts" or "average of N reviews" score, a "what people are saying" summary, review aggregators); its score is not an expert score. Deal and sale posts ("on sale for Black Friday", "best deals", "should you buy it in the sale") are not reviews either, even from a review site.
    A published score is the outlet's one overall score for the product. If the outlet only rates separate uses or features (one score per use, no overall score), give no published score and say whether the review recommends it.
 2. Fetch each review and note: outlet, title, author, date, whether it recommends the product, any published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer).
-3. Find the manufacturer's official spec page and note the key specs.
+3. Find the manufacturer's official spec page and note the key specs. If a page you read says when this exact model (this generation, not an earlier one) first went on sale, note that date.
 4. Note any alternatives the reviews themselves suggest.
 5. Find one official product photo published by the manufacturer itself (its press or media page, or its own product page), and note the direct image link (.jpg or .png) and the page it is on. Never use photos from review sites, stores, Amazon or image search.
 Write your notes with the URL of every page you used.`;

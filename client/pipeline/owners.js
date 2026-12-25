@@ -9,6 +9,8 @@ import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 import { GEMINI_MODEL, LIMITS } from './config.js';
+import { rulesFor } from './ownerVideoRules.js';
+import { releaseReason, wrongModelReason } from './videoModel.js';
 
 const YT = 'https://www.googleapis.com/youtube/v3';
 const LONG_TERM = /(long[- ]?term|months?|year|after\s+\d|\d+\s*(months?|years?)\s*(later|of use)|still worth|regret)/i;
@@ -78,11 +80,15 @@ export const titleNamesProduct = (title, words) => {
   return words.filter((w) => t.includes(` ${w} `)).length >= Math.ceil(words.length * 0.6);
 };
 
-export async function findOwnerVideos(productName, { fetchImpl = fetch } = {}) {
+// Videos left out are added to `leftOut` with the reason, for the draft's notes.
+// Only videos that name the product are listed there; other search results
+// were never candidates.
+export async function findOwnerVideos(productName, { fetchImpl = fetch, asin = null, rules, leftOut = [] } = {}) {
+  const { block, allow } = rulesFor(asin, rules);
   const words = keyWords(productName);
   const name = words.join(' ') || productName;
   const queries = [`${name} long term review`, `${name} after 1 year`, `${name} months later`, `${name} review`];
-  const ids = new Set();
+  const ids = new Set(allow.keys());
   const named = new Set(); // videos whose search title already names the product
   for (const q of queries) {
     // Enough matching videos found: skip the remaining searches (100 quota units each).
@@ -95,21 +101,50 @@ export async function findOwnerVideos(productName, { fetchImpl = fetch } = {}) {
   }
   if (!ids.size) return [];
   const details = await yt('videos', { part: 'snippet,statistics', id: [...ids].slice(0, 50).join(',') }, fetchImpl);
+  const leave = ({ id, url, title }, reason) => { leftOut.push({ id, url, title, reason }); return false; };
+  const fits = (v) => {
+    if (block.has(v.id)) return leave(v, `blocked by an editor: ${block.get(v.id)}`);
+    if (allow.has(v.id)) return true;
+    // Keep videos whose title names the product, and this exact model of it.
+    if (!titleNamesProduct(v.title, words)) return false;
+    const reason = wrongModelReason(productName, v);
+    return reason ? leave(v, reason) : true;
+  };
   return (details.items || [])
     .map((v) => ({
       id: v.id,
       url: `https://www.youtube.com/watch?v=${v.id}`,
       title: v.snippet.title,
+      description: v.snippet.description || '',
       channel: v.snippet.channelTitle,
       published: v.snippet.publishedAt?.slice(0, 10),
       views: Number(v.statistics?.viewCount || 0),
       comments: Number(v.statistics?.commentCount || 0),
       longTerm: LONG_TERM.test(v.snippet.title),
     }))
-    // Keep videos whose title names the product.
-    .filter((v) => titleNamesProduct(v.title, words))
-    .sort((a, b) => Number(b.longTerm) - Number(a.longTerm) || b.comments - a.comments)
-    .slice(0, LIMITS.youtubeVideos);
+    .filter(fits)
+    .sort((a, b) => Number(allow.has(b.id)) - Number(allow.has(a.id)) || Number(b.longTerm) - Number(a.longTerm) || b.comments - a.comments)
+    .slice(0, LIMITS.youtubeVideos)
+    .map((v) => ({ ...v, description: undefined })); // only needed for the check
+}
+
+// Drops videos made before the product came out, with their comments and
+// notes. Runs after research, which is what finds the release date.
+export function withoutEarlierVideos(owners, released, { asin = null, rules } = {}) {
+  const { allow } = rulesFor(asin, rules);
+  const leftOut = owners.videos
+    .map((v) => ({ id: v.id, url: v.url, title: v.title, reason: allow.has(v.id) ? null : releaseReason(released, v.published) }))
+    .filter((v) => v.reason);
+  const gone = new Set(leftOut.map((v) => v.id));
+  return {
+    leftOut,
+    owners: {
+      ...owners,
+      videos: owners.videos.filter((v) => !gone.has(v.id)),
+      comments: owners.comments.filter((c) => !gone.has(c.videoId)),
+      videoNotes: owners.videoNotes.filter((n) => !gone.has(n.videoId)),
+    },
+  };
 }
 
 export async function fetchComments(video, { fetchImpl = fetch } = {}) {
@@ -175,7 +210,7 @@ export async function gatherOwnerData(product, { costLog, fetchImpl = fetch, ai,
   if (!process.env.YOUTUBE_API_KEY) {
     result.notes.push('YOUTUBE_API_KEY is not set, so no owner videos or comments were gathered.');
   } else {
-    result.videos = videos ?? await findOwnerVideos(product.name, { fetchImpl });
+    result.videos = videos ?? await findOwnerVideos(product.name, { fetchImpl, asin: product.asin });
     const perVideo = await Promise.all(result.videos.map((video) => fetchComments(video, { fetchImpl })));
     result.comments = perVideo.flat();
     if (!process.env.GEMINI_API_KEY) {

@@ -18,7 +18,7 @@ Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude cal
 | # | Step | What happens | Model |
 | --- | --- | --- | --- |
 | 1 | Research | Finds 3 to 6 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and so are review sites whose robots.txt disallows Claude (`NO_AI_OUTLETS` in `pipeline/config.js`: CNET, PCMag, The Verge, Wired, Wirecutter, Serious Eats, Good Housekeeping, ZDNet, Digital Trends, PCWorld, and many kitchen and home sites such as Food & Wine, Epicurious, Allrecipes, The Spruce, Better Homes & Gardens and Delish). The prompt points research at sites that allow it, by product type, and tells it that reviewers often use a shorter model name (for example "Duo60") than the shop title. Any other page a site's robots.txt disallows is still dropped. `npm run check-robots` re-checks the list for free. | Claude Haiku 5.5 |
-| 2 | Owner data | Runs at the same time as step 1. Finds owner videos (long-term first) and their top comments through the YouTube Data API, searching with the words that name the product rather than the full shop title, writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
+| 2 | Owner data | Runs at the same time as step 1. Finds owner videos (long-term first) and their top comments through the YouTube Data API, searching with the words that name the product rather than the full shop title, leaves out videos about another model (see [Owner videos: the right model](#owner-videos-the-right-model)), writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
 | 3 | Score check | Runs at the same time as step 3's comment sorting. For each expert review, opens that one page and copies the published score exactly as printed ("8.6/10", "4.5 out of 5 stars"), whether the reviewer recommends it, the date and the author. Where the page and the research notes disagree, the page wins and the editor gets a warning. A score that can't be checked becomes a fact-check error, and so does a research score the page text doesn't show. Because star ratings are often images, the check first also reads the page's own rating data (schema.org review data, microdata, or the star image's label, never readers' ratings, fetched only where robots.txt allows); only if that also shows nothing is the research score kept for the editor to check. The printed text must contain the number, or the score isn't trusted. A page that averages or summarizes other people's reviews instead of testing the product (for example a "reviewer verdicts: average of 4 video reviews" box) is removed from the expert reviews; known aggregators are blocked from research in the first place (`AGGREGATOR_SITES` in `pipeline/config.js`). If fewer than 3 experts are left, the run stops. | Claude Opus 5.5 |
 | 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). Only the owner opinions come back, which keeps the output short. | Claude Haiku 5.5 |
 | 4 | Analysis | Groups praise, complaints, problems over time and where experts disagree. | Claude Opus 5.5 |
@@ -33,6 +33,7 @@ A draft can only be approved when all of these are true (`client/pipeline/gate.j
 
 - at least **3 expert reviews** with scores
 - at least **20 owner opinions**
+- no owner video that is on the product's block list
 - no format problems in the verdict file
 - no fact-check errors, unless the editor confirmed them
 - an Amazon ASIN or link, so there is a buy button
@@ -108,6 +109,16 @@ Research suggests the manufacturer's official product image. The pipeline downlo
 | `--asin must be the 10-character code from the Amazon product page` | The ASIN must be 10 capital letters or numbers, from the Amazon link after `/dp/`. |
 | `ANTHROPIC_API_KEY is not set` | Add it to `client/.env`. |
 | `Claude declined this request` / `cut off at max_tokens` | Claude refused (even after the server-side fallback) or ran out of room. The run stops instead of saving a broken draft. |
+
+## Owner videos: the right model
+
+A title that names the product isn't enough: "JBL Charge 6 review" once counted toward the Charge 5. A video is only used if it passes these checks:
+
+1. **Block list** (`client/pipeline/ownerVideoRules.js`, by ASIN). Blocked videos are never read, counted or cited. A draft that already cites one can't be approved, and a re-check stops without spending anything, because the owner count needs new research.
+2. **Model check** (`client/pipeline/videoModel.js`), on the title and description. A video is left out if it names another number ("Charge 6"), another generation ("Gen 2", when the product name doesn't say so) or never mentions a word of the model's name ("Stratos").
+3. **Release date.** If research finds when this exact model came out, videos made more than 45 days earlier are left out.
+
+Every video left out is listed with the reason in the draft's notes in /admin, and in the error when too few owner opinions remain. If a video was left out by mistake, add it to the product's `allow` list: it is then always read and skips checks 2 and 3. The checks read text only, so a wrong model that the video never names still has to be blocked by hand. Put the generation in the product name (for example "Kindle Paperwhite 12th Gen") when there is more than one.
 
 ## YouTube quota
 

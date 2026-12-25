@@ -8,6 +8,7 @@ import { fetchPageHtml } from './steps/scorecheck.js';
 import { settleChecks } from './autofix.js';
 import { autoFix } from './review.js';
 import { gateFor } from './gate.js';
+import { blockedSources } from './ownerVideoRules.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 
 const PAGE_CHARS = 12000;
@@ -45,6 +46,16 @@ export async function recheckDraft(store, id, { client, fetchImpl = fetch, now =
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
   if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+  // The owner count and share can't be corrected without new research, so
+  // nothing is spent on checking a draft that counts a blocked video.
+  const blocked = blockedSources(draft.verdict);
+  if (blocked.length) {
+    const stopped = `It uses ${blocked.length} blocked owner ${blocked.length === 1 ? 'video' : 'videos'} (${blocked.map((s) => s.id).join(', ')}). Research the product again.`;
+    const { recheckRequestedAt: _request, ...unasked } = draft;
+    const updated = { ...unasked, status: 'stopped', stoppedReason: stopped, stoppedAt: now.toISOString() };
+    await store.saveDraft(updated);
+    return { draft: updated, costUsd: 0, autoFixed: 0, removed: 0, stopped };
+  }
   const costLog = new CostLog();
   const evidence = draft.evidence || (await evidenceFromPages(draft.verdict, { fetchImpl }));
   const fc = await runFactCheck({ draft: draft.verdict, research: evidence.research, analysis: evidence.analysis }, { costLog, client });

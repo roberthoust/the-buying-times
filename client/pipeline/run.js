@@ -5,7 +5,7 @@
 //   -> writer -> checks (schema + fact-check) -> publish gate -> draft
 import { READ_MODEL, WRITE_MODEL } from './config.js';
 import { CostLog } from './cost.js';
-import { findOwnerVideos, gatherOwnerData } from './owners.js';
+import { findOwnerVideos, gatherOwnerData, withoutEarlierVideos } from './owners.js';
 import { buildSources } from './sources.js';
 import { research as runResearch } from './steps/research.js';
 import { analyze, classifyComments } from './steps/analysis.js';
@@ -99,8 +99,9 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   log('2/6 Gathering owner data (YouTube, Gemini, Best Buy)...');
   // The YouTube search runs first, on its own: it takes seconds, and if the
   // daily quota is used up the run stops here, before research spends money.
-  const videos = process.env.YOUTUBE_API_KEY ? await findOwnerVideos(product.name, { fetchImpl }) : null;
-  const [research, owners] = await Promise.all([
+  const leftOut = []; // owner videos not used, and why
+  const videos = process.env.YOUTUBE_API_KEY ? await findOwnerVideos(product.name, { fetchImpl, asin: product.asin, leftOut }) : null;
+  const [research, gathered] = await Promise.all([
     runResearch(product, { costLog, client, fetchImpl }),
     gatherOwnerData(product, { costLog, fetchImpl, ai, videos }),
   ]);
@@ -110,6 +111,9 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
       costLog.summary(),
     );
   }
+
+  const { owners, leftOut: tooEarly } = withoutEarlierVideos(gathered, research.releaseDate, { asin: product.asin });
+  leftOut.push(...tooEarly);
 
   // The score check (Opus re-reads each expert review for its score) and the
   // comment sorting don't depend on each other, so they run at the same time.
@@ -128,7 +132,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
   const ownerStats = ownerStatsFrom({ comments: owners.comments, classes, videoNotes: owners.videoNotes, bestBuy: owners.bestBuy });
   if (ownerStats.count < MIN_OWNER_OPINIONS) {
     throw new NotEnoughSources(
-      `Only ${ownerStats.count} owner opinions found (need ${MIN_OWNER_OPINIONS}). Stopped before writing to save money.`,
+      `Only ${ownerStats.count} owner opinions found (need ${MIN_OWNER_OPINIONS}). Stopped before writing to save money.${leftOut.length ? ` ${leftOut.length} owner ${leftOut.length === 1 ? 'video was' : 'videos were'} left out: ${leftOut.map((v) => `${v.id} (${v.reason})`).join('; ')}.` : ''}`,
       costLog.summary(),
     );
   }
@@ -179,6 +183,7 @@ export async function runPipeline(product, { client, ai, fetchImpl = fetch, now 
     ...(photo.image ? { imageCandidate: photo.image } : {}),
     notes: [
       ...owners.notes,
+      ...leftOut.map((v) => `Owner video not used: “${v.title}” (${v.url}): ${v.reason}.`),
       ...research.droppedByRobots.map((u) => `Not used: ${u} (its robots.txt doesn’t allow it).`),
       ...(research.notUsed || []),
       ...(photo.reason ? [`Product photo: ${photo.reason}`] : []),
