@@ -1,301 +1,338 @@
 {
   "slug": "shark-stratos-upright-az3002",
-  "productName": "Shark Stratos Upright AZ3002",
-  "title": "Shark Stratos Upright AZ3002",
-  "headline": "Shark Stratos Upright AZ3002: Strong suction and pet hair pickup, but heavy",
+  "productName": "Shark Stratos Upright Vacuum (AZ3002)",
+  "title": "Shark Stratos Upright Vacuum (AZ3002)",
+  "headline": "Shark Stratos AZ3002: Strong Upright Cleaner, but Heavy and Bulky",
   "brand": "Shark",
   "category": "home",
   "subcategory": "upright-vacuums",
   "image": "/images/reviews/shark-stratos-upright-az3002/cover.jpg",
-  "imageAlt": "Shark Stratos AZ3002 corded upright vacuum with its powered lift-away canister",
+  "imageAlt": "Shark Stratos AZ3002 corded upright vacuum with lift-away pod and DuoClean floorhead",
   "amazon": {
     "asin": "B0B2VTZ432"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-25",
   "verdict": {
-    "summary": "All three expert reviews recommend the Stratos for its strong suction, especially on carpet and pet hair. The main trade-offs are weight, bulk and no Auto mode.",
+    "summary": "Expert reviewers rate the Shark Stratos highly for suction, tangle resistance and filtration, and most owners in the sampled comments are happy with it. The main trade-offs are its weight and bulk, plus mixed results on thick carpet and pet fur.",
     "bestFor": [
       {
-        "text": "Homes with lots of carpet that need deep cleaning",
+        "text": "Homes with a mix of low-pile carpet and hard floors that want strong everyday pickup.",
         "sources": [
-          "e3",
-          "e1"
+          "e4",
+          "e2",
+          "e5"
         ]
       },
       {
-        "text": "Multi-pet homes dealing with heavy shedding",
+        "text": "People who want a detachable floorhead and attachments for detail cleaning and reaching under low furniture.",
         "sources": [
+          "e1",
           "e2",
-          "o2",
-          "o3"
+          "e5"
         ]
       },
       {
-        "text": "People who want one machine for floors, stairs and upholstery via the powered lift-away",
+        "text": "People who clean stairs, upholstery or under furniture and want a lift-away pod and attachments.",
         "sources": [
+          "e1",
           "e2",
-          "o2",
-          "o3"
+          "e5"
+        ]
+      },
+      {
+        "text": "Allergy-conscious buyers who care about filtration.",
+        "sources": [
+          "e4"
         ]
       }
     ],
     "skipIf": [
       {
-        "text": "You want something light or compact; experts call it heavy and bulkier than a stick vacuum",
+        "text": "You want a light, compact vacuum. Reviewers call it bulky and heavier than a stick vacuum.",
         "sources": [
           "e1",
-          "e2"
+          "e5"
         ]
       },
       {
-        "text": "You want suction that adjusts itself automatically; there is no Auto mode",
+        "text": "Your home is mostly thick, shaggy carpet. TechGearLab rated it only average there.",
+        "sources": [
+          "e4"
+        ]
+      },
+      {
+        "text": "You are sensitive to scents. The built-in odor cartridge bothered one owner.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "You want an automatic suction mode. TechRadar notes it has none.",
         "sources": [
           "e1"
-        ]
-      },
-      {
-        "text": "You need a dusting brush in the box",
-        "sources": [
-          "e2"
         ]
       }
     ]
   },
   "experts": {
-    "summary": "TechRadar, Tom's Guide and Vacuum Wars all recommend it, with scores from 4 to 4.5 out of 5. They agree on suction power. They differ on attachments and on where it sits in Shark's lineup.",
+    "summary": "All five expert reviews recommend it, and three highly recommend it. Scores run from 4/5 to 4.5/5, and 81/100 at TechGearLab, which named it Best Overall. Praise centers on suction, tangle resistance and the lift-away design, and TechGearLab also rates its filtration highly. Complaints focus on bulk, weight and dust bin size.",
     "points": [
       {
-        "heading": "Powerful suction on every floor",
-        "text": "TechRadar found it picked up fine and chunky debris on every floor type, often in one forward pass. It called the Stratos \"an excellent cleaner.\"",
+        "heading": "Strong suction across floor types",
+        "text": "TechRadar found strong suction on fine and chunky debris on both carpet and hard floors, and called it \"an excellent cleaner.\" TechGearLab measured 97% pickup of test debris on low-pile carpet and hardwood.",
         "sources": [
+          "e1",
+          "e4"
+        ]
+      },
+      {
+        "heading": "Hair does not wrap the brushroll",
+        "text": "Tom's Guide used it for several months with two long-haired dogs and saw no fur wrapping around the brushrolls. TechRadar also saw no hair tangling during its review.",
+        "sources": [
+          "e2",
           "e1"
         ]
       },
       {
-        "heading": "Lab numbers back up the suction claims",
-        "text": "Vacuum Wars measured 104 inches of hose suction against 80 for an average upright. Airflow was 100 cfm against 79. It says this is the strongest suction and airflow of any Shark upright it has tested.",
+        "heading": "Very good filtration",
+        "text": "Its HEPA filter aced TechGearLab's filtration test, with a 9.5 sub-score.",
+        "sources": [
+          "e4"
+        ]
+      },
+      {
+        "heading": "Lift-away design and attachments",
+        "text": "Reviewers like that the floorhead detaches for detail cleaning and that the design reaches under low furniture. TechRadar also notes headlights and three power settings.",
+        "sources": [
+          "e1",
+          "e2",
+          "e5"
+        ]
+      },
+      {
+        "heading": "An upgrade over the Vertex",
+        "text": "Vacuum Wars measured suction and airflow almost identical to the older Shark Vertex AZ2002, but the Stratos did better in deep cleaning. It called it \"the best Shark DuoClean upright Vacuum Wars has evaluated on carpet to date.\"",
         "sources": [
           "e3"
         ]
       },
       {
-        "heading": "Very good with pet hair",
-        "text": "Tom's Guide used it for several months in a multi-pet home. The reviewer rated it one of the best vacuums they have used and praised the tangle-resistant brushroll.",
+        "heading": "Bulky, with some usability gripes",
+        "text": "TechRadar and Homes & Gardens call it bulky. TechRadar adds that it can pull the user along and has a relatively short cord. Homes & Gardens flags a small dust bin.",
         "sources": [
-          "e2"
+          "e1",
+          "e5"
         ]
       },
       {
-        "heading": "Flexible design",
-        "text": "Reviewers like the powered lift-away, dual brushrolls, three power settings, headlights, HEPA filter and built-in scent cartridge.",
+        "heading": "Odor cartridge",
+        "text": "Several reviewers list the built-in anti-odor cartridge as a plus.",
         "sources": [
           "e1",
-          "e2"
-        ]
-      },
-      {
-        "heading": "Heavy, with some handling quirks",
-        "text": "Both TechRadar and Tom's Guide call it heavy. TechRadar also says it can \"run away\" and lists a short cord as a con.",
-        "sources": [
-          "e1",
-          "e2"
+          "e2",
+          "e5"
         ]
       }
     ]
   },
   "owners": {
-    "opinionsCount": 92,
-    "positiveShare": 55,
+    "opinionsCount": 36,
+    "positiveShare": 75,
     "reliabilityDeductions": 1,
-    "summary": "There are 92 owner opinions from five YouTube comment sections, and about 55% are positive. That is a mixed picture. Most themes come from a handful of commenters each, so treat them as anecdotes. One source is a PowerDetect video, so not every comment there is clearly about the Stratos.",
+    "summary": "This summary draws on 36 owner opinions from comments under five YouTube reviews, and about 75% are positive. Most comments come from two videos, so treat it as a modest sample. Long-term data is thin: only three owners mention around a year of use or regular weekly use.",
     "praises": [
       {
-        "text": "About 10 owners describe strong suction and deep carpet pickup. Several say it pulled up far more dirt than their old vacuum.",
-        "sources": [
-          "o2",
-          "o3",
-          "o4",
-          "o5"
-        ]
-      },
-      {
-        "text": "About 11 owners give strong overall approval, and some call it the best vacuum they have owned.",
+        "text": "Seven owners describe strong suction. Some say it pulled noticeably more debris from carpets than their previous vacuum.",
         "sources": [
           "o1",
-          "o2",
-          "o3",
-          "o5"
-        ]
-      },
-      {
-        "text": "About 6 pet owners say it handles heavy pet hair well and the brushroll resists tangles.",
-        "sources": [
-          "o2",
-          "o3"
-        ]
-      },
-      {
-        "text": "About 6 owners like moving between carpet and hard floors and using the lift-away on stairs and upholstery.",
-        "sources": [
           "o2",
           "o3",
           "o4"
         ]
       },
       {
-        "text": "A few owners (about 3) say it reaches well under low furniture.",
+        "text": "Eight owners express strong overall satisfaction, and several call it the best vacuum they have owned.",
         "sources": [
+          "o1",
+          "o2",
+          "o4"
+        ]
+      },
+      {
+        "text": "Four owners in multi-pet homes say it copes well with heavy pet hair and dust.",
+        "sources": [
+          "o1",
           "o2"
+        ]
+      },
+      {
+        "text": "Three owners value the lift-away design and attachments for stairs, upholstery and under furniture.",
+        "sources": [
+          "o1",
+          "o3"
+        ]
+      },
+      {
+        "text": "Two owners like switching between carpet and hard floors, including the adjustable airflow setting.",
+        "sources": [
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "One multi-pet owner credits the odor neutralizer with keeping rooms smelling clean.",
+        "sources": [
+          "o1"
         ]
       }
     ],
     "complaints": [
       {
-        "text": "About 4 owners find it heavy, large or loud. One says a family member refuses to use it.",
-        "sources": [
-          "o2",
-          "o5"
-        ]
-      },
-      {
-        "text": "About 4 commenters miss the handle-mounted light from the older Shark Apex.",
+        "text": "Three owners say it is heavy and bulky. One adds that a household member finds it too big and too noisy.",
         "sources": [
           "o1",
-          "o2"
+          "o4"
         ]
       },
       {
-        "text": "One heavy-use owner says the power cord does not hold up to damage.",
+        "text": "One smell-sensitive owner found the odor cartridge overpowering and headache-inducing. This owner says it is hard to avoid because it is built into the dial.",
         "sources": [
           "o1"
+        ]
+      },
+      {
+        "text": "One owner of three Stratos vacuums, who cleans vacation rentals, finds them hard to clean. This owner says the covers give access to only one of the two rollers.",
+        "sources": [
+          "o5"
         ]
       }
     ],
     "problemsOverTime": [
       {
-        "text": "One owner who cleans vacation rentals with three Stratos units reports tears in all three power cords.",
+        "text": "Three owners reporting around a year of use, or regular weekly use, say it still performs well. None of the three reports a failure, but the long-term sample is small.",
         "sources": [
-          "o1"
-        ]
-      },
-      {
-        "text": "One commenter says Shark vacuums generally lose suction after three to five months. It is not confirmed they owned a Stratos.",
-        "sources": [
-          "o4"
-        ]
-      },
-      {
-        "text": "On the plus side, one owner still loves it after about a year. Another says it works perfectly with regular filter cleaning.",
-        "sources": [
+          "o1",
           "o2",
-          "o4"
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner of three Stratos vacuums, used to clean vacation rentals, says the power cords on all three have tears. The comment was posted under a review of a different Shark model, the PowerDetect.",
+        "sources": [
+          "o5"
         ]
       }
     ]
   },
   "disagreements": [
     {
-      "topic": "Attachments",
-      "text": "TechRadar lists useful attachments as a pro. Tom's Guide faults the lack of a dusting brush.",
+      "topic": "Pet hair",
+      "text": "Tom's Guide, after months with two long-haired dogs, and Homes & Gardens say it handles pet hair well. TechGearLab rates it only average on pet fur, with a 6.3 sub-score.",
       "sources": [
-        "e1",
-        "e2"
+        "e2",
+        "e5",
+        "e4"
       ]
     },
     {
-      "topic": "Place in Shark's lineup",
-      "text": "Vacuum Wars calls it the best Shark DuoClean upright it has tested on carpet. TechRadar notes it is not Shark's most advanced upright and lacks Auto mode.",
+      "topic": "Carpet performance",
+      "text": "Vacuum Wars calls it the best Shark DuoClean upright it has tested on carpet. TechGearLab finds it strong on low-pile carpet but only average on thick, shaggy carpet.",
       "sources": [
         "e3",
-        "e1"
+        "e4"
+      ]
+    },
+    {
+      "topic": "Hard-floor debris",
+      "text": "TechRadar saw the brushroll sometimes scatter grits on hard floors. Tom's Guide says its fine dust pickup on hard floors beats other uprights, and TechGearLab gave hardwood a 9.1 sub-score.",
+      "sources": [
+        "e1",
+        "e2",
+        "e4"
       ]
     },
     {
       "topic": "Weight and cord length",
-      "text": "The sources list different specs. TechRadar gives 22.7 lb and a 25 ft cord. Tom's Guide gives 16.71 lb and a 30 ft cord. Check the box or Shark's site before buying.",
+      "text": "The sources list different figures. TechRadar gives 22.7 lb and a 25 ft cord. Tom's Guide gives 16.71 lb and Consumer Reports about 17 lb, and both list a 30 ft cord.",
       "sources": [
         "e1",
-        "e2"
-      ]
-    },
-    {
-      "topic": "Overall score",
-      "text": "TechRadar gives it 4/5, Vacuum Wars 4.35/5 and Tom's Guide 4.5/5.",
-      "sources": [
-        "e1",
-        "e3",
-        "e2"
+        "e2",
+        "s1"
       ]
     }
   ],
   "specs": [
     {
-      "label": "Type",
-      "value": "Corded upright with powered lift-away",
-      "source": "e2"
-    },
-    {
       "label": "Weight",
-      "value": "22.7 lb / 10.3 kg (TechRadar)",
+      "value": "About 17 lb (16.71 lb per Tom's Guide; TechRadar lists 22.7 lb)",
+      "source": "s1"
+    },
+    {
+      "label": "Cord length",
+      "value": "30 ft (TechRadar lists 25 ft)",
+      "source": "s1"
+    },
+    {
+      "label": "Hose length",
+      "value": "About 3 ft",
       "source": "e1"
     },
     {
-      "label": "Weight",
-      "value": "16.71 lb (Tom's Guide)",
-      "source": "e2"
-    },
-    {
-      "label": "Dust cup",
-      "value": "1.5 qt / 1.4 L",
+      "label": "Power settings",
+      "value": "Three",
       "source": "e1"
     },
     {
-      "label": "Cord",
-      "value": "25 ft (TechRadar)",
+      "label": "Filter",
+      "value": "HEPA",
+      "source": "e4"
+    },
+    {
+      "label": "Odor control",
+      "value": "Built-in odor-neutralizing cartridge",
+      "source": "e5"
+    },
+    {
+      "label": "Design",
+      "value": "Corded upright with detachable lift-away floorhead and headlights",
       "source": "e1"
-    },
-    {
-      "label": "Cord",
-      "value": "30 ft (Tom's Guide)",
-      "source": "e2"
-    },
-    {
-      "label": "Filters",
-      "value": "Felt and foam pre-motor, HEPA post-motor",
-      "source": "e2"
-    },
-    {
-      "label": "Modes",
-      "value": "Hard floor, carpet/low pile, thick carpet/rug",
-      "source": "e1"
-    },
-    {
-      "label": "Warranty",
-      "value": "5 years",
-      "source": "e2"
     }
   ],
   "alternatives": [
     {
-      "name": "Shark PowerDetect Upright",
-      "text": "Adds an Auto mode that adjusts suction to the amount of dirt, which the Stratos lacks.",
-      "sources": [
-        "e1"
-      ]
-    },
-    {
       "name": "Shark Vertex AZ2002",
-      "text": "The predecessor. Vacuum Wars found almost identical suction and airflow, but the Stratos did better at deep cleaning.",
+      "text": "The predecessor. Vacuum Wars measured nearly identical suction and airflow, but the Stratos did better at deep cleaning.",
       "sources": [
         "e3"
       ]
     },
     {
-      "name": "Shark Stratos Cordless",
-      "text": "An option for people who would rather not deal with a cord.",
+      "name": "Shark Navigator Lift Away Deluxe NV360",
+      "text": "Another Shark lift-away upright. TechGearLab lists it in its comparison table.",
       "sources": [
-        "e3"
+        "e4"
+      ]
+    },
+    {
+      "name": "Eureka PowerSpeed",
+      "text": "An upright that TechGearLab lists in its comparison table.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Eureka QuickShift OmniVerse NEU801BL",
+      "text": "Another model in TechGearLab's comparison table.",
+      "sources": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Kenmore Intuition 3-in-1",
+      "text": "An upright that TechGearLab lists in its comparison table.",
+      "sources": [
+        "e4"
       ]
     }
   ],
@@ -304,9 +341,9 @@
       "id": "e1",
       "type": "expert",
       "outlet": "TechRadar",
-      "title": "Shark Stratos Upright AZ3002 review: a straightforward vacuum with powerful suction",
+      "title": "Shark Stratos Upright AZ3002 review",
       "url": "https://www.techradar.com/home/vacuums/shark-stratos-upright-az3002-review",
-      "checked": "2026-12-16",
+      "checked": "2026-12-25",
       "score": {
         "value": 4,
         "scale": 5,
@@ -315,15 +352,15 @@
       },
       "author": "Terri Williams",
       "published": "2025-11-15",
-      "quote": "The Shark Stratos Upright is an excellent cleaner."
+      "quote": "an excellent cleaner"
     },
     {
       "id": "e2",
       "type": "expert",
       "outlet": "Tom's Guide",
-      "title": "Shark Stratos AZ3002 Upright Vacuum review: Unbeatable pet hair power",
+      "title": "Shark Stratos AZ3002 upright vacuum review",
       "url": "https://www.tomsguide.com/home/home-appliances/shark-stratos-az3002-upright-vacuum-review",
-      "checked": "2026-12-16",
+      "checked": "2026-12-25",
       "score": {
         "value": 4.5,
         "scale": 5,
@@ -332,15 +369,15 @@
       },
       "author": "Camryn Rabideau",
       "published": "2024-08-19",
-      "quote": "the Shark Stratos is one of the best upright models out there today."
+      "quote": "one of the best upright models out there today"
     },
     {
       "id": "e3",
       "type": "expert",
       "outlet": "Vacuum Wars",
-      "title": "Shark Stratos Upright Review: Why It's One of The Best",
+      "title": "Shark Stratos upright review",
       "url": "https://vacuumwars.com/shark-stratos-upright-review/",
-      "checked": "2026-12-16",
+      "checked": "2026-12-25",
       "score": {
         "value": 4.35,
         "scale": 5,
@@ -352,49 +389,89 @@
       "quote": "the best Shark DuoClean upright Vacuum Wars has evaluated on carpet to date."
     },
     {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Shark Stratos review",
+      "url": "https://www.techgearlab.com/reviews/floor-cleaning/upright-vacuum/shark-stratos",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 81,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 81/100"
+      },
+      "author": "Rachael Lamore, with contributions from Chris Maxcer",
+      "published": "2025-02-25"
+    },
+    {
+      "id": "e5",
+      "type": "expert",
+      "outlet": "Homes & Gardens",
+      "title": "Shark Stratos upright vacuum review",
+      "url": "https://www.homesandgardens.com/reviews/shark-stratos-upright-vacuum-review",
+      "checked": "2026-12-25",
+      "score": {
+        "value": 4.5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.5/5"
+      },
+      "author": "Camryn Rabideau, with contributions from Dan Fauzi",
+      "published": "2022-11-05"
+    },
+    {
+      "id": "s1",
+      "type": "spec",
+      "outlet": "Consumer Reports",
+      "title": "Shark Stratos AZ3002",
+      "url": "https://www.consumerreports.org/appliances/vacuum-cleaners/shark-stratos-az3002/m407679/",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Vacuum Wars",
-      "title": "Shark PowerDetect Upright Vacuum REVIEW - Our New Top Pick! (41 owner comments)",
-      "url": "https://www.youtube.com/watch?v=2KMB2AQNNA4",
-      "checked": "2026-12-16",
-      "published": "2024-07-26"
+      "title": "Shark Stratos Upright Corded Vacuum REVIEW - Vacuum Wars (19 owner comments)",
+      "url": "https://www.youtube.com/watch?v=KwMhR2FweRc",
+      "checked": "2026-12-25",
+      "published": "2022-07-01"
     },
     {
       "id": "o2",
       "type": "owner",
-      "outlet": "YouTube: Vacuum Wars",
-      "title": "Shark Stratos Upright Corded Vacuum REVIEW - Vacuum Wars (28 owner comments)",
-      "url": "https://www.youtube.com/watch?v=KwMhR2FweRc",
-      "checked": "2026-12-16",
-      "published": "2022-07-01"
+      "outlet": "YouTube: Freakin' Reviews",
+      "title": "New Shark Stratos Vacuum Review: vs Golden Retriever Pac-Man! (12 owner comments)",
+      "url": "https://www.youtube.com/watch?v=wcJMoCORnYI",
+      "checked": "2026-12-25",
+      "published": "2022-07-31"
     },
     {
       "id": "o3",
       "type": "owner",
-      "outlet": "YouTube: Freakin' Reviews",
-      "title": "New Shark Stratos Vacuum Review: vs Golden Retriever Pac-Man! (16 owner comments)",
-      "url": "https://www.youtube.com/watch?v=wcJMoCORnYI",
-      "checked": "2026-12-16",
-      "published": "2022-07-31"
+      "outlet": "YouTube: ibaisaic",
+      "title": "Shark Stratos Upright Vacuum Cleaner Review & Demonstration (Unsponsored) (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=mDTnWCekDAA",
+      "checked": "2026-12-25",
+      "published": "2024-01-26"
     },
     {
       "id": "o4",
       "type": "owner",
-      "outlet": "YouTube: ibaisaic",
-      "title": "Shark Stratos Upright Vacuum Cleaner Review & Demonstration (Unsponsored) (3 owner comments)",
-      "url": "https://www.youtube.com/watch?v=mDTnWCekDAA",
-      "checked": "2026-12-16",
-      "published": "2024-01-26"
+      "outlet": "YouTube: Modern Castle",
+      "title": "Shark Stratos Upright Review: 21 Objective & Data-Driven Tests (2 owner comments)",
+      "url": "https://www.youtube.com/watch?v=YeCoo44PDjE",
+      "checked": "2026-12-25",
+      "published": "2023-07-25"
     },
     {
       "id": "o5",
       "type": "owner",
-      "outlet": "YouTube: Modern Castle",
-      "title": "Shark Stratos Upright Review: 21 Objective & Data-Driven Tests (4 owner comments)",
-      "url": "https://www.youtube.com/watch?v=YeCoo44PDjE",
-      "checked": "2026-12-16",
-      "published": "2023-07-25"
+      "outlet": "YouTube: Vacuum Wars",
+      "title": "Shark PowerDetect Upright Vacuum REVIEW - Our New Top Pick! (1 comment, from a Stratos owner)",
+      "url": "https://www.youtube.com/watch?v=2KMB2AQNNA4",
+      "checked": "2026-12-25",
+      "published": "2024-07-26"
     }
   ],
   "imageCredit": "Image: Shark"

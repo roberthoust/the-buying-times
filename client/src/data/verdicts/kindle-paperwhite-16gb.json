@@ -1,0 +1,440 @@
+{
+  "slug": "kindle-paperwhite-16gb",
+  "productName": "Kindle Paperwhite (16GB)",
+  "title": "Kindle Paperwhite (16GB)",
+  "headline": "Kindle Paperwhite (16GB): Experts mostly impressed, but owners are split and recent upgraders may not need it",
+  "brand": "Amazon",
+  "category": "tech",
+  "subcategory": "e-readers",
+  "image": "/images/reviews/kindle-paperwhite-16gb/cover.jpg",
+  "imageAlt": "Amazon Kindle Paperwhite (16GB) e-reader",
+  "amazon": {
+    "asin": "B0GHTD6Q5C"
+  },
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "verdict": {
+    "summary": "Most expert reviews rate the Paperwhite highly for its sharp 7-inch screen, warm light, waterproofing and long battery life. Mashable says owners of the 2024 model should skip it, and owner feedback is only about 55% positive, with some screen-defect reports.",
+    "bestFor": [
+      {
+        "text": "Readers who want a large, sharp screen, warm light, waterproofing and long battery life without paying for extras.",
+        "sources": [
+          "e4",
+          "e2",
+          "e1"
+        ]
+      },
+      {
+        "text": "People moving up from an older or Basic Kindle. Three owners specifically like the larger screen.",
+        "sources": [
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Night readers. Five owners praise the front light and adjustable warm light.",
+        "sources": [
+          "o1",
+          "o2",
+          "o5",
+          "o4"
+        ]
+      }
+    ],
+    "skipIf": [
+      {
+        "text": "You already own the 2024 Paperwhite. Mashable says the new one does not feel faster.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "text": "You want physical page-turn buttons, pen support or a color screen. Three owners list these as missing.",
+        "sources": [
+          "o3",
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "You want no lock-screen ads, an aluminum back and auto-brightness. Mashable prefers the Signature Edition for these.",
+        "sources": [
+          "e3"
+        ]
+      },
+      {
+        "text": "You rest your thumb on the screen edge. Good e-Reader says the slimmer bezels can trigger accidental page turns.",
+        "sources": [
+          "e1"
+        ]
+      }
+    ]
+  },
+  "experts": {
+    "summary": "Three of four expert reviews recommend it. T3 and Woman & Home give 5/5, and Good e-Reader gives 4.8/5 with reservations. Mashable advises readers to skip it, mainly because it adds little over the 2024 model.",
+    "points": [
+      {
+        "heading": "Sharp, even display",
+        "text": "T3 calls the 7-inch, 300ppi screen incredibly sharp. Good e-Reader finds it sharper and more even than before, with blacker blacks.",
+        "sources": [
+          "e2",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Speed is disputed",
+        "text": "Good e-Reader reports faster page turns but gives two different figures, 25% and 30%. Mashable says it does not feel faster than the 2024 Paperwhite, though it calls the touchscreen responsive.",
+        "sources": [
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Thin design with trade-offs",
+        "text": "T3 and Good e-Reader note the 6.8mm thickness. Good e-Reader warns the slimmer bezels leave little room for a thumb. Mashable finds the plastic exterior boring but likes the power button's move to the side.",
+        "sources": [
+          "e2",
+          "e1",
+          "e3"
+        ]
+      },
+      {
+        "heading": "Core features without extras",
+        "text": "Woman & Home praises the larger screen, warm light, waterproofing and long battery life. It calls the Paperwhite \"a luxurious, but still practical choice.\" Good e-Reader also lists waterproofing and a user-removable battery.",
+        "sources": [
+          "e4",
+          "e1"
+        ]
+      },
+      {
+        "heading": "Value",
+        "text": "T3 calls it \"the best Kindle ever made\" but says the price hike is a shame. Mashable thinks the Signature Edition is the better buy.",
+        "sources": [
+          "e2",
+          "e3"
+        ]
+      }
+    ]
+  },
+  "owners": {
+    "opinionsCount": 80,
+    "positiveShare": 55,
+    "reliabilityDeductions": 3,
+    "summary": "There are 80 owner opinions across six YouTube videos and comment sections, and about 55% are positive. Many comments refer to the 12th-gen model by name. Battery life and speed get the most praise. Complaints are spread thin, and a few owners report screen defects.",
+    "praises": [
+      {
+        "text": "Battery life is the most common praise, mentioned by six owners. Some say it lasts exceptionally long between charges.",
+        "sources": [
+          "o1",
+          "o2",
+          "o3",
+          "o6",
+          "o5"
+        ]
+      },
+      {
+        "text": "Six owners like the faster page turns, navigation and typing. Some upgraders from the 11th gen call the gain small.",
+        "sources": [
+          "o1",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      {
+        "text": "Five owners praise the display, front light and warm light, especially for night reading.",
+        "sources": [
+          "o1",
+          "o2",
+          "o5",
+          "o4"
+        ]
+      },
+      {
+        "text": "Three owners appreciate the larger screen compared with older or Basic Kindles.",
+        "sources": [
+          "o3",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners each mention waterproofing, and comfortable one-handed reading with less eye strain.",
+        "sources": [
+          "o2",
+          "o3"
+        ]
+      },
+      {
+        "text": "One owner credits it with ending a reading slump, and others show general enthusiasm.",
+        "sources": [
+          "o6",
+          "o5"
+        ]
+      }
+    ],
+    "complaints": [
+      {
+        "text": "Three owners list missing features: no page-turn buttons, no pen, no color and limited list organization.",
+        "sources": [
+          "o3",
+          "o1",
+          "o2"
+        ]
+      },
+      {
+        "text": "Two owners dislike the power button placement and say it gets pressed by accident, for example against a leg.",
+        "sources": [
+          "o3",
+          "o4"
+        ]
+      },
+      {
+        "text": "Two owners are frustrated by software changes, such as no clock on the reading page and limited sleep timeout options.",
+        "sources": [
+          "o6",
+          "o5"
+        ]
+      },
+      {
+        "text": "Two owners complain about lock-screen ads and not being able to buy books directly in the Kindle app.",
+        "sources": [
+          "o3",
+          "o1"
+        ]
+      },
+      {
+        "text": "Two 11th-gen upgraders call the improvements noticeable but modest. One owner notes lag when creating notes.",
+        "sources": [
+          "o4",
+          "o2"
+        ]
+      }
+    ],
+    "problemsOverTime": [
+      {
+        "text": "Two owners report screen defects such as yellowing along the bottom or dead pixels, with multiple returns.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One 12th-gen owner says the screen faded at the edges within 18 months of light use. Amazon reportedly said the unit was not eligible for service.",
+        "sources": [
+          "o1"
+        ]
+      },
+      {
+        "text": "One owner reports random shutdowns when holding the device in certain ways.",
+        "sources": [
+          "o3"
+        ]
+      },
+      {
+        "text": "One buyer reports a screen that froze permanently in the first week.",
+        "sources": [
+          "o1"
+        ]
+      }
+    ]
+  },
+  "disagreements": [
+    {
+      "topic": "Overall recommendation",
+      "text": "T3 and Woman & Home give 5/5. Good e-Reader recommends it with reservations at 4.8/5. Mashable says to skip it.",
+      "sources": [
+        "e2",
+        "e4",
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "topic": "Speed over the previous model",
+      "text": "Good e-Reader reports faster page turns, but its figures are inconsistent. Mashable feels no speed gain over the 2024 model. Owners mostly praise the speed, though some 11th-gen upgraders call it small.",
+      "sources": [
+        "e1",
+        "e3",
+        "o4"
+      ]
+    },
+    {
+      "topic": "Power button placement",
+      "text": "Mashable says the side power button prevents accidental presses. Two owners say the opposite, reporting accidental presses.",
+      "sources": [
+        "e3",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "topic": "Value",
+      "text": "T3 calls the price increase a shame. Woman & Home sees good value in getting the core features without extras.",
+      "sources": [
+        "e2",
+        "e4"
+      ]
+    },
+    {
+      "topic": "Interface text size",
+      "text": "One video complains that interface text cannot be enlarged. A low-vision owner in the comments says it can be.",
+      "sources": [
+        "o1"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "label": "Display",
+      "value": "7 inches, 300 ppi",
+      "source": "e2"
+    },
+    {
+      "label": "Dimensions",
+      "value": "6.9 x 5 x 0.27 inches (6.8 mm thick)",
+      "source": "e1"
+    },
+    {
+      "label": "Weight",
+      "value": "7.2 ounces (204 grams)",
+      "source": "e1"
+    },
+    {
+      "label": "Water resistance",
+      "value": "Waterproof",
+      "source": "e4"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Kindle Paperwhite Signature Edition (2026)",
+      "text": "About $249.99 at launch. It adds 32GB of storage, an aluminum back and auto-brightness, and it has no ads. Mashable prefers it.",
+      "sources": [
+        "e3"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "type": "expert",
+      "outlet": "Good e-Reader",
+      "title": "Full Review of the Amazon Kindle Paperwhite 2026 e-reader",
+      "url": "https://goodereader.com/blog/reviews/full-review-of-the-amazon-kindle-paperwhite-2026-e-reader",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 4.8,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 4.8/5"
+      },
+      "author": "Michael Kozlowski",
+      "published": "2026-11-14"
+    },
+    {
+      "id": "e2",
+      "type": "expert",
+      "outlet": "T3",
+      "title": "Amazon Kindle Paperwhite (2026) review: The best Kindle ever made",
+      "url": "https://www.t3.com/tech/tablets/amazon-kindle-paperwhite-review-2026",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "author": "Max Freeman-Mills",
+      "published": "2026-11-20",
+      "quote": "the best Kindle ever made"
+    },
+    {
+      "id": "e3",
+      "type": "expert",
+      "outlet": "Mashable (republished on KhanList)",
+      "title": "I tried the 2026 Kindle Paperwhite and think you should skip it. Heres why.",
+      "url": "https://khanlist.com/story/i-tried-the-2026-kindle-paperwhite-and-think-you-should-1b40f875",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 3,
+        "scale": 10,
+        "basis": "editor",
+        "label": "Editor reading of the review: Does not recommend"
+      },
+      "author": "Samantha Mangino",
+      "published": "2026-12-15",
+      "quote": "think you should skip it"
+    },
+    {
+      "id": "e4",
+      "type": "expert",
+      "outlet": "Woman & Home",
+      "title": "Kindle Paperwhite 2026 review: do you need the upgrade?",
+      "url": "https://www.womanandhome.com/life/books/kindle-paperwhite-2026-review/",
+      "checked": "2026-12-16",
+      "score": {
+        "value": 5,
+        "scale": 5,
+        "basis": "published",
+        "label": "Published score: 5/5"
+      },
+      "author": "Laura Honey",
+      "published": "2026-11-27",
+      "quote": "The standard Paperwhite is a luxurious, but still practical choice."
+    },
+    {
+      "id": "o1",
+      "type": "owner",
+      "outlet": "YouTube: 6 Months Later",
+      "title": "Kindle Paperwhite (12th Gen) Review - 6 Months Later (Owner video and 10 owner comments)",
+      "url": "https://www.youtube.com/watch?v=XZ0pMbshy3o",
+      "checked": "2026-12-16",
+      "published": "2025-04-28"
+    },
+    {
+      "id": "o2",
+      "type": "owner",
+      "outlet": "YouTube: Happily Ever April",
+      "title": "Kindle Paperwhite In-depth Review || After 1 year, I've changed my mind completely. (Owner video and 1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=9zZ1CUqz5CE",
+      "checked": "2026-12-16",
+      "published": "2023-11-13"
+    },
+    {
+      "id": "o3",
+      "type": "owner",
+      "outlet": "YouTube: Simple Alpaca",
+      "title": "Kindle Paperwhite In 2026! (Still Worth Buying?) (Review) (Owner video)",
+      "url": "https://www.youtube.com/watch?v=FlgVMcFGdLM",
+      "checked": "2026-12-16",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: How To Do Stuff",
+      "title": "Kindle Paperwhite Comparison: 12th vs 11th vs 10th Gen. Upgrade Now or Wait? (30 owner comments)",
+      "url": "https://www.youtube.com/watch?v=3JiLxOZ-whw",
+      "checked": "2026-12-16",
+      "published": "2024-10-22"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Summer Sayre",
+      "title": "KINDLE PAPERWHITE RASPBERRY 2024 REVIEW! Should you upgrade? #kindlepaperwhite #kindle #kindlereview (18 owner comments)",
+      "url": "https://www.youtube.com/watch?v=36ae0LobqCQ",
+      "checked": "2026-12-16",
+      "published": "2024-12-28"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: This is Tech Today",
+      "title": "It’s Finally Time to Upgrade to the Kindle Paperwhite (18 owner comments)",
+      "url": "https://www.youtube.com/watch?v=yrXjwRdGGsA",
+      "checked": "2026-12-16",
+      "published": "2025-05-26"
+    }
+  ],
+  "imageCredit": "Image: Amazon"
+}

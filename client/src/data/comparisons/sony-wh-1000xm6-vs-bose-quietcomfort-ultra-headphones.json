@@ -3,122 +3,50 @@
   "a": "sony-wh-1000xm6",
   "b": "bose-quietcomfort-ultra-headphones",
   "headline": "Sony WH-1000XM6 vs Bose QuietComfort Ultra Headphones",
-  "summary": "Both silence the world about equally well, so the choice comes down to your ears. The Sony has the edge in sound, battery and calls. The Bose is the one more people find comfortable for hours.",
+  "summary": "Both are elite noise cancellers with strong sound, and their review scores are nearly identical. The Sony wins on battery life and calls, while the Bose wins clearly on comfort. Your ears and your charging habits decide this one.",
   "winner": "depends",
   "chooseA": [
     {
-      "text": "You want longer battery life. SoundGuys measured over 37 hours on the Sony, against about 27.5 hours on the Bose.",
+      "text": "Better battery. Sony claims up to 30 hours with ANC on, and SoundGuys measured 37 hours 14 minutes. Tom's Guide got about 3 hours of playback from a 3-minute charge.",
       "sources": [
-        "a:e4",
-        "b:e4"
-      ]
-    },
-    {
-      "text": "Sound detail matters most. What Hi-Fi? calls it the best-sounding Sony flagship so far, and SoundGuys scores its audio 4.8/5.",
-      "sources": [
-        "a:e3",
+        "a:s1",
+        "a:e1",
         "a:e4"
       ]
     },
     {
-      "text": "You take a lot of calls. What Hi-Fi? calls the Sony's call quality class-leading, and SoundGuys rates the mic excellent. Laptop Mag disagrees and calls it middling.",
+      "text": "Stronger call quality in most reviews. What Hi-Fi? calls it class-leading, and TechGearLab scores calls 8.8. Laptop Mag dissents and calls the mic middling.",
       "sources": [
         "a:e3",
-        "a:e4",
-        "a:e5"
+        "a:e5",
+        "a:e6"
       ]
     },
     {
-      "text": "You want LDAC and LC3 support plus multipoint for switching between devices.",
+      "text": "Detailed, dynamic sound plus LDAC and LC3 codec support and multipoint for device-hoppers.",
       "sources": [
-        "a:e1",
+        "a:e3",
         "a:e4",
         "a:s1"
+      ]
+    },
+    {
+      "text": "Folds into a compact case, which owners and TechRadar both like for travel.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o3",
+        "a:o5"
       ]
     }
   ],
   "chooseB": [
     {
-      "text": "Comfort over long sessions is your priority. What Hi-Fi? gives comfort 5/5, and about 16 owners call them light and comfortable.",
-      "sources": [
-        "b:e3",
-        "b:o1",
-        "b:o2",
-        "b:o3",
-        "b:o4",
-        "b:o6"
-      ]
-    },
-    {
-      "text": "You have larger or sensitive ears. The Sony's most common owner complaint is shallow, snug cups that hurt after 15 minutes to an hour.",
-      "sources": [
-        "a:o1",
-        "a:o5",
-        "a:o6",
-        "a:e4",
-        "a:e6"
-      ]
-    },
-    {
-      "text": "Your phone supports Snapdragon Sound and you want aptX Lossless.",
-      "sources": [
-        "b:e4"
-      ]
-    },
-    {
-      "text": "You want noise cancelling that every one of its expert reviewers rates at or near the best in class.",
+      "text": "Much better comfort. What Hi-Fi? gives it 5/5, TechGearLab 9.5 and SoundGuys 9/10. Owners highlight long flights and all-day wear.",
       "sources": [
         "b:e1",
-        "b:e2",
-        "b:e3",
-        "b:e4"
-      ]
-    }
-  ],
-  "rounds": [
-    {
-      "heading": "Noise cancelling",
-      "winner": "tie",
-      "text": "Both are called class-leading. TechRadar finds the Sony slightly better than the Bose QC Ultra. TechGearLab ranks the second-gen Bose higher overall, 88 to 83. Tom's Guide estimated the Bose silenced about 95% of unwanted sound on Max.",
-      "sources": [
-        "a:e2",
-        "a:e6",
-        "b:e1",
-        "b:e2",
-        "b:e3"
-      ]
-    },
-    {
-      "heading": "Comfort",
-      "winner": "b",
-      "text": "The Bose gets 5/5 comfort from What Hi-Fi? and 5/5 design from TechRadar. About 16 owners praise its comfort, though about 9 found it tight. The Sony splits critics, and owners lean negative: about 14 complain about comfort and about six praise it.",
-      "sources": [
-        "b:e2",
-        "b:e3",
-        "b:o1",
-        "b:o2",
-        "b:o3",
-        "b:o6",
-        "a:e4",
-        "a:e6",
-        "a:o1",
-        "a:o5",
-        "a:o6"
-      ]
-    },
-    {
-      "heading": "Sound quality",
-      "winner": "a",
-      "text": "What Hi-Fi? praises the Sony's \"most detailed, dynamic, precise and open sound,\" and SoundGuys scores it 4.8/5 against 4.6/5 for the Bose. The Bose also earns top marks from TechRadar and What Hi-Fi? for rich bass. Neither is flawless: about six Sony owners find the bass lacking, and Bose owners split on whether it has too much bass or too little.",
-      "sources": [
-        "a:e3",
-        "a:e4",
-        "b:e4",
-        "b:e2",
-        "b:e3",
-        "a:o2",
-        "a:o5",
-        "a:o6",
+        "b:e5",
+        "b:e6",
         "b:o1",
         "b:o2",
         "b:o3",
@@ -126,48 +54,121 @@
       ]
     },
     {
+      "text": "Noise cancelling that experts call class-leading. Engadget says \"Bose's ANC remains best-in-class.\"",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "A rich, weighty sound with plenty of bass. What Hi-Fi? and TechRadar both give sound 5/5.",
+      "sources": [
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "text": "Supports aptX Adaptive and Snapdragon Sound, a plus for compatible Android phones.",
+      "sources": [
+        "b:e3",
+        "b:e6"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Reviewers call both class-leading. TechRadar finds the Sony slightly better than the Bose at 60–70% volume, but that is one outlet and a narrow margin. Both are top-tier picks for flyers and commuters.",
+      "sources": [
+        "a:e2",
+        "a:e4",
+        "a:e6",
+        "b:e1",
+        "b:e2",
+        "b:e4"
+      ]
+    },
+    {
+      "heading": "Sound",
+      "winner": "tie",
+      "text": "What Hi-Fi? calls the Sony its best-sounding Sony flagship, with detailed, open sound. The Bose gets 5/5 for sound from What Hi-Fi? and TechRadar, with a richer bass lean. Owners grumble about both: about six find the Sony dull, muddy or short on bass, and five call the Bose shrill or short on bass. It comes down to taste.",
+      "sources": [
+        "a:e3",
+        "a:e4",
+        "a:o2",
+        "a:o5",
+        "a:o6",
+        "b:e1",
+        "b:e2",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Comfort",
+      "winner": "b",
+      "text": "The Bose scores 5/5, 9.5 and 9/10 for comfort from three outlets. The Sony splits reviewers, and TechGearLab warns \"don't expect top-tier comfort.\" About 14 Sony owners complain of shallow cups and pain. Some Bose owners do mention clamping or slipping.",
+      "sources": [
+        "a:e4",
+        "a:e6",
+        "a:o1",
+        "a:o5",
+        "a:o6",
+        "b:e1",
+        "b:e5",
+        "b:e6",
+        "b:o1",
+        "b:o3"
+      ]
+    },
+    {
       "heading": "Battery life",
       "winner": "a",
-      "text": "Sony claims up to 30 hours with ANC on, and SoundGuys measured over 37. The Bose is rated for 24 hours, and SoundGuys got about 27.5. Three outlets call the Bose battery middling or weak, while only TechRadar shrugs at the Sony's.",
+      "text": "The Sony is rated for 30 hours with ANC, and SoundGuys measured over 37. The Bose is rated for 24 hours, or 18 with Immersive Audio, and TechRadar calls that weak next to Sony's 30-hour models. TechRadar still calls the Sony's battery nothing special.",
       "sources": [
         "a:s1",
-        "a:e4",
         "a:e2",
-        "b:e2",
-        "b:e4",
+        "a:e4",
         "b:e1",
+        "b:e2",
         "b:e3"
       ]
     },
     {
-      "heading": "Call quality",
+      "heading": "Calls",
       "winner": "a",
-      "text": "What Hi-Fi? calls the Sony's calls class-leading. It gives the Bose 4/5 and found even the older Sony XM5 slightly clearer. Laptop Mag dissents on the Sony mic, and owners of both report background noise reaching callers.",
+      "text": "What Hi-Fi?, SoundGuys and TechGearLab rate Sony's calls highly, though Laptop Mag calls the mic middling. TechGearLab gives the Bose 6.1 for calls, its lowest sub-score. It also says the older Sony XM5 does better.",
       "sources": [
         "a:e3",
+        "a:e4",
         "a:e5",
-        "b:e3",
-        "a:o1",
-        "a:o6",
-        "b:o2",
-        "b:o6"
+        "a:e6",
+        "b:e5"
       ]
     },
     {
-      "heading": "Long-term reliability",
+      "heading": "Reliability and quirks",
       "winner": "tie",
-      "text": "Neither looks bulletproof. About four Sony owners report cracked headbands or hinges within 4 to 7 months, plus software bugs. Bose owners report thumping while walking, hiss, earpads tearing within about 5 to 6 months, and warranty replacements with the same faults.",
+      "text": "Both draw owner complaints. About four Sony owners report cracks near the hinges or headband within months, and about six report connection bugs. Nine Bose owners report startup or connection trouble, and seven dislike wired use. Neither has USB-C audio or an IP rating.",
       "sources": [
         "a:o1",
         "a:o6",
+        "a:e2",
+        "a:e4",
         "b:o1",
-        "b:o2",
         "b:o3",
-        "b:o6"
+        "b:o4",
+        "b:e2",
+        "b:e6"
       ]
     }
   ],
-  "bottomLine": "If the Sony fits your head, it is the better all-rounder thanks to its sound, battery and calls. If you have sensitive ears or wear headphones all day, the Bose is the safer bet.",
+  "bottomLine": "Pick the Bose if you wear headphones for hours and comfort matters most. Pick the Sony if you want longer battery life, better calls and LDAC, and your ears tolerate snug cups.",
   "published": "2026-12-17",
-  "updated": "2026-12-17"
+  "updated": "2026-12-25"
 }

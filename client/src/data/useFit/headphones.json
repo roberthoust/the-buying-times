@@ -1,11 +1,11 @@
 {
   "type": "headphones",
-  "generated": "2026-12-17",
+  "generated": "2026-12-25",
   "verdicts": {
     "anker-soundcore-space-one": "2026-12-17",
     "audio-technica-ath-m50x": "2026-12-16",
     "bose-quietcomfort-headphones-2023": "2026-12-17",
-    "bose-quietcomfort-ultra-headphones": "2026-12-16",
+    "bose-quietcomfort-ultra-headphones": "2026-12-25",
     "sony-wh-1000xm5": "2026-12-17",
     "sony-wh-1000xm6": "2026-12-17"
   },
@@ -16,17 +16,14 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "Tom's Guide and TechRadar list the long battery life as a strength, and owners agree.",
+            "text": "Tom's Guide and TechRadar list battery life as a strength, with a rating of 40 hours with ANC on plus fast charging.",
             "sources": [
               "e1",
-              "e2",
-              "o2",
-              "o3",
-              "o5"
+              "e2"
             ]
           },
           {
-            "text": "Six owners call the ANC good for the money, and one says the folding design helps portability.",
+            "text": "Owners praise the ANC for the money and the long battery life, and one says the folding design helps portability.",
             "sources": [
               "o1",
               "o2",
@@ -36,37 +33,41 @@
           }
         ],
         "weakSpot": {
-          "text": "TechGearLab lists poor ANC as a con, and Tom's Guide found that wind noise reduction did little.",
+          "text": "TechGearLab lists the ANC as poor, and owners note there is no hard case and no water resistance.",
           "sources": [
             "e3",
-            "e1"
+            "o2",
+            "o4"
           ]
         }
       },
       {
         "slug": "audio-technica-ath-m50x",
-        "fit": 1,
+        "fit": 2,
         "reasons": [
           {
-            "text": "SoundGuys measures no isolation in the lows, and The Audio Magazine advises against it where high isolation is needed.",
+            "text": "It folds flat with swiveling cups, which helps it travel.",
+            "sources": [
+              "s1",
+              "e5",
+              "o1"
+            ]
+          },
+          {
+            "text": "Experts advise against it where strong isolation is needed, including for travel.",
             "sources": [
               "e4",
               "e5"
             ]
-          },
-          {
-            "text": "It is wired, with no in-line mic or on-cup controls.",
-            "sources": [
-              "e2",
-              "o1"
-            ]
           }
         ],
         "weakSpot": {
-          "text": "The foldable design is easy to carry, but sources say the isolation is too weak for travel.",
+          "text": "It is wired only with no mic or on-cup controls, and isolation is weak for noisy trips.",
           "sources": [
-            "e5",
-            "e4"
+            "e2",
+            "o1",
+            "e4",
+            "e5"
           ]
         }
       },
@@ -75,23 +76,30 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "TechRadar and SoundGuys highlight its portability, and HeadphoneCheck notes the compact design.",
+            "text": "Reviewers praise the comfort and portability, and HeadphoneCheck notes the compact design.",
             "sources": [
+              "e1",
               "e2",
               "e3",
               "e4"
             ]
           },
           {
-            "text": "Tom's Guide calls the ANC outstanding, and TechRadar calls it great.",
+            "text": "Tom's Guide calls the ANC outstanding and TechRadar calls it great.",
             "sources": [
               "e1",
               "e2"
             ]
+          },
+          {
+            "text": "It ships with a carry case.",
+            "sources": [
+              "s2"
+            ]
           }
         ],
         "weakSpot": {
-          "text": "TechRadar calls the battery life below average, and there is no water resistance.",
+          "text": "TechRadar calls the 24-hour battery below average, and there is no water resistance.",
           "sources": [
             "e2"
           ]
@@ -102,13 +110,7 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "SoundGuys measured bus, train and plane noise cut by about 87%.",
-            "sources": [
-              "e4"
-            ]
-          },
-          {
-            "text": "Every expert review rates its noise cancelling at or near the best in class.",
+            "text": "Experts call the noise cancelling class-leading or best-in-class, a fit for frequent flyers and commuters.",
             "sources": [
               "e1",
               "e2",
@@ -117,23 +119,27 @@
             ]
           },
           {
-            "text": "Experts praise the folding design, and owners like the compact case.",
+            "text": "Nine owners highlight comfort on long flights and all-day wear.",
             "sources": [
-              "e2",
-              "e3",
+              "o1",
               "o2",
               "o3",
-              "o6"
+              "o4"
+            ]
+          },
+          {
+            "text": "TechRadar likes the folding design.",
+            "sources": [
+              "e2"
             ]
           }
         ],
         "weakSpot": {
-          "text": "About 8 owners hear thumping or distortion while walking or on bumpy rides.",
+          "text": "Battery is rated 24 hours, or 18 with Immersive Audio, which several reviewers call weak for a flagship.",
           "sources": [
-            "o1",
-            "o2",
-            "o3",
-            "o6"
+            "e1",
+            "e2",
+            "e3"
           ]
         }
       },
@@ -142,18 +148,21 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "Experts and owners back it for commuters and flyers who want strong noise cancelling with little effort.",
+            "text": "Experts rate the noise cancelling highly, and it is the most praised feature among owners.",
             "sources": [
               "e1",
               "e2",
               "e3",
               "e4",
               "o1",
-              "o3"
+              "o2",
+              "o3",
+              "o4",
+              "o5"
             ]
           },
           {
-            "text": "8 owners praise the battery life, including on long flights.",
+            "text": "Eight owners praise battery life, including on long flights.",
             "sources": [
               "o1",
               "o2",
@@ -163,9 +172,10 @@
           }
         ],
         "weakSpot": {
-          "text": "It folds flat but not smaller, and 9 owners say the large case hurts portability.",
+          "text": "It folds flat but not smaller, and nine owners say the large case hurts portability.",
           "sources": [
             "e1",
+            "e2",
             "o1",
             "o2",
             "o4",
@@ -178,14 +188,14 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "TechRadar calls the ANC class-leading, and TechGearLab rates it best among the models it compared.",
+            "text": "TechRadar calls the ANC class-leading and TechGearLab scores it 9.5, the best of the models it compared.",
             "sources": [
               "e2",
               "e6"
             ]
           },
           {
-            "text": "TechRadar welcomes the return of the folding design, and owners like the compact magnetic case.",
+            "text": "It folds into a compact case, which TechRadar and about seven owners welcome.",
             "sources": [
               "e2",
               "o1",
@@ -196,22 +206,20 @@
             ]
           },
           {
-            "text": "Owners call the noise cancellation excellent on flights and commutes.",
+            "text": "Tom's Guide measured about 40 hours with ANC off.",
             "sources": [
-              "o1",
-              "o2",
-              "o3",
-              "o5",
-              "o6"
+              "e1"
             ]
           }
         ],
         "weakSpot": {
-          "text": "Many owners report shallow cups that become painful, which matters on long trips.",
+          "text": "Comfort is the top owner complaint, with pain reported after 15 minutes to an hour, and there is no water resistance rating.",
           "sources": [
             "o1",
             "o5",
-            "o6"
+            "o6",
+            "e2",
+            "e4"
           ]
         }
       }
@@ -222,14 +230,14 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "Tom's Guide found that the adaptive mode largely blocks low and mid frequencies, and TechRadar calls the ANC good.",
+            "text": "Tom's Guide found adaptive mode largely blocks low and mid frequencies, and TechRadar calls the ANC good.",
             "sources": [
               "e1",
               "e2"
             ]
           },
           {
-            "text": "Six owners rate the ANC good or very good for the money.",
+            "text": "Six owners call the ANC good or very good for the money.",
             "sources": [
               "o1",
               "o2",
@@ -239,9 +247,10 @@
           }
         ],
         "weakSpot": {
-          "text": "TechGearLab disagrees with the other reviews and lists poor ANC as a con.",
+          "text": "TechGearLab lists poor ANC as a con, and Tom's Guide found wind noise reduction did little.",
           "sources": [
-            "e3"
+            "e3",
+            "e1"
           ]
         }
       },
@@ -256,14 +265,14 @@
             ]
           },
           {
-            "text": "The Audio Magazine advises against it for loud sources or where very high isolation is needed.",
+            "text": "The Audio Magazine advises against them where very high isolation is needed.",
             "sources": [
               "e5"
             ]
           }
         ],
         "weakSpot": {
-          "text": "It relies on passive isolation, which reviewers find weak.",
+          "text": "Both experts who cover isolation flag it as weak, so blocking noise is its poorest area.",
           "sources": [
             "e4",
             "e5"
@@ -275,7 +284,7 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "Tom's Guide calls the ANC outstanding, and TechRadar and HeadphoneCheck rate it highly.",
+            "text": "Tom's Guide calls the ANC outstanding, TechRadar great and HeadphoneCheck very good.",
             "sources": [
               "e1",
               "e2",
@@ -292,7 +301,7 @@
           }
         ],
         "weakSpot": {
-          "text": "SoundGuys scores the ANC below average in its lab section, and three owners found it underwhelming.",
+          "text": "SoundGuys scores the ANC 7.8/10, below average in its lab, and three owners found it underwhelming.",
           "sources": [
             "e3",
             "o1",
@@ -305,33 +314,29 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "Tom's Guide called it Bose's best-ever ANC, and TechRadar and What Hi-Fi? rate it best-in-class or exceptional.",
+            "text": "What Hi-Fi? scores ANC 5/5, TechRadar calls it class-leading and Engadget calls it best-in-class.",
             "sources": [
               "e1",
               "e2",
-              "e3"
+              "e4"
             ]
           },
           {
-            "text": "About 13 owners single out the noise cancelling, and many call it the best they have used.",
+            "text": "14 owners call it top-tier or the best they have used.",
             "sources": [
               "o1",
               "o2",
               "o3",
-              "o4",
-              "o6"
+              "o4"
             ]
           }
         ],
         "weakSpot": {
-          "text": "About 8 owners hear hiss in quiet places, and three report pressure or headaches from the ANC.",
+          "text": "Five owners found it disappointing, and some report artifacts such as ANC distortion on bumpy rides.",
           "sources": [
             "o1",
-            "o2",
             "o3",
-            "o6",
-            "o4",
-            "o5"
+            "o4"
           ]
         }
       },
@@ -340,14 +345,14 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "PC Gamer calls it the best noise cancelling it has heard, and TechRadar calls it excellent.",
+            "text": "PC Gamer calls it the best noise cancelling it has heard and TechRadar calls it excellent.",
             "sources": [
               "e4",
               "e2"
             ]
           },
           {
-            "text": "Noise cancelling is the owners' most praised feature, and several XM4 upgraders call the XM5 quieter.",
+            "text": "Owners praise the ANC most, and XM4 upgraders say it is quieter with no hiss.",
             "sources": [
               "o1",
               "o2",
@@ -358,7 +363,7 @@
           }
         ],
         "weakSpot": {
-          "text": "What Hi-Fi? says the Bose QC Ultra blocks more noise, and owners dislike that the adaptive system has no manual strength setting.",
+          "text": "What Hi-Fi? says the Bose QC Ultra blocks more noise, and eight owners dislike having no manual strength setting.",
           "sources": [
             "e1",
             "o1",
@@ -374,16 +379,16 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "TechRadar finds it slightly better than the Bose QC Ultra, and TechGearLab rates it best among the models it compared.",
+            "text": "TechRadar finds it slightly better than the Bose QC Ultra, TechGearLab scores it 9.5 and SoundGuys 8.7/10.",
             "sources": [
               "e2",
-              "e6"
+              "e6",
+              "e4"
             ]
           },
           {
-            "text": "SoundGuys scores it 8.7/10, and owners call it excellent on flights.",
+            "text": "About seven owners call it excellent, including on flights and commutes.",
             "sources": [
-              "e4",
               "o1",
               "o2",
               "o3",
@@ -393,7 +398,7 @@
           }
         ],
         "weakSpot": {
-          "text": "In Tom's Guide's airplane-noise test, noise was audible over music at higher levels, and one owner says the ANC still gets stuck.",
+          "text": "In Tom's Guide's airplane-noise test, noise was audible over music at 75–80 dB, and one owner says ANC still gets stuck.",
           "sources": [
             "e1",
             "o6"
@@ -407,7 +412,7 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "Five owners find them comfortable and lightweight.",
+            "text": "Five owners find the headphones comfortable and lightweight.",
             "sources": [
               "o1",
               "o2",
@@ -418,7 +423,7 @@
           }
         ],
         "weakSpot": {
-          "text": "TechGearLab rated comfortable listening time at 6 hours, and two owners say the cushions trap heat.",
+          "text": "TechGearLab scores comfort 5.9 with about 6 hours of comfortable listening, and two owners say the cushions trap heat.",
           "sources": [
             "e3",
             "o1"
@@ -430,7 +435,7 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "About 10 owners say the shallow earcups press on their ears and hurt after one to two hours.",
+            "text": "About 10 owners say the small, shallow earcups cause pain after one to two hours.",
             "sources": [
               "o1",
               "o3",
@@ -448,9 +453,8 @@
           }
         ],
         "weakSpot": {
-          "text": "About 13 owners report the pads and headband peeling over time.",
+          "text": "Glasses wearers find them especially uncomfortable, though some owners say aftermarket pads help.",
           "sources": [
-            "o1",
             "o3",
             "o4",
             "o5"
@@ -478,7 +482,7 @@
           }
         ],
         "weakSpot": {
-          "text": "Four owners report fit issues, including too much clamping and warm ear cups.",
+          "text": "Four owners report fit issues such as too much clamping force and warm ear cups.",
           "sources": [
             "o1",
             "o2",
@@ -488,33 +492,32 @@
       },
       {
         "slug": "bose-quietcomfort-ultra-headphones",
-        "fit": 4,
+        "fit": 5,
         "reasons": [
           {
-            "text": "What Hi-Fi? gives comfort 5/5, and TechRadar scores the design 5/5.",
+            "text": "Comfort scores are high: 5/5 from What Hi-Fi?, 9.5 from TechGearLab and 9/10 from SoundGuys.",
             "sources": [
-              "e3",
-              "e2"
+              "e1",
+              "e5",
+              "e6"
             ]
           },
           {
-            "text": "About 16 owners call them light and comfortable for long sessions.",
+            "text": "Nine owners highlight comfort on long flights and all-day wear.",
             "sources": [
               "o1",
               "o2",
               "o3",
-              "o4",
-              "o6"
+              "o4"
             ]
           }
         ],
         "weakSpot": {
-          "text": "About 9 owners found them tight or pressing on their ears, and some returned them.",
+          "text": "Six owners mention clamping pressure or slipping, and three report dizziness or an ear-pressure feeling.",
           "sources": [
             "o1",
-            "o2",
             "o3",
-            "o6"
+            "o4"
           ]
         }
       },
@@ -523,7 +526,7 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "What Hi-Fi? rates comfort 5/5, and PC Gamer calls them very comfortable.",
+            "text": "What Hi-Fi? rates comfort 5/5 and PC Gamer calls them very comfortable.",
             "sources": [
               "e1",
               "e4"
@@ -541,7 +544,7 @@
           }
         ],
         "weakSpot": {
-          "text": "14 owners report shallow cups, warm ears or headband pressure, and some say heat sets in after 30 to 60 minutes.",
+          "text": "14 owners report shallow cups, warm ears or headband pressure, and five say discomfort sets in after 30 to 60 minutes.",
           "sources": [
             "o1",
             "o2",
@@ -555,19 +558,18 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "SoundGuys calls comfort its main complaint, and TechGearLab and Laptop Mag flag middling comfort or snug cups.",
-            "sources": [
-              "e4",
-              "e5",
-              "e6"
-            ]
-          },
-          {
-            "text": "Comfort is the top owner complaint: about 14 owners describe shallow cups and pain.",
+            "text": "Comfort is the top owner complaint, with shallow cups and pain after 15 minutes to an hour.",
             "sources": [
               "o1",
               "o5",
               "o6"
+            ]
+          },
+          {
+            "text": "SoundGuys calls comfort its main complaint and TechGearLab scores it 6.8.",
+            "sources": [
+              "e4",
+              "e6"
             ]
           },
           {
@@ -580,8 +582,9 @@
           }
         ],
         "weakSpot": {
-          "text": "About four owners say the sealed cups get warm and make their ears sweat.",
+          "text": "Laptop Mag notes snug earcups, and about four owners say the sealed cups make their ears sweat.",
           "sources": [
+            "e5",
             "o1",
             "o6"
           ]
@@ -591,17 +594,23 @@
     "sound": [
       {
         "slug": "anker-soundcore-space-one",
-        "fit": 3,
+        "fit": 2,
         "reasons": [
           {
-            "text": "TechRadar calls the sound strong for the price, though it needs EQ tweaks to sound its best.",
+            "text": "TechGearLab was underwhelmed by the clarity of the mids and highs, and six owners call the out-of-box sound mediocre.",
             "sources": [
-              "e2"
+              "e3",
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
             ]
           },
           {
-            "text": "Eight owners say tuning with the app EQ, HearID or LDAC improves the sound a lot.",
+            "text": "TechRadar says it is strong for the price after EQ tweaks, and eight owners say tuning helps a lot.",
             "sources": [
+              "e2",
               "o1",
               "o2",
               "o3",
@@ -611,14 +620,11 @@
           }
         ],
         "weakSpot": {
-          "text": "TechGearLab was underwhelmed by the mids and highs, and six owners call the out-of-box sound mediocre.",
+          "text": "Good sound depends on app tuning, and owners split on how much bass it has.",
           "sources": [
-            "e3",
+            "e2",
             "o1",
-            "o2",
-            "o3",
-            "o4",
-            "o5"
+            "o3"
           ]
         }
       },
@@ -633,9 +639,8 @@
             ]
           },
           {
-            "text": "TechRadar finds the tuning lively, and about 10 owners call it fun, punchy or clear.",
+            "text": "About 10 owners call the sound fun, punchy, warm or clear, and some prefer it to pricier rivals.",
             "sources": [
-              "e2",
               "o1",
               "o3",
               "o5"
@@ -643,9 +648,8 @@
           }
         ],
         "weakSpot": {
-          "text": "Sources disagree on the bass, from too little to exaggerated, and TechRadar hears brighter upper mids.",
+          "text": "Sources split on balance: SoundGuys wants more low end, several owners find the bass exaggerated, and TechRadar hears brighter upper mids.",
           "sources": [
-            "e3",
             "e4",
             "o4",
             "o5",
@@ -658,10 +662,10 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "Tom's Guide likes the updated sound profile, and SoundGuys scores audio quality 4.8/5.",
+            "text": "SoundGuys scores audio quality 4.8/5 and Tom's Guide likes the updated profile.",
             "sources": [
-              "e1",
-              "e3"
+              "e3",
+              "e1"
             ]
           },
           {
@@ -674,43 +678,40 @@
           }
         ],
         "weakSpot": {
-          "text": "SoundGuys and TechRadar flag limited EQ, codecs stop at SBC and AAC, and seven owners dislike the sound for differing reasons.",
+          "text": "Seven owners disliked the sound for conflicting reasons, and reviewers flag limited EQ.",
           "sources": [
-            "e3",
-            "e2",
-            "e4",
             "o1",
             "o2",
             "o3",
-            "o6"
+            "o6",
+            "e2",
+            "e3"
           ]
         }
       },
       {
         "slug": "bose-quietcomfort-ultra-headphones",
-        "fit": 4,
+        "fit": 5,
         "reasons": [
           {
-            "text": "TechRadar and What Hi-Fi? give it top marks for detail, rich bass and punchy dynamics.",
+            "text": "What Hi-Fi? and TechRadar give sound 5/5, and TechRadar praises the detail and rich bass.",
             "sources": [
-              "e2",
-              "e3"
+              "e1",
+              "e2"
             ]
           },
           {
-            "text": "About 13 owners like the clarity, detail and bass.",
+            "text": "11 owners praise the clarity, detail and bass.",
             "sources": [
               "o1",
               "o2",
-              "o3",
               "o4"
             ]
           }
         ],
         "weakSpot": {
-          "text": "Tom's Guide needed EQ tweaks, and owners split on the bass and want a more flexible EQ.",
+          "text": "Five owners call the tuning shrill or short on bass, and four find the three-band EQ too limited.",
           "sources": [
-            "e1",
             "o1",
             "o2",
             "o3",
@@ -739,7 +740,7 @@
           }
         ],
         "weakSpot": {
-          "text": "SoundGuys finds the midrange recessed, TechRadar says rivals sound better, and 11 owners find the sound muddy.",
+          "text": "SoundGuys measured a recessed midrange, TechRadar says rivals sound better, and 11 owners find it muddy or fatiguing.",
           "sources": [
             "e3",
             "e2",
@@ -755,20 +756,14 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "What Hi-Fi? calls it the best-sounding Sony flagship so far.",
+            "text": "What Hi-Fi? calls it the best-sounding Sony flagship so far, and SoundGuys gives audio 4.8/5.",
             "sources": [
-              "e3"
+              "e3",
+              "e4"
             ]
           },
           {
-            "text": "SoundGuys gives audio 4.8/5, and TechRadar gives it 4.5/5.",
-            "sources": [
-              "e4",
-              "e2"
-            ]
-          },
-          {
-            "text": "About nine owners call the sound detailed and engaging.",
+            "text": "About nine owners praise the sound as detailed, balanced and engaging.",
             "sources": [
               "o1",
               "o2",
@@ -778,7 +773,7 @@
           }
         ],
         "weakSpot": {
-          "text": "Tom's Guide finds the soundstage narrow, and about six owners find the bass lacking.",
+          "text": "Tom's Guide finds the soundstage narrow, and about six owners find the bass lacking or the sound dull.",
           "sources": [
             "e1",
             "o2",
@@ -827,16 +822,10 @@
               "e2",
               "o1"
             ]
-          },
-          {
-            "text": "One owner notes there is no mic at all.",
-            "sources": [
-              "o1"
-            ]
           }
         ],
         "weakSpot": {
-          "text": "Without a built-in mic, it does not suit call-heavy use.",
+          "text": "With no mic, it cannot handle calls on its own.",
           "sources": [
             "e2",
             "o1"
@@ -848,19 +837,18 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "It has a built-in microphone and supports the HFP and HSP call profiles.",
+            "text": "Bose lists a built-in microphone and hands-free Bluetooth profiles.",
             "sources": [
               "s1"
             ]
           }
         ],
         "weakSpot": {
-          "text": "The expert and owner research does not assess call quality, so the evidence is thin.",
+          "text": "No expert or owner source used here judges call quality, so evidence is thin, and three owners report audio cutting out.",
           "sources": [
-            "e1",
-            "e2",
-            "e3",
-            "e4"
+            "o2",
+            "o4",
+            "o6"
           ]
         }
       },
@@ -869,25 +857,16 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "What Hi-Fi? rates call quality 4/5.",
+            "text": "What Hi-Fi? rates calls 4/5.",
             "sources": [
-              "e3"
-            ]
-          },
-          {
-            "text": "One owner found calls clear.",
-            "sources": [
-              "o2",
-              "o6"
+              "e1"
             ]
           }
         ],
         "weakSpot": {
-          "text": "What Hi-Fi? found the Sony WH-1000XM5 clearer, and about 4 owners say background noise gets through.",
+          "text": "TechGearLab scores call quality 6.1, its lowest sub-score, and says the Sony WH-1000XM5 does better.",
           "sources": [
-            "e3",
-            "o2",
-            "o6"
+            "e5"
           ]
         }
       },
@@ -896,14 +875,14 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "What Hi-Fi? praises call quality even in wind, and PC Gamer's callers heard its reviewer clearly near noisy roads.",
+            "text": "What Hi-Fi? praises calls even in wind, and PC Gamer says callers heard clearly by noisy roads.",
             "sources": [
               "e1",
               "e4"
             ]
           },
           {
-            "text": "SoundGuys lists the mic as a pro, and 8 owners call it a clear step up for work meetings.",
+            "text": "SoundGuys lists the mic as a pro, and eight owners call it a clear step up for work meetings.",
             "sources": [
               "e3",
               "o1",
@@ -913,7 +892,7 @@
           }
         ],
         "weakSpot": {
-          "text": "Owners report glitches such as Bluetooth dropouts and random pausing.",
+          "text": "11 owners report glitches such as random pausing and Bluetooth dropouts.",
           "sources": [
             "o2",
             "o3",
@@ -926,21 +905,16 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "What Hi-Fi? calls call quality class-leading, and SoundGuys rates the mic excellent.",
+            "text": "What Hi-Fi? calls call quality class-leading, SoundGuys rates the mic excellent and TechGearLab scores calls 8.8.",
             "sources": [
               "e3",
-              "e4"
-            ]
-          },
-          {
-            "text": "TechGearLab scores calls 8.8.",
-            "sources": [
+              "e4",
               "e6"
             ]
           }
         ],
         "weakSpot": {
-          "text": "Laptop Mag calls the mic middling, and three owners report muffled calls or background noise reaching callers.",
+          "text": "Laptop Mag calls the mic middling, and three owners report muffled sound or background noise reaching callers.",
           "sources": [
             "e5",
             "o1",
@@ -955,7 +929,7 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "It supports multipoint and LDAC.",
+            "text": "It supports multipoint and LDAC, which Tom's Guide found reliable.",
             "sources": [
               "e1",
               "e2"
@@ -963,7 +937,7 @@
           }
         ],
         "weakSpot": {
-          "text": "One six-month owner found the multi-device connection buggy at first, and two owners say pairing can take several attempts.",
+          "text": "One six-month owner found multi-device connection buggy at first, and two say pairing can take several attempts.",
           "sources": [
             "o2",
             "o3"
@@ -972,22 +946,22 @@
       },
       {
         "slug": "audio-technica-ath-m50x",
-        "fit": 1,
+        "fit": 2,
         "reasons": [
           {
-            "text": "It is a wired headphone with no wireless option.",
+            "text": "Owners say it is easy to drive from a phone or laptop, with detachable cables.",
             "sources": [
-              "e2",
-              "o1"
+              "o1",
+              "o4",
+              "o3"
             ]
           }
         ],
         "weakSpot": {
-          "text": "Switching devices means moving the cable, though owners say it is easy to drive from a phone or laptop.",
+          "text": "It is wired only, so moving between devices means swapping the cable.",
           "sources": [
-            "o1",
-            "o4",
-            "o3"
+            "e2",
+            "o1"
           ]
         }
       },
@@ -996,15 +970,16 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "One owner praised the Bluetooth multipoint connection.",
+            "text": "One owner praised the multipoint connection.",
             "sources": [
               "o4"
             ]
           }
         ],
         "weakSpot": {
-          "text": "The evidence is thin, and three owners report audio cutting out or connection problems within months.",
+          "text": "Evidence is thin, codecs are limited to SBC and AAC, and three owners report connection problems.",
           "sources": [
+            "e4",
             "o2",
             "o4",
             "o6"
@@ -1013,27 +988,29 @@
       },
       {
         "slug": "bose-quietcomfort-ultra-headphones",
-        "fit": 3,
+        "fit": 2,
         "reasons": [
           {
-            "text": "It supports multipoint, and three owners praise seamless switching between laptop and phone.",
+            "text": "Nine owners report connection trouble, including dropouts with a Mac and multipoint problems.",
             "sources": [
-              "e2",
-              "o2"
+              "o1",
+              "o2",
+              "o3",
+              "o4"
             ]
           },
           {
-            "text": "SoundGuys scores connectivity 9.5.",
+            "text": "It does support aptX Adaptive and Snapdragon Sound.",
             "sources": [
-              "e4"
+              "e2",
+              "e3",
+              "e6"
             ]
           }
         ],
         "weakSpot": {
-          "text": "About 9 owners report Bluetooth or pairing problems, and a firmware update removed the button for cycling paired devices.",
+          "text": "One owner had connectivity and volume problems after six months.",
           "sources": [
-            "o2",
-            "o3",
             "o4"
           ]
         }
@@ -1043,7 +1020,7 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "SoundGuys praises the two-device connection, and multipoint is listed in the specs.",
+            "text": "SoundGuys praises the two-device connection, LDAC and device-finder support.",
             "sources": [
               "e3",
               "s1"
@@ -1051,7 +1028,7 @@
           }
         ],
         "weakSpot": {
-          "text": "What Hi-Fi? notes that LDAC and multipoint can't be used together, and owners report app crashes when switching devices.",
+          "text": "What Hi-Fi? notes LDAC and multipoint can't run together, and owners report app crashes when switching devices.",
           "sources": [
             "e1",
             "o2",
@@ -1065,17 +1042,17 @@
         "fit": 4,
         "reasons": [
           {
-            "text": "It supports multipoint along with the LDAC and LC3 codecs.",
+            "text": "It supports multipoint plus LDAC and LC3.",
             "sources": [
+              "s1",
               "e1",
               "e4",
-              "e5",
-              "s1"
+              "e5"
             ]
           }
         ],
         "weakSpot": {
-          "text": "About six owners report bugs, including multipoint freezing and random disconnects.",
+          "text": "About six owners report bugs such as multipoint freezing and random disconnects.",
           "sources": [
             "o1",
             "o6"
@@ -1089,15 +1066,14 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "No source assesses studio use, and reviewers say the sound needs EQ and lacks clarity in the mids and highs.",
+            "text": "TechGearLab found the mids and highs unclear and the soundstage narrow.",
             "sources": [
-              "e2",
               "e3"
             ]
           }
         ],
         "weakSpot": {
-          "text": "Single owners report Bluetooth latency with video and a wired mic that fails with a PS5 controller.",
+          "text": "No source judges it for studio work, and single owners report Bluetooth latency and a wired mic failing with a PS5 controller.",
           "sources": [
             "o1",
             "o2"
@@ -1109,18 +1085,10 @@
         "fit": 5,
         "reasons": [
           {
-            "text": "Experts and owners back it for home recording and tracking.",
+            "text": "Experts and owners point to it for home recording and tracking as a closed-back, easy-to-carry pair.",
             "sources": [
               "e4",
               "e5",
-              "o3",
-              "o5",
-              "o4"
-            ]
-          },
-          {
-            "text": "About 8 owners use it for recording vocals, guitar and drums, dialogue monitoring and DJing.",
-            "sources": [
               "o3",
               "o5",
               "o4"
@@ -1131,10 +1099,18 @@
             "sources": [
               "e5"
             ]
+          },
+          {
+            "text": "About 8 owners use it for recording, dialogue monitoring, DJing and writing music.",
+            "sources": [
+              "o3",
+              "o5",
+              "o4"
+            ]
           }
         ],
         "weakSpot": {
-          "text": "TechRadar warns it is not a neutral studio monitor, and some owners find the bass exaggerated for mixing.",
+          "text": "TechRadar warns it is not a neutral studio monitor, and some owners find the bass not ideal for mixing.",
           "sources": [
             "e2",
             "o4",
@@ -1147,43 +1123,44 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "No source assesses studio use, the ANC can't be turned off, and HeadphoneCheck notes that SBC and AAC are the only codecs.",
+            "text": "ANC cannot be switched off and the app EQ is limited.",
             "sources": [
               "e1",
-              "e4"
+              "e2",
+              "e3"
             ]
           }
         ],
         "weakSpot": {
-          "text": "One owner returned them because the ANC can't be switched off.",
+          "text": "No source assesses it for recording, and codecs are limited to SBC and AAC.",
           "sources": [
-            "o1"
+            "e4"
           ]
         }
       },
       {
         "slug": "bose-quietcomfort-ultra-headphones",
-        "fit": 2,
+        "fit": 1,
         "reasons": [
           {
-            "text": "TechRadar and What Hi-Fi? fault the lack of USB-C audio.",
+            "text": "It must be powered on to play over the cable, and owners report low volume or distortion in wired use.",
             "sources": [
-              "e2",
-              "e3"
+              "o1",
+              "o3",
+              "o4"
             ]
           },
           {
-            "text": "About 5 owners dislike that wired listening needs the headphones powered on, and three report low volume or distortion on the cable.",
+            "text": "There is no USB-C audio.",
             "sources": [
-              "o1",
-              "o6"
+              "e2"
             ]
           }
         ],
         "weakSpot": {
-          "text": "Studio evidence is thin, and SoundGuys flags channel-matching issues.",
+          "text": "One owner says a wired-mode volume and latency problem persisted after a warranty replacement.",
           "sources": [
-            "e4"
+            "o1"
           ]
         }
       },
@@ -1192,23 +1169,16 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "SoundGuys measured a recessed midrange with boosted bass and treble.",
+            "text": "PC Gamer found it good for gaming, including over a wired cable.",
             "sources": [
-              "e3"
-            ]
-          },
-          {
-            "text": "Owners note there is no USB-C audio and that Bluetooth latency is a problem.",
-            "sources": [
-              "o2",
-              "o4"
+              "e4"
             ]
           }
         ],
         "weakSpot": {
-          "text": "PC Gamer found it good for gaming over a wired cable, but no source assesses recording or mixing.",
+          "text": "SoundGuys measured boosted bass and treble with a recessed midrange, and no source assesses it for recording.",
           "sources": [
-            "e4"
+            "e3"
           ]
         }
       },
@@ -1217,23 +1187,17 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "It does not support USB audio, so wired lossless listening over USB-C is not possible.",
+            "text": "It includes a 3.5 mm cable.",
             "sources": [
-              "e4",
-              "o1"
-            ]
-          },
-          {
-            "text": "TechGearLab describes the tuning as bass-forward.",
-            "sources": [
-              "e6"
+              "s1"
             ]
           }
         ],
         "weakSpot": {
-          "text": "No source evaluates it for recording or mixing, so the evidence is thin.",
+          "text": "It lacks USB audio, TechGearLab calls the tuning bass-forward, and no source assesses studio use.",
           "sources": [
             "e4",
+            "o1",
             "e6"
           ]
         }
@@ -1261,7 +1225,7 @@
           }
         ],
         "weakSpot": {
-          "text": "TechGearLab does not recommend it, ranking it 17th of 21 models.",
+          "text": "TechGearLab does not recommend it, ranking it 17th of 21.",
           "sources": [
             "e3"
           ]
@@ -1272,7 +1236,7 @@
         "fit": 3,
         "reasons": [
           {
-            "text": "About 10 owners report pairs lasting years, with only pads or headband covers needing replacement.",
+            "text": "About 10 owners report pairs lasting 5 to 10 years, needing only new pads or headband covers.",
             "sources": [
               "o1",
               "o3",
@@ -1281,15 +1245,16 @@
             ]
           },
           {
-            "text": "Owners say cheap aftermarket pads fix comfort problems.",
+            "text": "Some owners prefer its sound to pricier rivals.",
             "sources": [
+              "o1",
               "o3",
               "o5"
             ]
           }
         ],
         "weakSpot": {
-          "text": "The sources give no launch price, so value evidence is thin, and owners report peeling pads and broken hinges.",
+          "text": "None of the sources used here gives a price, and peeling pads and broken hinges are common long-term complaints.",
           "sources": [
             "o1",
             "o3",
@@ -1300,16 +1265,8 @@
       },
       {
         "slug": "bose-quietcomfort-headphones-2023",
-        "fit": 2,
+        "fit": 3,
         "reasons": [
-          {
-            "text": "TechRadar, SoundGuys and HeadphoneCheck list cost as a drawback.",
-            "sources": [
-              "e2",
-              "e3",
-              "e4"
-            ]
-          },
           {
             "text": "Four owners call them strong value when bought on sale.",
             "sources": [
@@ -1319,9 +1276,11 @@
           }
         ],
         "weakSpot": {
-          "text": "SoundGuys does not recommend them, citing cost and outdated hardware.",
+          "text": "TechRadar, SoundGuys and HeadphoneCheck all list cost as a drawback.",
           "sources": [
-            "e3"
+            "e2",
+            "e3",
+            "e4"
           ]
         }
       },
@@ -1330,25 +1289,24 @@
         "fit": 2,
         "reasons": [
           {
-            "text": "Tom's Guide cites high cost against rivals, and about 4 owners say they are only worth it on sale.",
+            "text": "It was about $429 at launch, and Tom's Guide and SoundGuys list price as a con.",
             "sources": [
-              "e1",
-              "o2",
-              "o3",
-              "o5"
+              "e4",
+              "e3",
+              "e6"
             ]
           },
           {
-            "text": "What Hi-Fi? disagrees and scores value 5/5.",
+            "text": "What Hi-Fi? disagrees and gives value 5/5.",
             "sources": [
-              "e3"
+              "e1"
             ]
           }
         ],
         "weakSpot": {
-          "text": "It was about $429 at launch, the highest launch price among the sources here.",
+          "text": "Engadget recommends it only with reservations.",
           "sources": [
-            "e1"
+            "e4"
           ]
         }
       },
@@ -1361,22 +1319,12 @@
             "sources": [
               "e2"
             ]
-          },
-          {
-            "text": "11 owners find the sound disappointing for the price.",
-            "sources": [
-              "o1",
-              "o3",
-              "o4",
-              "o5"
-            ]
           }
         ],
         "weakSpot": {
-          "text": "TechRadar says it is no longer its first choice, and owners report hinge breaks and denied support claims.",
+          "text": "11 owners find the sound disappointing for the price, and five report poor experiences with Sony support.",
           "sources": [
-            "e2",
-            "o2",
+            "o1",
             "o3",
             "o4",
             "o5",
@@ -1391,8 +1339,7 @@
           {
             "text": "Tom's Guide says the XM5 delivers much of the same performance for about two-thirds of the price.",
             "sources": [
-              "e1",
-              "e2"
+              "e1"
             ]
           },
           {
@@ -1404,8 +1351,9 @@
           }
         ],
         "weakSpot": {
-          "text": "About four owners report headband cracks within months, which adds risk to the purchase.",
+          "text": "Value is the main case against it for shoppers spending less.",
           "sources": [
+            "e1",
             "o1",
             "o6"
           ]
