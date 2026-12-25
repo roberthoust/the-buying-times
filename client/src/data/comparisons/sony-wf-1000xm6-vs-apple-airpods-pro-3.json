@@ -1,0 +1,196 @@
+{
+  "slug": "sony-wf-1000xm6-vs-apple-airpods-pro-3",
+  "a": "sony-wf-1000xm6",
+  "b": "apple-airpods-pro-3",
+  "headline": "Sony WF-1000XM6 vs Apple AirPods Pro 3",
+  "summary": "This one comes down to your phone. The Sony WF-1000XM6 is the pick for sound-first listeners and Android users who want LDAC and a real EQ. The AirPods Pro 3 is the pick for iPhone owners, with better reported call quality, more health and hearing features, and a lower launch price.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "Sound is its clear strength. All four expert reviews list it as a positive, and SoundGuys gave it a lab-measured audio score of 4.8/5.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "It suits Android and mixed setups, with LDAC, LC3 and two-device multipoint. Owners on Android praise the cross-platform use.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o5"
+      ]
+    },
+    {
+      "text": "Tinkerers get an app EQ that owners value. The AirPods Pro 3 has no adjustable EQ, according to reviewers.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o5",
+        "b:e2",
+        "b:e3"
+      ]
+    },
+    {
+      "text": "Battery is a strength. SoundGuys measured about 10 hours against Sony's official 8 hours with ANC.",
+      "sources": [
+        "a:e1",
+        "a:e2"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "It is built for iPhone owners. Three of the Sony's four expert reviews point Apple users to the AirPods Pro 3.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "text": "It does more than play music: a heart rate sensor that DCRainmaker and Tom's Guide found very accurate (SoundGuys says it struggled in vigorous exercise), plus an FDA-authorized Hearing Aid feature and Hearing Test.",
+      "sources": [
+        "b:e2",
+        "b:e4",
+        "b:e5",
+        "b:s1"
+      ]
+    },
+    {
+      "text": "Calls look safer. About 6 owners rate its mics highly, while Engadget calls the Sony's call quality subpar and six Sony owners criticize it.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "a:e4",
+        "a:o1",
+        "a:o2",
+        "a:o4",
+        "a:o5"
+      ]
+    },
+    {
+      "text": "It is rated IP57 and launched at about $249, versus IPX4 and about $329 at launch for the Sony.",
+      "sources": [
+        "b:s1",
+        "b:e5",
+        "a:e2"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Sound quality",
+      "winner": "a",
+      "text": "Every expert review praises the Sony's sound, and SoundGuys scored it 4.8/5. The AirPods get praise from What Hi-Fi and about 15 owners, but TechGearLab says the lows lack depth and about 12 owners prefer the older Pro 2 tuning. Sony takes it on consensus.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e1",
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5"
+      ]
+    },
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Both are contested. SoundGuys and Tom's Guide rate the Sony's ANC highly, while TechRadar and Engadget say rivals do better. SoundGuys measured the AirPods cutting about 90% of outside noise, but DCRainmaker calls it only pretty good and about 19 owners report ANC weakening over time.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e2",
+        "b:e5",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "heading": "Calls and mics",
+      "winner": "b",
+      "text": "Engadget calls the Sony's call quality subpar, and six owners criticize it, some citing robotic-sounding voices. SoundGuys disagrees and lists the mic as a pro. About 6 AirPods owners rate the mics highly, especially with Voice Isolation. TechGearLab's AirPods call scores contradict each other, so this is a lean, not a rout.",
+      "sources": [
+        "a:e1",
+        "a:e4",
+        "a:o1",
+        "a:o2",
+        "a:o4",
+        "a:o5",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Fit and comfort",
+      "winner": "tie",
+      "text": "Neither fits everyone. For the Sony, two reviews and five owners report fit problems, such as buds that stick out, soreness or a poor fit in small ear canals. For the AirPods, about 15 owners say the new shape doesn't fit and about 14 report tip pressure, though about 13 say they stay in better than before.",
+      "sources": [
+        "a:e3",
+        "a:e4",
+        "a:o1",
+        "a:o4",
+        "a:o5",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "a",
+      "text": "Both are rated for 8 hours with ANC and 24 with the case. SoundGuys measured the Sony at about 10 hours but gave the AirPods' battery a middling 7.2/10, though Tom's Guide and TechGearLab count it as a strength. About 10 AirPods owners also say the case drains faster than the Pro 2's.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "b:s1",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o5"
+      ]
+    },
+    {
+      "heading": "Extras and durability",
+      "winner": "b",
+      "text": "The AirPods add heart rate tracking, hearing-aid features and an IP57 rating. The Sony is IPX4 with an unrated case, has no hearing test, and four owners say its foam tips wear out quickly. The AirPods have their own long-term worry: reports of ANC fading.",
+      "sources": [
+        "b:s1",
+        "b:e5",
+        "a:e2",
+        "a:e3",
+        "a:o1",
+        "a:o2",
+        "a:o4",
+        "b:o2",
+        "b:o3"
+      ]
+    }
+  ],
+  "bottomLine": "iPhone owners should get the AirPods Pro 3; Android users and sound-first listeners who want EQ and LDAC should get the Sony WF-1000XM6. Neither is a safe bet if you have fussy ears.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

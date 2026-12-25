@@ -1,0 +1,180 @@
+{
+  "slug": "shark-powerdetect-cordless-vs-dyson-v15-detect-cordless-vacuum",
+  "a": "shark-powerdetect-cordless",
+  "b": "dyson-v15-detect-cordless-vacuum",
+  "headline": "Shark PowerDetect Cordless vs Dyson V15 Detect: Which Cordless Stick Vacuum Should You Buy?",
+  "summary": "Both are strong, heavy stick vacuums that can feel stiff on carpet. The Dyson V15 Detect has class-leading measured suction, a dust-revealing laser and the better tool kit. The Shark PowerDetect adjusts to floor types on its own. This Shark listing has no auto-empty dock, and five of its six expert reviewers tested the version that comes with one.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You have a mix of hard floors and rugs and want one floorhead that adjusts on its own. TechRadar says the detection features worked as advertised, though two owners found the sensors and indicator lights inaccurate.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e4",
+        "a:o3",
+        "a:o4",
+        "a:o6"
+      ]
+    },
+    {
+      "text": "You want long runs on low power. TechRadar got 67 minutes on Eco, against 59 to 61 for the Dyson, though TechGearLab got only 47 from the Shark on low.",
+      "sources": [
+        "a:e1",
+        "a:e5",
+        "b:e3"
+      ]
+    },
+    {
+      "text": "You mainly need pet hair lifted off floors. Three owners with shedding pets say it handles the hair well.",
+      "sources": [
+        "a:e5",
+        "a:o3",
+        "a:o4",
+        "a:o5"
+      ]
+    },
+    {
+      "text": "You like cleaning along walls. Three owners say the edge-detection boost picks up debris there, though TechGearLab says the bumper stops close cleaning along baseboards.",
+      "sources": [
+        "a:o3",
+        "a:o5",
+        "a:o6",
+        "a:e5"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "Deep carpet cleaning is the priority. TechGearLab measured nearly three times its group's average suction, and Vacuum Wars gave it a perfect sand carpet score.",
+      "sources": [
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "text": "You want to see fine dust on hard floors. The laser head is praised by three expert reviews and 16 owners, several of whom expected a gimmick.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5"
+      ]
+    },
+    {
+      "text": "You clean stairs, furniture and bedding. Vacuum Wars calls the attachment set excellent and liked the motorized hair screw tool.",
+      "sources": [
+        "b:e2",
+        "b:o1",
+        "b:o5"
+      ]
+    },
+    {
+      "text": "You want a larger body of owner evidence. It has 129 owner opinions against 31 for the Shark, and 5 of those owners report years of trouble-free use.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:o6",
+        "a:o1",
+        "a:o3",
+        "a:o4",
+        "a:o5",
+        "a:o6"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Cleaning power",
+      "winner": "b",
+      "text": "Both pick up well. Expert Reviews measured the Shark lifting 99% of flour from hard floor and 92% from carpet, and Vacuum Wars says it did well \"in all critical areas.\" But the Dyson stands out: TechGearLab measured nearly three times its group's average suction, and Vacuum Wars recorded a perfect 100 in its sand carpet test.",
+      "sources": [
+        "a:e4",
+        "a:e5",
+        "a:e6",
+        "b:e1",
+        "b:e2",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Pushing on carpet",
+      "winner": "tie",
+      "text": "Neither glides. Expert Reviews says rubber flaps make the Shark hard to pull back on some carpets, and owners agree. TechGearLab and Vacuum Wars say the Dyson's strong suction makes its head harder to push on carpet, and owners report stalling and sucked-up rugs.",
+      "sources": [
+        "a:e4",
+        "a:o5",
+        "a:o6",
+        "b:e1",
+        "b:e2",
+        "b:o1",
+        "b:o3",
+        "b:o5"
+      ]
+    },
+    {
+      "heading": "Weight and handling",
+      "winner": "tie",
+      "text": "Both are called heavy. TechRadar and Tom's Guide call the Shark heavier or bulkier than lighter sticks, and two owners found it heavier or more awkward than Dyson sticks. The Dyson weighs about 6.8 lb, TechRadar calls it heavy, and its trigger must be held down the whole time, which tires some users.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:o4",
+        "a:o5",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:o1",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Battery",
+      "winner": "tie",
+      "text": "The Shark ran 67 minutes on Eco for TechRadar and 47 on low for TechGearLab, but only about 14 minutes on Boost, and Eco does not work on soft floors. The Dyson ran 59 to 61 minutes on Eco and about 18 on Boost, but took four to five hours to recharge. TechGearLab rates the Dyson's battery low, while Vacuum Wars calls its efficiency above average.",
+      "sources": [
+        "a:e1",
+        "a:e5",
+        "b:e1",
+        "b:e2",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Tools and attachments",
+      "winner": "b",
+      "text": "Vacuum Wars calls the Dyson's attachment set excellent and liked its motorized hair screw tool. For the Shark, Vacuum Wars notes a minimal attachment set and TechGearLab says there is no motorized upholstery tool.",
+      "sources": [
+        "b:e2",
+        "a:e6",
+        "a:e5"
+      ]
+    },
+    {
+      "heading": "Upkeep and long-term reliability",
+      "winner": "tie",
+      "text": "The Shark's sensors need regular cleaning, and sources disagree on hair wrap: Tom's Guide saw none, TechGearLab saw it. Its long-term reports come from single owners. Dyson owners report a mix of years of trouble-free use and loose bin seals, worn head parts and early failures, and its expert reviews don't cover long-term reliability.",
+      "sources": [
+        "a:e2",
+        "a:e5",
+        "a:o3",
+        "a:o4",
+        "a:o5",
+        "b:o1",
+        "b:o2",
+        "b:o4",
+        "b:o5"
+      ]
+    }
+  ],
+  "bottomLine": "Pick the Dyson V15 Detect for carpet-heavy homes, the laser and a full tool kit, if you can live with the hold-down trigger. Pick the Shark PowerDetect for mixed floors and hands-off floor detection, knowing that you empty the bin by hand: the auto-empty dock comes only with a different version.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

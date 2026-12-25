@@ -1,0 +1,168 @@
+{
+  "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101-vs-ninja-crispi-pro",
+  "a": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+  "b": "ninja-crispi-pro",
+  "headline": "Ninja Crispi vs Ninja Crispi Pro: Glass Air Fryers Compared",
+  "summary": "The original Crispi suits one or two people who can live with preset modes. The Crispi Pro adds real temperature control, more modes and a bigger 6-quart bowl, but reviewers flag the price and owners complain about a bowl that is hard to seat. Both cook in glass dishes that double as storage. Neither wins for everyone.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You cook for one or two. Experts say the capacity fits small households, and 8 owners agree, often mentioning RVs, camper vans and hotels.",
+      "sources": [
+        "a:e2",
+        "a:e3",
+        "a:o2",
+        "a:o3",
+        "a:o4"
+      ]
+    },
+    {
+      "text": "Owners are happier with it. About 64% of its owner opinions are positive, against about 44% for the Pro.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "text": "Cleanup matters most. TechGearLab gave Ease of Cleaning 9.0 out of 10, and 5 owners say the dishes fit easily in the sink or dishwasher.",
+      "sources": [
+        "a:e4",
+        "a:o1",
+        "a:o2",
+        "a:o3"
+      ]
+    },
+    {
+      "text": "You can live without a temperature dial. Tom's Guide's reviewer did not miss it, and 4 owners say the presets are enough once they get used to them.",
+      "sources": [
+        "a:e2",
+        "a:o2",
+        "a:o3"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You want to set an exact temperature. The Pro has an 80–450°F range, and owners like the custom time and temperature controls.",
+      "sources": [
+        "b:e1",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "text": "You cook bigger batches. The 6-quart container fits a chicken up to 7.5 lb.",
+      "sources": [
+        "b:e2",
+        "b:s1"
+      ]
+    },
+    {
+      "text": "You want more than air frying. It has six modes including Roast, Bake and Dehydrate, and testers dehydrated apple slices and roasted vegetables well.",
+      "sources": [
+        "b:s1",
+        "b:e1",
+        "b:e2",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You already own the original. Owners like reusing bowls from the first Crispi.",
+      "sources": [
+        "b:o1",
+        "b:o2"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Temperature control and modes",
+      "winner": "b",
+      "text": "The original Crispi runs on presets only, and TechGearLab scored its Temperature Accuracy 3.0 out of 10. The Pro has an 80–450°F range and six functions. This one is not close.",
+      "sources": [
+        "a:e4",
+        "a:e5",
+        "b:e1",
+        "b:s1"
+      ]
+    },
+    {
+      "heading": "Capacity",
+      "winner": "b",
+      "text": "T3 says the original suits one or two people and makes chips a juggling act. The Pro's 6-quart bowl takes a 7.5 lb chicken, and TechRadar cites up to 10 servings. Homes & Gardens dissents, listing a small cooking surface as a con.",
+      "sources": [
+        "a:e3",
+        "b:e2",
+        "b:s1",
+        "b:e3"
+      ]
+    },
+    {
+      "heading": "Size and weight",
+      "winner": "tie",
+      "text": "Crispi owners praise its compact footprint, while Pro reviewers call it heavy and too big for small kitchens. The spec sheets muddy this: TechRadar lists the Crispi at 15.74 lb and 13.39 x 11.97 x 13.58 inches, while SharkNinja lists the Pro at 11.4 lb and 11.8 × 12.2 × 11 inches. Measure your counter before trusting the vibes.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "b:e2",
+        "b:e3",
+        "a:e1",
+        "b:s1"
+      ]
+    },
+    {
+      "heading": "Cleaning",
+      "winner": "tie",
+      "text": "Reviewers praise easy, dishwasher-safe cleanup on both. Owners of both report the same catch: fixed plastic handles and cooking areas that are hard to fully clean.",
+      "sources": [
+        "a:e4",
+        "a:e5",
+        "b:e2",
+        "b:e5",
+        "a:o3",
+        "a:o4",
+        "b:o1",
+        "b:o3"
+      ]
+    },
+    {
+      "heading": "Cooking results",
+      "winner": "tie",
+      "text": "Experts say the Crispi crisps well but TechRadar's Bake test came out raw in the middle. The Pro cooks fast, with Homes & Gardens calling it \"a speedy, clever air fryer,\" yet three reviewers hit under- or over-crisped food. Owners of both report uneven results.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e4",
+        "b:e3",
+        "b:e1",
+        "b:e4",
+        "a:o1",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "heading": "Day-to-day annoyances",
+      "winner": "a",
+      "text": "About ten Pro owners say the bowl is awkward to seat, with the unit sliding on the counter, and some returned it. The Crispi's main owner complaints, no temperature setting and so-so portability, come from 4 owners each, and several returned theirs too. TechGearLab calls the Crispi's very hot glass a deal-breaker.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "a:e4",
+        "a:o1",
+        "a:o3",
+        "a:o4"
+      ]
+    }
+  ],
+  "bottomLine": "Small household that is happy with presets: get the original Crispi. Want temperature control, more modes and bigger batches, and can tolerate a fussy bowl and a price reviewers grumble about: get the Pro.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

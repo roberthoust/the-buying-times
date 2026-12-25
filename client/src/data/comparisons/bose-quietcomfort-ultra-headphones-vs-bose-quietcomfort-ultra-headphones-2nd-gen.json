@@ -1,0 +1,186 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones-vs-bose-quietcomfort-ultra-headphones-2nd-gen",
+  "a": "bose-quietcomfort-ultra-headphones",
+  "b": "bose-quietcomfort-ultra-headphones-2nd-gen",
+  "headline": "Bose QuietComfort Ultra Headphones (1st Gen) vs 2nd Gen",
+  "summary": "The 2nd Gen keeps what reviewers loved about the original, namely top-tier noise cancelling and comfort. It also improves on two gaps they flagged: battery life and the lack of USB-C audio. Both generations draw owner complaints about connections and noise artifacts, so neither is flawless, but the 2nd Gen is the better pick for most people.",
+  "winner": "b",
+  "chooseA": [
+    {
+      "text": "Reviewers rated the original's sound very highly. What Hi-Fi? and TechRadar both gave it 5/5, and TechRadar praised its detail and rich bass.",
+      "sources": [
+        "a:e1",
+        "a:e2"
+      ]
+    },
+    {
+      "text": "Its noise cancelling is still class-leading by expert consensus. Engadget says \"Bose's ANC remains best-in-class\".",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "What Hi-Fi? gave its value 5/5, though Tom's Guide and SoundGuys list the price, about $429 at launch, as a con.",
+      "sources": [
+        "a:e1",
+        "a:e3",
+        "a:e4",
+        "a:e6"
+      ]
+    },
+    {
+      "text": "Comfort is excellent. It scored 5/5 from What Hi-Fi?, 9.5 from TechGearLab and 9/10 from SoundGuys, and owners praise it on long flights.",
+      "sources": [
+        "a:e1",
+        "a:e5",
+        "a:e6",
+        "a:o1",
+        "a:o2"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "Battery life is much better. Reviews cite about 30 hours with ANC on and up to 45 with it off, against 24 hours for Gen 1.",
+      "sources": [
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "a:e3"
+      ]
+    },
+    {
+      "text": "It adds lossless audio over USB-C. Gen 1 has no USB-C audio, and its owners report wired-listening trouble.",
+      "sources": [
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "a:e2",
+        "a:o1",
+        "a:o3"
+      ]
+    },
+    {
+      "text": "Noise cancelling is at least as strong. Tom's Guide wrote, \"I've never experienced ANC this good,\" and Engadget says it beats Sony and Sennheiser rivals.",
+      "sources": [
+        "b:e1",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "The owner sample is a little warmer: 45% of opinions are positive, against 38% for Gen 1. One of the four Gen 1 videos is about its biggest issues, so that figure may lean negative.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Experts call both class-leading. SoundGuys scored Gen 1 at 8.5/10 and Gen 2 at 8.7/10, a gap too small to matter. Owners of both have gripes: 6 report artifacts such as hiss or distortion on Gen 1, and about 6 hear popping or thumping on Gen 2.",
+      "sources": [
+        "a:e2",
+        "a:e4",
+        "a:e6",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "a:o1",
+        "a:o3",
+        "a:o4",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "b",
+      "text": "Gen 1 is rated for 24 hours, or 18 with Immersive Audio. Several reviewers call that weak for a flagship. Gen 2 reaches about 30 hours with ANC on and up to 23 with Immersive Audio. SoundGuys notes that 30 hours is only typical for over-ear headphones.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "b:e1",
+        "b:e3",
+        "b:e4"
+      ]
+    },
+    {
+      "heading": "Wired listening",
+      "winner": "b",
+      "text": "Gen 1 has no USB-C audio. It must be powered on to play over the cable, and some owners report low volume or distortion. Gen 2 adds lossless USB-C audio, which about 5 owners value, though one barely heard a difference.",
+      "sources": [
+        "a:e2",
+        "a:o1",
+        "a:o3",
+        "a:o4",
+        "b:e3",
+        "b:o1",
+        "b:o2"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "tie",
+      "text": "Gen 1 earned 5/5 sound scores from What Hi-Fi? and TechRadar. Engadget says Gen 2's sound has improved, while SoundGuys only calls it decent. Owners of both split over the tuning, and both get dinged for a limited EQ.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:o2",
+        "b:e2",
+        "b:e3",
+        "b:e4",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Comfort",
+      "winner": "tie",
+      "text": "SoundGuys gives both 9/10 for comfort. Owners of both models name comfort as a top strength. On the other side, 6 Gen 1 owners mention clamping or slipping, and about 3 Gen 2 owners mention fit problems.",
+      "sources": [
+        "a:e6",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Reliability and connections",
+      "winner": "tie",
+      "text": "Both models draw owner reports of pairing, dropout or multipoint problems. Gen 1 also collects complaints about hiss and ear pads wearing out. Gen 2 owners report popping, hiss and a squeaky hinge, and one Gen 1 owner says the connection issues carried over.",
+      "sources": [
+        "a:o1",
+        "a:o3",
+        "a:o4",
+        "b:e3",
+        "b:o1",
+        "b:o2",
+        "b:o4"
+      ]
+    }
+  ],
+  "bottomLine": "The 2nd Gen wins on battery life and wired audio and gives up nothing important on noise cancelling or comfort. Choose the original only if its sound tuning appeals to you or you find it at a clearly better price.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}
