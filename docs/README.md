@@ -13,4 +13,4 @@ Start with the [project README](../README.md) for what the site is and how to ru
 | [Editor guide](EDITOR-GUIDE.md) | review, edit, approve or reject drafts in /admin, and manage the research queue |
 | [Operations](OPERATIONS.md) | deploy, schedule runs, check links, unpublish a verdict, or fix common problems |
 | [Security](SECURITY.md) | see how secrets, the admin page and the contact form are protected |
-| [Testing](TESTING.md) | run the 22 automated tests and see what each one proves |
+| [Testing](TESTING.md) | run the automated tests and see what they cover |
