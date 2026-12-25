@@ -1,0 +1,6 @@
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.9rem 0; }
+.label { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { position: relative; display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); text-decoration: none; color: var(--ink-soft); font-size: 0.9rem; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip:focus-visible { border-radius: 999px; }

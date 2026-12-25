@@ -4,6 +4,7 @@ import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import Refs from '../components/Refs';
 import CheckPriceButton from '../components/CheckPriceButton';
 import StickyPriceBar from '../components/StickyPriceBar';
+import { ProductUseRanks } from '../components/UseLinks';
 import RelatedReading from '../components/RelatedReading';
 import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
 import { getVerdict, getLegacyTitle, formatDate, scoreBasis, pendingReplacement, redirectFor } from '../lib/verdicts';
@@ -127,6 +128,7 @@ export default function Verdict() {
               <ClaimList items={v.verdict.skipIf} index={index} className={styles.fitList} />
             </div>
           </div>
+          <ProductUseRanks v={v} />
           <p className={styles.evidence}>{evidence}.</p>
           <div className={styles.verdictCta}>
             <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="verdict_box" label="See today's price on Amazon" />
