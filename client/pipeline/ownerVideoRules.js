@@ -4,6 +4,20 @@
 //          read, and the automatic model check (videoModel.js) is skipped.
 // The id is the part after "v=" in the video's address.
 export const OWNER_VIDEO_RULES = {
+  // Bose QuietComfort Ultra Headphones (2nd Gen)
+  B0FDKR293G: {
+    block: [
+      { id: 'EcQgJf9Bits', reason: 'reviews the QuietComfort Headphones Gen 2, a different model' },
+      { id: '0owNz-UCnew', reason: 'Bose’s own controls overview, not an owner review' },
+    ],
+  },
+  // Ninja Crispi Pro
+  B0FLG6D6Z3: {
+    block: [
+      { id: 'VevelZoN6Cg', reason: 'covers the original Crispi too, so its comments mix owners of both' },
+      { id: 'MzQtoZSNtIA', reason: 'compares it with the original Crispi, so its comments mix owners of both' },
+    ],
+  },
   // Instant Vortex Plus 6-quart with ClearCook and OdorErase
   B096N28SZP: {
     block: [
