@@ -171,5 +171,12 @@ export function memoryStore() {
     async listProblems() { return [...this.problemPages.values()]; },
     async publishProblems(p) { this.publishedProblems.set(p.slug, structuredClone(p)); return { where: `memory/${p.slug}` }; },
     async getPublishedProblems(slug) { return this.publishedProblems.get(slug) ?? null; },
+    useFits: new Map(),
+    publishedUseFits: new Map(),
+    async saveUseFit(d) { this.useFits.set(d.id, structuredClone(d)); return d; },
+    async getUseFit(id) { return structuredClone(this.useFits.get(id) ?? null); },
+    async listUseFits() { return [...this.useFits.values()]; },
+    async publishUseFit(f) { this.publishedUseFits.set(f.type, structuredClone(f)); return { where: `memory/${f.type}` }; },
+    async getPublishedUseFit(type) { return this.publishedUseFits.get(type) ?? null; },
   };
 }

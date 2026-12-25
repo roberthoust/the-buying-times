@@ -74,6 +74,9 @@
     },
     "api/cron/indexnow.js": {
       "includeFiles": "src/data/**"
+    },
+    "api/admin/best-uses.js": {
+      "includeFiles": "src/data/finder.json"
     }
   },
   "crons": [

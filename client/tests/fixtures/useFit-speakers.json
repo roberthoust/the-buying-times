@@ -1,0 +1,540 @@
+{
+  "type": "speakers",
+  "generated": "2026-12-17",
+  "verdicts": {
+    "jbl-charge-5": "2026-12-16",
+    "jbl-flip-6": "2026-12-16",
+    "yamaha-hs8": "2026-12-16"
+  },
+  "uses": {
+    "outdoor": [
+      {
+        "slug": "jbl-charge-5",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "It carries an IP67 dust and water rating, and Tom's Guide reports it kept playing after being dunked in a sink.",
+            "sources": [
+              "e1",
+              "e3",
+              "e5",
+              "s1"
+            ]
+          },
+          {
+            "text": "About 7 owners call the build tough and report it surviving drops, rain and shower use.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4"
+            ]
+          },
+          {
+            "text": "Its USB-A power bank can top up a phone away from an outlet.",
+            "sources": [
+              "e3",
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Owners raise charging gripes, including an exposed port and a caution not to charge it while wet.",
+          "sources": [
+            "o3",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "jbl-flip-6",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "It is rated IP67, and SoundGuys' unit survived drops onto pavement and dunks in fresh water, with sand kept out from behind the grille.",
+            "sources": [
+              "s1",
+              "e4"
+            ]
+          },
+          {
+            "text": "Its compact size suits travel, and one owner chose it for beach use for its water and dust resistance.",
+            "sources": [
+              "o1",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys found the logo scratches easily and the bumpers scuff, and it cannot charge a phone.",
+          "sources": [
+            "e4",
+            "e1",
+            "e2"
+          ]
+        }
+      },
+      {
+        "slug": "yamaha-hs8",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "Higher Hz calls the speakers heavy and unsuited to mobile setups.",
+            "sources": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Reviewers say it needs a fixed setup in a treated room with careful placement.",
+            "sources": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "No source supports any outdoor use; the evidence points to a fixed studio monitor.",
+          "sources": [
+            "e1",
+            "e2"
+          ]
+        }
+      }
+    ],
+    "party": [
+      {
+        "slug": "jbl-charge-5",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "Experts recommend it for full, loud, room-filling sound from a speaker carried in one hand.",
+            "sources": [
+              "e1",
+              "e2",
+              "e5",
+              "s1"
+            ]
+          },
+          {
+            "text": "About 4 owners say it gets louder than the Flip line, and owners praise its punchy bass.",
+            "sources": [
+              "o1",
+              "o3",
+              "o5",
+              "o6"
+            ]
+          },
+          {
+            "text": "PartyBoost lets it link with newer JBL speakers.",
+            "sources": [
+              "e1",
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Sources disagree on top-volume clarity: TechHive hears no distortion, while TechRadar hears it above about 60% and Tom's Guide at its roughly 94 dB maximum.",
+          "sources": [
+            "s1",
+            "e2",
+            "e1"
+          ]
+        }
+      },
+      {
+        "slug": "jbl-flip-6",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Tom's Guide says it plays far louder than its size suggests.",
+            "sources": [
+              "e1"
+            ]
+          },
+          {
+            "text": "PartyBoost set up smoothly with a Flip 5 in Reviewed's testing.",
+            "sources": [
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys says it suits a patio party rather than a packed room, one owner finds it not loud enough for a party, and treble gets harsh at high volume.",
+          "sources": [
+            "e4",
+            "o5",
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      },
+      {
+        "slug": "yamaha-hs8",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "One reviewer calls it heavy and unsuited to mobile setups, so it is not a speaker to carry around.",
+            "sources": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Distortion data shows it well controlled at 86 dB but unacceptable by 96 dB.",
+            "sources": [
+              "e6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "MusicProductionWiki says it is not a warm, enjoyable listening speaker and can be tiring over long sessions.",
+          "sources": [
+            "e3"
+          ]
+        }
+      }
+    ],
+    "battery": [
+      {
+        "slug": "jbl-charge-5",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "TechRadar and SoundGuys reached about 20 hours at about 50% volume, and TechHive's experience matched the rating.",
+            "sources": [
+              "e2",
+              "e3",
+              "s1"
+            ]
+          },
+          {
+            "text": "About 10 owners report long battery life, one citing a full workday at about 40% volume.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 7 owners report only roughly 2 to 7 hours at high volume or when paired, and a full recharge takes about 4 hours.",
+          "sources": [
+            "o2",
+            "o5",
+            "e5",
+            "s1"
+          ]
+        }
+      },
+      {
+        "slug": "jbl-flip-6",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "TechRadar found the 12-hour claim accurate, and one owner reports close to 20 hours at around 30% volume.",
+            "sources": [
+              "e3",
+              "s1",
+              "o4"
+            ]
+          },
+          {
+            "text": "A full USB-C recharge took 2.5 hours.",
+            "sources": [
+              "e1",
+              "s1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys measured 9 hours 25 minutes, and one owner got about 5 hours at 70-80% volume with bass maxed.",
+          "sources": [
+            "e4",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "yamaha-hs8",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "The brief describes a fixed studio monitor with a listed mains power consumption, and no source mentions battery operation.",
+            "sources": [
+              "s1",
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Evidence on battery use is absent, and reviewers describe it as suited only to a fixed setup.",
+          "sources": [
+            "e1",
+            "e2"
+          ]
+        }
+      }
+    ],
+    "small": [
+      {
+        "slug": "jbl-charge-5",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "Tom's Guide says it delivers \"very good sound for a speaker its size,\" and T3 hears punchy bass with crisp highs.",
+            "sources": [
+              "e1",
+              "e5"
+            ]
+          },
+          {
+            "text": "About 15 owners praise clear, well-separated audio that impresses for the size.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "T3 says vocals sometimes lose out to the bass, though Tom's Guide lists full vocals as a strength.",
+          "sources": [
+            "e5",
+            "e1"
+          ]
+        }
+      },
+      {
+        "slug": "jbl-flip-6",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "What Hi-Fi found it clearer and more precise than the Flip 5, and TechRadar calls it well balanced.",
+            "sources": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Owners praise balanced, pleasant sound, and one preferred its balance over the Charge 5.",
+            "sources": [
+              "o1",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys says it is weak at separating instruments, and two former Flip 5 owners find it less full in the bass.",
+          "sources": [
+            "e4",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "yamaha-hs8",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "It is a large monitor with an 8-inch woofer, and Sonicmetric says its size may be too much for very small rooms.",
+            "sources": [
+              "s1",
+              "e4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Its size and weight make it the opposite of a small speaker.",
+          "sources": [
+            "s1",
+            "e1"
+          ]
+        }
+      }
+    ],
+    "stereo": [
+      {
+        "slug": "jbl-charge-5",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "About 9 owners say pairing works well, both as stereo pairs and with Flip 5 or Flip 6 units via PartyBoost.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o6"
+            ]
+          },
+          {
+            "text": "PartyBoost links it with newer JBL speakers.",
+            "sources": [
+              "e1",
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "PartyBoost did not link with a Charge 4 in Tom's Guide's testing, owners report PartyBoost bugs, and battery drops faster when paired.",
+          "sources": [
+            "e1",
+            "o3",
+            "o5",
+            "o6",
+            "o2"
+          ]
+        }
+      },
+      {
+        "slug": "jbl-flip-6",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "Three owners running two Flip 6 units in stereo say it makes a noticeable difference.",
+            "sources": [
+              "o4"
+            ]
+          },
+          {
+            "text": "Reviewed set up PartyBoost with a Flip 5 smoothly.",
+            "sources": [
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "True stereo pairing works only with another Flip 6, not an older Flip 5.",
+          "sources": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        }
+      },
+      {
+        "slug": "yamaha-hs8",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "It connects over balanced XLR and PHONE inputs, so pairing means a wired setup with an audio interface rather than wireless linking.",
+            "sources": [
+              "s1",
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Evidence on pairing is thin; no source discusses it, and the speaker has no app or wireless features.",
+          "sources": [
+            "e2",
+            "e6"
+          ]
+        }
+      }
+    ],
+    "studio": [
+      {
+        "slug": "jbl-charge-5",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "It has no 3.5mm aux input, which several reviewers list as a con.",
+            "sources": [
+              "e2",
+              "e3",
+              "e5",
+              "s1"
+            ]
+          },
+          {
+            "text": "Its tuning favours strong bass, which T3 says can overshadow vocals.",
+            "sources": [
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "No source supports using it for mixing or recording.",
+          "sources": [
+            "e3",
+            "e5"
+          ]
+        }
+      },
+      {
+        "slug": "jbl-flip-6",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "It has no aux input and supports only the SBC codec.",
+            "sources": [
+              "e1",
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "text": "What Hi-Fi found the app's bass slider did little.",
+            "sources": [
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "No source supports using it for desk mixing or recording.",
+          "sources": [
+            "e2",
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "yamaha-hs8",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "Sonicmetric reports mixes that sound good on it tend to translate elsewhere, and Perfectacoustic calls it suitable for professional mixing and recording.",
+            "sources": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "MusicProductionWiki says its forward midrange exposes mix problems rather than flattering them.",
+            "sources": [
+              "e3"
+            ]
+          },
+          {
+            "text": "It offers balanced XLR inputs plus level, high trim and room control switches.",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Reviewers say it needs a fairly large, treated room, and its tonal balance is disputed, with Higher Hz hearing overhyped highs and advising against it as a primary reference.",
+          "sources": [
+            "e2",
+            "e3",
+            "e4",
+            "e1",
+            "e6"
+          ]
+        }
+      }
+    ]
+  }
+}

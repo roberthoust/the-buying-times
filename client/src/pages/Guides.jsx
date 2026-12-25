@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { getBestGuides } from '../lib/best';
+import { getBestUsePages } from '../lib/bestUsePages';
+import { categoryOf, subcategoryName } from '../lib/site';
 import { absoluteUrl } from '../lib/site';
 import styles from './Guides.module.css';
 
@@ -40,6 +42,20 @@ export default function Guides() {
           </li>
         ))}
       </ul>
+      {getBestUsePages().length > 0 && (
+        <section aria-labelledby="by-use" className={styles.byUse}>
+          <h2 id="by-use">By use</h2>
+          <p className="muted">Picks for one job, from verdicts that list it under &ldquo;Best for&rdquo;. A page appears once three of our verdicts fit.</p>
+          <ul className={styles.useList}>
+            {getBestUsePages().map((p) => (
+              <li key={p.slug}>
+                <Link to={`/best/${p.slug}`}>Best {(subcategoryName(categoryOf(p.type), p.type) || p.type).toLowerCase()} for {p.for}</Link>
+                <span className="muted"> · {p.picks.length} picks</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

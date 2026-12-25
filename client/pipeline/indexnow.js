@@ -13,13 +13,15 @@ const ENDPOINT = 'https://api.indexnow.org/indexnow';
 // Verdict pages approved or updated in the last `days` days (by their
 // "updated" date), plus the pages that list them, and "common problems"
 // pages approved or updated in the same window.
-export function recentUrls(verdicts, { now = new Date(), days = 2, problems = [] } = {}) {
+// "Best X for a use" pages are sent when one of their picks is fresh.
+export function recentUrls(verdicts, { now = new Date(), days = 2, problems = [], usePages = [] } = {}) {
   const since = new Date(now.getTime() - days * 864e5).toISOString().slice(0, 10);
   const isFresh = (x) => x.slug && (x.updated || x.published || '') >= since;
   const fresh = verdicts.filter(isFresh);
   const freshProblems = problems.filter(isFresh).map((p) => `${SITE_URL}/problems/${p.slug}`);
-  if (!fresh.length) return freshProblems;
-  return [...fresh.map((v) => `${SITE_URL}/reviews/${v.slug}`), `${SITE_URL}/reviews`, `${SITE_URL}/`, ...freshProblems];
+  const freshUses = usePages.filter((p) => p.picks.some((x) => isFresh(x.v)) || (p.rankedOn || '') >= since).map((p) => `${SITE_URL}/best/${p.slug}`);
+  if (!fresh.length) return [...freshProblems, ...freshUses];
+  return [...fresh.map((v) => `${SITE_URL}/reviews/${v.slug}`), `${SITE_URL}/reviews`, `${SITE_URL}/`, ...freshProblems, ...freshUses];
 }
 
 export async function submitUrls(urls, { fetchImpl = fetch, key = INDEXNOW_KEY } = {}) {

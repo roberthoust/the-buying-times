@@ -58,6 +58,17 @@ The writer only sees the two verdicts' own claims, specs and sources. Every reas
 
 The draft waits in `/admin` under **Problem pages**. Approving checks everything again against the verdict live at that moment and commits `client/src/data/problems/<verdict-slug>.json`. The build check (`npm run check:verdicts`) re-checks that the verdict is live and every citation exists; counts and numbers are checked on approval only, so a later verdict update can't stop the site from building.
 
+## Best-for rankings ("best for a use" pages and the product finder)
+
+`npm run best-uses -- <type>` (or `--all`) rates how well each reviewed product of a type fits each use on that type's fixed list in `client/src/data/finder.json` (`client/pipeline/bestUses.js`). One Claude Opus call per type reads the research in every published verdict of that type (expert points, owner praise, complaints and problems over time, disagreements, specs, "Best for" and "Skip if", with their source ids). There are no web searches.
+
+- **Per product and use**: a fit rating from 1 to 5, 1 to 3 reasons and one weak spot for that use. Each one cites that product's own source ids. The prompt tells it to judge the use, not the overall score, and not to rate above 3 when the evidence about a use is thin.
+- **Checked in code** (`rankingProblems` in `client/src/lib/useFitSchema.js`): every product and use is rated, every citation is a source of that product's verdict, no number that isn't in that verdict, no first-person or testing claim.
+- **Draft, approved as a whole** in `/admin` under **Best-for pages**. There is no reordering: the order comes from the ratings. Approval checks again against the verdicts live now and goes out with the next put-live as `client/src/data/useFit/<type>.json`.
+- **How the site uses it**: products rated 3 or more are a type's picks for a use, ranked by rating, then overall score. A use gets a page at `/best/<type>-for-<page>` once it has 3 picks. Products rated 1 or 2 are listed below as "Not the best choice". The finder shows the best fits first.
+- **Budget**: the script estimates each call before making it and stops before passing $1 for the run (`--max-usd` changes it; `--dry-run` only prints the estimates). The first run, on 2026-12-17, cost $0.74: headphones $0.45, air fryers $0.15, speakers $0.14.
+- **Run it again after a verdict of that type is published or updated.** A ranking only covers the verdicts it was written from. `npm run check:verdicts` names the rankings that are out of date.
+
 ## Cost
 
 Every Claude and Gemini call is logged with its tokens and price (`client/pipeline/cost.js`). The total and per-step costs are saved on the draft and shown in `/admin`.

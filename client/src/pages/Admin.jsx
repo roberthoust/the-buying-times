@@ -11,6 +11,8 @@ import ComparisonsTab from './admin/ComparisonsTab.jsx';
 import { useComparisons } from './admin/useComparisons.js';
 import ProblemsTab from './admin/ProblemsTab.jsx';
 import { useProblems } from './admin/useProblems.js';
+import { useBestUses } from './admin/useBestUses.js';
+import BestUsesTab from './admin/BestUsesTab';
 import { PutLiveContext, usePutLive, usePutLiveState } from './admin/usePutLive.js';
 import PutLiveBar from './admin/PutLiveBar';
 
@@ -911,6 +913,7 @@ function Admin() {
   const queue = useQueue();
   const comparisons = useComparisons(signedIn);
   const problemPages = useProblems(signedIn);
+  const rankings = useBestUses(signedIn);
   const putLive = usePutLive(signedIn);
   const refreshWaiting = putLive.refresh;
 
@@ -947,6 +950,7 @@ function Admin() {
     queue: (queue.items || []).filter((q) => q.status === 'queued' || q.status === 'running').length,
     comparisons: (comparisons.items || []).filter((d) => d.status === 'pending').length,
     problems: (problemPages.items || []).filter((d) => d.status === 'pending').length,
+    bestuses: (rankings.items || []).filter((d) => d.status === 'pending').length,
   };
   const shown = drafts.filter((d) => bucketOf(d) === tab);
 
@@ -969,7 +973,7 @@ function Admin() {
             <button type="button" className={styles.quiet} onClick={signOut}>Sign out</button>
           </header>
           {error && <p className={styles.error}>{error}</p>}
-          <PutLiveBar state={putLive} onDone={() => Promise.all([refresh(), comparisons.refresh(), problemPages.refresh()])} />
+          <PutLiveBar state={putLive} onDone={() => Promise.all([refresh(), comparisons.refresh(), problemPages.refresh(), rankings.refresh()])} />
 
           {selected ? (
             <DraftPage key={selected} id={selected} onBack={() => setSelected(null)} onChanged={refresh} onOpen={setSelected} />
@@ -999,6 +1003,7 @@ function Admin() {
               {tab === 'queue' && <QueueTab queue={queue} />}
               {tab === 'comparisons' && <ComparisonsTab comparisons={comparisons} />}
               {tab === 'problems' && <ProblemsTab problems={problemPages} />}
+              {tab === 'bestuses' && <BestUsesTab rankings={rankings} />}
             </>
           )}
         </PutLiveContext.Provider>
