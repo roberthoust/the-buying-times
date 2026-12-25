@@ -1,0 +1,173 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones-2nd-gen-vs-sony-wh-1000xm6",
+  "a": "bose-quietcomfort-ultra-headphones-2nd-gen",
+  "b": "sony-wh-1000xm6",
+  "headline": "Bose QuietComfort Ultra Headphones (2nd Gen) vs Sony WH-1000XM6",
+  "summary": "Both are top-tier noise cancellers, and reviewers disagree on which one leads. The Bose is the comfort pick and offers lossless USB-C audio. The Sony gets better expert scores for sound and lasted longer than its claim in testing, but its snug ear cups are a frequent owner complaint.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You wear headphones for hours. Tom's Guide and TechRadar call the Bose very comfortable, SoundGuys rates its comfort 9/10, and several owners who compared it with the Sony XM6 or AirPods Max preferred the Bose.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4"
+      ]
+    },
+    {
+      "text": "You want noise cancelling that every reviewer praises. Tom's Guide's reviewer wrote, \"I've never experienced ANC this good,\" and Engadget says it beats Sony and Sennheiser rivals.",
+      "sources": [
+        "a:e1",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You want lossless audio over a USB-C cable. The Sony does not support USB audio.",
+      "sources": [
+        "a:e3",
+        "a:o1",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You go by overall test scores. TechGearLab ranks the Bose higher than the Sony, 88 to 83.",
+      "sources": [
+        "b:e6"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You put sound first. What Hi-Fi? calls it the best-sounding Sony flagship so far, and SoundGuys gives its audio 4.8/5. SoundGuys calls the Bose sound decent.",
+      "sources": [
+        "b:e3",
+        "b:e4",
+        "a:e3"
+      ]
+    },
+    {
+      "text": "You want battery life that beat the claim in testing. SoundGuys measured just over 37 hours with ANC on, and Tom's Guide got about 3 hours of playback from a 3-minute charge.",
+      "sources": [
+        "b:e1",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You want LDAC and LC3 codecs, plus multipoint for switching between devices.",
+      "sources": [
+        "b:e1",
+        "b:e4",
+        "b:e5",
+        "b:s1"
+      ]
+    },
+    {
+      "text": "You want a compact magnetic case for travel. About seven owners like the case and the folding design. The Bose folds too.",
+      "sources": [
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o5",
+        "b:o6",
+        "a:o1"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Both are near the top, and the sources disagree on the order. Engadget says the Bose beats Sony rivals. TechGearLab gives the Sony 9.5, the best of the models it compared. SoundGuys scores both 8.7/10.",
+      "sources": [
+        "a:e3",
+        "a:e4",
+        "b:e4",
+        "b:e6"
+      ]
+    },
+    {
+      "heading": "Comfort",
+      "winner": "a",
+      "text": "The Bose wins clearly. Three of its reviewers rate it very comfortable, and comfort is the most consistent praise from its owners, though about three mention fit problems. The Sony splits reviewers. TechGearLab says \"don't expect top-tier comfort,\" and about 14 owners complain of shallow ear cups, pressure or pain, while about six find it light and comfortable.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:o1",
+        "a:o2",
+        "a:o4",
+        "b:e4",
+        "b:e6",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o5",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "b",
+      "text": "The Sony gets the stronger expert scores, including 4.8/5 from SoundGuys. TechRadar calls the Bose energetic and balanced, but SoundGuys calls it only decent. Owners are less sure: several who compared the two found the Bose clearer, and about six Sony owners find the bass lacking or the sound dull. About seven Bose owners dislike its default tuning.",
+      "sources": [
+        "b:e3",
+        "b:e4",
+        "a:e2",
+        "a:e3",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "b:o2",
+        "b:o5",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "b",
+      "text": "Both are rated at about 30 hours with ANC on, but SoundGuys measured over 37 hours on the Sony. SoundGuys calls the Bose's 30 hours typical for over-ear headphones, and Immersive Audio with ANC drops it to about 23. With ANC off, the Bose is listed at up to 45 hours and the Sony at up to 40.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:s1",
+        "b:e4"
+      ]
+    },
+    {
+      "heading": "Features and connectivity",
+      "winner": "tie",
+      "text": "The Sony lists multipoint and the LDAC and LC3 codecs. The Bose offers lossless USB-C audio, which the Sony lacks. Our Bose sources don't cover its codecs or multipoint, so check those if they matter to you. Neither has a water resistance rating. Reviewers fault the Bose for its limited EQ and the Sony for needing the app to turn ANC fully off.",
+      "sources": [
+        "b:s1",
+        "b:e2",
+        "b:e4",
+        "b:e5",
+        "a:e3",
+        "a:o4"
+      ]
+    },
+    {
+      "heading": "Reliability reports",
+      "winner": "tie",
+      "text": "Owners are lukewarm on both: 45% of 110 owner opinions are positive for the Bose and about 36% of 118 for the Sony. About eight Bose owners report pairing, app or dropout trouble, about six hear popping, and three report hiss or loud noise. About six Sony owners report connection or software bugs, and about four report the headband arms or hinge area cracking within roughly 4 to 7 months. All of this comes from YouTube videos and comments.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "b:o1",
+        "b:o6"
+      ]
+    }
+  ],
+  "bottomLine": "Pick the Bose if you wear headphones for hours or want wired lossless audio. Pick the Sony if a snug fit doesn't bother you and you want the sound experts score higher, plus longer measured battery life with ANC on.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}
