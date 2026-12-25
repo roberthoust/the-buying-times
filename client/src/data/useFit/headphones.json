@@ -1,0 +1,1418 @@
+{
+  "type": "headphones",
+  "generated": "2026-12-17",
+  "verdicts": {
+    "anker-soundcore-space-one": "2026-12-17",
+    "audio-technica-ath-m50x": "2026-12-16",
+    "bose-quietcomfort-headphones-2023": "2026-12-17",
+    "bose-quietcomfort-ultra-headphones": "2026-12-16",
+    "sony-wh-1000xm5": "2026-12-17",
+    "sony-wh-1000xm6": "2026-12-17"
+  },
+  "uses": {
+    "travel": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Tom's Guide and TechRadar list the long battery life as a strength, and owners agree.",
+            "sources": [
+              "e1",
+              "e2",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          },
+          {
+            "text": "Six owners call the ANC good for the money, and one says the folding design helps portability.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechGearLab lists poor ANC as a con, and Tom's Guide found that wind noise reduction did little.",
+          "sources": [
+            "e3",
+            "e1"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "SoundGuys measures no isolation in the lows, and The Audio Magazine advises against it where high isolation is needed.",
+            "sources": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "It is wired, with no in-line mic or on-cup controls.",
+            "sources": [
+              "e2",
+              "o1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "The foldable design is easy to carry, but sources say the isolation is too weak for travel.",
+          "sources": [
+            "e5",
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "TechRadar and SoundGuys highlight its portability, and HeadphoneCheck notes the compact design.",
+            "sources": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Tom's Guide calls the ANC outstanding, and TechRadar calls it great.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechRadar calls the battery life below average, and there is no water resistance.",
+          "sources": [
+            "e2"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "SoundGuys measured bus, train and plane noise cut by about 87%.",
+            "sources": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Every expert review rates its noise cancelling at or near the best in class.",
+            "sources": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Experts praise the folding design, and owners like the compact case.",
+            "sources": [
+              "e2",
+              "e3",
+              "o2",
+              "o3",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 8 owners hear thumping or distortion while walking or on bumpy rides.",
+          "sources": [
+            "o1",
+            "o2",
+            "o3",
+            "o6"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "Experts and owners back it for commuters and flyers who want strong noise cancelling with little effort.",
+            "sources": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "o1",
+              "o3"
+            ]
+          },
+          {
+            "text": "8 owners praise the battery life, including on long flights.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "It folds flat but not smaller, and 9 owners say the large case hurts portability.",
+          "sources": [
+            "e1",
+            "o1",
+            "o2",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "TechRadar calls the ANC class-leading, and TechGearLab rates it best among the models it compared.",
+            "sources": [
+              "e2",
+              "e6"
+            ]
+          },
+          {
+            "text": "TechRadar welcomes the return of the folding design, and owners like the compact magnetic case.",
+            "sources": [
+              "e2",
+              "o1",
+              "o2",
+              "o3",
+              "o5",
+              "o6"
+            ]
+          },
+          {
+            "text": "Owners call the noise cancellation excellent on flights and commutes.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o5",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Many owners report shallow cups that become painful, which matters on long trips.",
+          "sources": [
+            "o1",
+            "o5",
+            "o6"
+          ]
+        }
+      }
+    ],
+    "noise": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Tom's Guide found that the adaptive mode largely blocks low and mid frequencies, and TechRadar calls the ANC good.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Six owners rate the ANC good or very good for the money.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechGearLab disagrees with the other reviews and lists poor ANC as a con.",
+          "sources": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "SoundGuys measures no isolation in the lows.",
+            "sources": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The Audio Magazine advises against it for loud sources or where very high isolation is needed.",
+            "sources": [
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "It relies on passive isolation, which reviewers find weak.",
+          "sources": [
+            "e4",
+            "e5"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "Tom's Guide calls the ANC outstanding, and TechRadar and HeadphoneCheck rate it highly.",
+            "sources": [
+              "e1",
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "text": "Four owners describe the noise cancelling as strong.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys scores the ANC below average in its lab section, and three owners found it underwhelming.",
+          "sources": [
+            "e3",
+            "o1",
+            "o2"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "Tom's Guide called it Bose's best-ever ANC, and TechRadar and What Hi-Fi? rate it best-in-class or exceptional.",
+            "sources": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "About 13 owners single out the noise cancelling, and many call it the best they have used.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 8 owners hear hiss in quiet places, and three report pressure or headaches from the ANC.",
+          "sources": [
+            "o1",
+            "o2",
+            "o3",
+            "o6",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "PC Gamer calls it the best noise cancelling it has heard, and TechRadar calls it excellent.",
+            "sources": [
+              "e4",
+              "e2"
+            ]
+          },
+          {
+            "text": "Noise cancelling is the owners' most praised feature, and several XM4 upgraders call the XM5 quieter.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "What Hi-Fi? says the Bose QC Ultra blocks more noise, and owners dislike that the adaptive system has no manual strength setting.",
+          "sources": [
+            "e1",
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "TechRadar finds it slightly better than the Bose QC Ultra, and TechGearLab rates it best among the models it compared.",
+            "sources": [
+              "e2",
+              "e6"
+            ]
+          },
+          {
+            "text": "SoundGuys scores it 8.7/10, and owners call it excellent on flights.",
+            "sources": [
+              "e4",
+              "o1",
+              "o2",
+              "o3",
+              "o5",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "In Tom's Guide's airplane-noise test, noise was audible over music at higher levels, and one owner says the ANC still gets stuck.",
+          "sources": [
+            "e1",
+            "o6"
+          ]
+        }
+      }
+    ],
+    "comfort": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Five owners find them comfortable and lightweight.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechGearLab rated comfortable listening time at 6 hours, and two owners say the cushions trap heat.",
+          "sources": [
+            "e3",
+            "o1"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "About 10 owners say the shallow earcups press on their ears and hurt after one to two hours.",
+            "sources": [
+              "o1",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          },
+          {
+            "text": "About 6 owners report strong clamping and thin headband padding.",
+            "sources": [
+              "o3",
+              "o5",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 13 owners report the pads and headband peeling over time.",
+          "sources": [
+            "o1",
+            "o3",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "All four expert reviews praise the comfort, and SoundGuys scores it 9/10.",
+            "sources": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Two owners find them comfortable for hours.",
+            "sources": [
+              "o2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Four owners report fit issues, including too much clamping and warm ear cups.",
+          "sources": [
+            "o1",
+            "o2",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? gives comfort 5/5, and TechRadar scores the design 5/5.",
+            "sources": [
+              "e3",
+              "e2"
+            ]
+          },
+          {
+            "text": "About 16 owners call them light and comfortable for long sessions.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 9 owners found them tight or pressing on their ears, and some returned them.",
+          "sources": [
+            "o1",
+            "o2",
+            "o3",
+            "o6"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? rates comfort 5/5, and PC Gamer calls them very comfortable.",
+            "sources": [
+              "e1",
+              "e4"
+            ]
+          },
+          {
+            "text": "15 owners find them light and comfortable for long sessions.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "14 owners report shallow cups, warm ears or headband pressure, and some say heat sets in after 30 to 60 minutes.",
+          "sources": [
+            "o1",
+            "o2",
+            "o3",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "SoundGuys calls comfort its main complaint, and TechGearLab and Laptop Mag flag middling comfort or snug cups.",
+            "sources": [
+              "e4",
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "Comfort is the top owner complaint: about 14 owners describe shallow cups and pain.",
+            "sources": [
+              "o1",
+              "o5",
+              "o6"
+            ]
+          },
+          {
+            "text": "Tom's Guide, TechRadar and What Hi-Fi? disagree and praise the comfort.",
+            "sources": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About four owners say the sealed cups get warm and make their ears sweat.",
+          "sources": [
+            "o1",
+            "o6"
+          ]
+        }
+      }
+    ],
+    "sound": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "TechRadar calls the sound strong for the price, though it needs EQ tweaks to sound its best.",
+            "sources": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Eight owners say tuning with the app EQ, HearID or LDAC improves the sound a lot.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechGearLab was underwhelmed by the mids and highs, and six owners call the out-of-box sound mediocre.",
+          "sources": [
+            "e3",
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? praises the detail, separation and smooth treble.",
+            "sources": [
+              "e3"
+            ]
+          },
+          {
+            "text": "TechRadar finds the tuning lively, and about 10 owners call it fun, punchy or clear.",
+            "sources": [
+              "e2",
+              "o1",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Sources disagree on the bass, from too little to exaggerated, and TechRadar hears brighter upper mids.",
+          "sources": [
+            "e3",
+            "e4",
+            "o4",
+            "o5",
+            "e2"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Tom's Guide likes the updated sound profile, and SoundGuys scores audio quality 4.8/5.",
+            "sources": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "Four owners rate the sound highly.",
+            "sources": [
+              "o2",
+              "o4",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys and TechRadar flag limited EQ, codecs stop at SBC and AAC, and seven owners dislike the sound for differing reasons.",
+          "sources": [
+            "e3",
+            "e2",
+            "e4",
+            "o1",
+            "o2",
+            "o3",
+            "o6"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "TechRadar and What Hi-Fi? give it top marks for detail, rich bass and punchy dynamics.",
+            "sources": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "About 13 owners like the clarity, detail and bass.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Tom's Guide needed EQ tweaks, and owners split on the bass and want a more flexible EQ.",
+          "sources": [
+            "e1",
+            "o1",
+            "o2",
+            "o3",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? gives sound 5/5 and praises the punchy, precise bass.",
+            "sources": [
+              "e1"
+            ]
+          },
+          {
+            "text": "11 owners like the sound, some especially with LDAC.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys finds the midrange recessed, TechRadar says rivals sound better, and 11 owners find the sound muddy.",
+          "sources": [
+            "e3",
+            "e2",
+            "o1",
+            "o3",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? calls it the best-sounding Sony flagship so far.",
+            "sources": [
+              "e3"
+            ]
+          },
+          {
+            "text": "SoundGuys gives audio 4.8/5, and TechRadar gives it 4.5/5.",
+            "sources": [
+              "e4",
+              "e2"
+            ]
+          },
+          {
+            "text": "About nine owners call the sound detailed and engaging.",
+            "sources": [
+              "o1",
+              "o2",
+              "o4",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Tom's Guide finds the soundstage narrow, and about six owners find the bass lacking.",
+          "sources": [
+            "e1",
+            "o2",
+            "o5",
+            "o6"
+          ]
+        }
+      }
+    ],
+    "calls": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "Tom's Guide lists weak call quality as a con.",
+            "sources": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Most owners who comment find the mic underwhelming, especially muffled with ANC on.",
+            "sources": [
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Only one owner finds the mic decent at blocking background noise.",
+          "sources": [
+            "o2",
+            "o3",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "It has no in-line mic.",
+            "sources": [
+              "e2",
+              "o1"
+            ]
+          },
+          {
+            "text": "One owner notes there is no mic at all.",
+            "sources": [
+              "o1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Without a built-in mic, it does not suit call-heavy use.",
+          "sources": [
+            "e2",
+            "o1"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "It has a built-in microphone and supports the HFP and HSP call profiles.",
+            "sources": [
+              "s1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "The expert and owner research does not assess call quality, so the evidence is thin.",
+          "sources": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? rates call quality 4/5.",
+            "sources": [
+              "e3"
+            ]
+          },
+          {
+            "text": "One owner found calls clear.",
+            "sources": [
+              "o2",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "What Hi-Fi? found the Sony WH-1000XM5 clearer, and about 4 owners say background noise gets through.",
+          "sources": [
+            "e3",
+            "o2",
+            "o6"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? praises call quality even in wind, and PC Gamer's callers heard its reviewer clearly near noisy roads.",
+            "sources": [
+              "e1",
+              "e4"
+            ]
+          },
+          {
+            "text": "SoundGuys lists the mic as a pro, and 8 owners call it a clear step up for work meetings.",
+            "sources": [
+              "e3",
+              "o1",
+              "o2",
+              "o3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Owners report glitches such as Bluetooth dropouts and random pausing.",
+          "sources": [
+            "o2",
+            "o3",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "What Hi-Fi? calls call quality class-leading, and SoundGuys rates the mic excellent.",
+            "sources": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "TechGearLab scores calls 8.8.",
+            "sources": [
+              "e6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Laptop Mag calls the mic middling, and three owners report muffled calls or background noise reaching callers.",
+          "sources": [
+            "e5",
+            "o1",
+            "o6"
+          ]
+        }
+      }
+    ],
+    "devices": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "It supports multipoint and LDAC.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "One six-month owner found the multi-device connection buggy at first, and two owners say pairing can take several attempts.",
+          "sources": [
+            "o2",
+            "o3"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "It is a wired headphone with no wireless option.",
+            "sources": [
+              "e2",
+              "o1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Switching devices means moving the cable, though owners say it is easy to drive from a phone or laptop.",
+          "sources": [
+            "o1",
+            "o4",
+            "o3"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "One owner praised the Bluetooth multipoint connection.",
+            "sources": [
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "The evidence is thin, and three owners report audio cutting out or connection problems within months.",
+          "sources": [
+            "o2",
+            "o4",
+            "o6"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "It supports multipoint, and three owners praise seamless switching between laptop and phone.",
+            "sources": [
+              "e2",
+              "o2"
+            ]
+          },
+          {
+            "text": "SoundGuys scores connectivity 9.5.",
+            "sources": [
+              "e4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 9 owners report Bluetooth or pairing problems, and a firmware update removed the button for cycling paired devices.",
+          "sources": [
+            "o2",
+            "o3",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "SoundGuys praises the two-device connection, and multipoint is listed in the specs.",
+            "sources": [
+              "e3",
+              "s1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "What Hi-Fi? notes that LDAC and multipoint can't be used together, and owners report app crashes when switching devices.",
+          "sources": [
+            "e1",
+            "o2",
+            "o3",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "It supports multipoint along with the LDAC and LC3 codecs.",
+            "sources": [
+              "e1",
+              "e4",
+              "e5",
+              "s1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About six owners report bugs, including multipoint freezing and random disconnects.",
+          "sources": [
+            "o1",
+            "o6"
+          ]
+        }
+      }
+    ],
+    "studio": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "No source assesses studio use, and reviewers say the sound needs EQ and lacks clarity in the mids and highs.",
+            "sources": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Single owners report Bluetooth latency with video and a wired mic that fails with a PS5 controller.",
+          "sources": [
+            "o1",
+            "o2"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "Experts and owners back it for home recording and tracking.",
+            "sources": [
+              "e4",
+              "e5",
+              "o3",
+              "o5",
+              "o4"
+            ]
+          },
+          {
+            "text": "About 8 owners use it for recording vocals, guitar and drums, dialogue monitoring and DJing.",
+            "sources": [
+              "o3",
+              "o5",
+              "o4"
+            ]
+          },
+          {
+            "text": "The Audio Magazine calls it a studio workhorse with a sensible tonal balance.",
+            "sources": [
+              "e5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechRadar warns it is not a neutral studio monitor, and some owners find the bass exaggerated for mixing.",
+          "sources": [
+            "e2",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "No source assesses studio use, the ANC can't be turned off, and HeadphoneCheck notes that SBC and AAC are the only codecs.",
+            "sources": [
+              "e1",
+              "e4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "One owner returned them because the ANC can't be switched off.",
+          "sources": [
+            "o1"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "TechRadar and What Hi-Fi? fault the lack of USB-C audio.",
+            "sources": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "About 5 owners dislike that wired listening needs the headphones powered on, and three report low volume or distortion on the cable.",
+            "sources": [
+              "o1",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Studio evidence is thin, and SoundGuys flags channel-matching issues.",
+          "sources": [
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "SoundGuys measured a recessed midrange with boosted bass and treble.",
+            "sources": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Owners note there is no USB-C audio and that Bluetooth latency is a problem.",
+            "sources": [
+              "o2",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "PC Gamer found it good for gaming over a wired cable, but no source assesses recording or mixing.",
+          "sources": [
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "It does not support USB audio, so wired lossless listening over USB-C is not possible.",
+            "sources": [
+              "e4",
+              "o1"
+            ]
+          },
+          {
+            "text": "TechGearLab describes the tuning as bass-forward.",
+            "sources": [
+              "e6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "No source evaluates it for recording or mixing, so the evidence is thin.",
+          "sources": [
+            "e4",
+            "e6"
+          ]
+        }
+      }
+    ],
+    "budget": [
+      {
+        "slug": "anker-soundcore-space-one",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "It was about $99 at launch, and Tom's Guide and TechRadar recommend it as a budget noise-canceller.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Five owners see strong value, with many features for the price.",
+            "sources": [
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechGearLab does not recommend it, ranking it 17th of 21 models.",
+          "sources": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "slug": "audio-technica-ath-m50x",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "About 10 owners report pairs lasting years, with only pads or headband covers needing replacement.",
+            "sources": [
+              "o1",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          },
+          {
+            "text": "Owners say cheap aftermarket pads fix comfort problems.",
+            "sources": [
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "The sources give no launch price, so value evidence is thin, and owners report peeling pads and broken hinges.",
+          "sources": [
+            "o1",
+            "o3",
+            "o4",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-headphones-2023",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "TechRadar, SoundGuys and HeadphoneCheck list cost as a drawback.",
+            "sources": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Four owners call them strong value when bought on sale.",
+            "sources": [
+              "o2",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "SoundGuys does not recommend them, citing cost and outdated hardware.",
+          "sources": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "slug": "bose-quietcomfort-ultra-headphones",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "Tom's Guide cites high cost against rivals, and about 4 owners say they are only worth it on sale.",
+            "sources": [
+              "e1",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          },
+          {
+            "text": "What Hi-Fi? disagrees and scores value 5/5.",
+            "sources": [
+              "e3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "It was about $429 at launch, the highest launch price among the sources here.",
+          "sources": [
+            "e1"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm5",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "It was about $399 at launch.",
+            "sources": [
+              "e2"
+            ]
+          },
+          {
+            "text": "11 owners find the sound disappointing for the price.",
+            "sources": [
+              "o1",
+              "o3",
+              "o4",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechRadar says it is no longer its first choice, and owners report hinge breaks and denied support claims.",
+          "sources": [
+            "e2",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6"
+          ]
+        }
+      },
+      {
+        "slug": "sony-wh-1000xm6",
+        "fit": 1,
+        "reasons": [
+          {
+            "text": "Tom's Guide says the XM5 delivers much of the same performance for about two-thirds of the price.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Three owners consider them overpriced.",
+            "sources": [
+              "o1",
+              "o6"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About four owners report headband cracks within months, which adds risk to the purchase.",
+          "sources": [
+            "o1",
+            "o6"
+          ]
+        }
+      }
+    ]
+  },
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

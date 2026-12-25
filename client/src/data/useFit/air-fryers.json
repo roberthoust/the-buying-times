@@ -1,0 +1,489 @@
+{
+  "type": "air-fryers",
+  "generated": "2026-12-17",
+  "verdicts": {
+    "cosori-turboblaze-air-fryer-6-qt": "2026-12-16",
+    "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase": "2026-12-17",
+    "ninja-crispi-4-in-1-glass-air-fryer-fn101": "2026-12-17"
+  },
+  "uses": {
+    "family": [
+      {
+        "slug": "cosori-turboblaze-air-fryer-6-qt",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "Cosori rates the 6 qt basket for 3–5 people, and the verdict names small families as a good match.",
+            "sources": [
+              "s1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Two of three expert reviews report fast, crisp results across fries, wings and salmon.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "It has a single basket, and TechRadar found results inconsistent, especially with fries.",
+          "sources": [
+            "e3"
+          ]
+        }
+      },
+      {
+        "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "It has a 6-quart basket, and reviewers report crisp, consistent cooking.",
+            "sources": [
+              "e3",
+              "e1",
+              "e2",
+              "e4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "The evidence on family-size cooking is thin: sources position it for small households, and Reviewed's fries were undercooked when the basket was overcrowded.",
+          "sources": [
+            "e3",
+            "o1",
+            "e1"
+          ]
+        }
+      },
+      {
+        "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "T3 says capacity suits one or two people, and some foods need juggling between batches.",
+            "sources": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Tom's Guide says it cannot match a full-size air fryer.",
+            "sources": [
+              "e2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Its small capacity makes it a poor fit for family meals or big batches.",
+          "sources": [
+            "e2",
+            "e3"
+          ]
+        }
+      }
+    ],
+    "small": [
+      {
+        "slug": "cosori-turboblaze-air-fryer-6-qt",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "About 9 owner comments call the footprint compact and a good fit for small kitchens and one- or two-person homes.",
+            "sources": [
+              "o1",
+              "o3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "It is a roomy 6 qt unit that Cosori rates for 3–5 people, so it is larger than strictly needed for one person.",
+          "sources": [
+            "s1"
+          ]
+        }
+      },
+      {
+        "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "T3 and owners point to the compact 6-quart basket as suiting small households.",
+            "sources": [
+              "e3",
+              "o1"
+            ]
+          },
+          {
+            "text": "Three owners say the footprint fits a small countertop.",
+            "sources": [
+              "o1"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Nine owners report a lasting plastic or chemical smell, which may matter more in a small kitchen.",
+          "sources": [
+            "o1",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "Experts say its capacity fits one or two people, and 8 owners agree, often mentioning RVs and hotels.",
+            "sources": [
+              "e2",
+              "e3",
+              "o2",
+              "o3",
+              "o4"
+            ]
+          },
+          {
+            "text": "9 owners across all four videos praise the compact footprint, and some keep it in a cabinet.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Tom's Guide calls it bulky, and 4 owners say it is heavy and awkward to carry or store.",
+          "sources": [
+            "e2",
+            "o1",
+            "o3"
+          ]
+        }
+      }
+    ],
+    "cleanup": [
+      {
+        "slug": "cosori-turboblaze-air-fryer-6-qt",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "The basket and crisper plate are dishwasher-safe, and all three expert reviews found it easy to clean.",
+            "sources": [
+              "s1",
+              "e1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "About 8 owner comments find the drawer and crisper plate easy to clean.",
+            "sources": [
+              "o1",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "About 4 owner comments say grease builds up around the heating coil, which cannot be reached.",
+          "sources": [
+            "o3",
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Five owners describe it as easy to clean, with less mess than the stovetop or oven.",
+            "sources": [
+              "o1",
+              "o2"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Sources disagree on the dishwasher: Reviewed washed the parts in one, but T3 and Homes & Gardens say the basket is not listed as dishwasher-safe.",
+          "sources": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "TechGearLab gave Ease of Cleaning 9.0 out of 10, and Trusted Reviews notes the components are dishwasher-safe.",
+            "sources": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "5 owners say the glass dishes fit in the sink and dishwasher better than a big basket.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "2 owners say grease builds up in the cooking pod and between the plastic holder and glass, and Trusted Reviews found the crisper baskets fiddly to remove.",
+          "sources": [
+            "o3",
+            "o4",
+            "e5"
+          ]
+        }
+      }
+    ],
+    "quiet": [
+      {
+        "slug": "cosori-turboblaze-air-fryer-6-qt",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "TechGearLab praised its quiet operation, and about 10 owner comments say the same.",
+            "sources": [
+              "e1",
+              "o1",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Tom's Guide measured about 68 dB beside the unit at top fan speed, louder than Cosori's listed claim.",
+          "sources": [
+            "e2",
+            "s1"
+          ]
+        }
+      },
+      {
+        "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
+        "fit": 4,
+        "reasons": [
+          {
+            "text": "Homes & Gardens found it quieter than average.",
+            "sources": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Two owners find it quieter than previous air fryers, and one had returned a Cosori over noise.",
+            "sources": [
+              "o2",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Support rests on one expert and two owners, and single owners report a loud fan or a rattle.",
+          "sources": [
+            "e4",
+            "o1",
+            "o2",
+            "o5"
+          ]
+        }
+      },
+      {
+        "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Tom's Guide lists quiet operation as a pro, giving a noise level of 68 dB, and one owner also calls it quiet.",
+            "sources": [
+              "e2",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Evidence is thin and one owner noticed noise on higher settings.",
+          "sources": [
+            "e2",
+            "o1"
+          ]
+        }
+      }
+    ],
+    "crispy": [
+      {
+        "slug": "cosori-turboblaze-air-fryer-6-qt",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "TechGearLab and Tom's Guide report crisp fries, tots and wedges.",
+            "sources": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "About 12 owner comments describe food crisp outside and juicy inside.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechRadar called it \"consistently inconsistent,\" with unevenly cooked fries, and TechGearLab noted uneven browning.",
+          "sources": [
+            "e3",
+            "e1"
+          ]
+        }
+      },
+      {
+        "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "Reviewers report crisp, evenly browned food and consistent results.",
+            "sources": [
+              "e1",
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "text": "Homes & Gardens singles out very crispy fries.",
+            "sources": [
+              "e4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Reviewed's fries came out undercooked when the basket was overcrowded, and it tops out at 400°F.",
+          "sources": [
+            "e1",
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "Tom's Guide found results surprisingly crispy, and TechRadar says the crisping modes worked about as expected.",
+            "sources": [
+              "e2",
+              "e1"
+            ]
+          },
+          {
+            "text": "TechGearLab rated Cooking Quality 8.3 out of 10.",
+            "sources": [
+              "e4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "There is no temperature control, and 2 owners report food over-crisped outside and undercooked inside unless flipped often.",
+          "sources": [
+            "e4",
+            "o1",
+            "o4"
+          ]
+        }
+      }
+    ],
+    "versatile": [
+      {
+        "slug": "cosori-turboblaze-air-fryer-6-qt",
+        "fit": 5,
+        "reasons": [
+          {
+            "text": "It has nine modes, including dehydrate and proof.",
+            "sources": [
+              "s1",
+              "e3"
+            ]
+          },
+          {
+            "text": "About 10 owners use it for baking bread and cakes, proofing, yogurt or dehydrating, and some say it replaced their oven.",
+            "sources": [
+              "o1",
+              "o2",
+              "o3",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Two owner comments wish air fry mode allowed a manual fan speed.",
+          "sources": [
+            "o4"
+          ]
+        }
+      },
+      {
+        "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
+        "fit": 3,
+        "reasons": [
+          {
+            "text": "The maker lists customizable programs, and owners report good results with foods including baked goods.",
+            "sources": [
+              "s1",
+              "o1",
+              "o2",
+              "o5"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "Evidence on non-air-fry functions is thin, and it will not go above 400°F.",
+          "sources": [
+            "e4"
+          ]
+        }
+      },
+      {
+        "slug": "ninja-crispi-4-in-1-glass-air-fryer-fn101",
+        "fit": 2,
+        "reasons": [
+          {
+            "text": "It runs on a few preset modes with no temperature setting, which TechGearLab and Trusted Reviews count against it.",
+            "sources": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "4 owners call it less versatile than a convection oven or regular air fryer.",
+            "sources": [
+              "o1",
+              "o3",
+              "o4"
+            ]
+          }
+        ],
+        "weakSpot": {
+          "text": "TechRadar's Bake mode browned the top while leaving the middle raw, though the lidded glass dishes do double as storage.",
+          "sources": [
+            "e1",
+            "e2",
+            "e4"
+          ]
+        }
+      }
+    ]
+  },
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}
