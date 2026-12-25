@@ -4,13 +4,10 @@
 //   POST { id, action: "approve" }   -> approve it as a whole (every citation and number must check out)
 //   POST { id, action: "reject", reason }
 // Rankings are written locally: npm run best-uses -- <type>
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { isAdmin } from '../../pipeline/auth.js';
 import { approveUseFit, rejectUseFit } from '../../pipeline/bestUses.js';
+import { readData } from '../../pipeline/siteData.js';
 import { createStore } from '../../pipeline/store.js';
-
-const finder = () => JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'data', 'finder.json'), 'utf8'));
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -25,7 +22,8 @@ export default async function handler(req, res) {
       if (typeof id !== 'string') return res.status(400).json({ error: 'id is required' });
       if (action === 'approve') {
         const draft = await store.getUseFit(id);
-        const uses = (finder()[draft?.useFit?.type]?.uses || []).map((u) => u.id);
+        const finder = await readData('finder.json');
+        const uses = (finder[draft?.useFit?.type]?.uses || []).map((u) => u.id);
         return res.status(200).json(await approveUseFit(store, id, { uses }));
       }
       if (action === 'reject') return res.status(200).json(await rejectUseFit(store, id, { reason: req.body.reason }));
