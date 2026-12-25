@@ -12,10 +12,11 @@ import { COOKIE, makeSession } from '../pipeline/auth.js';
 const CLIENT = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, CLIENT), 'utf8');
 const useFit = JSON.parse(read('tests/fixtures/useFit-headphones.json'));
+const rankedVerdicts = JSON.parse(read('tests/fixtures/verdicts.json')); // the ones that ranking was written from
 const saved = { cwd: process.cwd(), env: { ...process.env }, fetch: globalThis.fetch };
 const writes = [];
 
-// GitHub: one waiting ranking, and the published files from this checkout.
+// GitHub: one waiting ranking, and the published verdicts it was written from.
 // Any other address (source links, IndexNow) just answers 200.
 async function fakeFetch(url, { method = 'GET', body } = {}) {
   if (!String(url).startsWith('https://api.github.com/')) return new Response('', { status: 200 });
@@ -26,7 +27,10 @@ async function fakeFetch(url, { method = 'GET', body } = {}) {
   }
   let text = null;
   if (file === 'usefit/headphones-1.json') text = JSON.stringify({ id: 'headphones-1', status: 'pending', useFit });
-  else if (file.startsWith('client/src/data/verdicts/')) text = read(file.replace('client/', ''));
+  else if (file.startsWith('client/src/data/verdicts/')) {
+    const v = rankedVerdicts.find((x) => file.endsWith(`/${x.slug}.json`));
+    if (v) text = JSON.stringify(v);
+  }
   return text ? Response.json({ sha: 's', content: Buffer.from(text).toString('base64') }) : new Response('', { status: 404 });
 }
 
