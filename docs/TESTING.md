@@ -1,21 +1,39 @@
 # Tests
 
-The project has **61 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **136 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
 npm test
 ```
 
-All 51 tests run in under a second. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
+The tests run in a few seconds. They make **no network calls, need no API keys and cost nothing**: Claude, Gemini, YouTube and every website are replaced with fakes (see [Fakes](#fakes) below).
 
 | File | Tests | What it covers |
 | --- | --- | --- |
-| `tests/pipeline.test.js` | 24 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
-| `tests/ownerVideos.test.js` | 6 | Owner videos show the exact model: block list, model and release-date checks |
-| `tests/queue.test.js` | 6 | The "To research" queue and its spending cap |
+| `tests/pipeline.test.js` | 30 | The AI verdict pipeline, the publish gate, draft approval, admin sessions, link safety |
+| `tests/putLive.test.js` | 12 | One commit per update, holding back verdicts that would break live pages, on hold |
+| `tests/admin.test.js` | 11 | How `/admin` describes drafts, and editing a live page |
+| `tests/pages.test.js` | 9 | Canonical addresses, structured data, 404s, redirects and internal links |
+| `tests/bestUse.test.js` | 8 | Best-for rankings: citations, ranking order, approval, page addresses |
+| `tests/titles.test.js` | 8 | Page titles and descriptions fit search results |
+| `tests/ownerVideos.test.js` | 7 | Owner videos show the exact model: block list, model and release-date checks |
+| `tests/queue.test.js` | 7 | The "To research" queue and its spending cap |
+| `tests/autofix.test.js` | 6 | Automatic fixes, removal of unconfirmed claims, re-checking a draft |
+| `tests/problems.test.js` | 6 | Common problems pages |
+| `tests/compare.test.js` | 5 | Comparison articles |
+| `tests/search.test.js` | 5 | Site search and the product finder |
 | `tests/queueConflicts.test.js` | 4 | Several queue changes at once (GitHub 409 conflicts) |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
+| `tests/analytics.test.js` | 3 | Store click tracking |
+| `tests/alternatives.test.js` | 2 | Links to alternatives |
+| `tests/redirects.test.js` | 2 | Redirects for retired and replaced products |
+| `tests/related.test.js` | 2 | Related reading on verdict pages |
+| `tests/scout.test.js` | 2 | The check for enough expert reviews |
+| `tests/siteData.test.js` | 2 | Server functions find the site data from any working directory |
+| `tests/indexnow.test.js` | 1 | New and updated verdicts are sent to IndexNow |
+
+The main groups are explained below.
 
 ---
 

@@ -1,41 +1,123 @@
 # Buying Verdict
 
-**Every review, one verdict.** Buying Verdict sums up what expert reviewers and real owners say about a product, shows where they agree and disagree, and links every source. Verdicts are written with AI from the listed sources, checked against them automatically, and approved by an editor before they go live.
+**Every review, one verdict.** Buying Verdict sums up what expert reviewers and real owners say about a product, shows where they agree and disagree, and links every source. An AI pipeline researches and writes each page, code checks it against its sources, and nothing goes live without manual approval.
 
 **Live site:** https://buyingverdict.com
 
+React 19 · Node.js serverless functions on Vercel · Claude and Gemini APIs · YouTube Data API · Zod · 130+ automated tests
+
 ![Home page](docs/screenshots/home.jpg)
 
-| Verdict page | Comparison article | Best picks | Phone |
-| --- | --- | --- | --- |
-| ![Verdict page](docs/screenshots/verdict.jpg) | ![Comparison article](docs/screenshots/compare.jpg) | ![Best headphones guide](docs/screenshots/best.jpg) | ![Verdict page on a phone](docs/screenshots/mobile.jpg) |
+| Verdict | Comparison | Best for a use | Common problems | Phone |
+| --- | --- | --- | --- | --- |
+| ![Verdict page](docs/screenshots/verdict.jpg) | ![Comparison article](docs/screenshots/compare.jpg) | ![Best headphones for travel](docs/screenshots/best.jpg) | ![Common problems page](docs/screenshots/problems.jpg) | ![Verdict page on a phone](docs/screenshots/mobile.jpg) |
 
-## What a verdict page shows
+## Engineering highlights
 
-1. Headline, product image and a "Check price on Amazon" button, with the affiliate disclosure above it
-2. **The Verdict:** a 0 to 10 score, a Buy / Consider / Skip label, a one-line summary, best for / skip if
-3. **What experts say**, with each review's score and how it was read
-4. **What owners say:** top praise, top complaints, share positive, problems over time
-5. **Where they disagree**
-6. Specs and alternatives
-7. Every source with the date it was checked, plus a link to the method
-8. The AI and editor transparency note
+- **AI output is checked, not trusted.** Every point must cite a listed source, and code rejects citations that don't exist. A separate fact-check pass compares the draft with the research, and expert scores are re-read from the review pages. Wrong claims are corrected, and claims that can't be confirmed are removed.
+- **Publishing can't break the site.** Comparisons, rankings and problems pages cite a verdict's sources by id. Before an update goes live, code works out which live pages a rebuilt verdict would break and holds it back, along with anything that depends on it.
+- **One commit per update.** Approved pages wait in an outbox and go live together, so a batch of approvals is a single commit and a single deploy.
+- **Wrong-model filtering.** Owner videos are checked for model numbers, generations and release dates, so opinions about a Charge 6 don't count toward a Charge 5. A block list covers what text can't reveal.
+- **Cost control.** A cheaper model reads and a stronger one writes. Runs stop early when a product lacks evidence, and every draft records its cost per step.
+- **Static and fast to crawl.** Every public content page is prerendered to HTML with structured data, and unknown addresses return a real 404.
 
-## Built from the verdicts
+## How it works
 
-- **Search and product finder**: a search box in the nav finds verdicts, guides, comparisons and problem pages as you type, with an index built from the site's own data (no server, no running cost). `/finder` asks three questions (product type, main use, priority) and shows the 1 to 3 products that fit that use best.
-- **Best for a use pages** (`/best/headphones-for-travel`): the AI rates how well each reviewed product fits each use (1 to 5) from the research in its verdict, with reasons and a weak spot that must cite that verdict's sources (checked in code). The editor approves each type's ranking as a whole and can't reorder it. Picks are ranked by fit, then overall score, and a use appears once 3 products fit. Types with few reviewed products show their uses as sections of the Best page instead of separate pages.
-- **Common problems pages** (`/problems/<slug>`): `npm run problems` writes what owners and experts report going wrong with one product, from its published verdict only (about $0.10). Owner counts are shown next to the total owner opinions, and code rejects any citation, count or number the verdict doesn't contain. Only products with enough evidence qualify, and an editor approves each one in `/admin`.
-- **Comparison articles** (`/compare/<a>-vs-<b>`): `npm run compare` writes an "A vs B" article from two published verdicts in one Claude call (about $0.10). Every reason cites a source from the two verdicts, and code rejects any citation that doesn't exist. An editor approves each one in `/admin`.
-- **Best picks** (`/best/<type>`): every product type with two or more verdicts gets a ranked guide, built by code from the verdicts alone, so it updates itself as verdicts are published.
+```mermaid
+flowchart LR
+  Q[Research queue] --> R[Research: expert reviews and specs]
+  Q --> O[Owner data: YouTube comments and videos]
+  R --> W[Analyze and write]
+  O --> W
+  W --> C[Schema, fact and score checks]
+  C --> A{Approval in /admin}
+  A -->|on hold| H[Waits with a reason]
+  A -->|approved| P[Cross-reference check]
+  P -->|safe| L[One commit, one deploy]
+  P -->|would break a live page| B[Held back]
+```
+
+1. **Research:** Claude Haiku 5.5 with web search and fetch finds expert reviews and the official spec page. Amazon and Reddit are never read, and pages a site's robots.txt disallows are dropped.
+2. **Owner data:** official APIs only. Comments and long-term owner videos come from the YouTube Data API, with Gemini notes on what each owner says.
+3. **Analysis and writing:** Claude Opus 5.5 groups praise, complaints, problems over time and disagreements, then writes the page with every point tied to source ids.
+4. **Checks:** a Zod schema and honesty rules, the fact-check, and the score check.
+5. **Publish gate:** at least 3 scored expert reviews and 20 owner opinions, a valid file and no open fact-check errors.
+6. **Approval:** drafts wait at `/admin` to be approved, edited, rejected or put on hold with a reason. Approved pages go live from **Put live now** or a daily cron job.
+
+The score is calculated by code, not by the AI: 50% expert scores, 30% share of positive owner opinions, 20% reliability ([`score.js`](client/src/lib/score.js)). More detail is in the [pipeline docs](docs/PIPELINE.md).
+
+## What's on the site
+
+| Page | What it does |
+| --- | --- |
+| **Verdicts** (`/reviews/<slug>`) | A 0 to 10 score, Buy / Consider / Skip, what experts and owners say, where they disagree, specs, alternatives and every source |
+| **Comparisons** (`/compare/<a>-vs-<b>`) | "A vs B" articles written from two published verdicts, citing the sources of both |
+| **Common problems** (`/problems/<slug>`) | What goes wrong with one product. Code rejects any citation, owner count or number its verdict doesn't contain |
+| **Best picks** (`/best/<type>`) | Ranked guides built by code for every product type with two or more verdicts |
+| **Best for a use** (`/best/headphones-for-travel`) | Products rated 1 to 5 for each use, with cited reasons and a weak spot. A use needs at least 3 good fits to appear |
+| **Search and finder** (`/search`, `/finder`) | Instant search and a three-question product finder, both running in the browser on the site's own data |
+
+## SEO
+
+- Prerendered HTML for every page in the sitemap, with its own title, description and Open Graph tags
+- JSON-LD structured data (Article, ItemList, BreadcrumbList, Organization, WebSite)
+- Real 404 responses, and permanent redirects for retired pages
+- A sitemap generated on every build, and a daily IndexNow job that tells Bing and other engines about new and updated verdicts, problems pages and rankings
 
 ## Honesty rules
 
-- Never claim to have tested or owned a product unless the editor did and the page says so. No fake reviewers.
+- No claims of testing or owning a product in AI-written text, and no fake reviewers.
 - Summarize, never copy: at most one short quote per source, with credit.
-- Official APIs and allowed sources only; robots.txt and site terms are respected; Amazon is never scraped.
-- Nothing publishes automatically: an editor approves every verdict.
-- The score is calculated by code from the cited sources (`client/src/lib/score.js`). Until a product has at least 3 expert reviews and 20 owner opinions, it uses the expert average alone and the page says so.
+- Official APIs and allowed sources only. Amazon is never scraped.
+- Pages say that they were written with AI, and affiliate links are disclosed.
+
+## Tech stack
+
+- **Frontend:** React 19, React Router 7, Vite, CSS Modules, react-helmet-async
+- **Backend:** Node.js serverless functions and cron jobs on Vercel (`client/api/`), Nodemailer for the contact form
+- **AI pipeline:** Anthropic SDK (Claude Haiku 5.5 reads, Claude Opus 5.5 writes), Google Gen AI SDK (Gemini), YouTube Data API v3
+- **Data:** one JSON file per page in `client/src/data/`, validated with Zod before every build. Drafts live in a private GitHub repository
+- **Security:** signed admin sessions, sign-in and contact form rate limits, a content security policy and other security headers
+- **Testing:** Node's built-in test runner with fake Claude, Gemini, YouTube and GitHub responses, so tests need no keys and cost nothing
+
+## Running locally
+
+Requires Node.js 20.19 or newer.
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The site runs at http://localhost:5173 and needs no keys. To run the pipeline or the serverless functions, copy `.env.example` to `.env` and follow the [setup guide](docs/SETUP.md).
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Run the automated tests |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Validate the data, build, generate the sitemap and prerender every page |
+| `npm run scout -- "Product"` | Check whether a product has enough expert reviews before researching it |
+| `npm run verdict -- "Product" --asin B0...` | Research one product and save a draft |
+| `npm run queue` | Make drafts for the next products in the research queue |
+| `npm run compare -- <slug-a> <slug-b>` | Write a comparison from two published verdicts |
+| `npm run problems -- <slug>` | Write a common problems page from a published verdict |
+| `npm run best-uses -- --all` | Rate how well products fit each use |
+
+## Project structure
+
+```
+client/
+├── api/          # Serverless functions: admin, contact form, cron jobs
+├── pipeline/     # AI pipeline, checks, publish gate and draft storage
+├── scripts/      # Command-line tools, sitemap and prerendering
+├── src/
+│   ├── components/, pages/   # The React site, including /admin
+│   ├── data/                 # Published verdicts, comparisons, problems pages and rankings
+│   └── lib/                  # Scoring, schemas, search and ranking logic
+└── tests/        # Automated tests
+docs/             # Detailed documentation
+```
 
 ## Documentation
 
@@ -50,82 +132,7 @@
 | [Editor guide](docs/EDITOR-GUIDE.md) | Reviewing and approving drafts in /admin, the research queue |
 | [Operations](docs/OPERATIONS.md) | Deploys, scheduled runs, link checks, unpublishing, troubleshooting |
 | [Security](docs/SECURITY.md) | Secrets, admin sign-in, headers, spam protection |
-| [Testing](docs/TESTING.md) | The 22 automated tests and what each one proves |
-
-## Tech stack
-
-- **Frontend:** React 19, React Router 7, Vite, CSS Modules, react-helmet-async
-- **Backend:** Node.js serverless functions on Vercel (`client/api/`), Nodemailer with Zoho Mail for the contact form
-- **AI pipeline:** Claude Haiku 5.5 for reading and Claude Opus 5.5 for writing (Anthropic SDK) with web search and fetch, Gemini for owner-video notes, YouTube Data API v3
-- **SEO:** every page prerendered to static HTML, JSON-LD structured data, generated sitemap
-- **Data:** one JSON file per verdict in `client/src/data/verdicts/`, validated with Zod before every build
-
-## Project structure
-
-```
-client/
-├── api/contact.js           # Serverless function: POST /api/contact
-├── api/admin/               # Editor sign-in and draft review API (/admin)
-├── api/cron/check-links.js  # Weekly check that every source link still works
-├── pipeline/                # The AI verdict pipeline (see below)
-├── tests/                   # node:test tests with fake Claude, Gemini and HTTP
-├── public/                  # Logo, favicons, images, robots.txt, sitemap.xml
-├── scripts/                 # Sitemap generator, verdict validator
-└── src/
-    ├── components/          # Logo, NavBar, ScoreBadge, VerdictCard, Notices, ...
-    ├── data/verdicts/       # Published verdicts (one JSON file each)
-    ├── data/legacy/         # Older reviews, hidden while they are rebuilt
-    ├── lib/score.js         # The documented verdict score formula
-    ├── lib/verdicts.js      # Loads verdicts and computes their scores
-    └── pages/               # Home, Verdict, VerdictsList, Compare, Best, Guides, HowWeMakeVerdicts, ...
-```
-
-## Running locally
-
-Requires Node.js 20.19 or newer.
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-The site runs at http://localhost:5173. To run the contact form's serverless function too, use the Vercel CLI:
-
-```bash
-cp .env.example .env   # then fill in the values (see docs/SETUP.md)
-npx vercel dev
-```
-
-## Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Validate verdicts, build for production and regenerate `sitemap.xml` |
-| `npm run lint` | Run ESLint |
-| `npm run verdict -- "Product" --asin B0...` | Run the AI pipeline for one product and save a draft for review |
-| `npm run queue` | Make drafts for the next products in the /admin "To research" queue |
-| `npm run schedule:install` | macOS only: run the queue automatically Mondays and Thursdays at 9:00 (`schedule:remove` to stop) |
-| `npm test` | Run the 22 tests for the pipeline, queue, admin and security (no network, no cost; see [docs/TESTING.md](docs/TESTING.md)) |
-| `npm run check:verdicts` | Check every verdict: required fields, every claim tied to a listed source, short quotes |
-
-## AI verdict pipeline
-
-`npm run verdict` runs on the editor's computer (a full run takes several minutes) and saves a **draft**. Nothing is published until the editor approves it at `/admin`.
-
-1. **Research** (Claude Haiku 5.5 with web search and fetch): 3 to 6 expert reviews and the official spec page. Amazon and Reddit are blocked, and any page a site's robots.txt disallows is dropped.
-2. **Owner data** (official APIs only): long-term owner videos and their comments from the YouTube Data API, Gemini notes on what the owner says in each video, and the Best Buy star rating as context.
-3. **Analysis**: classify which comments are real owner opinions, then group praises, complaints, problems over time, and where experts disagree.
-4. **Writer**: the verdict page, with every claim tied to source ids.
-5. **Checks**: the schema and honesty checks in `src/lib/verdictSchema.js`, a separate fact-check pass, and a score check that re-reads every expert review page for its published score.
-6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and every open fact-check error settled in `/admin` (fixed, removed or kept). Approving queues the verdict; everything approved is committed to `main` in one commit (one deploy) daily or from "Put live now" in `/admin`.
-
-Products to research go into a queue in `/admin`; `npm run schedule:install` sets up a macOS launchd job that turns the next 2 into drafts twice a week, with a spending cap per run (`QUEUE_MAX_USD`). Every draft records its token use and cost per step. Drafts live in a private repository (`DRAFTS_REPO`). See `client/.env.example` for the keys.
-
-## Deployment
-
-Deployed on Vercel with `client` as the project's root directory. Set `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_HOST`, and `CONTACT_TO` in the Vercel project's environment variables, plus the pipeline and admin variables listed in `client/.env.example` (`GITHUB_TOKEN`, `DRAFTS_REPO`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CRON_SECRET`). The AI keys are only needed where `npm run verdict` runs.
+| [Testing](docs/TESTING.md) | How the tests work and what they cover |
 
 ## License
 
