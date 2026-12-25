@@ -1,0 +1,112 @@
+{
+  "slug": "bose-quietcomfort-ultra-headphones-2nd-gen",
+  "headline": "Bose QuietComfort Ultra Headphones 2nd Gen problems: what owners and experts report",
+  "summary": "Across 110 owner opinions, only 45% are positive. Connection trouble, the default sound and popping noises come up most, and three owners report hiss or loud noise. Experts mostly praise the noise cancelling and comfort. Long-term data is thin, with just one 6-month video and a few scattered reports.",
+  "titleTopics": [
+    "bluetooth connection",
+    "popping noise"
+  ],
+  "problems": [
+    {
+      "heading": "Bluetooth pairing and dropouts",
+      "text": "Owners describe trouble with Bluetooth pairing, connecting to the app, and dropouts. One owner of the first generation says the same issues persist on Gen 2.",
+      "owners": "about 8 owners",
+      "whoItMatters": "Anyone who switches devices often or needs a dependable connection to the app.",
+      "experts": "yes",
+      "expertNote": "SoundGuys lists some connection issues as a con but still rates connectivity 9.7/10 overall.",
+      "sources": [
+        "o1",
+        "o2",
+        "o4",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Default sound tuning",
+      "text": "Some owners dislike the out-of-the-box sound, but they disagree on why. Some find it too bass-heavy, while others find the bass weak or the sound hollow. About 10 other owners like the sound as it is. SoundGuys and some owners also criticize the limited in-app EQ.",
+      "owners": "about 7 owners",
+      "whoItMatters": "Listeners with firm sound preferences who want to tune the sound in detail.",
+      "experts": "mixed",
+      "expertNote": "TechRadar calls the sound energetic and balanced and Engadget says it has improved, while SoundGuys is cooler, calls it decent and lists the in-app EQ as a con.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Popping when walking or riding",
+      "text": "Owners hear popping or thumping when walking, running or on bumpy rides. One owner says Bose support called it normal vent behavior.",
+      "owners": "about 6 owners",
+      "whoItMatters": "People who plan to wear them while walking, running or commuting.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4"
+      ]
+    },
+    {
+      "heading": "Volume control complaints",
+      "text": "Owners mention a lack of precise volume control, a minimum volume that is too loud, a maximum that is too quiet, or low call volume.",
+      "owners": "about 4 owners",
+      "whoItMatters": "Quiet-room listeners, people who like it loud, and anyone who makes many calls.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "heading": "Hiss and white noise",
+      "text": "Three owners report hiss, a shrill noise or loud white noise. Two of them returned their headphones over it.",
+      "owners": "three owners",
+      "whoItMatters": "Listeners who use them in quiet places or are sensitive to background hiss.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "heading": "Fit, touch controls and price",
+      "text": "About 3 owners each mention fit problems, dislike of the touch controls, or a price that feels too high. Two call the build plasticky.",
+      "owners": "about 3 owners each",
+      "whoItMatters": "Buyers who rely on touch controls or expect a premium feel for the price.",
+      "experts": "mixed",
+      "expertNote": "Tom's Guide finds the touch controls weak and counts the price rise as a con. On fit the experts disagree with these owners: Tom's Guide, TechRadar and SoundGuys all rate comfort highly.",
+      "sources": [
+        "o1",
+        "o2",
+        "o4",
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Removed features and single-owner faults",
+      "text": "Two owners say a software update removed useful features such as manual device cycling. Single owners report other faults: an EQ that sometimes fails to update after 6 months, Immersion/Cinema mode that stopped working, on-head detection that stopped working, and a squeaking left hinge on two pairs, both returned.",
+      "owners": null,
+      "whoItMatters": "Buyers who plan to keep the headphones for years and depend on specific features.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o4"
+      ]
+    }
+  ],
+  "bottomLine": "These reports should give pause to buyers who need dependable Bluetooth, use headphones while moving, or want fine control over sound and volume. Those who mainly want strong noise cancelling and long-session comfort, which experts consistently praise, may find these issues less important.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

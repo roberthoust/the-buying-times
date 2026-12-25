@@ -1,0 +1,125 @@
+{
+  "slug": "breville-bambino-plus-bes500bss",
+  "headline": "Breville Bambino Plus problems: what owners and experts report",
+  "summary": "The complaints owners raise most are a messy, water-hungry auto-purge, sour shots with light roasts, and a small drip tray. A smaller group is more serious: 6 owners report machines failing outright within about three years, while 14 say theirs still run well after 3 to 7 years.",
+  "titleTopics": [
+    "auto-purge",
+    "light roasts"
+  ],
+  "problems": [
+    {
+      "heading": "Messy auto-purge",
+      "text": "Owners say the automatic purge uses a lot of water. They report it splashing or leaking around the tray, and say it can dilute the milk. Many purge into a cup instead.",
+      "owners": "12 owners",
+      "whoItMatters": "Anyone who makes several milk drinks in a row and wants a tidy counter.",
+      "experts": "not-covered",
+      "expertNote": "TechRadar mentions that the wand purges itself after frothing but does not flag any mess.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o5",
+        "o6",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Sour shots with light roasts",
+      "text": "Owners say the brew temperature is fixed and on the low side. It suits medium and dark roasts but gives sour shots with light roasts. Separately, 6 owners run blank shots or preheat to get hot, stable first shots.",
+      "owners": "11 owners",
+      "whoItMatters": "Buyers who mainly drink light-roast coffee.",
+      "experts": "not-covered",
+      "expertNote": "The reviews do not discuss light roasts. TechGearLab did measure extraction yield at the low end of the industry standard and scored espresso quality 6.5/10.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Small, flimsy drip tray",
+      "text": "Owners find the drip tray small and flimsy. They say it fills after a few drinks.",
+      "owners": "8 owners",
+      "whoItMatters": "Households that make several drinks a day and do not want to empty the tray often.",
+      "experts": "yes",
+      "expertNote": "Both Tom's Guide reviews call out the small drip tray.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o6",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "heading": "Machine slides when locking the portafilter",
+      "text": "Owners say the portafilter is very tight, and the light machine slides on the counter when they lock it in.",
+      "owners": "7 owners",
+      "whoItMatters": "Anyone with a slippery counter or limited grip strength.",
+      "experts": "yes",
+      "expertNote": "Tom's Guide (2021) often had to steady the machine while locking in the portafilter.",
+      "sources": [
+        "o1",
+        "o3",
+        "o6",
+        "e1"
+      ]
+    },
+    {
+      "heading": "Units failing outright",
+      "text": "Owners report machines dying completely, with no heat, flashing lights or shutdowns, from one month to about three years in. One went through three machines. Another 4 owners report part failures, such as dead indicator lights, a leaking pump, a power supply repair and a steam wand stopping early after seven years. Against this, 14 owners say their machines still run well after 3 to 7 years.",
+      "owners": "6 owners",
+      "whoItMatters": "Buyers who expect years of trouble-free daily use.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ]
+    },
+    {
+      "heading": "Cleaning cycle locks out brewing",
+      "text": "Owners dislike that the cleaning cycle cannot be postponed and locks out brewing when it triggers. Separately, 5 owners say the manual is weak and useful features are hidden behind button combinations.",
+      "owners": "6 owners",
+      "whoItMatters": "People who make coffee in a hurry, such as before work.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o6",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Patchy auto steaming, including non-dairy milk",
+      "text": "Four owners find automatic steaming poor, or weaker with non-dairy milk, though others say oat milk works fine. Automatic steaming is also the most praised feature, mentioned by 14 owners.",
+      "owners": "4 owners",
+      "whoItMatters": "Buyers who mostly use plant-based milk.",
+      "experts": "mixed",
+      "expertNote": "Tom's Guide (2025) says the wand makes barista-quality microfoam, but TechGearLab found the presets scalded milk at the hottest settings and Food Network says it can over-foam.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o6",
+        "e2",
+        "e3",
+        "e5"
+      ]
+    }
+  ],
+  "bottomLine": "Light-roast drinkers, people who want a swinging steam wand or a pressure gauge, and anyone without a capable espresso grinder should look elsewhere. Beginners who drink medium or dark roasts and want easy automatic milk can mostly treat the purge and drip tray issues as minor annoyances.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}
