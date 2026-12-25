@@ -12,7 +12,11 @@
     "asin": "B01NBKTPTS"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-25",
+  "versionNote": {
+    "text": "This verdict covers two versions of the Duo Plus. Only the Tom's Guide review is about the current WhisperQuiet model. TechGearLab and TechRadar reviewed the earlier version in 2021, and about 40 of the 72 owner opinions come from 2021 videos about it. The score counts both versions together.",
+    "sources": ["e1", "e2", "e3", "o1", "o3"]
+  },
   "verdict": {
     "summary": "All three expert reviews recommend the Duo Plus as a versatile, fairly easy multi-cooker with a quieter steam release. Rice results are mixed, and owner comments are split, with many reports of units stuck on 'Preheating'.",
     "bestFor": [

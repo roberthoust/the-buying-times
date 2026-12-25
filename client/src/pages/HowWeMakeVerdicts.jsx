@@ -41,6 +41,7 @@ export default function HowWeMakeVerdicts() {
       </p>
       <p>
         A verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions before we publish it.
+        If the evidence covers two versions of a product, both count toward that minimum, and a note near the top of the page says so.
         If a correction later leaves one with fewer owner opinions, its score uses expert reviews only and the page says so. Star-rating counts from stores are
         shown for context but do not count as owner opinions.
       </p>

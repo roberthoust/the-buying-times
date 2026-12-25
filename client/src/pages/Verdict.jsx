@@ -112,6 +112,12 @@ export default function Verdict() {
         <div className={styles.verdictBody}>
           <h2 id="verdict-heading">The Verdict</h2>
           <p className={styles.verdictLine}>{v.verdict.summary}</p>
+          {v.versionNote && (
+            <p className={styles.versionNote}>
+              <strong>Two versions:</strong> {v.versionNote.text}
+              <Refs ids={v.versionNote.sources} index={index} />
+            </p>
+          )}
           <div className={styles.fitGrid}>
             <div>
               <h4>Best for</h4>
