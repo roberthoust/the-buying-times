@@ -57,12 +57,41 @@
       "source": "/category/home/vacuums",
       "destination": "/category/home",
       "permanent": true
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/best/air-fryers-for-small-kitchens",
+      "destination": "/best/air-fryers",
+      "permanent": false
+    },
+    {
+      "source": "/best/air-fryers-for-easy-cleanup",
+      "destination": "/best/air-fryers",
+      "permanent": false
+    },
+    {
+      "source": "/best/air-fryers-for-quiet",
+      "destination": "/best/air-fryers",
+      "permanent": false
+    },
+    {
+      "source": "/best/air-fryers-for-crispy-food",
+      "destination": "/best/air-fryers",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/admin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/search",
+      "destination": "/app.html"
     }
   ],
   "functions": {

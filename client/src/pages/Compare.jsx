@@ -3,41 +3,41 @@ import Seo from '../components/Seo';
 import ComparisonArticle from '../components/ComparisonArticle';
 import { getAllComparisons, getComparison, sidesOf } from '../lib/comparisons';
 import ComparisonCard from '../components/ComparisonCard';
-import { absoluteUrl, SITE_NAME } from '../lib/site';
+import { articleLd, comparisonTitle, metaDescription } from '../lib/site';
+import PageNotFound from './PageNotFound';
 import styles from './Compare.module.css';
 
 // /compare            -> every published comparison article
 // /compare/<a>-vs-<b> -> one article. The same pair written the other way
-// round goes to the article; a pair nobody has written up goes to the list.
+// round goes to the article; a pair nobody has written up is a 404.
 export default function Compare() {
   const { pair } = useParams();
   if (!pair) return <CompareIndex />;
 
   const c = getComparison(pair) || getAllComparisons().find((x) => `${x.b}-vs-${x.a}` === pair);
-  if (!c) return <Navigate to="/compare" replace />;
+  if (!c) return <PageNotFound />;
   if (c.slug !== pair) return <Navigate to={`/compare/${c.slug}`} replace />;
 
   const verdicts = sidesOf(c);
   const path = `/compare/${c.slug}`;
+  const description = metaDescription(c.summary);
   return (
     <div className="page">
       <Seo
-        title={`${verdicts[c.a].productName} vs ${verdicts[c.b].productName}`}
-        description={c.summary}
+        fullTitle={comparisonTitle(verdicts[c.a], verdicts[c.b])}
+        description={description}
         path={path}
         type="article"
         image={verdicts[c.a].image || undefined}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Article',
+        jsonLd={articleLd({
           headline: c.headline,
-          description: c.summary,
-          datePublished: c.published,
-          dateModified: c.updated,
-          mainEntityOfPage: absoluteUrl(path),
-          publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
-          about: [verdicts[c.a], verdicts[c.b]].map((v) => ({ '@type': 'Product', name: v.productName, brand: { '@type': 'Brand', name: v.brand } })),
-        }}
+          description,
+          image: verdicts[c.a].image,
+          published: c.published,
+          updated: c.updated,
+          path,
+          about: [verdicts[c.a].productName, verdicts[c.b].productName],
+        })}
       />
       <ComparisonArticle c={c} verdicts={verdicts} />
     </div>

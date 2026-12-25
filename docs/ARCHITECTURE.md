@@ -34,8 +34,8 @@ A full pipeline run takes several minutes, longer than a Vercel function is allo
 ## The public site
 
 - **React 19 + Vite 7 + React Router 7**, with CSS Modules.
-- **Prerendered.** `src/entry-server.jsx` renders each route with `StaticRouter`, and `scripts/prerender.js` writes `dist/<path>/index.html`. Search engines and social previews get full HTML, and React takes over in the browser.
-- **SEO.** Each page sets its title, description, canonical link and Open Graph tags with `react-helmet-async`. The home page adds WebSite and Organization JSON-LD, and verdict pages add Review (of a Product) and BreadcrumbList JSON-LD. See [Frontend](FRONTEND.md).
+- **Prerendered.** `src/entry-server.jsx` renders each route with `StaticRouter`, and `scripts/prerender.js` writes `dist/<path>/index.html`. Search engines and social previews get full HTML, and React takes over in the browser. Any other address gets `404.html` with status 404; only `/admin` and `/search` open the empty app (`app.html`).
+- **SEO.** Each page sets its title, description, canonical link and Open Graph tags with `react-helmet-async`. The home page adds WebSite and Organization JSON-LD, and verdict pages add Article and BreadcrumbList JSON-LD. See [Frontend](FRONTEND.md).
 - **Data is plain JSON.** One file per verdict, validated by Zod (`src/lib/verdictSchema.js`) before every build. A bad file fails the build instead of breaking the live site.
 - **The score is code, not AI.** `src/lib/score.js` calculates it from the cited sources: 50% expert scores, 30% owner sentiment, 20% reliability. Until a product has 3 expert reviews and 20 owner opinions, only the expert average is used. See [Verdicts and scoring](VERDICTS-AND-SCORING.md).
 - **Affiliate links** are built in code from the ASIN and the Associates tag. The disclosure always sits above the first affiliate link.

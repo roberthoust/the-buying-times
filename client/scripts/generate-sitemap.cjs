@@ -1,4 +1,5 @@
 // Builds public/sitemap.xml from the published verdicts and static pages.
+// Also exports the list of routes, for the tests.
 const fs = require('fs');
 const path = require('path');
 
@@ -43,10 +44,13 @@ for (const file of fs.readdirSync(verdictDir).filter((f) => f.endsWith('.json'))
 const bestRoutes = Object.entries(perSub)
   .filter(([, dates]) => dates.length >= 2)
   .map(([sub, dates]) => ({ loc: `/best/${sub}`, lastmod: dates.sort().pop() }));
+const later = (a, b) => (a > b ? a : b);
 
 // "Best X for a use" pages: a use in src/data/finder.json with at least 3
 // published verdicts rated a decent fit or better in the approved AI ranking
-// (src/data/useFit/<type>.json). Same rule as src/lib/bestUse.js.
+// (src/data/useFit/<type>.json). Same rule as src/lib/bestUse.js: only product
+// types with "usePages": true have separate pages; the others show their uses
+// on /best/<type>, so that page is as new as its ranking.
 const MIN_USE_PICKS = 3;
 const MIN_PICK_FIT = 3;
 const useFitDir = path.join(__dirname, '../src/data/useFit');
@@ -63,7 +67,11 @@ for (const [type, t] of Object.entries(finder)) {
     const picks = (ranked?.uses[use.id] || [])
       .filter((r) => r.fit >= MIN_PICK_FIT && published[r.slug]?.subcategory === type)
       .map((r) => published[r.slug]);
-    if (picks.length >= MIN_USE_PICKS) {
+    if (picks.length < MIN_USE_PICKS) continue;
+    if (t.usePages !== true) {
+      const best = bestRoutes.find((r) => r.loc === `/best/${type}`);
+      best.lastmod = later(best.lastmod, ranked.updated || ranked.generated);
+    } else {
       useRoutes.push({ loc: `/best/${type}-for-${use.page || use.id}`, lastmod: [ranked.updated || ranked.generated, ...picks.map((v) => v.updated || v.published)].sort().pop() });
     }
   }
@@ -87,8 +95,12 @@ ${routes
 </urlset>
 `;
 
-for (const out of ['../public/sitemap.xml', '../dist/sitemap.xml']) {
-  const target = path.join(__dirname, out);
-  if (fs.existsSync(path.dirname(target))) fs.writeFileSync(target, xml, 'utf-8');
+module.exports = { routes };
+
+if (require.main === module) {
+  for (const out of ['../public/sitemap.xml', '../dist/sitemap.xml']) {
+    const target = path.join(__dirname, out);
+    if (fs.existsSync(path.dirname(target))) fs.writeFileSync(target, xml, 'utf-8');
+  }
+  console.log(`sitemap.xml: ${routes.length} URLs`);
 }
-console.log(`sitemap.xml: ${routes.length} URLs`);

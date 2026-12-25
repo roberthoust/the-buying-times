@@ -19,6 +19,7 @@ const legacyTitles = Object.fromEntries(
   Object.values(legacyFiles).map((r) => [r.slug ?? r.id, r.title])
 );
 export const getLegacyTitle = (slug) => legacyTitles[slug];
+export const getLegacySlugs = () => Object.keys(legacyTitles);
 
 // Old addresses of retired or replaced products (src/data/redirects.json).
 // vercel.json sends them on with a 301; this is the fallback inside the app,

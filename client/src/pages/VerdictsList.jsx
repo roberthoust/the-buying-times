@@ -24,7 +24,7 @@ export default function VerdictsList() {
 
   return (
     <div className="page">
-      <Seo title={`${heading}: product verdicts`} description={`Verdicts for ${heading.toLowerCase()} built from expert reviews and owner opinions, with every source linked.`} path={path} />
+      <Seo title={`${heading}: product verdicts`} description={`Verdicts for ${heading.toLowerCase()} built from expert reviews and owner opinions, with every source linked.`} path={path} noindex={!verdicts.length} />
       <header className={styles.head}>
         {cat && <p className="eyebrow"><Link to="/reviews">All verdicts</Link>{subName && <> / <Link to={`/category/${category}`}>{cat.name}</Link></>}</p>}
         <h1>{heading}</h1>
@@ -58,7 +58,7 @@ export default function VerdictsList() {
         <div className={styles.grid}>{verdicts.map((v) => <VerdictCard key={v.slug} v={v} />)}</div>
         </>
       ) : (
-        <p className="muted">No verdicts here yet. We publish a few deep verdicts each week, so check back soon.</p>
+        <p className="muted">No verdicts here yet. We publish one once there are enough expert reviews and owner opinions to build it from.</p>
       )}
     </div>
   );

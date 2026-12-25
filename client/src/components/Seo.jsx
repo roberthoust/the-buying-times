@@ -3,21 +3,22 @@ import { SITE_NAME, absoluteUrl } from '../lib/site';
 
 // Title, description, canonical, Open Graph and Twitter tags for one page.
 // jsonLd can be one schema.org object or a list of them. `title` gets the site
-// name added; `fullTitle` is used exactly as given (verdict pages build their own).
+// name added; `path={null}` leaves out the canonical address (a page that has
+// none, like the 404 page); `fullTitle` is used exactly as given (verdict pages build their own).
 export default function Seo({ title, fullTitle: exactTitle, description, path = '/', image = '/images/og-default.png', type = 'website', noindex = false, jsonLd }) {
   const fullTitle = exactTitle || (title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: Every review, one verdict`);
-  const url = absoluteUrl(path);
+  const url = path === null ? null : absoluteUrl(path);
   const img = image.startsWith('http') ? image : absoluteUrl(image);
   return (
     <Helmet>
       <title>{fullTitle}</title>
       {description && <meta name="description" content={description} />}
-      <link rel="canonical" href={url} />
+      {url && <link rel="canonical" href={url} />}
       {noindex && <meta name="robots" content="noindex" />}
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />
       {description && <meta property="og:description" content={description} />}
-      <meta property="og:url" content={url} />
+      {url && <meta property="og:url" content={url} />}
       <meta property="og:type" content={type} />
       <meta property="og:image" content={img} />
       <meta name="twitter:card" content="summary_large_image" />

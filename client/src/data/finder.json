@@ -1,6 +1,7 @@
 {
-  "_about": "The fixed list of uses per product type for the product finder and the /best/<type>-for-<page> pages ('Best headphones for <for>'). Which products fit each use, and how well, is not set here: it is written by AI from the published verdicts (npm run best-uses) and approved in /admin, in src/data/useFit/<type>.json.",
+  "_about": "The fixed list of uses per product type for the product finder and the 'Best <type> for <for>' rankings. A type with \"usePages\": true gets a separate page per use (/best/<type>-for-<page>); set it only when enough products are reviewed for the pages to differ. Without it, each use is a section on /best/<type>. Which products fit each use, and how well, is not set here: it is written by AI from the published verdicts (npm run best-uses) and approved in /admin, in src/data/useFit/<type>.json.",
   "headphones": {
+    "usePages": true,
     "question": "What will you use them for most?",
     "uses": [
       {"id": "travel", "label": "Commuting and travel", "page": "travel", "for": "travel"},

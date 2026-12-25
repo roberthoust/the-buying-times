@@ -150,3 +150,69 @@ export function problemsTitle({ productName, brand, topics = [] }) {
   }
   return fitTitle(options);
 }
+
+// The <title> of a comparison page: "Sony WH-1000XM6 vs Bose QuietComfort Ultra
+// Headphones: which should you buy?". When that is too long, a brand both
+// products share is said once, then a trailing "with ..." clause is dropped,
+// and only then the question. If the names alone are still too long, a size after
+// a comma goes, and words both names end with are said once ("Bose QuietComfort
+// Ultra vs QuietComfort Headphones (2023)").
+export function comparisonTitle(a, b) {
+  const short = (n) => n.replace(/\s+with\s+.*$/i, '');
+  const [nameA, nameB] = [fullName(a.productName, a.brand), fullName(b.productName, b.brand)];
+  const once = (n) => (a.brand && a.brand === b.brand && n.toLowerCase().startsWith(`${b.brand.toLowerCase()} `) ? n.slice(b.brand.length + 1) : n);
+  const pairs = [[nameA, nameB], [nameA, once(nameB)], [short(nameA), short(nameB)], [short(nameA), once(short(nameB))]].map(([x, y]) => `${x} vs ${y}`);
+  const words = (n) => n.toLowerCase().split(/[^a-z0-9]+/);
+  const lastB = once(short(nameB)).replace(/,.*$/, '');
+  const lastA = short(nameA).replace(/,.*$/, '').split(' ');
+  while (lastA.length > 2 && words(lastB).includes(lastA.at(-1).toLowerCase())) lastA.pop();
+  return fitTitle([...pairs.map((p) => `${p}: which should you buy?`), ...pairs, `${lastA.join(' ')} vs ${lastB}`]);
+}
+
+// The <title> of a /best/<type> page: "Best headphones (2026): 6 ranked from
+// expert and owner reviews". `year` is the year the page last changed.
+export function bestTitle({ name, year, count }) {
+  const start = `Best ${name.toLowerCase()}${year ? ` (${year})` : ''}`;
+  return fitTitle([`${start}: ${count} ranked from expert and owner reviews`, `${start}: ${count} ranked by reviews`, `${start}: ${count} ranked`, start]);
+}
+
+// A meta description: as many whole sentences of `text` as fit, or the start
+// of the text, cut between words with an ellipsis, if the first sentence is
+// longer or the ones that fit say next to nothing.
+export const MAX_DESCRIPTION_LENGTH = 155;
+const MIN_DESCRIPTION_LENGTH = 60;
+const ABBREVIATION = /(?:^|[\s(])(?:vs|e\.g|i\.e|approx|incl|no|dr|mr|mrs|ms|st)\.$/i;
+export function metaDescription(text, max = MAX_DESCRIPTION_LENGTH) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  let end = 0;
+  for (const m of clean.matchAll(/[.!?]["'”’)]*(?=\s)/g)) {
+    const stop = m.index + m[0].length;
+    if (stop > max) break;
+    if (!ABBREVIATION.test(clean.slice(0, stop))) end = stop;
+  }
+  if (end >= MIN_DESCRIPTION_LENGTH) return clean.slice(0, end);
+  const cut = clean.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return `${cut.slice(0, space > 0 ? space : max - 1).replace(/[\s,;:.(–-]+$/, '')}…`;
+}
+
+// schema.org data for a page written from other people's reviews. It is an
+// Article about the product, never a Review or a Rating: the score averages
+// other sites' reviews, and search engines don't allow marking that up as our
+// own rating. A Product without an offer or rating of its own is refused too,
+// so the products are plain Things.
+export const articleLd = ({ headline, description, image, published, updated, path, about }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description,
+  ...(image ? { image: absoluteUrl(image) } : {}),
+  datePublished: published,
+  dateModified: updated || published,
+  mainEntityOfPage: absoluteUrl(path),
+  author: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  about: about.length === 1 ? thing(about[0]) : about.map(thing),
+});
+const thing = (name) => ({ '@type': 'Thing', name });

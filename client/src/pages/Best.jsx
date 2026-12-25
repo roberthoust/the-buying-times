@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import CheckPriceButton from '../components/CheckPriceButton';
@@ -7,35 +7,45 @@ import { getBestGuide, shortBestFor } from '../lib/best';
 import { formatDate, getAllVerdicts } from '../lib/verdicts';
 import { finderTypes } from '../lib/finder';
 import finderMapping from '../data/finder.json';
-import { getUseFits } from '../lib/useFit';
+import { getUseFit, getUseFits } from '../lib/useFit';
 import { sidesOf } from '../lib/comparisons';
-import { absoluteUrl, SITE_NAME } from '../lib/site';
+import { absoluteUrl, bestTitle, metaDescription, SITE_NAME } from '../lib/site';
 import PageNotFound from './PageNotFound';
 import { TypeUseLinks } from '../components/UseLinks';
+import UseSections from '../components/UseSections';
+import { RankingNote, UseSources } from '../components/UseRanking';
 import BestUse from './BestUse';
-import { getBestUsePage } from '../lib/bestUsePages';
+import { getBestUsePage, getUseSection, sectionsFor } from '../lib/bestUsePages';
+import { numberUseSources } from '../lib/bestUse';
 import styles from './Best.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-// /best/<subcategory>: every verdict of one product type, ranked by score.
+// /best/<subcategory>: every verdict of one product type, ranked by score,
+// then ranked by use if the type has no separate use pages (lib/bestUse.js).
 export default function Best() {
   const { slug } = useParams();
   const g = getBestGuide(slug);
   if (!g) {
     const page = getBestUsePage(slug);
-    return page ? <BestUse page={page} /> : <PageNotFound />;
+    if (page) return <BestUse page={page} />;
+    const section = getUseSection(slug);
+    return section ? <Navigate to={section.path} replace /> : <PageNotFound />;
   }
 
   const path = `/best/${g.slug}`;
   const lower = g.name.toLowerCase();
   const top = g.verdicts[0];
-  const description = `The ${plural(g.verdicts.length, `${lower.replace(/s$/, '')} we've rated`, `${lower} we've rated`)}, ranked by verdict score, with who each one is best for. Built from expert reviews and owner opinions.`;
+  const uses = sectionsFor(g.slug);
+  const { sources, number } = numberUseSources(uses);
+  const ranking = uses.length ? getUseFit(g.slug) : null;
+  const updated = [g.updated, ranking?.updated || ranking?.generated || ''].sort().pop();
+  const description = metaDescription(`The ${plural(g.verdicts.length, `${lower.replace(/s$/, '')} we've rated`, `${lower} we've rated`)}, ranked by verdict score, with who each one is best for. Built from expert reviews and owner opinions.`);
 
   return (
     <div className="page">
       <Seo
-        title={`Best ${lower}`}
+        fullTitle={bestTitle({ name: g.name, year: (updated || '').slice(0, 4), count: g.verdicts.length })}
         description={description}
         path={path}
         type="article"
@@ -65,7 +75,7 @@ export default function Best() {
           check who each one is best for before you pick the top of the list.
         </p>
         <p className={styles.scope}>Ranked by our overall score among the {plural(g.verdicts.length, `${lower.replace(/s$/, '')} we've reviewed`, `${lower} we've reviewed`)}. Products we haven&apos;t reviewed aren&apos;t included.</p>
-        <p className={styles.meta}>Updated {formatDate(g.updated)}. Scores come from expert reviews and owner opinions. <Link to="/how-we-make-verdicts">How we score</Link></p>
+        <p className={styles.meta}>Updated {formatDate(updated)}. Scores come from expert reviews and owner opinions. <Link to="/how-we-make-verdicts">How we score</Link></p>
         <p className={styles.meta}>
           Not sure which fits you?{' '}
           <Link to={finderTypes(finderMapping, getUseFits(), getAllVerdicts()).some((t) => t.slug === g.slug) ? `/finder?type=${g.slug}` : '/finder'}>Answer three questions in the product finder</Link>.
@@ -124,6 +134,8 @@ export default function Best() {
         ))}
       </ol>
 
+      {uses.length > 0 && <UseSections name={lower} uses={uses} number={number} />}
+
       {g.comparisons.length > 0 && (
         <section aria-labelledby="h2h" className={styles.h2h}>
           <h2 id="h2h">Head to head</h2>
@@ -139,6 +151,13 @@ export default function Best() {
         Every claim on this page comes from the full verdicts, where each one is linked to its expert review or owner
         video. We add products as we finish researching them.
       </p>
+
+      {uses.length > 0 && (
+        <>
+          <RankingNote products={lower} many />
+          <UseSources sources={sources} />
+        </>
+      )}
     </div>
   );
 }

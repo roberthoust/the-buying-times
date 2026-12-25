@@ -12,7 +12,7 @@ import { bestGuideFor } from '../lib/best';
 import { comparisonsFor, otherSide } from '../lib/comparisons';
 import { getProblems } from '../lib/problems';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
-import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd, subcategoryName, verdictTitle } from '../lib/site';
+import { CATEGORIES, articleLd, breadcrumbLd, metaDescription, subcategoryName, verdictTitle } from '../lib/site';
 import LegacyReview from './LegacyReview';
 import PageNotFound from './PageNotFound';
 import styles from './Verdict.module.css';
@@ -50,23 +50,17 @@ export default function Verdict() {
   const subName = cat ? subcategoryName(v.category, v.subcategory) : null;
   const path = `/reviews/${v.slug}`;
   const evidence = `Based on ${plural(c.expertCount, 'expert review', 'expert reviews')} and ${plural(c.ownerCount, 'owner opinion', 'owner opinions')}`;
-  const description = `${v.productName} verdict: ${v.verdict.summary}`.slice(0, 300);
+  const description = metaDescription(v.verdict.summary);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Review',
-    name: `${v.productName} verdict`,
-    url: absoluteUrl(path),
-    datePublished: v.published,
-    dateModified: v.updated,
-    author: { '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@type': 'Organization', name: SITE_NAME },
-    reviewBody: v.verdict.summary,
-    itemReviewed: { '@type': 'Product', name: v.productName, brand: { '@type': 'Brand', name: v.brand }, image: absoluteUrl(v.image) },
-    ...(!c.preliminary && c.score !== null
-      ? { reviewRating: { '@type': 'Rating', ratingValue: c.score, bestRating: 10, worstRating: 0 } }
-      : {}),
-  };
+  const jsonLd = articleLd({
+    headline: `${v.productName}: the verdict`,
+    description,
+    image: v.image,
+    published: v.published,
+    updated: v.updated,
+    path,
+    about: [v.productName],
+  });
 
   const breadcrumbs = breadcrumbLd([
     ['Home', '/'],

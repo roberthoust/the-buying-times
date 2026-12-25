@@ -264,6 +264,22 @@ These use the real AI rankings written on 2026-12-17, kept in `tests/fixtures/us
 - **One call per type, approved as a whole**: no web searches, saved as a pending draft, approval re-checks against the verdicts live now and refuses a citation a verdict no longer has, and the cost estimate the budget check uses is in range.
 - **Out of date**: a verdict added or updated after the ranking marks it out of date.
 - **Slugs, tracking and IndexNow**: addresses are unique, clicks count as `best_use`, and a page is sent to IndexNow when one of its picks or its ranking is fresh.
+- **Folded types**: only headphones have separate use pages; for the others every link points to a section of `/best/<type>`, IndexNow gets that page once, and all sections share one numbered source list.
+
+## Titles and descriptions (`titles.test.js`)
+
+Verdict, comparison and Best page titles stay within 65 characters, for every published verdict and comparison, and are shortened in a fixed order. Meta descriptions end at a sentence, or between words with an ellipsis.
+
+## Pages and addresses (`pages.test.js`)
+
+Renders every page the build writes, without a build.
+
+- **Sitemap pages** are their own canonical address, indexable, with one title.
+- **Structured data** has no `Product`, `Review` or `Rating`, and the build stops on one.
+- **404 page and app shell** are `noindex` and don't carry the home page's title or canonical. Only `/admin` and `/search` open the app shell.
+- **Unlisted pages** (old reviews, empty categories) work, are `noindex` and stay out of the sitemap.
+- **Redirects**: no source is a live page and every target is one. The use pages dropped for air fryers each have a temporary redirect.
+- **Links**: every internal link leads to a page, and every `#part` exists on it.
 
 ---
 

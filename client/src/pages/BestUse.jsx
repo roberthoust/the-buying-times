@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ScoreBadge, { VerdictLabel } from '../components/ScoreBadge';
 import CheckPriceButton from '../components/CheckPriceButton';
-import { AffiliateDisclosure, TransparencyNote } from '../components/Notices';
-import { pageUpdated } from '../lib/bestUse';
+import { AffiliateDisclosure } from '../components/Notices';
+import { FitBadge, NotForList, RankingNote, UseReasons, UseSources } from '../components/UseRanking';
+import { numberUseSources, pageUpdated } from '../lib/bestUse';
 import { getBestGuide } from '../lib/best';
 import { getProblems } from '../lib/problems';
 import { getUseFit } from '../lib/useFit';
-import { FIT_LABELS } from '../lib/useFitSchema';
 import { formatDate } from '../lib/verdicts';
-import { MAX_TITLE_LENGTH, SITE_NAME, absoluteUrl, breadcrumbLd, categoryOf, subcategoryName } from '../lib/site';
+import { MAX_TITLE_LENGTH, SITE_NAME, absoluteUrl, breadcrumbLd, categoryOf, metaDescription, subcategoryName } from '../lib/site';
 import styles from './BestUse.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -30,28 +30,9 @@ export default function BestUse({ page }) {
   const options = [long, `${heading}${year ? ` (${year})` : ''}: ${page.picks.length} picks`, heading];
   const title = options.find((t) => t.length <= MAX_TITLE_LENGTH) || heading;
   const guide = getBestGuide(page.type);
-  const description = `The ${lower} we've reviewed, ranked by how well they suit ${page.for}, with the reasons and weak spots from expert and owner reviews.`;
+  const description = metaDescription(`The ${lower} we've reviewed, ranked by how well they suit ${page.for}, with reasons and weak spots from expert and owner reviews.`);
 
-  // One numbered source list for the page; refs are per product.
-  const sources = [];
-  const number = {};
-  for (const { v, reasons, weakSpot } of [...page.picks, ...page.notFor]) {
-    for (const id of [...reasons, weakSpot].flatMap((c) => c.sources)) {
-      const key = `${v.slug}-${id}`;
-      const source = v.sources.find((s) => s.id === id);
-      if (source && !number[key]) {
-        sources.push({ key, source, product: v.productName });
-        number[key] = sources.length;
-      }
-    }
-  }
-  const Refs = ({ slug, ids }) => (
-    <sup className="refs">
-      {ids.filter((id) => number[`${slug}-${id}`]).map((id) => (
-        <a key={id} href={`#source-${slug}-${id}`} aria-label={`Source ${number[`${slug}-${id}`]}`}>[{number[`${slug}-${id}`]}]</a>
-      ))}
-    </sup>
-  );
+  const { sources, number } = numberUseSources([page]);
 
   return (
     <div className="page">
@@ -96,7 +77,9 @@ export default function BestUse({ page }) {
       <AffiliateDisclosure />
 
       <ol className={styles.list}>
-        {page.picks.map(({ v, fit, reasons, weakSpot }, i) => (
+        {page.picks.map((pick, i) => {
+          const { v, fit } = pick;
+          return (
           <li key={v.slug} className={styles.item}>
             <div className={styles.media}>
               <span className={styles.rank} aria-hidden="true">{i + 1}</span>
@@ -104,11 +87,8 @@ export default function BestUse({ page }) {
             </div>
             <div className={styles.body}>
               <h2 className={styles.name}><Link to={`/reviews/${v.slug}`}>{v.productName}</Link></h2>
-              <p className={styles.fit}><span className={`${styles.fitBadge} ${styles[`fit${fit}`]}`}>{FIT_LABELS[fit]}</span> for {page.for}</p>
-              <ul className={styles.reasons}>
-                {reasons.map((r) => <li key={r.text}>{r.text}<Refs slug={v.slug} ids={r.sources} /></li>)}
-              </ul>
-              <p className={styles.weak}><strong>Weak spot for {page.for}:</strong> {weakSpot.text}<Refs slug={v.slug} ids={weakSpot.sources} /></p>
+              <p className={styles.fit}><FitBadge fit={fit} /> for {page.for}</p>
+              <UseReasons pick={pick} number={number} use={page.for} />
               <p className={styles.score}>
                 <span className="muted">Overall:</span>
                 <ScoreBadge score={v.computed.score} label={v.computed.label} size="sm" />
@@ -122,37 +102,22 @@ export default function BestUse({ page }) {
               </div>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       {page.notFor.length > 0 && (
         <section aria-labelledby="not-for" className={styles.notFor}>
           <h2 id="not-for">Not the best choice for {page.for}</h2>
-          <ul>
-            {page.notFor.map(({ v, fit, weakSpot }) => (
-              <li key={v.slug}>
-                <Link to={`/reviews/${v.slug}`}>{v.productName}</Link> <span className="muted">({FIT_LABELS[fit].toLowerCase()})</span>: {weakSpot.text}
-                <Refs slug={v.slug} ids={weakSpot.sources} />
-              </li>
-            ))}
-          </ul>
+          <NotForList items={page.notFor} number={number} />
         </section>
       )}
 
-      <TransparencyNote text={`This ranking was written with AI from the expert reviews and owner opinions behind our verdicts, then checked: every reason has to cite its product's own sources, and an editor approved the ranking before it went live. We haven't tested these ${lower} ourselves.`} />
+      <RankingNote products={lower} />
 
-      <section aria-labelledby="sources" className={styles.sources}>
-        <h2 id="sources">Sources</h2>
-        <ol>
-          {sources.map(({ key, source: s, product }) => (
-            <li key={key} id={`source-${key}`}>
-              <a href={s.url} {...(s.url.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}>{s.outlet}: {s.title}</a>
-              <span className="muted"> ({product}; checked {formatDate(s.checked)})</span>
-            </li>
-          ))}
-        </ol>
+      <UseSources sources={sources}>
         {guide && <p className="muted">See every {one} we&apos;ve rated in <Link to={`/best/${guide.slug}`}>the best {lower}</Link>, or answer three questions in the <Link to={`/finder?type=${page.type}`}>product finder</Link>.</p>}
-      </section>
+      </UseSources>
     </div>
   );
 }

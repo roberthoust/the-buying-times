@@ -4,7 +4,7 @@
 // live a minute or two later, after Vercel rebuilds the site).
 import { recentUrls, submitUrls } from '../../pipeline/indexnow.js';
 import { readData, readDataFolder } from '../../pipeline/siteData.js';
-import { bestUsePages } from '../../src/lib/bestUse.js';
+import { shownUses } from '../../src/lib/bestUse.js';
 
 export default async function handler(req, res) {
   if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   const problems = await readDataFolder('problems').catch(() => []);
   const mapping = await readData('finder.json');
   const useFits = await readDataFolder('useFit').catch(() => []);
-  const urls = recentUrls(verdicts, { problems, usePages: bestUsePages(mapping, useFits, verdicts) });
+  const urls = recentUrls(verdicts, { problems, usePages: shownUses(mapping, useFits, verdicts) });
   try {
     return res.status(200).json({ urls, ...(await submitUrls(urls)) });
   } catch (err) {

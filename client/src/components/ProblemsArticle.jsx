@@ -35,7 +35,7 @@ export default function ProblemsArticle({ p, v }) {
 
       <aside className={styles.note} aria-label="Where these problems come from">
         <p>
-          <strong>Where this comes from.</strong> These problems are what owners reported in comments, forum posts and videos,
+          <strong>Where this comes from.</strong> These problems are what owners reported in YouTube comments and videos,
           plus what expert reviews noted, as collected for our verdict. They are not failure-rate statistics: counts are
           approximate and out of the {owners} we read. We did not test the product ourselves.
         </p>

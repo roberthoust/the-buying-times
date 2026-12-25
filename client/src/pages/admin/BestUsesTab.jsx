@@ -38,7 +38,7 @@ export default function BestUsesTab({ rankings }) {
 
   return (
     <>
-      <p className={styles.hint}>How well each product we&apos;ve reviewed fits each use, rated by AI from the research in its verdict. It sets the order of the &ldquo;Best … for …&rdquo; pages and the product finder. Approve or reject each one as a whole.</p>
+      <p className={styles.hint}>How well each product we&apos;ve reviewed fits each use, rated by AI from the research in its verdict. It sets the order of the &ldquo;Best … for …&rdquo; rankings and the product finder. Approve or reject each one as a whole.</p>
       {error && <p className={styles.error}>{error}</p>}
       {items && !pending.length && <p className={styles.empty}>No rankings waiting. New ones appear here after <code>npm run best-uses -- --all</code>.</p>}
       <ul className={styles.rows}>
@@ -62,6 +62,7 @@ function RankingDraft({ draft, onBack, onChanged }) {
   const [reason, setReason] = useState('');
   const f = draft.useFit;
   const uses = mapping[f.type]?.uses || [];
+  const ownPages = mapping[f.type]?.usePages === true;
   const verdicts = getAllVerdicts();
   const blocked = draft.issues?.length > 0;
 
@@ -83,7 +84,7 @@ function RankingDraft({ draft, onBack, onChanged }) {
     <>
       <button type="button" className={styles.back} onClick={onBack}>← All rankings</button>
       <h2 className={styles.panelTitle}>{f.type}: how well each product fits each use</h2>
-      <p className={styles.hint}>Rated 1 to 5 by AI from the research in each verdict, written {day(draft.createdAt)} for ${draft.cost?.totalUsd?.toFixed(2) ?? '-'}. Picks are the products rated {MIN_PICK_FIT} or more, ranked by rating, then overall score. A use gets its own page once it has {MIN_USE_PICKS} picks.</p>
+      <p className={styles.hint}>Rated 1 to 5 by AI from the research in each verdict, written {day(draft.createdAt)} for ${draft.cost?.totalUsd?.toFixed(2) ?? '-'}. Picks are the products rated {MIN_PICK_FIT} or more, ranked by rating, then overall score. {ownPages ? <>A use gets its own page once it has {MIN_USE_PICKS} picks.</> : <>A use is shown as a section on <code>/best/{f.type}</code> once it has {MIN_USE_PICKS} picks; this product type has no separate use pages.</>}</p>
       {blocked && (
         <div className={styles.panel}>
           <h2 className={styles.panelTitle}>Can&apos;t publish this one yet</h2>
@@ -107,7 +108,7 @@ function RankingDraft({ draft, onBack, onChanged }) {
         const picks = rated.filter((r) => r.fit >= MIN_PICK_FIT).length;
         return (
           <div key={u.id} className={styles.panel}>
-            <h3 className={styles.panelTitle}>{u.label} <span className={styles.meta}>· {picks} {picks === 1 ? 'pick' : 'picks'}{picks >= MIN_USE_PICKS ? ', gets a page' : ''}</span></h3>
+            <h3 className={styles.panelTitle}>{u.label} <span className={styles.meta}>· {picks} {picks === 1 ? 'pick' : 'picks'}{picks < MIN_USE_PICKS ? '' : ownPages ? ', gets a page' : `, shown on /best/${f.type}`}</span></h3>
             <ol>
               {rated.map((r) => (
                 <li key={r.slug} style={{ marginBottom: 10, opacity: r.fit >= MIN_PICK_FIT ? 1 : 0.65 }}>

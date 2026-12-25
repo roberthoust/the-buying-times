@@ -40,8 +40,8 @@ export default function HowWeMakeVerdicts() {
         <strong>Buy</strong> is 8.0 or higher, <strong>Consider</strong> is 6.0 to 7.9, and <strong>Skip</strong> is below 6.0.
       </p>
       <p>
-        A full verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions. Until a product
-        has both, its score uses expert reviews only and the page says so. Star-rating counts from stores are
+        A verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions before we publish it.
+        If a correction later leaves one with fewer owner opinions, its score uses expert reviews only and the page says so. Star-rating counts from stores are
         shown for context but do not count as owner opinions.
       </p>
 
@@ -51,7 +51,7 @@ export default function HowWeMakeVerdicts() {
         <li>No fake reviewer names, photos or personas.</li>
         <li>We summarize and analyze. We never copy review text; quotes are one short line per source, with credit.</li>
         <li>Every page lists every source, with the date we checked it.</li>
-        <li>We publish a few deep verdicts each week rather than many thin ones.</li>
+        <li>We publish a verdict only when it has enough evidence: at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions.</li>
         <li>Every verdict page says: &ldquo;{TRANSPARENCY_NOTE}&rdquo;</li>
       </ul>
 

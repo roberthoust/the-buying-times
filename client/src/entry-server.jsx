@@ -4,6 +4,8 @@ import { StaticRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 
+export { unlistedPages, unlistedRedirects } from './lib/unlistedPages.js';
+
 export function render(url) {
   const helmetContext = {};
   const html = renderToString(

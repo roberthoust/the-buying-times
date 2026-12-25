@@ -1,36 +1,37 @@
-// Prerenders every page in the sitemap to static HTML (dist/<path>/index.html)
-// after the normal build, so search engines and link previews (Google,
-// iMessage, Slack, Pinterest...) get the full page, title, description,
-// Open Graph tags and structured data without running JavaScript.
-// Vercel serves these files first; anything else falls back to the app.
+// Writes the site's static HTML after the normal build, so search engines and
+// link previews (Google, iMessage, Slack, Pinterest...) get the full page,
+// title, description, Open Graph tags and structured data without running
+// JavaScript:
+//   - every page in the sitemap, and the working pages that aren't in it
+//     (src/lib/unlistedPages.js): dist/<path>/index.html
+//   - 404.html, which Vercel sends with status 404 for any other address
+//   - app.html, the empty app for /admin and /search (rewrites in vercel.json)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { appShell, pageHtml, redirectHtml } from './staticHtml.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const { render } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, unlistedPages, unlistedRedirects } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
-const routes = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+const listed = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
 
-// The template's own title, description and social tags are replaced by each page's.
-const baseHead = template
-  .replace(/<title>[\s\S]*?<\/title>/, '')
-  .replace(/<meta\s+name="description"[\s\S]*?\/>/, '');
-
-let count = 0;
-for (const route of routes) {
-  const { html, helmet } = render(route);
-  const head = [helmet.title, helmet.meta, helmet.link, helmet.script].map((part) => part.toString()).join('\n    ');
-  const page = baseHead
-    .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
-  if (!page.includes('<div id="root"><')) throw new Error(`Prerender of ${route} produced no content`);
-  const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html');
+async function write(name, html) {
+  const file = path.join(dist, name);
   await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, page);
-  count++;
+  await writeFile(file, html);
 }
-console.log(`prerendered ${count} pages`);
+const fileFor = (route) => path.join(route, 'index.html');
+
+const pages = unlistedPages();
+for (const route of [...listed, ...pages]) await write(fileFor(route), pageHtml(template, route, render(route)));
+
+const redirects = unlistedRedirects();
+for (const [from, to] of redirects) await write(fileFor(from), redirectHtml(to));
+
+await write('404.html', pageHtml(template, '/404', render('/404')));
+await write('app.html', appShell(template));
+console.log(`prerendered ${listed.length} pages, ${pages.length} unlisted pages, ${redirects.length} redirects, 404.html and app.html`);

@@ -78,9 +78,9 @@ The **Problem pages** tab lists "common problems" articles waiting for approval,
 
 ## Best-for pages (rankings by use)
 
-The product finder (`/finder`) and the "Best <type> for <use>" pages (`/best/headphones-for-travel`) rank products by how well they fit a use, not by their overall score. The uses per product type are a fixed list in `client/src/data/finder.json`. Each use has a `page` (the end of its address) and a `for` phrase ("Best headphones for <for>").
+The product finder (`/finder`) and the "Best <type> for <use>" rankings (`/best/headphones-for-travel`, `/best/air-fryers#air-fryers-for-quiet`) rank products by how well they fit a use, not by their overall score. The uses per product type are a fixed list in `client/src/data/finder.json`. Each use has a `page` (the end of its address) and a `for` phrase ("Best headphones for <for>").
 
-You don't set the order. `npm run best-uses -- --all` has the AI rate every reviewed product for every use from the research in its verdict, with cited reasons and a weak spot. Each product type's ranking appears in the **Best-for pages** tab: open it to see every use in order, with ratings, reasons and sources, then approve or reject it as a whole. A use gets its own page once 3 products are rated "decent fit" or better.
+You don't set the order. `npm run best-uses -- --all` has the AI rate every reviewed product for every use from the research in its verdict, with cited reasons and a weak spot. Each product type's ranking appears in the **Best-for pages** tab: open it to see every use in order, with ratings, reasons and sources, then approve or reject it as a whole. A use is shown once 3 products are rated "decent fit" or better: on its own page if the type has `"usePages": true` in `finder.json` (only headphones today), otherwise as a section of `/best/<type>`. Turn separate pages on only when enough products are reviewed for the pages to really differ: Google treats many pages that reorder the same few products as spam. Then remove that type's temporary redirects from `client/vercel.json`.
 
 After you publish a new verdict or update one, run `npm run best-uses -- <type>` for its type and approve the new ranking. Until then the new product isn't in that type's finder results or use pages (`npm run check:verdicts` reminds you).
 
