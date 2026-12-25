@@ -3,9 +3,9 @@ import ScoreBadge from './ScoreBadge';
 import { typeName } from '../lib/bestUsePages';
 import styles from './BestUseList.module.css';
 
-// One product type's "Best X for a use" pages as a panel of compact rows, in
+// One product type's "Best X for a use" rankings as a panel of compact rows, in
 // the style of "Quick picks" on /best/<type>: the top pick's photo and overall
-// score, and how many products the page ranks.
+// score, and how many products are ranked.
 export default function BestUseList({ type, pages }) {
   const name = typeName(type);
   return (
@@ -16,7 +16,7 @@ export default function BestUseList({ type, pages }) {
           const { v } = page.picks[0];
           return (
             <li key={page.slug}>
-              <Link to={`/best/${page.slug}`} className={styles.row}>
+              <Link to={page.path} className={styles.row}>
                 {v.image && <img src={v.image} alt={v.imageAlt || v.productName} loading="lazy" width="48" height="48" className={styles.photo} />}
                 <span className={styles.text}>
                   <span className={styles.name}>Best {name.toLowerCase()} for {page.for}</span>

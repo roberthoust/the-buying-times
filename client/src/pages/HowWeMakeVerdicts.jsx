@@ -24,15 +24,15 @@ export default function HowWeMakeVerdicts() {
         <li><strong>Research.</strong> We collect expert reviews from a saved list of trusted review sites, and owner opinions from sources whose rules allow it, such as YouTube owner videos and comments. We check each site&apos;s robots.txt and terms first, and we never scrape Amazon.</li>
         <li><strong>Analysis.</strong> Each source is turned into structured notes: pros, cons, scores and reported problems. Conflicting claims are flagged.</li>
         <li><strong>Writing.</strong> AI writes the page from those notes only. Every claim links to the source it came from.</li>
-        <li><strong>Fact-check.</strong> Every sentence is checked against its sources, and unsupported claims are flagged.</li>
-        <li><strong>Editor review.</strong> Nothing publishes automatically. An editor reads every draft, fixes it, and approves or rejects it.</li>
+        <li><strong>Fact-check.</strong> A separate AI check compares the draft&apos;s claims with the notes from its sources. Claims it can&apos;t support are corrected, removed or flagged.</li>
+        <li><strong>Approval.</strong> Nothing publishes automatically. An editor approves or rejects every verdict.</li>
       </ol>
 
       <h2 id="score">The score</h2>
       <p>Each verdict gets a score from 0 to 10, calculated by code from the cited sources, not chosen by the AI:</p>
       <pre className={styles.formula}>score = {WEIGHTS.experts} × Experts + {WEIGHTS.owners} × Owners + {WEIGHTS.reliability} × Reliability</pre>
       <ul>
-        <li><strong>Experts</strong>: the average expert score on a 0 to 10 scale. When a review publishes a score we convert it (4.5 out of 5 becomes 9.0). When it does not, an editor reads its conclusion: highly recommends = 9, recommends = 8, recommends with reservations = 7, mixed = 6, does not recommend = 3. Each verdict page shows which method was used for each review.</li>
+        <li><strong>Experts</strong>: the average expert score on a 0 to 10 scale. When a review publishes a score we convert it (4.5 out of 5 becomes 9.0). When it does not, AI reads its conclusion and we convert that: highly recommends = 9, recommends = 8, recommends with reservations = 7, mixed = 6, does not recommend = 3. Each verdict page shows which method was used for each review.</li>
         <li><strong>Owners</strong>: the share of owner opinions that are positive, divided by 10 (80% positive becomes 8.0).</li>
         <li><strong>Reliability</strong>: 10, minus deductions for durability problems reported by more than one source.</li>
       </ul>
@@ -40,8 +40,8 @@ export default function HowWeMakeVerdicts() {
         <strong>Buy</strong> is 8.0 or higher, <strong>Consider</strong> is 6.0 to 7.9, and <strong>Skip</strong> is below 6.0.
       </p>
       <p>
-        A full verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions. Until a product
-        has both, its score uses expert reviews only and the page says so. Star-rating counts from stores are
+        A verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions before we publish it.
+        If a correction later leaves one with fewer owner opinions, its score uses expert reviews only and the page says so. Star-rating counts from stores are
         shown for context but do not count as owner opinions.
       </p>
 
@@ -51,7 +51,7 @@ export default function HowWeMakeVerdicts() {
         <li>No fake reviewer names, photos or personas.</li>
         <li>We summarize and analyze. We never copy review text; quotes are one short line per source, with credit.</li>
         <li>Every page lists every source, with the date we checked it.</li>
-        <li>We publish a few deep verdicts each week rather than many thin ones.</li>
+        <li>We publish a verdict only when it has enough evidence: at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions.</li>
         <li>Every verdict page says: &ldquo;{TRANSPARENCY_NOTE}&rdquo;</li>
       </ul>
 

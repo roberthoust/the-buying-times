@@ -46,7 +46,7 @@ A **claim** is `{ "text": "...", "sources": ["e1", "o2"] }`, and every claim nee
 - `checked` is the date the link was last confirmed to work.
 - `score.basis` is `published` when the outlet gave a score (e.g. 4/5), or `editor` when it didn't and the review's recommendation was mapped to a number:
 
-| Review says | Editor score |
+| Review says (read by the AI) | Score used |
 | --- | --- |
 | Highly recommends | 9 / 10 |
 | Recommends | 8 / 10 |
@@ -101,7 +101,7 @@ A full score needs at least **3 scored expert reviews** and **20 owner opinions*
 | 3+ experts, fewer than 20 owner opinions | Expert average only, marked *preliminary* ("Expert score") |
 | Fewer than 3 experts | No score ("–") |
 
-Preliminary scores aren't sent to search engines as a rating (`reviewRating` is left out of the JSON-LD).
+No score is sent to search engines as a rating: it averages other sites' reviews, which Google doesn't allow as our own `Review` markup. Verdict pages are marked up as an `Article` instead.
 
 ### What counts as an owner opinion
 

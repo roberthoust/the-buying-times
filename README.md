@@ -1,6 +1,6 @@
 # Buying Verdict
 
-**Every review, one verdict.** Buying Verdict sums up what expert reviewers and real owners say about a product, shows where they agree and disagree, and links every source. Verdicts are drafted with AI from the listed sources and checked by an editor before they go live.
+**Every review, one verdict.** Buying Verdict sums up what expert reviewers and real owners say about a product, shows where they agree and disagree, and links every source. Verdicts are written with AI from the listed sources, checked against them automatically, and approved by an editor before they go live.
 
 **Live site:** https://buyingverdict.com
 
@@ -24,7 +24,7 @@
 ## Built from the verdicts
 
 - **Search and product finder**: a search box in the nav finds verdicts, guides, comparisons and problem pages as you type, with an index built from the site's own data (no server, no running cost). `/finder` asks three questions (product type, main use, priority) and shows the 1 to 3 products that fit that use best.
-- **Best for a use pages** (`/best/headphones-for-travel`): the AI rates how well each reviewed product fits each use (1 to 5) from the research in its verdict, with reasons and a weak spot that must cite that verdict's sources (checked in code). The editor approves each type's ranking as a whole and can't reorder it. Picks are ranked by fit, then overall score, and a page appears once 3 products fit.
+- **Best for a use pages** (`/best/headphones-for-travel`): the AI rates how well each reviewed product fits each use (1 to 5) from the research in its verdict, with reasons and a weak spot that must cite that verdict's sources (checked in code). The editor approves each type's ranking as a whole and can't reorder it. Picks are ranked by fit, then overall score, and a use appears once 3 products fit. Types with few reviewed products show their uses as sections of the Best page instead of separate pages.
 - **Common problems pages** (`/problems/<slug>`): `npm run problems` writes what owners and experts report going wrong with one product, from its published verdict only (about $0.10). Owner counts are shown next to the total owner opinions, and code rejects any citation, count or number the verdict doesn't contain. Only products with enough evidence qualify, and an editor approves each one in `/admin`.
 - **Comparison articles** (`/compare/<a>-vs-<b>`): `npm run compare` writes an "A vs B" article from two published verdicts in one Claude call (about $0.10). Every reason cites a source from the two verdicts, and code rejects any citation that doesn't exist. An editor approves each one in `/admin`.
 - **Best picks** (`/best/<type>`): every product type with two or more verdicts gets a ranked guide, built by code from the verdicts alone, so it updates itself as verdicts are published.
@@ -119,7 +119,7 @@ npx vercel dev
 3. **Analysis**: classify which comments are real owner opinions, then group praises, complaints, problems over time, and where experts disagree.
 4. **Writer**: the verdict page, with every claim tied to source ids.
 5. **Checks**: the schema and honesty checks in `src/lib/verdictSchema.js`, a separate fact-check pass, and a score check that re-reads every expert review page for its published score.
-6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and fact-check errors reviewed by the editor. Approving queues the verdict; everything approved is committed to `main` in one commit (one deploy) daily or from "Put live now" in `/admin`.
+6. **Publish gate**: at least 3 expert reviews and 20 owner opinions, no format problems, and every open fact-check error settled in `/admin` (fixed, removed or kept). Approving queues the verdict; everything approved is committed to `main` in one commit (one deploy) daily or from "Put live now" in `/admin`.
 
 Products to research go into a queue in `/admin`; `npm run schedule:install` sets up a macOS launchd job that turns the next 2 into drafts twice a week, with a spending cap per run (`QUEUE_MAX_USD`). Every draft records its token use and cost per step. Drafts live in a private repository (`DRAFTS_REPO`). See `client/.env.example` for the keys.
 

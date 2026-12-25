@@ -136,10 +136,10 @@ test('sources: a page that is both an expert review and a spec source keeps its 
   assert.deepEqual(sources.filter((s) => s.type === 'spec').map((s) => s.url), ['https://acme.example/specs']);
 });
 
-test('verdict page: "How we got it" never repeats "Editor reading of the review"', async () => {
+test('verdict page: "How we got it" says a score came from the review\'s conclusion, not from an editor', async () => {
   const { scoreBasis } = await import('../src/lib/score.js');
-  assert.equal(scoreBasis({ basis: 'editor', label: 'Editor reading of the review: Mixed' }), 'Editor reading of the review: Mixed');
-  assert.equal(scoreBasis({ basis: 'editor', label: 'Mixed' }), 'Editor reading of the review: Mixed');
+  assert.equal(scoreBasis({ basis: 'editor', label: 'Editor reading of the review: Mixed' }), 'From the review’s conclusion: Mixed');
+  assert.equal(scoreBasis({ basis: 'editor', label: 'Mixed' }), 'From the review’s conclusion: Mixed');
   assert.equal(scoreBasis({ basis: 'published', label: 'Published score: 4/5' }), 'Published score: 4/5');
 });
 

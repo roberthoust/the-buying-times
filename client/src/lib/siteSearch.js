@@ -3,7 +3,7 @@ import { getAllVerdicts } from './verdicts';
 import { getAllComparisons } from './comparisons';
 import { getBestGuides } from './best';
 import { getAllProblems } from './problems';
-import { getBestUsePages } from './bestUsePages';
+import { getShownUses } from './bestUsePages';
 import { CATEGORIES, subcategoryName } from './site';
 import { buildSearchIndex, searchIndex } from './search';
 
@@ -11,7 +11,7 @@ const index = buildSearchIndex({
   verdicts: getAllVerdicts(),
   comparisons: getAllComparisons(),
   guides: getBestGuides(),
-  usePages: getBestUsePages(),
+  usePages: getShownUses(),
   problems: getAllProblems(),
   categoryName: (v) => CATEGORIES[v.category]?.name || '',
   subName: (v) => subcategoryName(v.category, v.subcategory) || '',

@@ -26,7 +26,7 @@ A full pipeline run takes several minutes, longer than a Vercel function is allo
 
 1. The editor adds a product (name and Amazon ASIN) to the queue in `/admin`, or runs `npm run verdict` directly.
 2. The pipeline researches it and saves a **draft** (`drafts/<id>.json`, plus `drafts/<id>.jpg` for the photo) in the private `buying-verdict-drafts` repo through the GitHub API.
-3. The editor opens `/admin`, reads the draft, edits it if needed and approves it.
+3. The editor opens the draft in `/admin`, settles any open items, edits it if needed, and approves or rejects it.
 4. Approving puts the photo and the verdict in the drafts repo's `outbox/` folder. Comparisons, problem pages and later approvals see the approved version right away.
 5. **Put live** commits everything waiting in the outbox to `main` of the public repo in one commit: the photo to `client/public/images/reviews/<slug>/cover.jpg` and the verdict to `client/src/data/verdicts/<slug>.json`. It runs from the **Put live now** button in `/admin` and from a daily cron at 13:00 UTC. A day of approvals is one deploy instead of one per file (the free Vercel plan allows 100 deploys a day).
 6. The commit triggers a Vercel deploy. The build validates every verdict, prerenders every page to static HTML, and writes `sitemap.xml`.
@@ -34,8 +34,8 @@ A full pipeline run takes several minutes, longer than a Vercel function is allo
 ## The public site
 
 - **React 19 + Vite 7 + React Router 7**, with CSS Modules.
-- **Prerendered.** `src/entry-server.jsx` renders each route with `StaticRouter`, and `scripts/prerender.js` writes `dist/<path>/index.html`. Search engines and social previews get full HTML, and React takes over in the browser.
-- **SEO.** Each page sets its title, description, canonical link and Open Graph tags with `react-helmet-async`. The home page adds WebSite and Organization JSON-LD, and verdict pages add Review (of a Product) and BreadcrumbList JSON-LD. See [Frontend](FRONTEND.md).
+- **Prerendered.** `src/entry-server.jsx` renders each route with `StaticRouter`, and `scripts/prerender.js` writes `dist/<path>/index.html`. Search engines and social previews get full HTML, and React takes over in the browser. Any other address gets `404.html` with status 404; only `/admin` and `/search` open the empty app (`app.html`).
+- **SEO.** Each page sets its title, description, canonical link and Open Graph tags with `react-helmet-async`. The home page adds WebSite and Organization JSON-LD, and verdict pages add Article and BreadcrumbList JSON-LD. See [Frontend](FRONTEND.md).
 - **Data is plain JSON.** One file per verdict, validated by Zod (`src/lib/verdictSchema.js`) before every build. A bad file fails the build instead of breaking the live site.
 - **The score is code, not AI.** `src/lib/score.js` calculates it from the cited sources: 50% expert scores, 30% owner sentiment, 20% reliability. Until a product has 3 expert reviews and 20 owner opinions, only the expert average is used. See [Verdicts and scoring](VERDICTS-AND-SCORING.md).
 - **Affiliate links** are built in code from the ASIN and the Associates tag. The disclosure always sits above the first affiliate link.

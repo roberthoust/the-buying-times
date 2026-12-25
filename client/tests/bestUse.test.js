@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { computeVerdict } from '../src/lib/score.js';
-import { MIN_USE_PICKS, bestUsePages, bestUseCandidates, groupByType, ranksForProduct } from '../src/lib/bestUse.js';
+import { MIN_USE_PICKS, bestUsePages, bestUseCandidates, groupByType, numberUseSources, ranksForProduct, shownUses } from '../src/lib/bestUse.js';
 import { MIN_PICK_FIT, staleUseFit, rankingProblems } from '../src/lib/useFitSchema.js';
 import { approveUseFit, estimateUsd, rankingPrompt, rejectUseFit, writeUseFit } from '../pipeline/bestUses.js';
 import { recentUrls } from '../pipeline/indexnow.js';
@@ -64,7 +64,7 @@ test('best for a use: ranked by fit for the use, then overall score, not by over
   assert.equal(studio.live, false);
   const calls = all.find((c) => c.slug === 'headphones-for-calls');
   assert.equal(calls.picks[0].v.slug, 'sony-wh-1000xm5');
-  assert.ok(all.filter((c) => !c.live).every((c) => c.picks.length < MIN_USE_PICKS));
+  assert.ok(all.filter((c) => !c.shown).every((c) => c.picks.length < MIN_USE_PICKS && !c.live));
   // No ranking for a type: no pages for it.
   assert.ok(!bestUsePages(mapping, useFits.filter((f) => f.type !== 'headphones'), verdicts).some((p) => p.type === 'headphones'));
 });
@@ -126,8 +126,8 @@ test('use ranking: a verdict added or updated since the ranking marks it out of 
   assert.deepEqual(staleUseFit(f, newer), ['sony-wh-1000xm5']);
 });
 
-test('links to use pages: grouped by type, and a product gets only the pages that rank it, with its real position', () => {
-  const pages = bestUsePages(mapping, useFits, verdicts);
+test('links to uses: grouped by type, and a product gets only the uses that rank it, with its real position', () => {
+  const pages = shownUses(mapping, useFits, verdicts);
   const groups = groupByType(pages);
   assert.deepEqual(groups.map((g) => g.type), [...new Set(pages.map((p) => p.type))]);
   assert.deepEqual(groups.flatMap((g) => g.pages), pages);
@@ -148,7 +148,31 @@ test('links to use pages: grouped by type, and a product gets only the pages tha
   const travel = pages.find((p) => p.slug === 'headphones-for-travel');
   assert.ok(travel.notFor.some((p) => p.slug === 'audio-technica-ath-m50x'));
   assert.ok(!ranksForProduct(pages, 'audio-technica-ath-m50x').some((r) => r.page === travel));
-  // No use page for speakers yet, and none for a type without a ranking.
+  // No use shown for speakers yet, and none for a type without a ranking.
   assert.deepEqual(ranksForProduct(pages, 'jbl-flip-6'), []);
   assert.deepEqual(ranksForProduct(pages, 'dyson-v15-detect-cordless-vacuum'), []);
+});
+
+test('folded types: no page per use, only sections of /best/<type> that every link points to', () => {
+  assert.deepEqual(Object.keys(mapping).filter((t) => mapping[t].usePages), ['headphones']);
+  const shown = shownUses(mapping, useFits, verdicts);
+  const folded = shown.filter((u) => u.type === 'air-fryers');
+  assert.ok(folded.length > 0);
+  assert.ok(folded.every((u) => !u.live && u.path === `/best/air-fryers#${u.slug}`));
+  assert.ok(shown.filter((u) => u.type === 'headphones').every((u) => u.live && u.path === `/best/${u.slug}`));
+  assert.deepEqual(new Set(bestUsePages(mapping, useFits, verdicts).map((p) => p.type)), new Set(['headphones']));
+  // Opting in is one flag.
+  const optedIn = { ...mapping, 'air-fryers': { ...mapping['air-fryers'], usePages: true } };
+  assert.equal(bestUsePages(optedIn, useFits, verdicts).filter((p) => p.type === 'air-fryers').length, folded.length);
+
+  // IndexNow gets the page the sections are on, once.
+  const urls = recentUrls([], { now: new Date(`${folded[0].rankedOn}T12:00:00Z`), usePages: folded });
+  assert.deepEqual(urls, ['https://buyingverdict.com/best/air-fryers']);
+
+  // One source list for all sections, every citation numbered.
+  const { sources, number } = numberUseSources(folded);
+  assert.deepEqual(sources.map((s) => number[s.key]), sources.map((_, i) => i + 1));
+  for (const { v, reasons, weakSpot } of folded.flatMap((u) => u.picks)) {
+    for (const id of [...reasons, weakSpot].flatMap((c) => c.sources)) assert.ok(number[`${v.slug}-${id}`]);
+  }
 });

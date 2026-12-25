@@ -3,7 +3,7 @@ import Seo from '../components/Seo';
 import ProblemsArticle from '../components/ProblemsArticle';
 import { getProblems } from '../lib/problems';
 import { getVerdict } from '../lib/verdicts';
-import { CATEGORIES, SITE_NAME, absoluteUrl, breadcrumbLd, problemsTitle } from '../lib/site';
+import { CATEGORIES, articleLd, breadcrumbLd, metaDescription, problemsTitle } from '../lib/site';
 import PageNotFound from './PageNotFound';
 
 // /problems/<verdict-slug>: what owners and experts report going wrong with
@@ -16,27 +16,17 @@ export default function Problems() {
 
   const path = `/problems/${p.slug}`;
   const cat = CATEGORIES[v.category];
+  const description = metaDescription(p.summary);
   return (
     <div className="page">
       <Seo
         fullTitle={problemsTitle({ productName: v.productName, brand: v.brand, topics: p.titleTopics })}
-        description={p.summary.slice(0, 300)}
+        description={description}
         path={path}
         type="article"
         image={v.image || undefined}
         jsonLd={[
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: p.headline,
-            description: p.summary,
-            datePublished: p.published,
-            dateModified: p.updated,
-            mainEntityOfPage: absoluteUrl(path),
-            author: { '@type': 'Organization', name: SITE_NAME },
-            publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
-            about: { '@type': 'Product', name: v.productName, brand: { '@type': 'Brand', name: v.brand } },
-          },
+          articleLd({ headline: p.headline, description, image: v.image, published: p.published, updated: p.updated, path, about: [v.productName] }),
           breadcrumbLd([
             ['Home', '/'],
             ...(cat ? [[cat.name, `/category/${v.category}`]] : []),

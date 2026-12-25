@@ -1,0 +1,13 @@
+/* Same box and headings as "Quick picks" (Best.module.css). */
+.box { margin: 0 0 2rem; max-width: 760px; }
+.heading { color: var(--brand); font-size: 1.3rem; }
+.dek { color: var(--ink-soft); }
+.panel { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.25rem; margin: 0 0 1rem; scroll-margin-top: 80px; }
+.title { color: var(--brand); font-size: 1.15rem; }
+.list { margin: 0; padding-left: 1.3rem; }
+.list > li + li { border-top: 1px solid var(--rule); margin-top: 0.9rem; padding-top: 0.9rem; }
+.list > li { font-size: 0.95rem; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.75rem; margin: 0 0 0.4rem; }
+.name { font-weight: 600; font-size: 1rem; }
+.list ul { margin-bottom: 0.4rem; }
+.notFor { margin-top: 1rem; }

@@ -3,10 +3,12 @@
 // product fits each use is written by AI from the published verdicts' own
 // research and approved in /admin (src/data/useFit/<type>.json, see
 // useFitSchema.js): a 1-5 rating with cited reasons and a weak spot. Picks are
-// ranked by that rating, then by the overall score. A page exists only for a
-// use with at least MIN_USE_PICKS picks. Pure functions of the data they are
-// given, so they can be tested without a build (and used by the sitemap
-// script and the IndexNow cron).
+// ranked by that rating, then by the overall score. A use is shown only with at
+// least MIN_USE_PICKS picks: on its own page if the product type has
+// "usePages": true in finder.json, otherwise as a section of /best/<type>.
+// With few products of a type, separate pages would only repeat the same ones
+// in another order. Pure functions of the data they are given, so they can be
+// tested without a build (and used by the IndexNow cron).
 import { computeVerdict } from './score.js';
 import { MIN_PICK_FIT } from './useFitSchema.js';
 
@@ -28,7 +30,8 @@ export function ratedFor(useFits, verdicts, type, useId) {
 }
 
 // Every use of every product type, with its picks (rated MIN_PICK_FIT or
-// better), the products rated below that, and whether it has enough picks for a page.
+// better), the products rated below that, whether it has enough picks to be
+// shown (`shown`), whether it has its own page (`live`), and its address.
 export function bestUseCandidates(mapping, useFits, verdicts) {
   const out = [];
   for (const [type, t] of Object.entries(mapping)) {
@@ -40,24 +43,47 @@ export function bestUseCandidates(mapping, useFits, verdicts) {
       const rated = ratedFor(useFits, verdicts, type, use.id);
       const picks = rated.filter((r) => r.fit >= MIN_PICK_FIT);
       const notFor = rated.filter((r) => r.fit < MIN_PICK_FIT);
-      out.push({ slug: bestUseSlug(type, use), type, useId: use.id, label: use.label, for: use.for || use.label.toLowerCase(), picks, notFor, reviewed, rankedOn, live: picks.length >= MIN_USE_PICKS });
+      const slug = bestUseSlug(type, use);
+      const shown = picks.length >= MIN_USE_PICKS;
+      const ownPage = t.usePages === true;
+      out.push({ slug, path: ownPage ? `/best/${slug}` : `/best/${type}#${slug}`, type, useId: use.id, label: use.label, for: use.for || use.label.toLowerCase(), picks, notFor, reviewed, rankedOn, shown, live: shown && ownPage });
     }
   }
   return out;
 }
 
-export const bestUsePages = (mapping, useFits, verdicts) => bestUseCandidates(mapping, useFits, verdicts).filter((c) => c.live);
+// Every use shown on the site, and those with a page of their own.
+export const shownUses = (mapping, useFits, verdicts) => bestUseCandidates(mapping, useFits, verdicts).filter((c) => c.shown);
+export const bestUsePages = (mapping, useFits, verdicts) => shownUses(mapping, useFits, verdicts).filter((c) => c.live);
 
-// The pages grouped by product type, in the order they come: [{ type, pages }].
+// One numbered source list for every use shown on a page, in the order the
+// claims cite them. `number` is keyed by "<verdict slug>-<source id>".
+export function numberUseSources(uses) {
+  const sources = [];
+  const number = {};
+  for (const { v, reasons, weakSpot } of uses.flatMap((u) => [...u.picks, ...u.notFor])) {
+    for (const id of [...reasons, weakSpot].flatMap((c) => c.sources)) {
+      const key = `${v.slug}-${id}`;
+      const source = v.sources.find((s) => s.id === id);
+      if (source && !number[key]) {
+        sources.push({ key, source, product: v.productName });
+        number[key] = sources.length;
+      }
+    }
+  }
+  return { sources, number };
+}
+
+// The uses grouped by product type, in the order they come: [{ type, pages }].
 export function groupByType(pages) {
   const groups = new Map();
   for (const p of pages) groups.set(p.type, [...(groups.get(p.type) || []), p]);
   return [...groups].map(([type, list]) => ({ type, pages: list }));
 }
 
-// Where one product is ranked: the pages that list it as a pick, with its
-// position there, best position first. Products a page lists as "not the best
-// choice" have no rank, so that page is left out.
+// Where one product is ranked: the uses that list it as a pick, with its
+// position there, best position first. Products a use lists as "not the best
+// choice" have no rank, so that use is left out.
 export const ranksForProduct = (pages, slug) => pages
   .map((page) => ({ page, rank: page.picks.findIndex((p) => p.slug === slug) + 1, total: page.picks.length }))
   .filter((r) => r.rank > 0)

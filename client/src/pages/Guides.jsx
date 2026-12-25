@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import BestUseList from '../components/BestUseList';
 import { getBestGuides } from '../lib/best';
-import { bestUsePagesByType } from '../lib/bestUsePages';
+import { usesByType } from '../lib/bestUsePages';
 import { absoluteUrl } from '../lib/site';
 import styles from './Guides.module.css';
 
 // /guides: the "Best X" guides, one per product type with enough verdicts.
 export default function Guides() {
   const guides = getBestGuides();
-  const byUse = bestUsePagesByType();
+  const byUse = usesByType();
   return (
     <div className="page">
       <Seo
@@ -46,7 +46,7 @@ export default function Guides() {
       {byUse.length > 0 && (
         <section aria-labelledby="by-use" className={styles.byUse}>
           <h2 id="by-use">Best picks by use</h2>
-          <p className="muted">The same products, ranked by how well they fit one use, then by verdict score. A page appears once three products fit.</p>
+          <p className="muted">The same products, ranked by how well they fit one use, then by verdict score. A use appears once three products fit.</p>
           <div className={styles.panels}>
             {byUse.map(({ type, pages }) => <BestUseList key={type} type={type} pages={pages} />)}
           </div>

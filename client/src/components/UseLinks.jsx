@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { bestUsePagesFor, typeName, productRanks } from '../lib/bestUsePages';
+import { usesFor, typeName, productRanks } from '../lib/bestUsePages';
 import styles from './UseLinks.module.css';
 
-// A row of links to "Best X for a use" pages. The words only screen readers
+// A row of links to "Best X for a use" rankings, on their own page or on the
+// type's /best page. The words only screen readers
 // hear make each link clear on its own ("Best headphones for travel").
 function Row({ label, items }) {
   if (!items.length) return null;
@@ -11,25 +12,25 @@ function Row({ label, items }) {
       <span className={styles.label}>{label}</span>
       <ul className={styles.list}>
         {items.map(({ page, children }) => (
-          <li key={page.slug}><Link to={`/best/${page.slug}`} className={styles.chip}>{children}</Link></li>
+          <li key={page.slug}><Link to={page.path} className={styles.chip}>{children}</Link></li>
         ))}
       </ul>
     </div>
   );
 }
 
-// Every use page of one product type.
+// Every use ranked for one product type.
 export function TypeUseLinks({ type }) {
   const name = typeName(type).toLowerCase();
   return (
     <Row
       label={`Best ${name} for:`}
-      items={bestUsePagesFor(type).map((page) => ({ page, children: <><span className="visually-hidden">Best {name} for </span>{page.for}</> }))}
+      items={usesFor(type).map((page) => ({ page, children: <><span className="visually-hidden">Best {name} for </span>{page.for}</> }))}
     />
   );
 }
 
-// The use pages that rank one product, with its position on each.
+// The uses one product is ranked for, with its position in each.
 export function ProductUseRanks({ v }) {
   return (
     <Row
