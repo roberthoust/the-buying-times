@@ -1,0 +1,171 @@
+{
+  "slug": "apple-airpods-pro-3-vs-sony-wh-1000xm6",
+  "a": "apple-airpods-pro-3",
+  "b": "sony-wh-1000xm6",
+  "headline": "Apple AirPods Pro 3 vs Sony WH-1000XM6",
+  "summary": "These solve different problems. The AirPods Pro 3 are earbuds for iPhone owners who want strong noise cancelling, workout heart rate tracking and hearing features in their pocket. The Sony WH-1000XM6 are over-ear headphones with class-leading noise cancelling, much longer battery life and broader device support, but comfort complaints follow them around.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "You use an iPhone and want small earbuds with strong noise cancelling. SoundGuys measured an average 90% cut in outside noise.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "You want heart rate tracking during workouts without a watch. DCRainmaker praises \"mind-bogglingly good heart rate accuracy.\"",
+      "sources": [
+        "a:e4",
+        "a:e5",
+        "a:o1",
+        "a:o3"
+      ]
+    },
+    {
+      "text": "You sweat or work out. The AirPods carry an IP57 rating, while the Sony has no ingress protection rating.",
+      "sources": [
+        "a:s1",
+        "b:e2",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You could use hearing help. Apple lists an FDA-authorized Hearing Aid feature and Hearing Test, and some owners with hearing loss use it that way.",
+      "sources": [
+        "a:s1",
+        "a:e2",
+        "a:o1",
+        "a:o2"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "You want long battery life. Sony claims up to 30 hours with ANC, and SoundGuys measured over 37 hours.",
+      "sources": [
+        "b:s1",
+        "b:e4"
+      ]
+    },
+    {
+      "text": "You use Android or several devices. The Sony supports multipoint, LDAC and LC3, and owners value its 10-band EQ.",
+      "sources": [
+        "b:s1",
+        "b:e4",
+        "b:o1",
+        "b:o3"
+      ]
+    },
+    {
+      "text": "You want some of the strongest noise cancelling around. TechRadar calls it class-leading and TechGearLab scores it best of the models it compared.",
+      "sources": [
+        "b:e2",
+        "b:e6"
+      ]
+    },
+    {
+      "text": "You travel and want over-ears that fold into a compact case.",
+      "sources": [
+        "b:e2",
+        "b:o1",
+        "b:o3",
+        "b:o5"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "tie",
+      "text": "Both are rated near the top. TechRadar and TechGearLab put the Sony at or near the head of its class, while SoundGuys scores the AirPods 9.0 and the Sony 8.7. The AirPods carry a long-term caveat: about 19 owners report ANC weakening after weeks, and DCRainmaker calls it only pretty good.",
+      "sources": [
+        "b:e2",
+        "b:e6",
+        "b:e4",
+        "a:e2",
+        "a:e5",
+        "a:o2",
+        "a:o3"
+      ]
+    },
+    {
+      "heading": "Sound quality",
+      "winner": "tie",
+      "text": "What Hi-Fi? praises both, calling the Sony its best-sounding Sony flagship so far. Each has dissenters: TechGearLab says the AirPods' lows lack depth, and about 12 owners prefer the Pro 2 tuning. Tom's Guide finds the Sony's soundstage narrow, and about six owners call its bass lacking.",
+      "sources": [
+        "a:e1",
+        "a:e3",
+        "a:o1",
+        "a:o2",
+        "b:e3",
+        "b:e1",
+        "b:o2",
+        "b:o5",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Comfort, fit and build",
+      "winner": "tie",
+      "text": "Neither gets a clean pass. About 15 AirPods owners say the new shape does not fit, and about 14 report tip pressure, though about 13 say the buds stay in better than before. The Sony's comfort is its top owner complaint, raised by about 14 owners, and TechGearLab scores comfort 6.8. About four Sony owners also report the headband arms or the area near the hinges cracking or breaking within roughly 4 to 7 months. That is a small number of owner reports, not a failure rate.",
+      "sources": [
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o4",
+        "a:o5",
+        "b:o1",
+        "b:o5",
+        "b:o6",
+        "b:e6"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "b",
+      "text": "Apple rates the AirPods at up to 8 hours with ANC, or 24 with the case, and about 10 owners say the case drains faster than the Pro 2's. Sony claims 30 hours with ANC, SoundGuys measured over 37, and Tom's Guide got about 3 hours of playback from a 3-minute charge. TechRadar still calls the Sony's battery nothing special, but the gap is not close.",
+      "sources": [
+        "a:s1",
+        "a:o1",
+        "a:o2",
+        "b:s1",
+        "b:e4",
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "heading": "Workouts and fitness",
+      "winner": "a",
+      "text": "The AirPods have IP57 water resistance and a heart rate sensor that Tom's Guide found close to an Apple Watch. SoundGuys says the sensor is less reliable in vigorous exercise. The Sony has no ingress protection rating, and about four owners say its ear cups get warm and sweaty.",
+      "sources": [
+        "a:s1",
+        "a:e4",
+        "a:e2",
+        "b:e2",
+        "b:e4",
+        "b:o1",
+        "b:o6"
+      ]
+    },
+    {
+      "heading": "Device support and controls",
+      "winner": "b",
+      "text": "Reviewers note the AirPods lack proper Android support and a full EQ. The Sony supports multipoint with LDAC and LC3, and owners like its app's 10-band EQ. Some Sony owners do report multipoint freezes and other software bugs.",
+      "sources": [
+        "a:e2",
+        "a:e3",
+        "a:e5",
+        "b:s1",
+        "b:o1",
+        "b:o3",
+        "b:o6"
+      ]
+    }
+  ],
+  "bottomLine": "iPhone users who want pocketable buds for the gym and commute should get the AirPods Pro 3. Anyone on Android, or anyone who wants marathon battery life and big over-ear noise cancelling, should get the Sony, ideally after a fitting test if their ears are large or sensitive.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

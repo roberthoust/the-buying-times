@@ -1,0 +1,179 @@
+{
+  "slug": "bose-quietcomfort-headphones-2023-vs-sony-wh-1000xm5",
+  "a": "bose-quietcomfort-headphones-2023",
+  "b": "sony-wh-1000xm5",
+  "headline": "Bose QuietComfort Headphones (2023) vs Sony WH-1000XM5",
+  "summary": "Neither pair is a clear win for most people. The Bose suits buyers who want light, compact headphones that are comfortable for hours. The Sony suits buyers who want longer battery life, praised call quality, LDAC and a proper app EQ, provided they can live with owner reports of comfort problems and hinge breaks.",
+  "winner": "depends",
+  "chooseA": [
+    {
+      "text": "All four expert reviews praise the comfort. SoundGuys scores it 9/10.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4"
+      ]
+    },
+    {
+      "text": "It is more travel-friendly. Reviewers highlight its portability and compact design, while the Sony folds flat but not smaller.",
+      "sources": [
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e1",
+        "b:e2"
+      ]
+    },
+    {
+      "text": "Good value on sale. Four owners called it strong value at a discount, though three experts list cost as a drawback.",
+      "sources": [
+        "a:o2",
+        "a:o4",
+        "a:e2",
+        "a:e3",
+        "a:e4"
+      ]
+    }
+  ],
+  "chooseB": [
+    {
+      "text": "Calls. Experts praise the microphones even in wind and by noisy roads, and 8 owners call them a clear step up from the XM4.",
+      "sources": [
+        "b:e1",
+        "b:e3",
+        "b:e4",
+        "b:o1",
+        "b:o2",
+        "b:o3"
+      ]
+    },
+    {
+      "text": "More battery. It is rated at up to 30 hours with noise cancelling on, against 24 hours for the Bose. A 3-minute charge gives about 3 hours of play.",
+      "sources": [
+        "b:s1",
+        "b:e2",
+        "a:s2"
+      ]
+    },
+    {
+      "text": "More sound options. It has LDAC and a custom EQ, though What Hi-Fi? notes LDAC can't run while it's connected to two devices.",
+      "sources": [
+        "b:e1",
+        "b:e3",
+        "b:s1"
+      ]
+    },
+    {
+      "text": "Still a strong pick. What Hi-Fi? says \"your auditioning should start here,\" even after the XM6 launch.",
+      "sources": [
+        "b:e1"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "heading": "Noise cancelling",
+      "winner": "b",
+      "text": "Both get strong expert praise. Tom's Guide calls the Bose ANC outstanding, and PC Gamer calls the Sony's the best it has heard. In SoundGuys' lab, the Sony scored 8.4/10 and the Bose 7.8/10. Owners agree more on the Sony: 16 praise its ANC, while Bose owners split four for and three against.",
+      "sources": [
+        "a:e1",
+        "a:e3",
+        "b:e4",
+        "b:e3",
+        "b:o1",
+        "a:o1",
+        "a:o2",
+        "a:o3"
+      ]
+    },
+    {
+      "heading": "Comfort and portability",
+      "winner": "a",
+      "text": "All four reviews praise the Bose's comfort, and reviewers note its compact, portable design. The Sony is also rated comfortable by experts, but 14 owners report shallow cups, heat or headband pressure. Its case is called bulky, and it doesn't fold up smaller. Four Bose owners did report fit issues, so neither is perfect.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "a:o1",
+        "a:o2",
+        "a:o4",
+        "b:e1",
+        "b:e4",
+        "b:o1",
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5"
+      ]
+    },
+    {
+      "heading": "Sound",
+      "winner": "tie",
+      "text": "Both divide opinion. SoundGuys gives the Bose 4.8/5 for audio but dislikes its default tuning, and seven owners criticized the Bose sound for conflicting reasons. The Sony gets 5/5 from What Hi-Fi?, but SoundGuys finds its mids recessed and TechRadar says rivals sound better. Sony owners split 11 to 11. The Sony's fuller app EQ helps if you like to tweak.",
+      "sources": [
+        "a:e1",
+        "a:e3",
+        "a:o1",
+        "a:o2",
+        "a:o3",
+        "a:o6",
+        "b:e1",
+        "b:e2",
+        "b:e3",
+        "b:o1",
+        "b:o3",
+        "b:o4"
+      ]
+    },
+    {
+      "heading": "Battery life",
+      "winner": "b",
+      "text": "The Bose is rated at up to 24 hours, and TechRadar calls that below average. The Sony is rated at 30 hours with ANC on, and SoundGuys measured about 32. PC Gamer still calls the Sony's battery average. Quick charge also favors the Sony: 3 minutes gives about 3 hours, while the Bose needs 15 minutes for 2.5 hours.",
+      "sources": [
+        "a:s2",
+        "a:e2",
+        "b:s1",
+        "b:e3",
+        "b:e4",
+        "b:e2"
+      ]
+    },
+    {
+      "heading": "Features and controls",
+      "winner": "b",
+      "text": "The Bose supports only SBC and AAC. It has limited EQ, no spatial audio, and its ANC can't be switched off. The Sony adds LDAC, a custom EQ and Find My Device support. The Sony can connect to two devices at once, and one Bose owner praised the same feature on the Bose. Neither is water resistant, and Sony owners complain that the adaptive ANC can't be set by hand.",
+      "sources": [
+        "a:e1",
+        "a:e2",
+        "a:e3",
+        "a:e4",
+        "b:e1",
+        "b:e3",
+        "b:s1",
+        "b:o1",
+        "b:o2",
+        "a:o4"
+      ]
+    },
+    {
+      "heading": "Long-term reliability",
+      "winner": "a",
+      "text": "Hinge breakage is the Sony's most repeated failure, reported by 11 owners. Seven more report an earcup cutting out or crackling, and five report charging failures. Bose owners report fewer problems: three describe audio cutouts and one a vibrating power switch. The Bose sample is smaller, so treat this as a lean, not proof.",
+      "sources": [
+        "b:o2",
+        "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:o6",
+        "a:o2",
+        "a:o4",
+        "a:o6"
+      ]
+    }
+  ],
+  "bottomLine": "Pick the Bose if comfort and a compact design matter most, ideally on sale. Pick the Sony if you take lots of calls, want more battery and features, and can accept the owner reports of comfort complaints and broken hinges.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}
