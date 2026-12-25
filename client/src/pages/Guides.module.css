@@ -5,10 +5,9 @@
 .card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .card strong { display: block; margin-bottom: 0.25rem; line-height: 1.3; }
 .thumbs { display: flex; flex: none; }
-.thumbs img { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px; box-sizing: border-box; }
-.thumbs img + img { margin-left: -24px; }
+.thumbs img { width: 64px; height: 64px; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px; box-sizing: border-box; }
+.thumbs img + img { margin-left: -16px; }
 .sub { display: block; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
 
 .byUse { margin: 0 0 3rem; }
-.byUse .list { margin-bottom: 2rem; }
-.type { margin: 1.5rem 0 0.75rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; margin-top: 1.25rem; }
