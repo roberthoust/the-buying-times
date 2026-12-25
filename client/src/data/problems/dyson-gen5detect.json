@@ -1,0 +1,109 @@
+{
+  "slug": "dyson-gen5detect",
+  "headline": "Dyson Gen5detect problems: what owners and experts report",
+  "summary": "Owner feedback is limited to 20 opinions from six YouTube videos and their comments. The most mentioned complaints are faults on new units, slow customer service and spare parts, and failures over time. Experts praise the suction but agree on the high price, and most note the weight and a short runtime at full power.",
+  "titleTopics": [
+    "early faults",
+    "customer service"
+  ],
+  "problems": [
+    {
+      "heading": "Faults on new units",
+      "text": "Four owners describe problems soon after buying. These include the Fluffy Optic head seeming to blow dust around, a carpet head noisier than their old V11, a brush that would not spin and a stiff slider.",
+      "owners": "Four owners",
+      "whoItMatters": "Anyone who expects a premium vacuum to work perfectly out of the box.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Slow customer service and parts",
+      "text": "Three owners complain about Dyson's customer service and spare parts. One mentions a two-month wait for a carpet head part, and another an out-of-stock wand section.",
+      "owners": "Three owners",
+      "whoItMatters": "Buyers who would need quick repairs or replacement parts to keep using the vacuum.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o3",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Failures over time",
+      "text": "Three single owners describe problems after months of use. One says the unit started pulsing and died after about three months. One says the wand was dented and scratched after seven months. Another reports the machine was replaced twice and repaired at least three times.",
+      "owners": "three single owners",
+      "whoItMatters": "Buyers who plan to keep a vacuum for years and value durability.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o3"
+      ]
+    },
+    {
+      "heading": "High price",
+      "text": "Two owners call it expensive, and some only bought it discounted or refurbished. Every expert outlet notes the high price. They disagree on whether it is worth it: TechGearLab ranks it first of 20, while TechRadar says cheaper models clean similarly.",
+      "owners": "Two owners",
+      "whoItMatters": "Shoppers on a budget who could get similar cleaning from a cheaper model.",
+      "experts": "yes",
+      "expertNote": "All four outlets mention the price, and Tom's Guide holds back a fifth star over it, though most still recommend the vacuum.",
+      "sources": [
+        "o1",
+        "o4",
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Heavy and hard to push on carpet",
+      "text": "Two owners find it heavy or bulky next to older or lighter Dysons, though one owner video calls it lightweight. TechGearLab and TechRadar also call it heavy. TechGearLab adds that strong suction makes it hard to push on carpet, while TechRadar reports a powerful, quiet clean on all floor types.",
+      "owners": "Two owners",
+      "whoItMatters": "People who want a light, easy-to-handle stick vacuum or mostly clean thick carpet.",
+      "experts": "yes",
+      "expertNote": "TechGearLab and TechRadar call it heavy; Vacuum Wars calls it lighter only compared with the larger Gen5outsize.",
+      "sources": [
+        "o1",
+        "o2",
+        "o3",
+        "e1",
+        "e3",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Not compatible with older Dysons",
+      "text": "Two owners say attachments and chargers from older Dysons do not fit. They also say the built-in crevice tool cannot attach to the end of the hose.",
+      "owners": "Two owners",
+      "whoItMatters": "Owners of older Dysons hoping to reuse their tools and chargers.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Short runtime at full power",
+      "text": "One owner says battery life in boost mode is short. Experts back this up, though their measurements differ: TechGearLab measured only 7 minutes in max mode, and Tom's Guide got about 15 minutes in boost. On low power, several outlets measured long runtimes.",
+      "owners": "One owner",
+      "whoItMatters": "Buyers who expect to clean large areas on the highest power setting.",
+      "experts": "yes",
+      "expertNote": "TechGearLab and Tom's Guide both measured short full-power runtimes, while praising runtime on low or eco settings.",
+      "sources": [
+        "o1",
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "bottomLine": "The Gen5detect may put off buyers on a budget, those who want a light vacuum, and anyone worried by owner reports of faults and slow parts support. Buyers focused on raw suction and hard-floor cleaning, who mostly use lower power settings, may find the experts' praise outweighs these complaints.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}

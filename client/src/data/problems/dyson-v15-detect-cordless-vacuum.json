@@ -1,0 +1,113 @@
+{
+  "slug": "dyson-v15-detect-cordless-vacuum",
+  "headline": "Dyson V15 Detect problems: what owners and experts report",
+  "summary": "The complaints that come up most are a motorized head that is hard to push on carpet and a trigger that must be held down the whole time, and experts note both. A smaller group of owners reports parts wearing out or units failing over time, while others report years of trouble-free use. Expert reviews do not cover long-term reliability.",
+  "titleTopics": [
+    "carpet head",
+    "trigger"
+  ],
+  "problems": [
+    {
+      "heading": "Stiff carpet head",
+      "text": "Owners say the motorized head is hard to push on carpet and rugs. It can stall and can suck up throw rugs. Some find that opening the head's gate helps.",
+      "owners": "4 owners",
+      "whoItMatters": "Buyers with mostly carpet, throw rugs or delicate rugs.",
+      "experts": "yes",
+      "expertNote": "TechGearLab and Vacuum Wars say strong suction makes the head harder to push on carpet, worst with the gate fully closed on max power, and TechHive warns the power heads can damage hand-woven or delicate rugs.",
+      "sources": [
+        "o1",
+        "o3",
+        "o5",
+        "e1",
+        "e2",
+        "e4"
+      ]
+    },
+    {
+      "heading": "Hold-down trigger",
+      "text": "Owners find the trigger tiring, or hard to use with joint pain, because it must be held the whole time. Some want a simple on/off switch instead.",
+      "owners": "4 owners",
+      "whoItMatters": "Anyone with joint pain, weak grip or long cleaning sessions.",
+      "experts": "yes",
+      "expertNote": "TechGearLab says holding the trigger can cause fatigue, and TechRadar prefers a one-press switch.",
+      "sources": [
+        "o1",
+        "o4",
+        "e1",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Worn floor-head parts",
+      "text": "Owners report worn floor-head bearings, broken wheels or a head that locked up. One owner found replacement parts out of stock after the warranty ended.",
+      "owners": "3 owners",
+      "whoItMatters": "Buyers who plan to keep the vacuum for several years.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o1",
+        "o4"
+      ]
+    },
+    {
+      "heading": "Dustbin seal comes loose",
+      "text": "Owners say the dustbin seal came loose. One says it happened within six months of light use, another after five years.",
+      "owners": "3 owners",
+      "whoItMatters": "Buyers who expect the bin to hold up with heavy use.",
+      "experts": "not-covered",
+      "expertNote": null,
+      "sources": [
+        "o2",
+        "o4"
+      ]
+    },
+    {
+      "heading": "Early failures and cut-outs",
+      "text": "Owners report early failures or software faults that led to replacements, and one is on a third unit. Separately, 2 owners say their units cut out despite a full charge, and one owner got a persistent 'airway blocked' error at 16 months with no blockage found. Other owners report years of trouble-free use.",
+      "owners": "3 owners",
+      "whoItMatters": "Buyers who want long-term reliability from a premium vacuum.",
+      "experts": "not-covered",
+      "expertNote": "Expert reviews do not cover long-term reliability.",
+      "sources": [
+        "o1",
+        "o2",
+        "o4",
+        "o5"
+      ]
+    },
+    {
+      "heading": "Runtime drops on carpet in Auto",
+      "text": "Owners say runtime drops sharply on carpet in Auto mode, and one got around 20 minutes. Many other owners praise whole-house runtime, so views are split.",
+      "owners": "2 owners",
+      "whoItMatters": "Buyers with large carpeted homes or anyone who needs a fast recharge.",
+      "experts": "mixed",
+      "expertNote": "TechRadar measured about an hour of runtime but four to five hours to recharge, Vacuum Wars calls battery efficiency above average, and TechGearLab gives the battery a low 5.1 sub-score.",
+      "sources": [
+        "o5",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "e1",
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "heading": "Weight in handheld mode",
+      "text": "The vacuum weighs about 6.8 lb. TechRadar calls it heavy, especially as a handheld. TechHive instead praises its ergonomic design, though its review was only partly verified.",
+      "owners": null,
+      "whoItMatters": "Buyers who want a light vacuum or plan heavy handheld use.",
+      "experts": "mixed",
+      "expertNote": "TechRadar calls it heavy while TechHive praises an excellent ergonomic design.",
+      "sources": [
+        "e2",
+        "e3",
+        "e4"
+      ]
+    }
+  ],
+  "bottomLine": "Buyers with joint pain, lots of carpet or delicate rugs, or who want a light vacuum should think twice. Those cleaning mostly hard floors who value suction and the dust-revealing laser can likely live with these issues, while keeping the mixed long-term reliability reports in mind.",
+  "published": "2026-12-25",
+  "updated": "2026-12-25"
+}
