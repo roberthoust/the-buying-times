@@ -12,6 +12,7 @@ All 51 tests run in under a second. They make **no network calls, need no API ke
 | File | Tests | What it covers |
 | --- | --- | --- |
 | `tests/pipeline.test.js` | 24 | The AI verdict pipeline, the publish gate, editor review, admin sessions, link safety |
+| `tests/ownerVideos.test.js` | 6 | Owner videos show the exact model: block list, model and release-date checks |
 | `tests/queue.test.js` | 6 | The "To research" queue and its spending cap |
 | `tests/queueConflicts.test.js` | 4 | Several queue changes at once (GitHub 409 conflicts) |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
