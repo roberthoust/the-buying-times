@@ -1,4 +1,5 @@
 // Review actions on a draft. Used by the /admin API.
+import { checkNotOnHold } from './hold.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
 import { gateFor } from './gate.js';
 import { fetchOfficialImage, processImage } from './image.js';
@@ -274,6 +275,8 @@ export async function approveDraft(store, id, { confirmFactCheck = false, useIma
   const draft = await store.getDraft(id);
   if (!draft) throw Object.assign(new Error('Draft not found'), { status: 404 });
   if (draft.status !== 'pending') throw Object.assign(new Error(`Draft is already ${draft.status}`), { status: 409 });
+
+  checkNotOnHold(draft);
 
   const problems = verdictProblems(draft.verdict);
   const factCheck = confirmFactCheck ? { issues: [] } : draft.factCheck;

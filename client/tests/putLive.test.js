@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createStore, parseOutboxName, putLiveMessage } from '../pipeline/store.js';
 import { approveDraft } from '../pipeline/review.js';
+import { putOnHold, releaseHold } from '../pipeline/hold.js';
+import { approveProblems } from '../pipeline/problems.js';
 import { brokenCitations, planUpdate } from '../pipeline/dependents.js';
 import { brokenPage, HELD_TEXT, putLiveSummary, statusBadge, waitingKeys } from '../src/pages/admin/status.js';
 
@@ -310,3 +312,63 @@ test('/admin: a held verdict says so, and each page to rewrite comes with its co
   assert.deepEqual(brokenPage({ kind: 'comparison', slug: 'a-vs-b' }), { label: 'comparison a-vs-b', command: 'npm run compare -- a b' });
   assert.equal(brokenPage({ kind: 'usefit', slug: 'headphones' }).command, 'npm run best-uses -- headphones');
 });
+
+test('on hold: a held verdict or problems page can’t be approved until it is released', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const verdict = JSON.parse(await readFile(new URL('../src/data/verdicts/bose-quietcomfort-ultra-headphones.json', import.meta.url), 'utf8'));
+  const page = JSON.parse(await readFile(new URL('../src/data/problems/bose-quietcomfort-ultra-headphones.json', import.meta.url), 'utf8'));
+  let draft = { id: 'v', status: 'pending', verdict, hasLocalImage: true };
+  let problems = { id: 'p', status: 'pending', problems: page };
+  const published = [];
+  const store = {
+    getDraft: async () => draft, saveDraft: async (d) => { draft = d; }, getProblems: async () => problems, saveProblems: async (d) => { problems = d; },
+    getPublished: async () => verdict, getPublishedProblems: async () => page, listOutbox: async () => [],
+    publishVerdict: async () => { published.push('verdict'); return { where: 'x' }; }, publishProblems: async () => { published.push('problems'); },
+  };
+  await assert.rejects(putOnHold(store, 'verdict', 'v', { reason: '  ' }), (err) => err.status === 400);
+  await putOnHold(store, 'verdict', 'v', { reason: 'Owner videos show another model' });
+  await putOnHold(store, 'problems', 'p', { reason: 'Written from the old verdict.' });
+  assert.equal(draft.hold.reason, 'Owner videos show another model.');
+  assert.equal(statusBadge(draft).text, 'On hold');
+  await assert.rejects(approveDraft(store, 'v', { confirmFactCheck: true }), (err) => err.status === 409 && /On hold: Owner videos show another model\. Release the hold first/.test(err.message));
+  await assert.rejects(approveProblems(store, 'p'), (err) => err.status === 409 && /On hold: Written from the old verdict/.test(err.message));
+  assert.deepEqual(published, []);
+
+  await releaseHold(store, 'verdict', 'v');
+  await releaseHold(store, 'problems', 'p');
+  assert.equal('hold' in draft, false);
+  await assert.rejects(releaseHold(store, 'verdict', 'v'), (err) => err.status === 409);
+  await approveDraft(store, 'v', { confirmFactCheck: true });
+  await approveProblems(store, 'p');
+  assert.deepEqual(published, ['verdict', 'problems']);
+  // Live now (nothing waiting in the outbox): too late to hold it.
+  await assert.rejects(putOnHold(store, 'verdict', 'v', { reason: 'x' }), (err) => err.status === 409 && /already live/.test(err.message));
+});
+
+test('on hold: put-live skips an approved item that was put on hold, and only that draft', withToken(async () => {
+  const gh = fakeGitHub();
+  const store = createStore({ fetchImpl: gh.fetchImpl });
+  const page = { slug: 'acme-b', problems: [] };
+  await store.publishVerdict(newV);
+  await store.publishImage('acme-a', Buffer.from([1, 2, 3]));
+  await store.publishVerdict({ ...otherV, slug: 'acme-a-2', productName: 'Acme A 2' });
+  await store.publishProblems(page);
+  await store.saveDraft({ id: 'acme-a-202612250900', status: 'approved', approvedAt: '2026-12-25T10:00:00Z', createdAt: '2026-12-25T09:00:00Z', verdict: newV });
+  // An older held draft of another product, replaced by a newer approved one: doesn't count.
+  await store.saveDraft({ id: 'acme-a-2-202612240900', status: 'pending', createdAt: '2026-12-24T09:00:00Z', verdict: { ...otherV, slug: 'acme-a-2' }, hold: { reason: 'Old.', at: '2026-12-24T09:00:00Z' } });
+  await store.saveDraft({ id: 'acme-a-2-202612250900', status: 'approved', approvedAt: '2026-12-25T10:00:00Z', createdAt: '2026-12-25T09:00:00Z', verdict: { ...otherV, slug: 'acme-a-2' } });
+  await store.saveProblems({ id: 'acme-b-202612250900', status: 'approved', approvedAt: '2026-12-25T10:00:00Z', createdAt: '2026-12-25T09:00:00Z', problems: page });
+  await putOnHold(store, 'verdict', 'acme-a-202612250900', { reason: 'Wrong model.' });
+  await putOnHold(store, 'problems', 'acme-b-202612250900', { reason: 'Wrong page.' });
+
+  let result = await store.putLive();
+  assert.deepEqual(result.items, [{ kind: 'verdict', slug: 'acme-a-2' }]);
+  assert.deepEqual(result.held.map((h) => `${h.kind}:${h.slug} ${h.hold || h.because}`).sort(), ['photo:acme-a acme-a', 'problems:acme-b Wrong page.', 'verdict:acme-a Wrong model.']);
+  assert.equal(gh.file(SITE, 'client/src/data/verdicts/acme-a.json'), null);
+
+  await releaseHold(store, 'verdict', 'acme-a-202612250900');
+  await releaseHold(store, 'problems', 'acme-b-202612250900');
+  result = await store.putLive();
+  assert.deepEqual(result.held, []);
+  assert.equal(result.items.length, 3);
+}));

@@ -7,6 +7,7 @@ import { Helmet } from 'react-helmet-async';
 import styles from './Admin.module.css';
 import { BUCKETS, basisLine, brokenPage, bucketOf, photoFor, putLiveTime, statusBadge, stoppedReason, tasksFor, withExpertScore } from './admin/status.js';
 import { editableItems } from '../lib/fixes.js';
+import { OnHold, PutOnHold } from './admin/HoldBox.jsx';
 import ComparisonsTab from './admin/ComparisonsTab.jsx';
 import { useComparisons } from './admin/useComparisons.js';
 import ProblemsTab from './admin/ProblemsTab.jsx';
@@ -94,7 +95,8 @@ function DraftCard({ d, onOpen }) {
         <h3>{d.productName}</h3>
         <ScorePill score={d.gate?.score} label={d.gate?.label} />
         <p className={styles.basis}>{basisLine(d.gate)}</p>
-        {d.ratingChecks?.length > 0 && (
+        {d.hold && <p className={styles.cardCheck}>{d.hold.reason}</p>}
+        {d.ratingChecks?.length > 0 && !d.hold && (
           <p className={styles.cardCheck}>
             Check {d.ratingChecks.length === 1 ? '1 rating' : `${d.ratingChecks.length} ratings`}: {d.ratingChecks.map((r) => `${r.outlet} ${r.short}`).join(', ')}
           </p>
@@ -399,6 +401,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const waitingState = usePutLiveState();
 
   const load = useCallback(async () => {
     const d = await api(`/api/admin/drafts?id=${encodeURIComponent(id)}`);
@@ -436,8 +439,11 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
   const pending = draft.status === 'pending';
   // Each task starts on its recommended choice; only the ones that look wrong need changing.
   const choiceFor = (t) => choices[t.key] || { choice: t.recommended, recommendation: 'recommends' };
+  const { isWaiting, refresh: refreshWaiting } = waitingState;
+  const setHold = async (body, done) => { if (await act(body, done)) await refreshWaiting(); };
+  const holdForm = <PutOnHold busy={busy} onHold={(why) => setHold({ action: 'hold', reason: why }, 'On hold. It won’t go live until you release it.')} />;
   const photoOk = todo.photo.kind === 'existing' || (todo.photo.kind === 'choose' && useImage);
-  const canApprove = pending && !todo.blockers.length && photoOk && !busy;
+  const canApprove = pending && !draft.hold && !todo.blockers.length && photoOk && !busy;
   const photo = photoFor({ ...draft, hasImageCandidate: Boolean(draft.imageCandidate), image: v.image });
 
   const saveEdits = () => {
@@ -574,6 +580,9 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
 
       {message && <p className={message.tone === 'good' ? styles.msgGood : styles.msgBad}>{message.text}</p>}
 
+      {draft.hold && <OnHold hold={draft.hold} busy={busy} onRelease={() => setHold({ action: 'release' }, pending ? 'Hold released. You can publish it now.' : 'Hold released. It goes live at the next update.')} />}
+      {!draft.hold && draft.status === 'approved' && !draft.supersededBy && isWaiting('verdict', v.slug) && <p>{holdForm}</p>}
+
       {draft.status === 'stopped' && (
         <div className={`${styles.panel} ${styles.stoppedBox}`}>
           <strong>Stopped: this draft can’t be published as it is.</strong>
@@ -628,6 +637,7 @@ function DraftPage({ id, onBack, onChanged, onOpen }) {
             </p>
             <div className={styles.secondaryActions}>
               {todo.tasks.length > 0 && <button type="button" className={styles.quiet} disabled={busy} onClick={saveChoices}>Save choices without publishing</button>}
+              {!draft.hold && holdForm}
               {rejecting ? (
                 <span className={styles.rejectRow}>
                   <input type="text" placeholder="Why? (optional)" value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Reason for rejecting" />
@@ -954,15 +964,15 @@ function Admin() {
 
   const drafts = list?.drafts || [];
   const counts = {
-    review: drafts.filter((d) => bucketOf(d) === 'review').length,
+    review: drafts.filter((d) => bucketOf(d) === 'review' && !d.hold).length,
     live: drafts.filter((d) => bucketOf(d) === 'live').length,
     stopped: (queue.items || []).filter((q) => q.status === 'failed').length + drafts.filter((d) => bucketOf(d) === 'stopped').length,
     queue: (queue.items || []).filter((q) => q.status === 'queued' || q.status === 'running').length,
     comparisons: (comparisons.items || []).filter((d) => d.status === 'pending').length,
-    problems: (problemPages.items || []).filter((d) => d.status === 'pending').length,
+    problems: (problemPages.items || []).filter((d) => d.status === 'pending' && !d.hold).length,
     bestuses: (rankings.items || []).filter((d) => d.status === 'pending').length,
   };
-  const shown = drafts.filter((d) => bucketOf(d) === tab);
+  const shown = drafts.filter((d) => bucketOf(d) === tab).sort((a, b) => Boolean(a.hold) - Boolean(b.hold)); // held ones last
 
   return (
     // The site layout already provides <main>.

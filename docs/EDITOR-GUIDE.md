@@ -45,6 +45,8 @@ Then one green **Publish** button: it saves your choices and approves the page. 
 | **Publish** | Saves your choices in "What you need to do", then approves the verdict. It goes live with everything else approved at the next update. Allowed only when nothing blocks it and the draft has a photo. |
 | **Save choices without publishing** | Saves your choices; the draft stays waiting. |
 | **Reject** | Marks the draft rejected, with an optional reason. Nothing is published. |
+| **Put on hold…** | For a verdict or problems page that shouldn't go live yet. It asks for a reason, shows "On hold", turns off Publish, and the site update skips it even if it was already approved. Edits still work. |
+| **Release hold** | Ends the hold. A pending draft can be published again; one that was already approved goes live at the next update. |
 | **Add photo** | Paste the link of the maker's own product image (.jpg, .png or .webp). The server downloads it with the same checks as the pipeline: public https host only, robots.txt, a real image at least 800px on its long side, shrunk to fit 1200×1200, any transparent background put on white. |
 | **Change a sentence** (More tools) | Lists every line of the page with an **Edit** button (wording and sources). No JSON. |
 | **Expert scores** (More tools) | Every expert's score and where it came from, with **Change** and **Don't use**. |

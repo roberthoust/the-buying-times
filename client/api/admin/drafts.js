@@ -4,6 +4,8 @@
 //   GET  ?id=<id>&image=1 -> the draft's suggested product photo (JPEG)
 //   POST { id, action: "approve", confirmFactCheck, useImage } -> publish (gate enforced)
 //   POST { id, action: "reject", reason }
+//   POST { id, action: "hold", reason }   -> can't be approved, and put-live skips it, until released
+//   POST { id, action: "release" }        -> end the hold
 //   POST { id, action: "edit", verdict }            -> save editor changes
 //   POST { id, action: "editLive" }    -> copy a published verdict into a new pending draft (returns it)
 //   POST { id, action: "editItem", path, text, sources } -> change one sentence or spec row
@@ -16,6 +18,7 @@
 //   POST { id, action: "recheck" } -> ask for the fact-check and auto-fixes to run again (locally)
 import { isAdmin } from '../../pipeline/auth.js';
 import { approveDraft, dropExpertScore, editDraft, editItem, editLive, fixItem, mergeSources, rejectDraft, requestRecheck, setDraftPhoto, setDraftPhotoUpload, decideItems } from '../../pipeline/review.js';
+import { putOnHold, releaseHold } from '../../pipeline/hold.js';
 import { createStore } from '../../pipeline/store.js';
 import { ratingChecksFor } from '../../src/pages/admin/status.js';
 
@@ -39,6 +42,7 @@ const summary = (d) => ({
   approvedAt: d.approvedAt || null,
   supersededBy: d.supersededBy || null,
   editOf: d.editOf || null,
+  hold: d.hold || null,
   recheckRequestedAt: d.recheckRequestedAt || null,
   stoppedReason: d.stoppedReason || null,
   stoppedAt: d.stoppedAt || null,
@@ -82,6 +86,8 @@ export default async function handler(req, res) {
       let draft;
       if (action === 'approve') draft = await approveDraft(store, id, { confirmFactCheck: req.body.confirmFactCheck === true, useImage: req.body.useImage === true });
       else if (action === 'reject') draft = await rejectDraft(store, id, { reason: req.body.reason });
+      else if (action === 'hold') draft = await putOnHold(store, 'verdict', id, { reason: req.body.reason });
+      else if (action === 'release') draft = await releaseHold(store, 'verdict', id);
       else if (action === 'edit') draft = await editDraft(store, id, req.body.verdict);
       else if (action === 'editLive') draft = await editLive(store, id);
       else if (action === 'editItem') draft = await editItem(store, id, { path: req.body.path, text: req.body.text, sources: req.body.sources });
@@ -92,7 +98,7 @@ export default async function handler(req, res) {
       else if (action === 'recheck') draft = await requestRecheck(store, id);
       else if (action === 'photo') draft = await setDraftPhoto(store, id, req.body.imageUrl, { pageUrl: req.body.pageUrl });
       else if (action === 'photoUpload') draft = await setDraftPhotoUpload(store, id, req.body.data, { pageUrl: req.body.pageUrl });
-      else return res.status(400).json({ error: 'action must be approve, reject, edit, editLive, editItem, fixItem, mergeSources, dropScore, decide, recheck, photo or photoUpload' });
+      else return res.status(400).json({ error: 'action must be approve, reject, hold, release, edit, editLive, editItem, fixItem, mergeSources, dropScore, decide, recheck, photo or photoUpload' });
       return res.status(200).json(forAdmin(draft));
     }
 
