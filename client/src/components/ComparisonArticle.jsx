@@ -15,7 +15,7 @@ export default function ComparisonArticle({ c, verdicts, related = null }) {
   const sources = citedSources(c, verdicts);
   const number = Object.fromEntries(sources.map((s) => [s.ref, s.n]));
   const name = (w) => side[w].productName;
-  const winnerText = c.winner === 'depends' ? 'It depends on you' : `Winner: ${name(c.winner)}`;
+  const depends = c.winner === 'depends';
 
   return (
     <article className={styles.article}>
@@ -24,6 +24,32 @@ export default function ComparisonArticle({ c, verdicts, related = null }) {
         <h1>{c.headline}</h1>
         <p className="muted">Updated {formatDate(c.updated)}. Built from our two verdicts and the {sources.length} sources they cite.</p>
       </header>
+
+      {/* Stays above the first store link on the page. */}
+      <AffiliateDisclosure />
+
+      <section className={styles.pick} aria-labelledby="best-pick">
+        <h2 id="best-pick">Best pick: {depends ? 'it depends on you' : name(c.winner)}</h2>
+        {depends ? (
+          <div className={styles.pickSides}>
+            {['a', 'b'].map((w) => {
+              const reason = (w === 'a' ? c.chooseA : c.chooseB)[0];
+              return (
+                <div key={w}>
+                  <h3>Choose the {name(w)} if</h3>
+                  <p>{reason.text}<Cites refs={reason.sources} number={number} /></p>
+                  <CheckPriceButton amazon={side[w].amazon} slug={side[w].slug} placement="best_pick" small />
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <>
+            <CheckPriceButton amazon={side[c.winner].amazon} slug={side[c.winner].slug} placement="best_pick" />
+            <p className={styles.why}>{c.summary}</p>
+          </>
+        )}
+      </section>
 
       <div className={styles.products}>
         {['a', 'b'].map((w) => (
@@ -40,12 +66,7 @@ export default function ComparisonArticle({ c, verdicts, related = null }) {
         ))}
       </div>
 
-      <section className={styles.answer} aria-labelledby="quick-answer">
-        <h2 id="quick-answer">{winnerText}</h2>
-        <p>{c.summary}</p>
-      </section>
-
-      <AffiliateDisclosure />
+      {depends && <p className={styles.summary}>{c.summary}</p>}
 
       <div className={styles.choose}>
         {['a', 'b'].map((w) => (

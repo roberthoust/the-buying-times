@@ -110,6 +110,19 @@ test('links: every internal link leads to a page, and every #part exists on it',
   }
 });
 
+test('price buttons: every verdict and comparison opens with one, below the affiliate disclosure', () => {
+  const pages = [...html].filter(([route]) => listed.includes(route) && /^\/(reviews|compare)\/./.test(route));
+  assert.ok(pages.some(([route]) => route.startsWith('/compare/')));
+  for (const [route, page] of pages) {
+    const disclosure = page.indexOf('As an Amazon Associate');
+    const button = page.indexOf('href="https://www.amazon.com/');
+    assert.ok(disclosure > 0 && disclosure < button, `${route}: the disclosure comes before the first store link`);
+    if (!route.startsWith('/compare/')) continue;
+    const pick = page.indexOf('id="best-pick"');
+    assert.ok(disclosure < pick && pick < button, `${route}: the first store link is in the best pick box`);
+  }
+});
+
 test('wording: no page claims a person reads or fact-checks every draft', () => {
   for (const [route, page] of html) {
     const text = page.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '');

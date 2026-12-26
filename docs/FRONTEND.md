@@ -12,7 +12,7 @@ All routes are defined in `client/src/App.jsx`.
 | `/reviews` | `VerdictsList` | Every published verdict |
 | `/reviews/:slug` | `Verdict` | One verdict page (or a placeholder for an older review that is being rebuilt) |
 | `/category/:category` and `/category/:category/:subcategory` | `VerdictsList` | Verdicts in a category, e.g. `/category/tech/speakers` |
-| `/compare`, `/compare/:a-vs-:b` | `Compare` | `/compare` lists the published comparison articles; `/compare/<a>-vs-<b>` shows one (`ComparisonArticle`). The same pair written the other way round redirects to the article, and a pair with no article is a 404. Data: `src/data/comparisons/*.json` |
+| `/compare`, `/compare/:a-vs-:b` | `Compare` | `/compare` lists the published comparison articles; `/compare/<a>-vs-<b>` shows one (`ComparisonArticle`): affiliate disclosure, then a "Best pick" box with a price button for the winner (or, when it depends on the buyer, one reason and one button for each product), then the two product cards. The same pair written the other way round redirects to the article, and a pair with no article is a 404. Data: `src/data/comparisons/*.json` |
 | `/how-we-make-verdicts` | `HowWeMakeVerdicts` | The method, the score formula, the honesty rules and how the site makes money |
 | `/guides` | `Guides` | Lists the "Best X" guides, then the "Best X for a use" pages as compact rows in one panel per product type (`BestUseList`: the top pick, its score, how many are ranked) |
 | `/problems/:slug` | `Problems` | "Common problems" article for one product (`ProblemsArticle`): each problem with owner count (out of the verdict's total owner opinions), who it matters to and whether experts saw it, a note that these are owner reports and not failure statistics, then a link to the verdict and its price button. `Article` + `BreadcrumbList` JSON-LD; title from `problemsTitle()` (65 characters max). A product without one redirects to its verdict. Data: `src/data/problems/*.json` |
@@ -102,7 +102,7 @@ Every outbound store link on the site is a `CheckPriceButton`, and every click o
 | Event | Parameter | Example | Meaning |
 |---|---|---|---|
 | `affiliate_click` | `product` | `jbl-flip-6` | Verdict slug of the product |
-| | `placement` | `header`, `verdict_box`, `after_owners`, `sidebar`, `sticky_bar`, `card`, `comparison`, `best`, `alternative`, `problems_end`, `finder`, `best_use` | Which button on the page |
+| | `placement` | `header`, `verdict_box`, `after_owners`, `sidebar`, `sticky_bar`, `card`, `comparison`, `best_pick`, `best`, `alternative`, `problems_end`, `finder`, `best_use` | Which button on the page |
 | | `page_type` | `verdict`, `verdict_list`, `comparison`, `best_guide`, `best_use`, `problems`, `finder`, `search`, `home`, `other` | Which kind of page, from the URL |
 
 The event is sent with `transport_type: 'beacon'`, so it still arrives after the visitor leaves for Amazon and never delays the link. If analytics isn't loaded (blocked, or during the prerender) the click goes through and nothing is sent. No personal data is in the event. To see `product`, `placement` and `page_type` in GA4 reports, register them once as event-scoped custom dimensions (Admin > Custom definitions).

@@ -1,6 +1,6 @@
 # Tests
 
-The project has **136 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **140 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
@@ -14,7 +14,7 @@ The tests run in a few seconds. They make **no network calls, need no API keys a
 | `tests/pipeline.test.js` | 30 | The AI verdict pipeline, the publish gate, draft approval, admin sessions, link safety |
 | `tests/putLive.test.js` | 12 | One commit per update, holding back verdicts that would break live pages, on hold |
 | `tests/admin.test.js` | 11 | How `/admin` describes drafts, and editing a live page |
-| `tests/pages.test.js` | 9 | Canonical addresses, structured data, 404s, redirects and internal links |
+| `tests/pages.test.js` | 10 | Canonical addresses, structured data, 404s, redirects, internal links and the first price button |
 | `tests/bestUse.test.js` | 8 | Best-for rankings: citations, ranking order, approval, page addresses |
 | `tests/titles.test.js` | 8 | Page titles and descriptions fit search results |
 | `tests/ownerVideos.test.js` | 7 | Owner videos show the exact model: block list, model and release-date checks |
@@ -302,6 +302,7 @@ Renders every page the build writes, without a build.
 - **Unlisted pages** (old reviews, empty categories) work, are `noindex` and stay out of the sitemap.
 - **Redirects**: no source is a live page and every target is one. The use pages dropped for air fryers each have a temporary redirect.
 - **Links**: every internal link leads to a page, and every `#part` exists on it.
+- **Price buttons**: on every verdict and comparison the affiliate disclosure comes before the first store link, and a comparison's first store link is in its best pick box.
 
 ---
 
