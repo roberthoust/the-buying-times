@@ -90,11 +90,19 @@ test('recalls: only the exact model counts; near names are left for a person', (
   assert.equal(m('Other Recalls Vortex Plus', 'Acme Vortex Plus', 'Acme'), null);
   assert.equal(m('Acme Recalls Speakers', 'Acme Speaker', 'Acme'), null);
   assert.equal(m('Acme Recalls Fryers', 'Acme Vortex Plus', 'Acme', { Products: [{ Name: 'Fryer', Model: 'Vortex Plus' }] }), 'sure');
+  assert.equal(m('Shark Recalls Vacuums', 'Shark Stratos Upright Vacuum (AZ3002)', 'Shark', { Products: [{ Name: 'Vacuum', Model: 'AZ3002' }] }), 'sure');
+  // Names without the brand, with features, or with a chip or size.
+  assert.equal(m('Audio-Technica Recalls ATH-M50x Headphones', 'ATH-M50x', 'Audio-Technica'), 'sure');
+  assert.equal(m('Audio-Technica Recalls ATH-CK3TW Charging Cases', 'ATH-M50x', 'Audio-Technica'), null);
+  assert.ok(m('Instant Recalls Vortex Plus Air Fryers', 'Instant Vortex Plus 6-quart Air Fryer with ClearCook and OdorErase', 'Instant'));
+  assert.equal(m('Apple Recalls MacBook Air Laptops', 'Apple MacBook Air 15-inch M4 (2025)', 'Apple'), 'possible');
 });
 
 test('recalls: a failed lookup is reported, never read as "no recall"', async () => {
   const down = await findRecalls({ name: 'Acme Vortex', brand: 'Acme' }, { fetchImpl: async () => ({ ok: false, status: 503 }) });
   assert.match(down.error, /503/);
+  const vague = await findRecalls({ name: 'Acme Wireless Speaker', brand: 'Acme' }, { fetchImpl: async () => { throw new Error('not called'); } });
+  assert.match(vague.error, /no model name/);
 });
 
 test('a recall goes on the page, and the fact-check reads the review pages themselves', async () => {
