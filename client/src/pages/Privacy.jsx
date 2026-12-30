@@ -9,7 +9,7 @@ export default function Privacy() {
       <Seo title="Privacy policy" description="What Buying Verdict collects, why, who else sees it, and how to ask us to delete it." path="/privacy" />
       <p className="eyebrow">Legal</p>
       <h1>Privacy policy</h1>
-      <p className="muted">Last updated December 25, 2026</p>
+      <p className="muted">Last updated December 29, 2026</p>
 
       <p className={styles.lead}>
         Buying Verdict is a product review site. You don&apos;t need an account to use it, we don&apos;t sell personal
@@ -35,8 +35,8 @@ export default function Privacy() {
           address for 10 minutes and then forgets them.
         </li>
         <li>
-          <strong>Fonts and images.</strong> The site&apos;s fonts come from Google Fonts, and some owner-video thumbnails
-          come from YouTube, so your browser contacts those services when a page loads.
+          <strong>Images.</strong> Some owner-video thumbnails come from YouTube, so your browser contacts it when a page
+          with one loads.
         </li>
       </ul>
       <p>

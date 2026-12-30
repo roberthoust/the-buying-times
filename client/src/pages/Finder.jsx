@@ -11,6 +11,7 @@ import mapping from '../data/finder.json';
 import { shownUseFor } from '../lib/bestUsePages';
 import { getUseFits } from '../lib/useFit';
 import { FIT_LABELS } from '../lib/useFitSchema';
+import { photo } from '../lib/photo';
 import styles from './Finder.module.css';
 
 const nameOf = (sub) => subcategoryName(categoryOf(sub), sub) || sub;
@@ -86,7 +87,7 @@ export default function Finder() {
           <ol className={styles.list}>
             {results.map(({ v, fit, reason }, i) => (
               <li key={v.slug} className={styles.card}>
-                {v.image && <img src={v.image} alt={v.imageAlt || v.productName} loading="lazy" width="120" height="90" />}
+                {v.image && <img alt={v.imageAlt || v.productName} loading="lazy" width="120" height="90" {...photo(v.image, '120px')} />}
                 <div className={styles.cardBody}>
                   <p className={styles.rank}>#{i + 1}</p>
                   <h3><Link to={`/reviews/${v.slug}`}>{v.productName}</Link></h3>

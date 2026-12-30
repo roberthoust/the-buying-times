@@ -15,6 +15,7 @@ import { MIN_OWNER_OPINIONS } from '../lib/score';
 import { CATEGORIES, articleLd, breadcrumbLd, metaDescription, subcategoryName, verdictTitle } from '../lib/site';
 import LegacyReview from './LegacyReview';
 import PageNotFound from './PageNotFound';
+import { photo } from '../lib/photo';
 import styles from './Verdict.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -93,7 +94,7 @@ export default function Verdict() {
           <p className={styles.priceNote}>Prices change often, so we link to Amazon for the current price.</p>
         </div>
         <div className={styles.headImage}>
-          <img src={v.image} alt={v.imageAlt || v.productName} width="560" height="420" />
+          <img alt={v.imageAlt || v.productName} fetchPriority="high" width="560" height="420" {...photo(v.image, '(max-width: 800px) 280px, 400px')} />
           {v.imageCredit && <p className={styles.imageCredit}>{v.imageCredit}</p>}
         </div>
       </header>

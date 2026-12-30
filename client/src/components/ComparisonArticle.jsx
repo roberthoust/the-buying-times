@@ -4,6 +4,7 @@ import CheckPriceButton from './CheckPriceButton';
 import { AffiliateDisclosure, TransparencyNote } from './Notices';
 import { citedSources } from '../lib/comparisonRefs';
 import { formatDate } from '../lib/verdicts';
+import { photo } from '../lib/photo';
 import styles from './ComparisonArticle.module.css';
 
 // One "X vs Y" article. `verdicts` maps each side's slug to its verdict (with
@@ -55,7 +56,7 @@ export default function ComparisonArticle({ c, verdicts, related = null }) {
         {['a', 'b'].map((w) => (
           <div key={w} className={`${styles.product} ${c.winner === w ? styles.won : ''}`}>
             {c.winner === w && <span className={styles.ribbon}>Our pick</span>}
-            {side[w].image && <img src={side[w].image} alt={side[w].imageAlt || name(w)} loading="lazy" width="160" height="120" />}
+            {side[w].image && <img alt={side[w].imageAlt || name(w)} loading="lazy" width="160" height="120" {...photo(side[w].image, '160px')} />}
             <Link to={`/reviews/${side[w].slug}`} className={styles.productName}>{name(w)}</Link>
             <div className={styles.score}>
               <ScoreBadge score={side[w].computed.score} label={side[w].computed.label} size="sm" />

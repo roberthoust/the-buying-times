@@ -10,6 +10,7 @@ import { getProblems } from '../lib/problems';
 import { getUseFit } from '../lib/useFit';
 import { formatDate } from '../lib/verdicts';
 import { MAX_TITLE_LENGTH, SITE_NAME, absoluteUrl, breadcrumbLd, categoryOf, metaDescription, subcategoryName } from '../lib/site';
+import { photo } from '../lib/photo';
 import styles from './BestUse.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -83,7 +84,7 @@ export default function BestUse({ page }) {
           <li key={v.slug} className={styles.item}>
             <div className={styles.media}>
               <span className={styles.rank} aria-hidden="true">{i + 1}</span>
-              {v.image && <img src={v.image} alt={v.imageAlt || v.productName} loading={i ? 'lazy' : 'eager'} width="320" height="240" />}
+              {v.image && <img alt={v.imageAlt || v.productName} loading={i ? 'lazy' : 'eager'} width="320" height="240" {...photo(v.image, '200px')} />}
             </div>
             <div className={styles.body}>
               <h2 className={styles.name}><Link to={`/reviews/${v.slug}`}>{v.productName}</Link></h2>

@@ -4,6 +4,7 @@ import BestUseList from '../components/BestUseList';
 import { getBestGuides } from '../lib/best';
 import { usesByType } from '../lib/bestUsePages';
 import { absoluteUrl } from '../lib/site';
+import { photo } from '../lib/photo';
 import styles from './Guides.module.css';
 
 // /guides: the "Best X" guides, one per product type with enough verdicts.
@@ -33,7 +34,7 @@ export default function Guides() {
           <li key={g.slug}>
             <Link to={`/best/${g.slug}`} className={styles.card}>
               <span className={styles.thumbs}>
-                {g.verdicts.slice(0, 3).map((v) => v.image && <img key={v.slug} src={v.image} alt="" loading="lazy" width="64" height="64" />)}
+                {g.verdicts.slice(0, 3).map((v) => v.image && <img key={v.slug} alt="" loading="lazy" width="64" height="64" {...photo(v.image, '64px')} />)}
               </span>
               <span>
                 <strong>The best {g.name.toLowerCase()}</strong>
