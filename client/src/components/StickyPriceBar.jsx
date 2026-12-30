@@ -6,6 +6,7 @@ import styles from './StickyPriceBar.module.css';
 // A slim bar at the bottom of the screen on phones, shown once the main
 // "Check price" button has scrolled out of view, so the next step is always
 // one tap away. Hidden on wide screens, where the sidebar button stays visible.
+// While it is out of sight, inert keeps the keyboard and screen readers off it.
 export default function StickyPriceBar({ v, watchId }) {
   const [show, setShow] = useState(false);
 
@@ -19,7 +20,7 @@ export default function StickyPriceBar({ v, watchId }) {
 
   if (!v.amazon?.asin && !v.amazon?.url) return null;
   return (
-    <div className={`${styles.bar} ${show ? styles.visible : ''}`} aria-hidden={!show}>
+    <div className={`${styles.bar} ${show ? styles.visible : ''}`} inert={!show}>
       <div className={styles.text}>
         <span className={styles.name}>{v.productName}</span>
         <VerdictLabel label={v.computed.label} />

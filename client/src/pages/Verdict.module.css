@@ -37,6 +37,7 @@
 .verdictBody h2 { margin-bottom: 0.5rem; }
 .verdictLine { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.45; }
 .fitGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0; }
+.smallHeading { font-family: var(--font-sans); font-size: 0.95rem; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0 0 0.4rem; }
 .fitList, .plusList, .minusList { margin: 0; padding-left: 1.1rem; }
 .fitList li, .plusList li, .minusList li { margin-bottom: 0.35rem; }
 .plusList li::marker { content: '+  '; color: var(--buy); font-weight: 700; }

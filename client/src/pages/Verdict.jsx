@@ -129,11 +129,11 @@ export default function Verdict() {
           )}
           <div className={styles.fitGrid}>
             <div>
-              <h4>Best for</h4>
+              <h3 className={styles.smallHeading}>Best for</h3>
               <ClaimList items={v.verdict.bestFor} index={index} className={styles.fitList} />
             </div>
             <div>
-              <h4>Skip it if</h4>
+              <h3 className={styles.smallHeading}>Skip it if</h3>
               <ClaimList items={v.verdict.skipIf} index={index} className={styles.fitList} />
             </div>
           </div>
@@ -206,11 +206,11 @@ export default function Verdict() {
             </div>
             <div className={styles.fitGrid}>
               <div>
-                <h4>Top praise</h4>
+                <h3 className={styles.smallHeading}>Top praise</h3>
                 <ClaimList items={v.owners.praises} index={index} className={styles.plusList} />
               </div>
               <div>
-                <h4>Top complaints</h4>
+                <h3 className={styles.smallHeading}>Top complaints</h3>
                 <ClaimList items={v.owners.complaints} index={index} className={styles.minusList} />
               </div>
             </div>
