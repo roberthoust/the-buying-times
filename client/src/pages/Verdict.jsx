@@ -12,12 +12,13 @@ import { bestGuideFor } from '../lib/best';
 import { comparisonsFor, otherSide } from '../lib/comparisons';
 import { getProblems } from '../lib/problems';
 import { MIN_OWNER_OPINIONS } from '../lib/score';
-import { CATEGORIES, articleLd, breadcrumbLd, metaDescription, subcategoryName, verdictTitle } from '../lib/site';
+import { CATEGORIES, CONTACT_EMAIL, SITE_URL, articleLd, breadcrumbLd, metaDescription, subcategoryName, verdictTitle } from '../lib/site';
 import LegacyReview from './LegacyReview';
 import PageNotFound from './PageNotFound';
 import { photo } from '../lib/photo';
 import styles from './Verdict.module.css';
 
+const CONFIDENCE = { high: 'High', medium: 'Medium', low: 'Low' };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 
@@ -101,6 +102,13 @@ export default function Verdict() {
 
       <TransparencyNote />
 
+      {v.recall && (
+        <aside className={styles.recall} aria-label="Safety recall">
+          <strong>Safety recall ({formatDate(v.recall.date)}).</strong> {v.recall.title}. We never call a recalled product a Buy.{' '}
+          <a href={v.recall.url} target="_blank" rel="noopener">See which units are affected and what to do</a>
+        </aside>
+      )}
+
       {/* 2. The Verdict box */}
       <section className={styles.verdictBox} aria-labelledby="verdict-heading">
         <div className={styles.verdictScore}>
@@ -130,7 +138,16 @@ export default function Verdict() {
             </div>
           </div>
           <ProductUseRanks v={v} />
-          <p className={styles.evidence}>{evidence}.</p>
+          <p className={styles.evidence}>
+            {CONFIDENCE[c.confidence]} confidence: {plural(c.expertCount, 'expert review', 'expert reviews')} from {plural(c.publisherCount, 'publisher', 'publishers')}, {plural(c.ownerCount, 'owner opinion', 'owner opinions')}.
+          </p>
+          {c.missing.length > 0 && (
+            <p className={styles.prelimNote}>
+              <strong>Heads up: the evidence is thin.</strong> For a Buy we need {c.missing.join(' and ')}, so{' '}
+              {c.heldBack ? 'this stays at Consider for now even though the score is high' : 'take this verdict as an early read'}.{' '}
+              <Link to="/how-we-make-verdicts#score">How we decide</Link>
+            </p>
+          )}
           <div className={styles.verdictCta}>
             <CheckPriceButton amazon={v.amazon} slug={v.slug} placement="verdict_box" label="See today's price on Amazon" />
           </div>
@@ -343,6 +360,8 @@ export default function Verdict() {
         </ol>
         <p className="muted">
           Last updated {formatDate(v.updated)}. <Link to="/how-we-make-verdicts">How we make verdicts</Link>
+          {' · '}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Mistake on the ${v.productName} verdict`)}&body=${encodeURIComponent(`Page: ${SITE_URL}${path}\n\nWhat's wrong, and where you saw the right information:\n`)}`}>Report a mistake</a>
         </p>
       </section>
 

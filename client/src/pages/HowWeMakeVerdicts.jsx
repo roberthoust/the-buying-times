@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { MIN_EXPERTS, MIN_OWNER_OPINIONS, WEIGHTS } from '../lib/score';
+import { MIN_EXPERTS, MIN_OWNER_OPINIONS, WEIGHTS, FAILURE_SHARE_PER_POINT, BUY_NEEDS, HIGH_CONFIDENCE_OWNERS } from '../lib/score';
 import { TRANSPARENCY_NOTE, AFFILIATE_DISCLOSURE } from '../lib/site';
 import styles from './Prose.module.css';
 
@@ -33,11 +33,20 @@ export default function HowWeMakeVerdicts() {
       <pre className={styles.formula}>score = {WEIGHTS.experts} × Experts + {WEIGHTS.owners} × Owners + {WEIGHTS.reliability} × Reliability</pre>
       <ul>
         <li><strong>Experts</strong>: the average expert score on a 0 to 10 scale. When a review publishes a score we convert it (4.5 out of 5 becomes 9.0). When it does not, AI reads its conclusion and we convert that: highly recommends = 9, recommends = 8, recommends with reservations = 7, mixed = 6, does not recommend = 3. Each verdict page shows which method was used for each review.</li>
-        <li><strong>Owners</strong>: the share of owner opinions that are positive, divided by 10 (80% positive becomes 8.0).</li>
-        <li><strong>Reliability</strong>: 10, minus deductions for durability problems owners report: 1 point for a minor problem or a single report, 3 points when more than one owner reports the same problem.</li>
+        <li><strong>Owners</strong>: the share of owner opinions that are positive, divided by 10 (80% positive becomes 8.0). A mixed opinion counts as half a positive one.</li>
+        <li><strong>Reliability</strong>: 10, minus 1 point for every {FAILURE_SHARE_PER_POINT}% of owners who say their own unit broke or needed repair. Parts that wear out count half. We use the share of owners, so a popular product isn&apos;t marked down for having more of them.</li>
       </ul>
       <p>
         <strong>Buy</strong> is 8.0 or higher, <strong>Consider</strong> is 6.0 to 7.9, and <strong>Skip</strong> is below 6.0.
+      </p>
+      <p>
+        <strong>A Buy needs more proof.</strong> However high the score, we only say Buy with at least {BUY_NEEDS.experts} expert reviews,
+        from {BUY_NEEDS.publishers} or more different publishers, and {BUY_NEEDS.owners} owner opinions. With less, the label stops at Consider
+        and the page says what is missing. A product with a US safety recall is never a Buy, and its page shows the recall.
+      </p>
+      <p>
+        Every verdict also shows how sure we are. <strong>High confidence</strong> means the evidence for a Buy plus at least {HIGH_CONFIDENCE_OWNERS} owner
+        opinions, <strong>medium</strong> means the evidence for a Buy, and <strong>low</strong> means less than that.
       </p>
       <p>
         A verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions before we publish it.

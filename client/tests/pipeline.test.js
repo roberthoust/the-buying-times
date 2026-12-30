@@ -104,7 +104,9 @@ test('pipeline end to end with fakes: valid draft, robots-blocked source dropped
   assert.ok(draft.notes.some((n) => n.includes('blocked.test')));
   // 22 owner comments + 1 owner video (only the "one year later" video is long-term)
   assert.equal(draft.verdict.owners.opinionsCount, 23);
-  assert.equal(draft.verdict.owners.reliabilityDeductions, 1);
+  // 1 of 23 owners had a unit break: 4.3% is 1.7 points off.
+  assert.deepEqual(draft.verdict.owners.failures, { broke: 1, wore: 0 });
+  assert.equal(draft.verdict.owners.reliabilityDeductions, 1.7);
   assert.equal(draft.verdict.amazon.asin, 'B000TEST01');
   assert.equal(draft.gate.ready, true, draft.gate.reasons.join(' '));
   assert.equal(draft.model, 'claude-haiku-5-5 reads, claude-opus-5-5 writes');

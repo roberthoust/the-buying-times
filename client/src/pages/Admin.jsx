@@ -758,13 +758,19 @@ function ScoutResult({ result: r }) {
   return (
     <div className={r.ok ? styles.scoutOk : styles.scoutWarn} role="status">
       <p>
-        <strong>{r.ok ? `Good to go: ${r.reviews.length} expert reviews found.` : `Only ${r.reviews.length} expert review${r.reviews.length === 1 ? '' : 's'} found (needs ${r.needed}). The research would most likely stop.`}</strong>
+        <strong>{r.ok
+          ? `Good to go: ${r.reviews.length} expert reviews${r.owners ? ` and ${r.owners.opinions} owner opinions` : ''} found.`
+          : r.reviews.length < r.needed
+            ? `Only ${r.reviews.length} expert review${r.reviews.length === 1 ? '' : 's'} found (needs ${r.needed}). The research would most likely stop.`
+            : `Only ${r.owners.opinions} owner opinion${r.owners.opinions === 1 ? '' : 's'} found (needs ${r.ownersNeeded}). The research would most likely stop.`}</strong>
       </p>
       {r.reviews.length > 0 && (
         <p className={styles.meta}>
           {r.reviews.map((x, i) => <span key={x.url}>{i ? ', ' : ''}<a href={x.url} target="_blank" rel="noreferrer">{x.outlet}</a></span>)}
         </p>
       )}
+      {!r.owners && <p className={styles.meta}>Owner opinions weren’t checked here. “npm run scout” on your computer checks both.</p>}
+      {r.onePublisher && <p>Every review found is from one company ({r.onePublisher}). The research will look for another publisher.</p>}
       {r.newerModel && <p>Newer model: <strong>{r.newerModel}</strong>. Try checking that instead.</p>}
       {r.note && <p className={styles.meta}>{r.note}</p>}
       <p className={styles.meta}>Search results only, so it can miss a review or two. Still check the Amazon page shows a price.</p>

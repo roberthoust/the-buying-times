@@ -46,7 +46,8 @@ Expert reviews: ${promptJson(experts)}
 Official specs: ${promptJson(specs)}
 Expert disagreements: ${promptJson(disagreements)}
 Owner themes: ${promptJson(ownerThemes)}
-Owner opinion count: ${ownerStats.count}, positive share: ${ownerStats.positiveShare ?? 'not enough data'}%
+Owner opinion count: ${ownerStats.count}, positive share: ${ownerStats.positiveShare ?? 'not enough data'}%, mixed share: ${ownerStats.mixedShare ?? 'not enough data'}%
+Owners whose own unit broke: ${ownerStats.failures.broke}, wore out: ${ownerStats.failures.wore}
 Store rating (context only, not an owner opinion): ${promptJson(ownerStats.bestBuy)}
 Alternatives the reviews mention: ${promptJson(research.alternatives)}
 </source>`,

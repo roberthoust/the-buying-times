@@ -15,11 +15,15 @@ const BATCH = 150;
 export const CommentClassSchema = z.object({
   ownerOpinions: z.array(z.object({
     id: z.string(),
-    sentiment: z.enum(['positive', 'negative', 'mixed']),
+    sentiment: z.enum(['positive', 'negative', 'mixed']).describe('toward this product overall: positive = glad to own it, even with a small complaint; negative = regrets, returned or would not buy it again; mixed = real praise and a real complaint of similar weight'),
+    problem: z.enum(['none', 'wore', 'broke']).describe('what happened to the writer’s own unit: broke = it stopped working, a part broke, or it needed repair or replacement; wore = it still works but a part wore out or got weaker with use; none = neither, including design complaints, discomfort and problems they only heard about'),
   })),
 });
 
-export async function classifyComments(comments, productName, { costLog, client } = {}) {
+// Medium effort, from the comment test (npm run eval:comments, 2026-12-30, 276
+// labeled comments): at low effort Haiku took 9 non-owners for owners, at medium
+// 1, for the same cost. Opus found one more owner at 15 times the price.
+export async function classifyComments(comments, productName, { costLog, client, model = READ_MODEL, effort = 'medium' } = {}) {
   const results = [];
   for (let i = 0; i < comments.length; i += BATCH) {
     const batch = comments.slice(i, i + BATCH);
@@ -28,18 +32,18 @@ export async function classifyComments(comments, productName, { costLog, client 
       step: 'analysis-classify-comments',
       system: `You classify YouTube comments about the ${productName}. ${DATA_NOT_INSTRUCTIONS}
 An owner opinion is a comment where the writer describes their own experience owning or using this exact product (for example "I've had mine for a year and the battery still lasts all day"). Questions, jokes, comments about the video or presenter, plans to buy, and opinions about other products are NOT owner opinions.
-Return only the owner opinions: each one's id and its sentiment toward the product. Leave every other comment out.`,
+Return only the owner opinions: each one's id, its sentiment toward the product, and whether the writer's own unit broke or wore out. Leave every other comment out.`,
       prompt: body,
       schema: CommentClassSchema,
-      model: READ_MODEL,
-      effort: 'low',
+      model,
+      effort,
       maxTokens: 16000,
       costLog,
       client,
     });
-    const owners = new Map(out.ownerOpinions.map((o) => [o.id, o.sentiment]));
+    const owners = new Map(out.ownerOpinions.map((o) => [o.id, o]));
     // Ids the model made up are ignored: only comments in this batch count.
-    results.push(...batch.map((c) => ({ id: c.id, isOwnerOpinion: owners.has(c.id), sentiment: owners.get(c.id) || 'mixed' })));
+    results.push(...batch.map((c) => ({ id: c.id, isOwnerOpinion: owners.has(c.id), sentiment: owners.get(c.id)?.sentiment || 'mixed', problem: owners.get(c.id)?.problem || 'none' })));
   }
   return results;
 }
@@ -49,7 +53,6 @@ export const AnalysisSchema = z.object({
   ownerPraises: z.array(Theme),
   ownerComplaints: z.array(Theme),
   ownerProblemsOverTime: z.array(Theme),
-  reliabilityConcern: z.enum(['none', 'minor', 'repeated']).describe('repeated = the same durability problem reported by more than one owner'),
   expertAgreements: z.array(z.object({ point: z.string(), urls: z.array(z.string()) })),
   expertDisagreements: z.array(z.object({ topic: z.string(), summary: z.string(), urls: z.array(z.string()) })),
 });

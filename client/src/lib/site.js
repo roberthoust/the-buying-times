@@ -92,13 +92,15 @@ export function amazonLink(amazon = {}) {
 }
 
 // schema.org data that tells search engines who publishes the site.
+export const CONTACT_EMAIL = 'hello@buyingverdict.com';
+
 export const ORGANIZATION_LD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: SITE_NAME,
   url: SITE_URL,
   logo: absoluteUrl('/web-app-manifest-512x512.png'),
-  email: 'hello@buyingverdict.com',
+  email: CONTACT_EMAIL,
   ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES } : {}),
 };
 

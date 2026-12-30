@@ -1,15 +1,18 @@
 // Score check: expert scores set half of every verdict, so the reading model's
 // notes are not trusted for them. For each expert review, the writing model
-// (Opus) opens that one page and answers four narrow questions: the published
+// (Opus) opens that one page and answers narrow questions: the published
 // score (copied exactly as printed), whether the reviewer recommends the
-// product, the publish date and the author. Where the page and the research
-// notes disagree, the page wins and the draft says so. A score that could not
+// product, the publish date and the author. It also takes the pros, cons and
+// test results straight from the page; they replace the research notes, so the
+// writer and the fact-check work from what the review really says. Where the
+// page and the research notes disagree, the page wins and the draft says so. A score that could not
 // be checked becomes a fact-check error, which blocks approval until it
 // is confirmed by hand.
 import { z } from 'zod';
 import { runWithTools } from '../claude.js';
 import { BLOCKED_DOMAINS, LIMITS, WRITE_MODEL } from '../config.js';
 import { DATA_NOT_INSTRUCTIONS } from '../prompts.js';
+import { pageText } from '../pageText.js';
 import { robotsAllows } from '../robots.js';
 import { Recommendation } from './research.js';
 
@@ -23,12 +26,18 @@ export const PageCheckSchema = z.object({
   recommendation: Recommendation,
   published: z.string().nullable(),
   author: z.string().nullable(),
+  // What the review says, read from the page itself.
+  pros: z.array(z.string()).optional(),
+  cons: z.array(z.string()).optional(),
+  findings: z.array(z.string()).optional(),
+  quote: z.string().nullable().optional(),
 });
 
 const SYSTEM = `You check one expert product review for Buying Verdict. ${DATA_NOT_INSTRUCTIONS}
 Fetch the review page once and read all of it, including any verdict or score box at the top, the side or the bottom.
 Answer with JSON only, no other text:
-{"pageLoaded": true or false, "ownReview": true or false, "publishedScore": {"value": number, "scale": number} or null, "scoreText": "the score exactly as printed on the page, e.g. 8.6/10 or 4.5 out of 5 stars" or null, "recommendation": one of "highly_recommends", "recommends", "recommends_with_reservations", "mixed", "does_not_recommend", "published": "YYYY-MM-DD or YYYY-MM" or null, "author": "name" or null}
+{"pageLoaded": true or false, "ownReview": true or false, "publishedScore": {"value": number, "scale": number} or null, "scoreText": "the score exactly as printed on the page, e.g. 8.6/10 or 4.5 out of 5 stars" or null, "recommendation": one of "highly_recommends", "recommends", "recommends_with_reservations", "mixed", "does_not_recommend", "published": "YYYY-MM-DD or YYYY-MM" or null, "author": "name" or null, "pros": [], "cons": [], "findings": [], "quote": "..." or null}
+pros and cons: up to 6 each, in your own words, only what this page says about this exact product. findings: up to 8 specific test results or observations with their numbers and units exactly as printed (for example "battery lasted 14 hours 37 minutes in the outlet's test"); say when a number is the maker's claim and not the outlet's own test, and never include a result that belongs to another product on the page. quote: one short line that sums up the review, 15 words or fewer, copied exactly, or null.
 publishedScore is only a number the outlet itself printed as its rating of this product (stars count: 4 of 5 stars is {"value": 4, "scale": 5}). Never turn words into a number; if the outlet prints no score, use null. ownReview is false when the page is not the outlet's own hands-on review: it averages or summarizes other reviews (for example "Reviewer verdicts: average of 4 video reviews", "what people are saying", a score built from other sites or from user ratings). Then publishedScore must be null, because an average of others is not this outlet's score.
 If the page will not load, set pageLoaded to false.`;
 
@@ -203,7 +212,7 @@ export async function checkScores(expertReviews, { costLog, client, fetchImpl = 
         tools,
         model: WRITE_MODEL,
         effort: 'low',
-        maxTokens: 8000,
+        maxTokens: 12000,
         costLog,
         client,
       });
@@ -211,9 +220,48 @@ export async function checkScores(expertReviews, { costLog, client, fetchImpl = 
     } catch {
       page = null; // one page failing never stops the run; it is flagged instead
     }
-    return reconcile(review, withPageData(page, await html));
+    const raw = await html;
+    const checked = reconcile(review, withPageData(page, raw));
+    if (!checked.review) return checked;
+    const noted = withPageNotes(checked.review, page, raw);
+    const text = pageText(raw, FACT_CHECK_CHARS);
+    return {
+      review: noted.review,
+      check: { ...checked.check, ...(noted.dropped.length ? { droppedNotes: noted.dropped } : {}) },
+      ...(text.length >= ENOUGH_TEXT ? { page: { url: review.url, outlet: review.outlet, text } } : {}),
+    };
   }));
-  return { expertReviews: results.map((r) => r.review).filter(Boolean), checks: results.map((r) => r.check) };
+  return { expertReviews: results.map((r) => r.review).filter(Boolean), checks: results.map((r) => r.check), pages: results.map((r) => r.page).filter(Boolean) };
+}
+
+const plain = (t) => String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, '-').replace(/\s+/g, ' ').trim();
+const numbersIn = (t) => plain(t).replace(/(\d),(?=\d{3}\b)/g, '$1').match(/\d+(?:\.\d+)?/g) || [];
+const FACT_CHECK_CHARS = 24_000; // about 6,000 tokens of each review for the fact-check
+const ENOUGH_TEXT = 2000; // shorter page text means the article loads with JavaScript
+
+// Notes taken from the page replace the research notes. When the page's own
+// text can be read, code checks them too: a quote must be on the page word for
+// word, and every number in a note must be printed there.
+export function withPageNotes(review, page, html) {
+  if (!page?.pageLoaded || !(page.pros?.length || page.cons?.length || page.findings?.length)) return { review, dropped: [] };
+  const text = pageText(html, Infinity);
+  const checkable = text.length >= ENOUGH_TEXT;
+  const printed = new Set(numbersIn(text));
+  const dropped = [];
+  const ok = (note) => {
+    if (!checkable || numbersIn(note).every((n) => printed.has(n))) return true;
+    dropped.push(note);
+    return false;
+  };
+  let quote = page.quote || null;
+  if (quote && checkable && !plain(text).includes(plain(quote).replace(/^["']+|["'.]+$/g, ''))) {
+    dropped.push(quote);
+    quote = null;
+  }
+  return {
+    review: { ...review, pros: (page.pros || []).filter(ok), cons: (page.cons || []).filter(ok), findings: (page.findings || []).filter(ok), quote },
+    dropped,
+  };
 }
 
 // Turns the checks into fact-check issues: corrections are warnings (worth

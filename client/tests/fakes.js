@@ -42,10 +42,10 @@ export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePa
     if (sys.startsWith('Turn research notes')) return { parsed: RESEARCH };
     if (sys.startsWith('You classify YouTube comments')) {
       const ids = [...params.messages[0].content.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
-      return { parsed: { ownerOpinions: ids.filter((id) => ownerOpinionIds.includes(id)).map((id) => ({ id, sentiment: 'positive' })).concat([{ id: 'made-up-id', sentiment: 'positive' }]) } };
+      return { parsed: { ownerOpinions: ids.filter((id) => ownerOpinionIds.includes(id)).map((id) => ({ id, sentiment: 'positive', problem: id === ownerOpinionIds[0] ? 'broke' : 'none' })).concat([{ id: 'made-up-id', sentiment: 'positive', problem: 'broke' }]) } };
     }
     if (sys.startsWith('You analyze reviews')) {
-      return { parsed: { ownerPraises: [{ point: 'Battery lasts', commentIds: ownerOpinionIds.slice(0, 2), videoIds: [] }], ownerComplaints: [], ownerProblemsOverTime: [], reliabilityConcern: 'minor', expertAgreements: [], expertDisagreements: [] } };
+      return { parsed: { ownerPraises: [{ point: 'Battery lasts', commentIds: ownerOpinionIds.slice(0, 2), videoIds: [] }], ownerComplaints: [], ownerProblemsOverTime: [], expertAgreements: [], expertDisagreements: [] } };
     }
     if (sys.startsWith('You write verdict pages')) {
       return {
@@ -87,7 +87,7 @@ export function fakeGemini() {
   return {
     models: {
       generateContent: async () => ({
-        text: JSON.stringify({ isOwnerReview: true, ownershipDuration: '1 year', wouldRecommend: 'yes', praises: ['battery'], complaints: [], problemsOverTime: [] }),
+        text: JSON.stringify({ isOwnerReview: true, ownUnit: 'none', ownershipDuration: '1 year', wouldRecommend: 'yes', praises: ['battery'], complaints: [], problemsOverTime: [] }),
         usageMetadata: { promptTokenCount: 50000, candidatesTokenCount: 400 },
       }),
     },
@@ -108,14 +108,16 @@ export async function pressImage() {
 }
 
 // Fake HTTP: robots.txt, YouTube Data API, the press image, and nothing else.
-export function fakeFetch({ commentsPerVideo = 12 } = {}) {
+export function fakeFetch({ commentsPerVideo = 12, recalls = [], pages = {} } = {}) {
   return async (url) => {
     const u = new URL(url);
     if (u.pathname === '/robots.txt') return u.hostname === 'blocked.test' ? text('User-agent: *\nDisallow: /private/') : text('', 404);
+    if (pages[url]) return { ...text(pages[url]), headers: new Headers({ 'content-type': 'text/html' }) };
     if (u.hostname === 'acme.test' && u.pathname === '/press/speaker-2.jpg') {
       const bytes = await pressImage();
       return { ok: true, status: 200, headers: new Headers({ 'content-type': 'image/jpeg', 'content-length': String(bytes.length) }), arrayBuffer: async () => bytes };
     }
+    if (u.hostname === 'www.saferproducts.gov') return json(recalls);
     if (u.hostname === 'www.googleapis.com') {
       const kind = u.pathname.split('/').pop();
       if (kind === 'search') return json({ items: [{ id: { videoId: 'vid1' } }, { id: { videoId: 'vid2' } }] });

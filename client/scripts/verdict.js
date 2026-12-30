@@ -14,6 +14,8 @@ try {
 }
 // YouTube searches are cached here so retries don't spend search quota.
 process.env.YOUTUBE_CACHE_DIR ||= new URL('../.cache/youtube', import.meta.url).pathname;
+// Each paid step is saved here for up to 2 days, so a crashed run resumes.
+process.env.RUN_CACHE_DIR ||= new URL('../.cache/runs', import.meta.url).pathname;
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { asin: { type: 'string' }, slug: { type: 'string' } } });
 const name = positionals.join(' ').trim();

@@ -125,14 +125,14 @@ export function removeUnconfirmed(verdict, issues) {
   return { verdict: next, issues: out, removed: out.filter((x) => x.removed).length - issues.filter((x) => x.removed).length, stopped };
 }
 
-export async function applyWordingFixes({ verdict, issues, research, analysis }, { costLog, client, verify = verifyFixes } = {}) {
+export async function applyWordingFixes({ verdict, issues, research, analysis, pages }, { costLog, client, verify = verifyFixes } = {}) {
   const candidates = fixCandidates(verdict, issues);
   let next = verdict;
   const out = [...issues];
   let autoFixed = 0;
   if (!candidates.length) return { verdict, issues, autoFixed };
   const { results } = await verify(
-    { fixes: candidates.map(({ path, before, after, sources }) => ({ path, before, after, sources })), sources: verdict.sources, research, analysis },
+    { fixes: candidates.map(({ path, before, after, sources }) => ({ path, before, after, sources })), sources: verdict.sources, research, analysis, pages },
     { costLog, client },
   );
   const byPath = new Map((results || []).map((r) => [r.path, r]));

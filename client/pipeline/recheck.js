@@ -4,24 +4,13 @@
 // /admin and run locally (npm run recheck, or the queue run).
 import { CostLog } from './cost.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
+import { pageText } from './pageText.js';
 import { fetchPageHtml } from './steps/scorecheck.js';
 import { settleChecks } from './autofix.js';
 import { autoFix } from './review.js';
 import { gateFor } from './gate.js';
 import { blockedSources } from './ownerVideoRules.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-
-const PAGE_CHARS = 12000;
-
-export function pageText(html) {
-  return String(html || '')
-    .replace(/<(script|style|noscript|svg|nav|footer|header)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, '’').replace(/&quot;/g, '"')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, PAGE_CHARS);
-}
 
 // Drafts made before evidence was saved: read the expert and spec pages again
 // (plain fetch, only where robots.txt allows) so the fact-check has the text.

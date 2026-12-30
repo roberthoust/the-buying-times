@@ -81,12 +81,21 @@ export const OUTLET_GUIDE = `   - tech, audio, TVs, computers: Tom's Guide, Tech
    - vacuums, air purifiers, humidifiers and cleaning: Vacuum Wars, TechGearLab, Tom's Guide, TechRadar, Reviewed (USA Today), Trusted Reviews, T3, Popular Science
    - bags and outdoor: OutdoorGearLab`;
 
-export async function research(product, { costLog, client, fetchImpl = fetch } = {}) {
+// avoidSites: look only for reviews outside these sites (a second, smaller
+// search, used when every review found so far has the same publisher).
+export async function research(product, { costLog, client, fetchImpl = fetch, avoidSites = null } = {}) {
+  const blocked = [...BLOCKED_DOMAINS, ...(avoidSites || [])];
   const tools = [
-    { type: 'web_search_20260318', name: 'web_search', max_uses: LIMITS.maxSearches, blocked_domains: BLOCKED_DOMAINS },
-    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: LIMITS.maxFetches, max_content_tokens: LIMITS.fetchTokens, blocked_domains: BLOCKED_DOMAINS },
+    { type: 'web_search_20260318', name: 'web_search', max_uses: avoidSites ? LIMITS.secondSearches : LIMITS.maxSearches, blocked_domains: blocked },
+    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: avoidSites ? LIMITS.secondFetches : LIMITS.maxFetches, max_content_tokens: LIMITS.fetchTokens, blocked_domains: blocked },
   ];
-  const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
+  const second = avoidSites && `Product: ${product.name}
+
+We already have reviews of this exact product from ${avoidSites.join(', ')}. Find 1 or 2 full expert reviews of the same product from other, independent publications (never those sites). Good places to look, by product type:
+${OUTLET_GUIDE}
+An expert review is the outlet's own hands-on test of this exact model: no roundups, deal posts, sponsored posts, aggregators or reviews of other models. Search the product name plus "review" first, then the name with an outlet likely to cover it.
+Fetch each review and note: URL, outlet, title, author, date, whether it recommends the product, any overall published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer). If you find none, say so.`;
+  const prompt = second || `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
 
 The name above may carry shop details such as a size or capacity. Reviewers often use the brand and model alone, or a model code (for example "Instant Pot Duo60" for the 6-quart Duo), so search with those names too, and count a review of the same model in another size only if the review says it covers this one.
 Spend your searches and fetches on expert reviews first (step 1 and 2). Use at most 2 fetches for the spec page and photo (steps 3 and 5), and do them last.

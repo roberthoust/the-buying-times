@@ -167,6 +167,7 @@ export async function fetchComments(video, { fetchImpl = fetch } = {}) {
 export const VideoNotesSchema = z.object({
   isOwnerReview: z.boolean().describe('true only if the presenter says they own and have used the product themselves'),
   ownershipDuration: z.string().nullable(),
+  ownUnit: z.enum(['none', 'wore', 'broke']).describe('what happened to the presenter’s own unit: broke = it stopped working, a part broke, or it needed repair or replacement; wore = it still works but a part wore out or got weaker; none = neither'),
   wouldRecommend: z.enum(['yes', 'no', 'mixed', 'unclear']),
   praises: z.array(z.string()),
   complaints: z.array(z.string()),

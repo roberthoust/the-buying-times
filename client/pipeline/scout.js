@@ -1,14 +1,18 @@
-// Scout: a quick, search-only check that a product has enough expert reviews
-// before it goes in the research queue. It reads search results only (no page
-// fetches), so it costs a few cents; the full run still reads every review.
+// Scout: a quick check that a product has enough expert reviews and owner
+// opinions before it goes in the research queue. For reviews it reads search
+// results only (no page fetches); for owners it sorts the YouTube comments the
+// full run would use. It costs a few cents; the full run still reads every review.
 import { z } from 'zod';
 import { runWithTools, runStructured } from './claude.js';
 import { EXPERT_OUTLETS, NO_AI_OUTLETS, READ_MODEL } from './config.js';
 import { CostLog } from './cost.js';
 import { DATA_NOT_INSTRUCTIONS } from './prompts.js';
 import { robotsAllows } from './robots.js';
+import { fetchComments, findOwnerVideos, YouTubeQuotaError } from './owners.js';
+import { onlyPublisher } from '../src/lib/publishers.js';
+import { classifyComments } from './steps/analysis.js';
 import { OUTLET_GUIDE, unusableReason } from './steps/research.js';
-import { MIN_EXPERTS } from '../src/lib/score.js';
+import { MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 
 const SCOUT_SEARCHES = 10;
 
@@ -23,8 +27,26 @@ const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, '')
 const outletOf = (url) => { const h = host(url); return EXPERT_OUTLETS.find((d) => h === d || h.endsWith(`.${d}`)) || null; };
 const OUTLET_ALIASES = { 'reviewed.usatoday.com': 'reviewed.com' };
 
+// Owner opinions in the comments of the videos the full run would use. The
+// video search is cached, so the full run doesn't pay YouTube quota again.
+// Null when there is no YouTube key or its daily limit is used up.
+export async function countOwners(name, { asin = null, costLog, client, fetchImpl = fetch } = {}) {
+  if (!process.env.YOUTUBE_API_KEY) return null;
+  try {
+    const videos = await findOwnerVideos(name, { fetchImpl, asin });
+    const comments = (await Promise.all(videos.map((v) => fetchComments(v, { fetchImpl })))).flat();
+    if (!comments.length) return { opinions: 0, videos: videos.length };
+    const classes = await classifyComments(comments, name, { costLog, client });
+    return { opinions: classes.filter((c) => c.isOwnerOpinion).length, videos: videos.length };
+  } catch (err) {
+    if (err instanceof YouTubeQuotaError) return null;
+    throw err;
+  }
+}
+
 export async function scout(name, { client, fetchImpl = fetch } = {}) {
   const costLog = new CostLog();
+  const owners = await countOwners(name, { costLog, client, fetchImpl });
   const notes = await runWithTools({
     step: 'scout-search',
     system: `You check whether a product has enough expert reviews to summarize. ${DATA_NOT_INSTRUCTIONS}`,
@@ -73,8 +95,11 @@ Run one search at a time and stop once you have found 4 reviews. Don't fetch pag
   }
   return {
     name,
-    ok: reviews.length >= MIN_EXPERTS,
+    ok: reviews.length >= MIN_EXPERTS && (!owners || owners.opinions >= MIN_OWNER_OPINIONS),
     needed: MIN_EXPERTS,
+    owners,
+    ownersNeeded: MIN_OWNER_OPINIONS,
+    onePublisher: reviews.length ? onlyPublisher(reviews) : null,
     reviews,
     notUsed,
     otherSites,
