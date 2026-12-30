@@ -17,7 +17,7 @@ import { checkScores, scoreCheckIssues } from './steps/scorecheck.js';
 import { autoFix } from './review.js';
 import { settleChecks } from './autofix.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-import { BUY_NEEDS, MIN_EXPERTS, MIN_OWNER_OPINIONS, reliabilityDeduction } from '../src/lib/score.js';
+import { SOLID_EVIDENCE, MIN_EXPERTS, MIN_OWNER_OPINIONS, reliabilityDeduction } from '../src/lib/score.js';
 import { categoryOf } from '../src/lib/site.js';
 import { gateFor } from './gate.js';
 import { findRecalls } from './recalls.js';
@@ -136,10 +136,10 @@ async function run(product, { client, ai, costLog, saved, fetchImpl = fetch, now
     saved.step('owners', () => gatherOwnerData(product, { costLog, fetchImpl, ai, videos })),
   ]);
   const extraNotes = [];
-  // Too few reviews for a Buy, or all from one company: one more search, away
+  // Too few reviews for solid evidence, or all from one company: one more search, away
   // from the sites already found.
   const publisher = onlyPublisher(research.expertReviews);
-  if (publisher || research.expertReviews.length < BUY_NEEDS.experts) {
+  if (publisher || research.expertReviews.length < SOLID_EVIDENCE.experts) {
     const have = [...new Set(research.expertReviews.flatMap((r) => sitesOf(publisherOf(r.url))))];
     log(`${research.expertReviews.length} expert reviews so far${publisher ? `, all from ${publisher}` : ''}; looking for more...`);
     const more = await saved.step('more-experts', () => runResearch(product, { costLog, client, fetchImpl, avoidSites: have }));

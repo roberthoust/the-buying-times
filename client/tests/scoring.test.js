@@ -44,13 +44,13 @@ test('owner stats: mixed opinions and failures are counted from comments and own
   assert.equal(stats.reliabilityDeductions, 4);
 });
 
-test('a Buy needs 4 experts, 2 publishers and 30 owners; the score itself never changes', () => {
+test('thin evidence lowers the confidence, not the label', () => {
   const good = verdict(9, { positiveShare: 90, reliabilityDeductions: 0 });
   const full = computeVerdict(good);
   assert.deepEqual([full.label, full.confidence, full.heldBack, full.missing], ['Buy', 'high', false, []]);
   const check = (v, missing) => {
     const c = computeVerdict(v);
-    assert.deepEqual([c.score, c.label, c.confidence, c.heldBack], [full.score, 'Consider', 'low', true]);
+    assert.deepEqual([c.score, c.label, c.confidence, c.heldBack], [full.score, 'Buy', 'low', false]);
     assert.equal(c.missing.length, 1);
     assert.match(c.missing[0], missing);
   };

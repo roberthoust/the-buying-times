@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { MIN_EXPERTS, MIN_OWNER_OPINIONS, WEIGHTS, FAILURE_SHARE_PER_POINT, BUY_NEEDS, HIGH_CONFIDENCE_OWNERS } from '../lib/score';
+import { MIN_EXPERTS, MIN_OWNER_OPINIONS, WEIGHTS, FAILURE_SHARE_PER_POINT, SOLID_EVIDENCE, HIGH_CONFIDENCE_OWNERS } from '../lib/score';
 import { TRANSPARENCY_NOTE, AFFILIATE_DISCLOSURE } from '../lib/site';
 import styles from './Prose.module.css';
 
@@ -21,7 +21,7 @@ export default function HowWeMakeVerdicts() {
 
       <h2>The steps</h2>
       <ol>
-        <li><strong>Research.</strong> We collect expert reviews from a saved list of trusted review sites, and owner opinions from sources whose rules allow it, such as YouTube owner videos and comments. We check each site&apos;s robots.txt and terms first, and we never scrape Amazon.</li>
+        <li><strong>Research.</strong> We collect expert reviews from a saved list of trusted review sites, and owner opinions from sources whose rules allow it, such as YouTube owner videos and comments. When a video has many comments, we read a random mix of them, not just the most popular ones. We check each site&apos;s robots.txt and terms first, and we never scrape Amazon.</li>
         <li><strong>Analysis.</strong> Each source is turned into structured notes: pros, cons, scores and reported problems. Conflicting claims are flagged.</li>
         <li><strong>Writing.</strong> AI writes the page from those notes only. Every claim links to the source it came from.</li>
         <li><strong>Fact-check.</strong> A separate AI check compares the draft&apos;s claims with the notes from its sources. Claims it can&apos;t support are corrected, removed or flagged.</li>
@@ -40,13 +40,16 @@ export default function HowWeMakeVerdicts() {
         <strong>Buy</strong> is 8.0 or higher, <strong>Consider</strong> is 6.0 to 7.9, and <strong>Skip</strong> is below 6.0.
       </p>
       <p>
-        <strong>A Buy needs more proof.</strong> However high the score, we only say Buy with at least {BUY_NEEDS.experts} expert reviews,
-        from {BUY_NEEDS.publishers} or more different publishers, and {BUY_NEEDS.owners} owner opinions. With less, the label stops at Consider
-        and the page says what is missing. A product with a US safety recall is never a Buy, and its page shows the recall.
+        You will see few Skips here. So far we have mostly covered popular products that experts already rate well, and a weak product
+        in that group usually lands in Consider.
       </p>
       <p>
-        Every verdict also shows how sure we are. <strong>High confidence</strong> means the evidence for a Buy plus at least {HIGH_CONFIDENCE_OWNERS} owner
-        opinions, <strong>medium</strong> means the evidence for a Buy, and <strong>low</strong> means less than that.
+        <strong>A product with a US safety recall is never a Buy</strong>, and its page shows the recall.
+      </p>
+      <p>
+        Every verdict also shows how sure we are. <strong>Medium confidence</strong> means at least {SOLID_EVIDENCE.experts} expert reviews from {SOLID_EVIDENCE.publishers} or more
+        publishers, and {SOLID_EVIDENCE.owners} owner opinions. <strong>High</strong> means that plus at least {HIGH_CONFIDENCE_OWNERS} owner opinions. <strong>Low</strong> means
+        less, and the page says what is thin.
       </p>
       <p>
         A verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions before we publish it.

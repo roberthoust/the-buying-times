@@ -29,7 +29,7 @@ for (const v of all.filter((x) => !positionals.length || positionals.includes(x.
     console.log(`Stopped at the $${maxUsd} cap. Not done: ${v.slug} and after.`);
     break;
   }
-  const owned = v.sources.filter((s) => s.type === 'owner').map((s) => ({ id: new URL(s.url).searchParams.get('v'), url: s.url, comments: 1, isReview: /\(Owner video/.test(s.title) }));
+  const owned = v.sources.filter((s) => s.type === 'owner').map((s) => ({ id: new URL(s.url).searchParams.get('v'), url: s.url, title: s.title.replace(/ \([^()]*(?:comments?|Owner video)[^()]*\)$/, ''), comments: 1, isReview: /\(Owner video/.test(s.title) }));
   const comments = (await Promise.all(owned.map((x) => fetchComments(x)))).flat();
   const [sorted, notes] = await Promise.all([
     sampleOwners(comments, (batch) => classifyComments(batch, v.productName, { costLog, ...(values.model ? { model: values.model } : {}), ...(values.effort ? { effort: values.effort } : {}) })),

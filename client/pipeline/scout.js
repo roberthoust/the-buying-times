@@ -12,7 +12,7 @@ import { fetchComments, findOwnerVideos, sampleOwners, YouTubeQuotaError } from 
 import { onlyPublisher } from '../src/lib/publishers.js';
 import { classifyComments } from './steps/analysis.js';
 import { OUTLET_GUIDE, unusableReason } from './steps/research.js';
-import { BUY_NEEDS, MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
+import { SOLID_EVIDENCE, MIN_EXPERTS, MIN_OWNER_OPINIONS } from '../src/lib/score.js';
 
 const SCOUT_SEARCHES = 10;
 
@@ -36,7 +36,7 @@ export async function countOwners(name, { asin = null, costLog, client, fetchImp
     const videos = await findOwnerVideos(name, { fetchImpl, asin });
     const comments = (await Promise.all(videos.map((v) => fetchComments(v, { fetchImpl })))).flat();
     if (!comments.length) return { opinions: 0, videos: videos.length };
-    const classes = await sampleOwners(comments, (batch) => classifyComments(batch, name, { costLog, client }), { wanted: BUY_NEEDS.owners });
+    const classes = await sampleOwners(comments, (batch) => classifyComments(batch, name, { costLog, client }), { wanted: SOLID_EVIDENCE.owners });
     return { opinions: classes.filter((c) => c.isOwnerOpinion).length, videos: videos.length };
   } catch (err) {
     if (err instanceof YouTubeQuotaError) return null;

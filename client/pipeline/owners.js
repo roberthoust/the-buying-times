@@ -185,6 +185,7 @@ export async function fetchComments(video, { fetchImpl = fetch, max = LIMITS.com
       comments.push({
         id: t.id,
         videoId: video.id,
+        videoTitle: video.title,
         text: String(s.textDisplay || '').slice(0, LIMITS.maxCommentChars),
         likes: s.likeCount || 0,
         published: s.publishedAt?.slice(0, 10),

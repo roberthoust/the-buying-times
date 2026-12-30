@@ -143,8 +143,8 @@ export default function Verdict() {
           </p>
           {c.missing.length > 0 && (
             <p className={styles.prelimNote}>
-              <strong>Heads up: the evidence is thin.</strong> For a Buy we need {c.missing.join(' and ')}, so{' '}
-              {c.heldBack ? 'this stays at Consider for now even though the score is high' : 'take this verdict as an early read'}.{' '}
+              <strong>Heads up: the evidence is thin.</strong> For a firm verdict we look for {c.missing.join(' and ')}, so
+              the score could change as more reviews come in.{' '}
               <Link to="/how-we-make-verdicts#score">How we decide</Link>
             </p>
           )}

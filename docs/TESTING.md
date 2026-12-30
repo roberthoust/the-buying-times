@@ -1,6 +1,6 @@
 # Tests
 
-The project has **140 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
+The project has **167 automated tests** in `client/tests/`. They use Node's built-in test runner (`node:test`), so no extra test framework is needed.
 
 ```bash
 cd client
@@ -12,6 +12,7 @@ The tests run in a few seconds. They make **no network calls, need no API keys a
 | File | Tests | What it covers |
 | --- | --- | --- |
 | `tests/pipeline.test.js` | 30 | The AI verdict pipeline, the publish gate, draft approval, admin sessions, link safety |
+| `tests/evidence.test.js` | 18 | Which comments are read and counted, reported failures, review page notes, publishers, recalls, runs that crash |
 | `tests/putLive.test.js` | 12 | One commit per update, holding back verdicts that would break live pages, on hold |
 | `tests/admin.test.js` | 11 | How `/admin` describes drafts, and editing a live page |
 | `tests/pages.test.js` | 10 | Canonical addresses, structured data, 404s, redirects, internal links and the first price button |
@@ -21,14 +22,16 @@ The tests run in a few seconds. They make **no network calls, need no API keys a
 | `tests/queue.test.js` | 7 | The "To research" queue and its spending cap |
 | `tests/autofix.test.js` | 6 | Automatic fixes, removal of unconfirmed claims, re-checking a draft |
 | `tests/problems.test.js` | 6 | Common problems pages |
+| `tests/scoring.test.js` | 6 | The score, labels and confidence |
 | `tests/compare.test.js` | 5 | Comparison articles |
+| `tests/related.test.js` | 5 | Related reading on verdict pages |
 | `tests/search.test.js` | 5 | Site search and the product finder |
 | `tests/queueConflicts.test.js` | 4 | Several queue changes at once (GitHub 409 conflicts) |
 | `tests/security.test.js` | 4 | Rate limiting, contact form spam protection, admin sign-in limits |
 | `tests/analytics.test.js` | 3 | Store click tracking |
+| `tests/photo.test.js` | 3 | Product photo sizes, and keeping the prerendered page at its own address |
 | `tests/alternatives.test.js` | 2 | Links to alternatives |
 | `tests/redirects.test.js` | 2 | Redirects for retired and replaced products |
-| `tests/related.test.js` | 2 | Related reading on verdict pages |
 | `tests/scout.test.js` | 2 | The check for enough expert reviews |
 | `tests/siteData.test.js` | 2 | Server functions find the site data from any working directory |
 | `tests/indexnow.test.js` | 1 | New and updated verdicts are sent to IndexNow |
@@ -189,7 +192,7 @@ The editor page turns draft data into plain words. These check that mapping (`sr
 **39. admin: a run stopped after removing summary pages reads plainly**
 
 **40. YouTube quota: searches are cached, stop early, and a used-up quota stops the run before research spends**
-YouTube's free quota (10,000 units a day; a search costs 100) limits how many products run a day. Searches are cached on disk for two weeks, so a retry costs no search quota; searching stops once 8 videos naming the product are found; and when the quota is used up the run stops before any Claude call, with a clear message.
+YouTube's free quota (10,000 units a day; a search costs 100) limits how many products run a day. Searches are cached on disk for two weeks, so a retry costs no search quota; searching stops once the videos found hold enough comments to read, and all 4 searches run when they don't; and when the quota is used up the run stops before any Claude call, with a clear message.
 
 **41. queue: a used-up YouTube quota puts the product back and stops the run**
 The product goes back to "queued" (nothing was spent), and the products after it aren't tried, because they would hit the same limit.
@@ -254,6 +257,19 @@ All with a fake Claude, so no cost.
 - **The gate**: fewer than 3 complaints and problems, or too few owner opinions, stops the run before any API call.
 - **Approve and reject**: a product without a live verdict can't be published; approving commits the page once; a draft can be rejected with a reason.
 - **Sources, title and IndexNow**: sources are numbered in citation order, titles fit in 65 characters, and freshly approved problem pages are sent to IndexNow.
+
+## Evidence and scoring (`evidence.test.js`, `scoring.test.js`)
+
+- **A fair sample of comments**: the order is random but always the same, videos take turns, and every page of comments is read except the channel's own.
+- **Limits**: reading stops at 200 owners or 2,400 comments, one video gives at most 50 owners, and a person, or a comment downloaded twice, counts once.
+- **The right product**: the comment sorter is told the title of the video each comment was posted on.
+- **Failures**: the second read can lower a failure claim, never add or raise one.
+- **Videos and searches**: long-term reviews get at most 3 of the 8 places, searching stops when there are enough comments, and a model number stays in the search while a size doesn't.
+- **Reviews**: too few reviews means one more search, a live page's reviews are read again first, and sites with the same owner count as one publisher.
+- **Checked against the page**: numbers and quotes must be printed on the review page, and a warning with an agreed fix is corrected, never removed.
+- **Recalls**: only the exact model counts, and a failed lookup is reported.
+- **Crashed runs** pick up after the last finished step.
+- **Labels and confidence**: thin evidence lowers the confidence, not the label, and a recalled product is never a Buy.
 
 ## Search and product finder (`search.test.js`)
 

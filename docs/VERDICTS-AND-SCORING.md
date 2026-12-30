@@ -86,9 +86,13 @@ R = 10 − reliability deductions
 
 **Labels**: 8.0 and up is **Buy**, 6.0 to 7.9 is **Consider**, below 6.0 is **Skip**.
 
-**A Buy needs more evidence** (`BUY_NEEDS` in `score.js`): at least 4 expert reviews, from at least 2 publishers (`src/lib/publishers.js` lists sites with the same owner), and at least 30 owner opinions. With less, the score stays as it is, the label stops at Consider, and the page says what is missing. A product with a `recall` is never a Buy.
+The label follows the score. The one exception is a product with a `recall`, which is never a Buy: it stops at Consider.
 
-**Confidence** is shown under the verdict: *high* is a Buy's evidence with 100 or more owner opinions, *medium* is a Buy's evidence, *low* is less than that. When something is missing the page adds a "the evidence is thin" note.
+**Confidence** is shown under the verdict and never changes the label. It depends on how much evidence there is (`SOLID_EVIDENCE` in `score.js`):
+
+- *Medium*: at least 4 expert reviews, from at least 2 publishers (`src/lib/publishers.js` lists sites with the same owner), and at least 30 owner opinions.
+- *High*: the same, with 100 or more owner opinions.
+- *Low*: less than that. The page adds a "the evidence is thin" note that says what is short.
 
 ### Preliminary scores
 
@@ -104,7 +108,7 @@ No score is sent to search engines as a rating: it averages other sites' reviews
 
 ### What counts as an owner opinion
 
-- A YouTube comment where the writer describes their own experience owning this exact product (Claude classifies each comment)
+- A YouTube comment where the writer describes their own experience owning this exact product (Claude classifies each comment). Under a video about another product or version, it counts only if the writer's own words make clear they own this one. Each person counts once, and one video gives at most 50 owners
 - A YouTube video where the presenter says they own and have used the product (Gemini reads the video)
 
 Store star ratings (Best Buy) are shown as context only and are **not** counted. The "% positive" figure is hidden until there are 20 owner opinions, so a handful of comments is never shown as a percentage.

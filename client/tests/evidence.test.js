@@ -1,4 +1,6 @@
 import { test } from 'node:test';
+import { byVideo, confirmFailures } from '../pipeline/steps/analysis.js';
+import { fairOrder, fetchComments, findOwnerVideos, sampleOwners, searchName } from '../pipeline/owners.js';
 import { findRecalls, recallMatch } from '../pipeline/recalls.js';
 import assert from 'node:assert/strict';
 import { mkdtemp, readdir } from 'node:fs/promises';
@@ -118,4 +120,135 @@ test('a recall goes on the page, and the fact-check reads the review pages thems
   assert.ok(JSON.stringify(check.messages).includes('PAGE-MARKER'));
   assert.ok(draft.notes.some((n) => n.includes('full text of 1 of 3')));
   assert.ok(!JSON.stringify(draft).includes('PAGE-MARKER'), 'page text is never saved');
+});
+
+const many = (videoId, n, extra = () => ({})) => Array.from({ length: n }, (_, i) => ({ id: `${videoId}-${i}`, videoId, text: 'x', ...extra(i) }));
+
+test('comments: the order is random but always the same, and videos take turns', () => {
+  const all = [...many('a', 50), ...many('b', 50)];
+  const order = fairOrder(all).map((c) => c.id);
+  assert.equal(new Set(order).size, 100);
+  const a = many('a', 50);
+  assert.deepEqual(fairOrder([...a].reverse()), fairOrder(a));
+  assert.notDeepEqual(fairOrder(a), a);
+  assert.equal(order.slice(0, 10).filter((id) => id.startsWith('a')).length, 5);
+});
+
+test('owners: reading stops when there are enough, one video is capped and a person counts once', async () => {
+  let read = 0;
+  const everyoneOwns = async (batch) => {
+    read += batch.length;
+    return batch.map((c) => ({ id: c.id, isOwnerOpinion: true, sentiment: 'positive', problem: 'none' }));
+  };
+  const count = (classes) => classes.filter((c) => c.isOwnerOpinion).length;
+  assert.ok(count(await sampleOwners(['a', 'b', 'c', 'd', 'e', 'f'].flatMap((v) => many(v, 500)), everyoneOwns)) >= 200);
+  assert.ok(read <= 600);
+  assert.equal(count(await sampleOwners(many('a', 500), everyoneOwns)), 50);
+  assert.equal(count(await sampleOwners(many('a', 40, () => ({ author: 'same' })), everyoneOwns)), 1);
+  read = 0;
+  const nobody = async (batch) => {
+    read += batch.length;
+    return batch.map((c) => ({ id: c.id, isOwnerOpinion: false }));
+  };
+  await sampleOwners(['a', 'b', 'c'].flatMap((v) => many(v, 1000)), nobody);
+  assert.equal(read, 2400);
+});
+
+test('comments: every page is read, and the channel itself is left out', async () => {
+  process.env.YOUTUBE_API_KEY ||= 'test';
+  const comment = (n) => ({ id: `c${n}`, snippet: { channelId: 'u0', topLevelComment: { snippet: { textDisplay: 'hi', authorChannelId: { value: `u${n}` } } } } });
+  const page = (from, next) => ({ nextPageToken: next, items: Array.from({ length: 100 }, (_, i) => comment(from + i)) });
+  const fetchImpl = async (url) => {
+    const data = new URL(url).searchParams.get('pageToken') ? page(100) : page(0, 'p2');
+    return { ok: true, status: 200, json: async () => data, text: async () => '' };
+  };
+  const got = await fetchComments({ id: 'v', comments: 1 }, { fetchImpl });
+  assert.equal(got.length, 199);
+  assert.ok(!JSON.stringify(got).includes('"u5"'), 'channel ids are not kept');
+});
+
+test('failures: a second read can lower a failure claim, never add or raise one', async () => {
+  const comments = ['a', 'b', 'c', 'd'].map((id) => ({ id, text: id }));
+  const classes = [
+    { id: 'a', isOwnerOpinion: true, sentiment: 'negative', problem: 'broke' },
+    { id: 'b', isOwnerOpinion: true, sentiment: 'negative', problem: 'broke' },
+    { id: 'c', isOwnerOpinion: true, sentiment: 'mixed', problem: 'wore' },
+    { id: 'd', isOwnerOpinion: true, sentiment: 'positive', problem: 'none' },
+  ];
+  const client = fakeClaude({ failureChecks: { b: 'none' } });
+  const out = await confirmFailures(classes, comments, 'Acme Speaker 2', { client });
+  assert.deepEqual(out.map((c) => c.problem), ['broke', 'none', 'wore', 'none']);
+  assert.ok(!client.calls[0].messages[0].content.includes('id="d"'), 'only failures are read again');
+});
+
+test('videos: small long-term videos do not crowd out the ones where owners talk', async () => {
+  process.env.YOUTUBE_API_KEY ||= 'test';
+  const videos = [
+    ...Array.from({ length: 9 }, (_, i) => ({ id: `long${i}`, title: `Acme Speaker 2 ${i + 2} months later`, comments: 3 })),
+    ...Array.from({ length: 7 }, (_, i) => ({ id: `big${i}`, title: 'Acme Speaker 2 review', comments: 500 + i })),
+  ];
+  const queries = [];
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    const q = u.searchParams.get('q');
+    if (q) queries.push(q);
+    const items = q
+      ? videos.filter((v) => (/^acme speaker 2 review$/i.test(q) ? v.id.startsWith('big') : v.id.startsWith('long'))).map((v) => ({ id: { videoId: v.id }, snippet: { title: v.title } }))
+      : videos.filter((v) => u.searchParams.get('id').split(',').includes(v.id)).map((v) => ({ id: v.id, snippet: { title: v.title, channelTitle: 'x', publishedAt: '2026-01-01T00:00:00Z' }, statistics: { commentCount: String(v.comments) } }));
+    return { ok: true, status: 200, json: async () => ({ items }), text: async () => '' };
+  };
+  const found = await findOwnerVideos('Acme Speaker 2', { fetchImpl });
+  assert.equal(found.length, 8);
+  assert.equal(found.filter((v) => v.id.startsWith('long')).length, 3);
+  assert.equal(queries.length, 2, 'stops once there are enough comments to read');
+});
+
+test('video search: a model number stays in the search, a size does not', () => {
+  assert.equal(searchName('JBL Charge 5'), 'jbl charge 5');
+  assert.equal(searchName('Apple AirPods Pro 3'), 'apple airpods pro 3');
+  assert.ok(!/\b6\b/.test(searchName('Cosori TurboBlaze Air Fryer, 6 qt')));
+  assert.equal(searchName('Dyson Gen5detect'), 'dyson gen5detect');
+});
+
+test('corrections: a warning with a fix is corrected when the second check agrees, and never removed', async () => {
+  const { fixCandidates, removeUnconfirmed } = await import('../pipeline/autofix.js');
+  const verdict = {
+    sources: [{ id: 'e1', type: 'expert' }],
+    verdict: { summary: 'Old.', bestFor: [{ text: 'Parties', sources: ['e1'] }], skipIf: [] },
+  };
+  const warn = { severity: 'warning', where: 'verdict.bestFor[0]', claim: 'Parties', problem: 'Overstated.', fix: { text: 'Small parties', sources: ['e1'] } };
+  const err = { ...warn, severity: 'error', fix: { text: 'Quiet rooms', sources: ['e1'] } };
+  assert.equal(fixCandidates(verdict, [warn])[0].after, 'Small parties');
+  assert.equal(fixCandidates(verdict, [warn, err])[0].after, 'Quiet rooms', 'an error goes first');
+  assert.equal(fixCandidates(verdict, [{ ...warn, claim: 'Expert score for X' }]).length, 0);
+  assert.equal(removeUnconfirmed(verdict, [warn]).removed, 0);
+});
+
+test('research: too few reviews means one more search, and a live page’s reviews are read again', async () => {
+  const ownerIds = ['vid1', 'vid2'].flatMap((v) => Array.from({ length: 11 }, (_, i) => `${v}-c${i}`));
+  const client = fakeClaude({ ownerOpinionIds: ownerIds });
+  await runPipeline({ name: 'Acme Speaker 2', slug: 'dyson-gen5detect' }, { client, ai: fakeGemini(), fetchImpl: fakeFetch() }).catch(() => {});
+  const searches = client.calls.filter((c) => c.system.startsWith('You research products'));
+  assert.equal(searches.length, 2);
+  const [first, second] = searches.map((c) => JSON.stringify(c.messages));
+  assert.match(first, /already cites these reviews[^]*https:/);
+  assert.match(second, /reviews-a\.test/);
+  assert.ok(searches[1].tools[0].blocked_domains.includes('reviews-a.test'));
+});
+
+test('comments: one that is downloaded twice counts once', async () => {
+  const twice = [...many('a', 5), ...many('a', 5)];
+  const out = await sampleOwners(twice, async (batch) => batch.map((c) => ({ id: c.id, isOwnerOpinion: true })));
+  assert.equal(out.length, 5);
+});
+
+test('the comment sorter is told which video each comment was posted on', () => {
+  const text = byVideo([
+    { id: 'a', videoId: 'v1', videoTitle: 'Acme <Vac> 9 review', text: 'love mine' },
+    { id: 'b', videoId: 'v2', videoTitle: 'Acme Vac 8 review', text: 'broke' },
+    { id: 'c', videoId: 'v1', videoTitle: 'Acme <Vac> 9 review', text: 'mine too' },
+  ]);
+  assert.equal(text.match(/<video>/g).length, 2);
+  assert.match(text, /<title>Acme ‹Vac> 9 review<\/title>\n<comment id="a">love mine<\/comment>\n<comment id="c">/);
+  assert.match(text, /<title>Acme Vac 8 review<\/title>\n<comment id="b">/);
 });
