@@ -40,11 +40,16 @@ export const VerdictSchema = z.object({
   updated: z.string(),
   // For a page whose evidence covers more than one version of the product: shown near the top.
   versionNote: Claim.optional(),
+  // A US safety recall of this product (CPSC). Shown at the top; never a Buy.
+  recall: z.object({ title: z.string(), date: z.string(), url: HttpsUrl }).optional(),
   verdict: z.object({ summary: z.string(), bestFor: z.array(Claim), skipIf: z.array(Claim) }),
   experts: z.object({ summary: z.string(), points: z.array(z.object({ heading: z.string(), text: z.string(), sources: z.array(z.string()).min(1) })) }),
   owners: z.object({
     opinionsCount: z.number().int().min(0),
     positiveShare: z.number().min(0).max(100).nullable(),
+    mixedShare: z.number().min(0).max(100).optional(),
+    // Owners whose own unit broke, or wore out, among opinionsCount.
+    failures: z.object({ broke: z.number().int().min(0), wore: z.number().int().min(0) }).optional(),
     reliabilityDeductions: z.number().min(0).max(10).optional(),
     summary: z.string(),
     praises: z.array(Claim),

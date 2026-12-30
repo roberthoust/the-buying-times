@@ -12,7 +12,7 @@
     "asin": "B0DDZVKVNJ"
   },
   "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Six expert reviews recommend the Shark PowerDetect Cordless for strong suction and smart floor detection. The trade-offs are weight, stiff pushing on some carpets and regular upkeep. Five of the six tested the version with an auto-empty dock, which this listing does not include.",
     "bestFor": [
@@ -152,10 +152,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 31,
-    "positiveShare": 68,
-    "reliabilityDeductions": 1,
-    "summary": "Owner data is limited: 31 owner opinions from YouTube videos and comments, about 68% positive. Many of these owners have the version with the dock. Most themes rest on a handful of owners, and long-term reports come from single owners.",
+    "opinionsCount": 58,
+    "positiveShare": 41,
+    "mixedShare": 9,
+    "failures": {
+      "broke": 0,
+      "wore": 0
+    },
+    "reliabilityDeductions": 0,
+    "summary": "We counted 58 owner opinions from 5 YouTube videos and their comments: 41% positive, 9% mixed and 50% negative. Many of these owners have the version with the dock. Most themes rest on a handful of owners, and long-term reports come from single owners. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Strong suction was the most common praise, from about nine owners. Some said it beat their previous vacuums.",
@@ -320,7 +325,7 @@
     },
     {
       "topic": "How strongly to recommend it",
-      "text": "Expert Reviews and Vacuum Wars highly recommend it. Homes & Gardens calls it \"the company's best cordless product to date.\" TechRadar, Tom's Guide and TechGearLab are more measured, and owners were 68% positive.",
+      "text": "Expert Reviews and Vacuum Wars highly recommend it. Homes & Gardens calls it \"the company's best cordless product to date.\" TechRadar, Tom's Guide and TechGearLab are more measured, and only 41% of owner opinions were positive.",
       "sources": [
         "e4",
         "e6",
@@ -506,7 +511,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Just A Dad Approved",
-      "title": "The Best Cordless Vacuum for Mainly Hardwood Floors Shark Power Detect IP1251 (2 owner comments)",
+      "title": "The Best Cordless Vacuum for Mainly Hardwood Floors Shark Power Detect IP1251 (3 owner comments)",
       "url": "https://www.youtube.com/watch?v=e1B0lJsMii8",
       "checked": "2026-12-25",
       "published": "2025-08-28"
@@ -524,7 +529,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Smart Home Tested",
-      "title": "Shark PowerDetect Clean & Empty Cordless Pet Vacuum Cleaner - 8 Month Review (Model IP3251UKT) (Owner video)",
+      "title": "Shark PowerDetect Clean & Empty Cordless Pet Vacuum Cleaner - 8 Month Review (Model IP3251UKT) (Owner video and 1 owner comment)",
       "url": "https://www.youtube.com/watch?v=tz8zDNUtIcM",
       "checked": "2026-12-25",
       "published": "2026-08-04"
@@ -533,7 +538,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: Vacuum Wars",
-      "title": "Shark Cordless Powerdetect Clean and Empty Vacuum Review - The BEST SHARK Cordless Vacuum EVER! (15 owner comments)",
+      "title": "Shark Cordless Powerdetect Clean and Empty Vacuum Review - The BEST SHARK Cordless Vacuum EVER! (39 owner comments)",
       "url": "https://www.youtube.com/watch?v=wuXUwo0Itxg",
       "checked": "2026-12-25",
       "published": "2025-02-21"
@@ -542,7 +547,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: The French Glow",
-      "title": "Shark PowerDetect Cordless vs Dyson V15 - Features, Performance, and Review (12 owner comments)",
+      "title": "Shark PowerDetect Cordless vs Dyson V15 - Features, Performance, and Review (13 owner comments)",
       "url": "https://www.youtube.com/watch?v=diYQcKzcPSM",
       "checked": "2026-12-25",
       "published": "2025-03-17"

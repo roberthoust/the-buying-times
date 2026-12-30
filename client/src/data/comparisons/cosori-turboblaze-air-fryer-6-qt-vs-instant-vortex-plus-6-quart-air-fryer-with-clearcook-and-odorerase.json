@@ -3,8 +3,8 @@
   "a": "cosori-turboblaze-air-fryer-6-qt",
   "b": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
   "headline": "Cosori TurboBlaze 6 qt vs Instant Vortex Plus 6 qt with ClearCook: Which Air Fryer to Buy",
-  "summary": "The Instant Vortex Plus is the safer pick for most people. Experts rate it higher for crisp results, low noise and its viewing window. The Cosori TurboBlaze wins on versatility, top temperature and cleanup, but one of its three expert reviews found its cooking inconsistent.",
-  "winner": "b",
+  "summary": "Neither is the clear pick. The Instant Vortex Plus has the higher expert scores on average, runs quieter and has a viewing window. The Cosori TurboBlaze has happier owners, more modes, a higher top temperature and easier cleanup, but one of its three expert reviews found its cooking inconsistent.",
+  "winner": "depends",
   "chooseA": [
     {
       "text": "You want more than an air fryer. It has nine modes, including proof and dehydrate, and about 10 owners use it for bread, cakes, yogurt or dehydrating.",
@@ -55,12 +55,14 @@
       ]
     },
     {
-      "text": "You want stronger expert backing. Four of five expert reviews give it top or near-top marks, and T3 says \"you really can't go wrong\" for households of four to six.",
+      "text": "You want stronger expert backing. Four of six expert reviews give it top or near-top marks, and T3 says \"you really can't go wrong\" for households of four to six. But TechGearLab scored the Cosori higher, 79 to 75.",
       "sources": [
         "b:e1",
         "b:e3",
         "b:e4",
-        "b:e5"
+        "b:e5",
+        "b:e6",
+        "a:e1"
       ]
     },
     {
@@ -83,12 +85,13 @@
   "rounds": [
     {
       "heading": "Cooking results",
-      "winner": "b",
-      "text": "TechRadar and Homes & Gardens got crisp, evenly browned fries from the Instant. Reviewed's fries came out undercooked when the basket was crowded. The Cosori impressed TechGearLab, which says it \"delivers excellent crisping and cooking performance,\" and Tom's Guide. TechRadar called it \"consistently inconsistent,\" with fries both underdone and burnt, so the Instant has the steadier expert record.",
+      "winner": "tie",
+      "text": "TechRadar and Homes & Gardens got crisp, evenly browned fries from the Instant. Reviewed's fries came out undercooked when the basket was crowded, and TechGearLab's chicken was dry. The Cosori impressed TechGearLab, which says it \"delivers excellent crisping and cooking performance,\" and Tom's Guide. TechRadar called it \"consistently inconsistent,\" with fries both underdone and burnt.",
       "sources": [
         "b:e1",
         "b:e3",
         "b:e2",
+        "b:e6",
         "a:e1",
         "a:e2",
         "a:e3"
@@ -154,7 +157,7 @@
     {
       "heading": "Owner track record",
       "winner": "a",
-      "text": "The Cosori has far more owner input: 94 opinions, about 79% positive, with about 13 reporting one to two years of trouble-free use and some describing fast warranty replacements. The Instant has only 26 owner opinions. They are about 85% positive, but one owner says the display became unreadable after 13 months and no repair was offered, and its warranty is one year.",
+      "text": "The Cosori has far more owner input: 78 opinions, 88% positive, with about 13 reporting one to two years of trouble-free use and some describing fast warranty replacements. The Instant has only 29 owner opinions. They are 55% positive. One owner says the display became unreadable after 13 months and no repair was offered, and its warranty is one year.",
       "sources": [
         "a:o2",
         "a:o3",
@@ -163,11 +166,14 @@
         "b:o1",
         "b:o2",
         "b:o3",
+        "b:o4",
+        "b:o5",
+        "b:o6",
         "b:s1"
       ]
     }
   ],
-  "bottomLine": "Most people should get the Instant Vortex Plus, about $150 at launch per T3, for its steadier crisping, quiet running and handy window. Pick the Cosori TurboBlaze if you'll actually bake, proof and dehydrate, or you want hotter cooking and no-fuss dishwasher cleanup.",
+  "bottomLine": "Pick the Instant Vortex Plus, about $150 at launch per T3, for quiet running, the handy window and top marks from most of its expert reviews. Pick the Cosori TurboBlaze for its happier owners, or if you'll bake, proof and dehydrate, or want hotter cooking and no-fuss dishwasher cleanup.",
   "published": "2026-12-17",
-  "updated": "2026-12-25"
+  "updated": "2026-12-30"
 }

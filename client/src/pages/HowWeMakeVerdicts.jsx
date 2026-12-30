@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
-import { MIN_EXPERTS, MIN_OWNER_OPINIONS, WEIGHTS } from '../lib/score';
+import { MIN_EXPERTS, MIN_OWNER_OPINIONS, WEIGHTS, FAILURE_SHARE_PER_POINT, SOLID_EVIDENCE, HIGH_CONFIDENCE_OWNERS } from '../lib/score';
 import { TRANSPARENCY_NOTE, AFFILIATE_DISCLOSURE } from '../lib/site';
 import styles from './Prose.module.css';
 
@@ -21,7 +21,7 @@ export default function HowWeMakeVerdicts() {
 
       <h2>The steps</h2>
       <ol>
-        <li><strong>Research.</strong> We collect expert reviews from a saved list of trusted review sites, and owner opinions from sources whose rules allow it, such as YouTube owner videos and comments. We check each site&apos;s robots.txt and terms first, and we never scrape Amazon.</li>
+        <li><strong>Research.</strong> We collect expert reviews from a saved list of trusted review sites, and owner opinions from sources whose rules allow it, such as YouTube owner videos and comments. When a video has many comments, we read a random mix of them, not just the most popular ones. We check each site&apos;s robots.txt and terms first, and we never scrape Amazon.</li>
         <li><strong>Analysis.</strong> Each source is turned into structured notes: pros, cons, scores and reported problems. Conflicting claims are flagged.</li>
         <li><strong>Writing.</strong> AI writes the page from those notes only. Every claim links to the source it came from.</li>
         <li><strong>Fact-check.</strong> A separate AI check compares the draft&apos;s claims with the notes from its sources. Claims it can&apos;t support are corrected, removed or flagged.</li>
@@ -33,11 +33,23 @@ export default function HowWeMakeVerdicts() {
       <pre className={styles.formula}>score = {WEIGHTS.experts} × Experts + {WEIGHTS.owners} × Owners + {WEIGHTS.reliability} × Reliability</pre>
       <ul>
         <li><strong>Experts</strong>: the average expert score on a 0 to 10 scale. When a review publishes a score we convert it (4.5 out of 5 becomes 9.0). When it does not, AI reads its conclusion and we convert that: highly recommends = 9, recommends = 8, recommends with reservations = 7, mixed = 6, does not recommend = 3. Each verdict page shows which method was used for each review.</li>
-        <li><strong>Owners</strong>: the share of owner opinions that are positive, divided by 10 (80% positive becomes 8.0).</li>
-        <li><strong>Reliability</strong>: 10, minus deductions for durability problems owners report: 1 point for a minor problem or a single report, 3 points when more than one owner reports the same problem.</li>
+        <li><strong>Owners</strong>: the share of owner opinions that are positive, divided by 10 (80% positive becomes 8.0). A mixed opinion counts as half a positive one.</li>
+        <li><strong>Reliability</strong>: 10, minus 1 point for every {FAILURE_SHARE_PER_POINT}% of owners who say their own unit broke or needed repair. Parts that wear out count half. We use the share of owners, so a popular product isn&apos;t marked down for having more of them.</li>
       </ul>
       <p>
         <strong>Buy</strong> is 8.0 or higher, <strong>Consider</strong> is 6.0 to 7.9, and <strong>Skip</strong> is below 6.0.
+      </p>
+      <p>
+        You will see few Skips here. So far we have mostly covered popular products that experts already rate well, and a weak product
+        in that group usually lands in Consider.
+      </p>
+      <p>
+        <strong>A product with a US safety recall is never a Buy</strong>, and its page shows the recall.
+      </p>
+      <p>
+        Every verdict also shows how sure we are. <strong>Medium confidence</strong> means at least {SOLID_EVIDENCE.experts} expert reviews from {SOLID_EVIDENCE.publishers} or more
+        publishers, and {SOLID_EVIDENCE.owners} owner opinions. <strong>High</strong> means that plus at least {HIGH_CONFIDENCE_OWNERS} owner opinions. <strong>Low</strong> means
+        less, and the page says what is thin.
       </p>
       <p>
         A verdict needs at least {MIN_EXPERTS} expert reviews and {MIN_OWNER_OPINIONS} owner opinions before we publish it.

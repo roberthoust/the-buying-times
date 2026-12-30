@@ -12,7 +12,7 @@
     "asin": "B0C2JD5H7D"
   },
   "published": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Expert reviewers rate the Gen5detect among the most powerful cordless vacuums, with long runtimes on low power and a useful laser head. Its weight and price draw criticism, and owner comments are more mixed, with several reports of service problems and early faults.",
     "bestFor": [
@@ -153,10 +153,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 20,
-    "positiveShare": 35,
-    "reliabilityDeductions": 1,
-    "summary": "Owner data is limited to 20 opinions from six YouTube videos and their comments, and only about 35% are positive. Several owners praise the suction. Complaints focus on price, weight, customer service and early faults, and three single owners describe failures over time.",
+    "opinionsCount": 22,
+    "positiveShare": 55,
+    "mixedShare": 0,
+    "failures": {
+      "broke": 2,
+      "wore": 0
+    },
+    "reliabilityDeductions": 3.6,
+    "summary": "Owner data is limited. We counted 22 owner opinions from 5 YouTube videos and their comments: 55% positive and 45% negative. 2 said their own unit broke. Several owners praise the suction. Complaints focus on price, weight, customer service and early faults, and three single owners describe failures over time. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Four owners describe strong suction and effective cleaning, including heavy pet hair. One of them reports repeated breakdowns but says it works very well when running.",
@@ -524,7 +529,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Liessshy",
-      "title": "Dyson Gen5Detect Absolute Stick Vacuum 7 MONTHS LATER... (Owner video and 4 owner comments)",
+      "title": "Dyson Gen5Detect Absolute Stick Vacuum 7 MONTHS LATER... (Owner video and 7 owner comments)",
       "url": "https://www.youtube.com/watch?v=01Ad_vtI1Rw",
       "checked": "2026-12-17",
       "published": "2024-03-21"
@@ -533,7 +538,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: unfilterd.",
-      "title": "Dyson Cordless Vacuum Comparison: Which Dyson Should You Buy? (1 owner comment)",
+      "title": "Dyson Cordless Vacuum Comparison: Which Dyson Should You Buy?",
       "url": "https://www.youtube.com/watch?v=SS3-1cKoErI",
       "checked": "2026-12-17",
       "published": "2025-02-15"
@@ -542,7 +547,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Walt's Reviews",
-      "title": "The Good and Bad About the Dyson Gen5detect Vacuum #dyson #amazon #homeappliances #vacuum (6 owner comments)",
+      "title": "The Good and Bad About the Dyson Gen5detect Vacuum #dyson #amazon #homeappliances #vacuum (7 owner comments)",
       "url": "https://www.youtube.com/watch?v=yGskpfY1AQ8",
       "checked": "2026-12-17",
       "published": "2023-06-24"
@@ -551,7 +556,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Unsharpen",
-      "title": "Dyson V15 Detect vs Gen5detect Vacuum Comparison (4 owner comments)",
+      "title": "Dyson V15 Detect vs Gen5detect Vacuum Comparison (3 owner comments)",
       "url": "https://www.youtube.com/watch?v=R6vXFDW9QuA",
       "checked": "2026-12-17",
       "published": "2025-05-25"

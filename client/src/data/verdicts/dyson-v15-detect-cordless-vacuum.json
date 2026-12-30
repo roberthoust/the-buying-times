@@ -12,7 +12,7 @@
     "asin": "B0GXX8KQY7"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Experts agree the V15 Detect has class-leading suction and a genuinely useful dust-revealing laser. Weight, the hold-down trigger, a stiff carpet head and some owner reports of parts wearing out are the main trade-offs.",
     "bestFor": [
@@ -146,10 +146,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 129,
-    "positiveShare": 58,
-    "reliabilityDeductions": 3,
-    "summary": "There are 129 owner opinions across six YouTube videos and their comments, and 58% are positive. Owners mostly love the laser, suction and battery life. The most common complaints are a stiff carpet head and the hold-down trigger. A smaller group reports parts wearing out or units failing over time.",
+    "opinionsCount": 179,
+    "positiveShare": 56,
+    "mixedShare": 8,
+    "failures": {
+      "broke": 23,
+      "wore": 5
+    },
+    "reliabilityDeductions": 5.7,
+    "summary": "We counted 179 owner opinions from 6 YouTube videos and their comments: 56% positive, 8% mixed and 36% negative. 23 said their own unit broke. Owners mostly love the laser, suction and battery life. The most common complaints are a stiff carpet head and the hold-down trigger. A smaller group reports parts wearing out or units failing over time. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "The laser is the most praised feature, mentioned by 16 owners. Several expected a gimmick but found it useful.",
@@ -511,7 +516,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Clean My Space",
-      "title": "A Two-Year Review of the Dyson V15 Detect: Melissa Maker's Honest Take (Owner video and 32 owner comments)",
+      "title": "A Two-Year Review of the Dyson V15 Detect: Melissa Maker's Honest Take (Owner video and 43 owner comments)",
       "url": "https://www.youtube.com/watch?v=UfTmTMKKVfU",
       "checked": "2026-12-16",
       "published": "2023-07-28"
@@ -520,7 +525,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Cordless Vacuum Guide",
-      "title": "Dyson V15 Detect: 5 Years Later — Was It Worth $700? (Owner video and 2 owner comments)",
+      "title": "Dyson V15 Detect: 5 Years Later — Was It Worth $700? (Owner video)",
       "url": "https://www.youtube.com/watch?v=Gb323dTfX78",
       "checked": "2026-12-16",
       "published": "2026-05-07"
@@ -529,7 +534,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Vacuum Wars",
-      "title": "Dyson V15 Detect REVIEW - WOW (20 owner comments)",
+      "title": "Dyson V15 Detect REVIEW - WOW (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=7B3pfS6fqHo",
       "checked": "2026-12-16",
       "published": "2021-04-02"
@@ -538,7 +543,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: The Last Honest Influencer ",
-      "title": "Dyson V15 vacuum EXPOSED (46 owner comments)",
+      "title": "Dyson V15 vacuum EXPOSED (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=WpKDgIPI_nk",
       "checked": "2026-12-16",
       "published": "2024-08-06"
@@ -547,7 +552,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: Vac Tech",
-      "title": "Dyson V15 Detect Vacuum Review Demo & Maintenance Tips (23 owner comments)",
+      "title": "Dyson V15 Detect Vacuum Review Demo & Maintenance Tips (33 owner comments)",
       "url": "https://www.youtube.com/watch?v=-CdK2T4F_ko",
       "checked": "2026-12-16",
       "published": "2021-05-17"
@@ -556,7 +561,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: Misty Kingma | The Helpful Mama",
-      "title": "I tested EVERY single Dyson cordless vacuum! (4 owner comments)",
+      "title": "I tested EVERY single Dyson cordless vacuum! (1 owner comment)",
       "url": "https://www.youtube.com/watch?v=QTc7TmVap-4",
       "checked": "2026-12-16",
       "published": "2023-02-02"

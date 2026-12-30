@@ -17,7 +17,7 @@ Every published product is a JSON file in `client/src/data/verdicts/<slug>.json`
 | `verdict` | `{ summary, bestFor[], skipIf[] }` | `bestFor` and `skipIf` are **claims** |
 | `experts` | `{ summary, points[] }` | Each point has `heading`, `text` and `sources` |
 | `versionNote` | object, optional | `text` and `sources[]`. For a page whose evidence covers more than one version of the product. Shown near the top of the verdict |
-| `owners` | object | `opinionsCount`, `positiveShare` (0 to 100, or `null`), `reliabilityDeductions` (0 to 10), `summary`, `praises[]`, `complaints[]`, `problemsOverTime[]` |
+| `owners` | object | `opinionsCount`, `positiveShare` (0 to 100, or `null`), `mixedShare` and `failures` (`{ broke, wore }`; missing on verdicts made before December 30, 2026), `reliabilityDeductions` (0 to 10), `summary`, `praises[]`, `complaints[]`, `problemsOverTime[]` |
 | `disagreements` | array | `{ topic, text, sources }` |
 | `specs` | array | `{ label, value, source }` |
 | `alternatives` | array | `{ name, text, sources, slug?, asin? }`. `slug` is the alternative's own verdict on this site: when that verdict is published the page links its name and shows "Read our verdict" with its score. `asin` (10 characters, from Amazon) adds a small "Check price" button with the affiliate tag. Both are optional and filled in by hand; the pipeline doesn't write them, so a rebuilt verdict needs them added again |
@@ -78,19 +78,21 @@ The formula lives in `client/src/lib/score.js` and is explained to readers on `/
 score = 0.5 × E + 0.3 × O + 0.2 × R          (all on a 0–10 scale)
 
 E = average expert score, each scaled to 0–10   (e.g. 4/5 → 8.0)
-O = share of owner opinions that are positive ÷ 10   (e.g. 80% → 8.0)
+O = (positive share + half the mixed share) ÷ 10   (e.g. 70% positive, 20% mixed → 8.0)
 R = 10 − reliability deductions
 ```
 
-**Reliability deductions** come from the pipeline's analysis of owner reports:
-
-| Owners report | Deduction |
-| --- | --- |
-| No durability problems | 0 |
-| A minor problem, or one owner's report | 1 |
-| The same problem from more than one owner | 3 |
+**Reliability deductions** are calculated by code (`reliabilityDeduction` in `score.js`) from owners who say their own unit broke or wore out: 1 point for every 2.5% of owners whose unit broke, stopped working or needed repair, up to 10. Wear (peeling pads, a weaker battery) counts half. It is a share, so a product isn't marked down for having more owners. For example, 3 failures among 120 owners is 1 point; 12 among 100 is 4.8.
 
 **Labels**: 8.0 and up is **Buy**, 6.0 to 7.9 is **Consider**, below 6.0 is **Skip**.
+
+The label follows the score. The one exception is a product with a `recall`, which is never a Buy: it stops at Consider.
+
+**Confidence** is shown under the verdict and never changes the label. It depends on how much evidence there is (`SOLID_EVIDENCE` in `score.js`):
+
+- *Medium*: at least 4 expert reviews, from at least 2 publishers (`src/lib/publishers.js` lists sites with the same owner), and at least 30 owner opinions.
+- *High*: the same, with 100 or more owner opinions.
+- *Low*: less than that. The page adds a "the evidence is thin" note that says what is short.
 
 ### Preliminary scores
 
@@ -106,7 +108,7 @@ No score is sent to search engines as a rating: it averages other sites' reviews
 
 ### What counts as an owner opinion
 
-- A YouTube comment where the writer describes their own experience owning this exact product (Claude classifies each comment)
+- A YouTube comment where the writer describes their own experience owning this exact product (Claude classifies each comment). Under a video about another product or version, it counts only if the writer's own words make clear they own this one. Each person counts once, and one video gives at most 50 owners
 - A YouTube video where the presenter says they own and have used the product (Gemini reads the video)
 
 Store star ratings (Best Buy) are shown as context only and are **not** counted. The "% positive" figure is hidden until there are 20 owner opinions, so a handful of comments is never shown as a percentage.

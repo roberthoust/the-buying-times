@@ -1,5 +1,5 @@
-// Check that products have enough expert reviews before adding them to the
-// research queue. Search only, a few cents each:
+// Check that products have enough expert reviews and owner opinions before adding them to the
+// research queue. A few cents each:
 //   npm run scout -- "Dyson V15 Detect" "Shark Stratos Upright AZ3002"
 import { scout } from '../pipeline/scout.js';
 
@@ -8,6 +8,9 @@ try {
 } catch {
   // No .env file; use the environment as it is.
 }
+
+// The full run reuses these searches, so checking first costs no extra quota.
+process.env.YOUTUBE_CACHE_DIR ||= new URL('../.cache/youtube', import.meta.url).pathname;
 
 const names = process.argv.slice(2).filter(Boolean);
 if (!names.length) {
@@ -24,7 +27,8 @@ for (const name of names) {
   try {
     const r = await scout(name);
     total += r.costUsd;
-    console.log(`\n${r.ok ? 'OK  ' : 'SKIP'} ${name}: ${r.reviews.length} expert reviews (need ${r.needed})`);
+    console.log(`\n${r.ok ? 'OK  ' : 'SKIP'} ${name}: ${r.reviews.length} expert reviews (need ${r.needed}), ${r.owners ? `${r.owners.opinions} owner opinions (need ${r.ownersNeeded})` : 'owner opinions not checked'}`);
+    if (r.onePublisher) console.log(`     all from one publisher: ${r.onePublisher}`);
     for (const x of r.reviews) console.log(`     ${x.outlet}: ${x.url}`);
     if (r.otherSites.length) console.log(`     other sites, not counted: ${r.otherSites.join(', ')}`);
     if (r.notUsed.length) console.log(`     not usable: ${r.notUsed.join(', ')}`);

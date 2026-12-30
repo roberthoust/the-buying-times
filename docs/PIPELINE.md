@@ -9,7 +9,7 @@ npm run queue                                          # next products in the /a
 npm run scout -- "Product name" ["Another"]            # check reviews first, about $0.04 each
 ```
 
-**Check before you queue.** `npm run scout` (`client/pipeline/scout.js`) runs a few web searches limited to the established outlets in `EXPERT_OUTLETS` (`config.js`) and counts their full reviews of that exact model, using the same rules as the full run (no paywalled, summary or deal pages, robots.txt must allow it). Fewer than 3 means the full run would most likely stop. It also says when a newer model has replaced the product. It reads search results only, so it can miss a review, and it can't see Amazon: still check the Amazon page shows a price. The same check is the "Check reviews" button in /admin; that button needs `ANTHROPIC_API_KEY` set on Vercel too.
+**Check before you queue.** `npm run scout` (`client/pipeline/scout.js`) runs a few web searches limited to the established outlets in `EXPERT_OUTLETS` (`config.js`) and counts their full reviews of that exact model, using the same rules as the full run (no paywalled, summary or deal pages, robots.txt must allow it). Fewer than 3 means the full run would most likely stop. It also counts owner opinions in the comments the full run would use, and says when every review has the same publisher. It also says when a newer model has replaced the product. It reads search results only, so it can miss a review, and it can't see Amazon: still check the Amazon page shows a price. The same check is the "Check reviews" button in /admin; that button needs `ANTHROPIC_API_KEY` set on Vercel too.
 
 Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude calls), `client/pipeline/config.js` (models, prices, limits).
 
@@ -18,12 +18,12 @@ Code: `client/pipeline/run.js` (the steps), `client/pipeline/steps/` (Claude cal
 | # | Step | What happens | Model |
 | --- | --- | --- | --- |
 | 1 | Research | Finds 3 to 6 expert reviews, the official spec page and the manufacturer's official photo using web search and fetch. Amazon and Reddit are blocked, and so are review sites whose robots.txt disallows Claude (`NO_AI_OUTLETS` in `pipeline/config.js`: CNET, PCMag, The Verge, Wired, Wirecutter, Serious Eats, Good Housekeeping, ZDNet, Digital Trends, PCWorld, and many kitchen and home sites such as Food & Wine, Epicurious, Allrecipes, The Spruce, Better Homes & Gardens and Delish). The prompt points research at sites that allow it, by product type, and tells it that reviewers often use a shorter model name (for example "Duo60") than the shop title. Any other page a site's robots.txt disallows is still dropped. `npm run check-robots` re-checks the list for free. | Claude Haiku 5.5 |
-| 2 | Owner data | Runs at the same time as step 1. Finds owner videos (long-term first) and their top comments through the YouTube Data API, searching with the words that name the product rather than the full shop title, leaves out videos about another model (see [Owner videos: the right model](#owner-videos-the-right-model)), writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
-| 3 | Score check | Runs at the same time as step 3's comment sorting. For each expert review, opens that one page and copies the published score exactly as printed ("8.6/10", "4.5 out of 5 stars"), whether the reviewer recommends it, the date and the author. Where the page and the research notes disagree, the page wins and the editor gets a warning. A score that can't be checked becomes a fact-check error, and so does a research score the page text doesn't show. Because star ratings are often images, the check first also reads the page's own rating data (schema.org review data, microdata, or the star image's label, never readers' ratings, fetched only where robots.txt allows); only if that also shows nothing is the research score kept for the editor to check. The printed text must contain the number, or the score isn't trusted. A page that averages or summarizes other people's reviews instead of testing the product (for example a "reviewer verdicts: average of 4 video reviews" box) is removed from the expert reviews; known aggregators are blocked from research in the first place (`AGGREGATOR_SITES` in `pipeline/config.js`). If fewer than 3 experts are left, the run stops. | Claude Opus 5.5 |
-| 3 | Classify | Decides which comments are one person's own ownership experience, and whether each is positive, negative or mixed (150 comments per call, low effort). Only the owner opinions come back, which keeps the output short. | Claude Haiku 5.5 |
+| 2 | Owner data | Runs at the same time as step 1. Finds up to 8 owner videos (up to 3 places go to long-term reviews, the rest to the videos with the most comments) and up to 1,000 comments from each, newest first, through the YouTube Data API, searching with the words that name the product rather than the full shop title, leaves out videos about another model (see [Owner videos: the right model](#owner-videos-the-right-model)), writes notes on what each owner says, and adds the Best Buy rating as context. | YouTube API, Gemini |
+| 3 | Score check | Runs at the same time as step 3's comment sorting. For each expert review, opens that one page and copies the published score exactly as printed ("8.6/10", "4.5 out of 5 stars"), whether the reviewer recommends it, the date and the author. It also takes the pros, cons and test results from the page itself, and these replace the research notes, so the writer and the fact-check work from what the review says. Code then checks them against the page's text: a quote must be there word for word and every number must be printed there, or it is left out (`withPageNotes`). Where the page and the research notes disagree, the page wins and the editor gets a warning. A score that can't be checked becomes a fact-check error, and so does a research score the page text doesn't show. Because star ratings are often images, the check first also reads the page's own rating data (schema.org review data, microdata, or the star image's label, never readers' ratings, fetched only where robots.txt allows); only if that also shows nothing is the research score kept for the editor to check. The printed text must contain the number, or the score isn't trusted. A page that averages or summarizes other people's reviews instead of testing the product (for example a "reviewer verdicts: average of 4 video reviews" box) is removed from the expert reviews; known aggregators are blocked from research in the first place (`AGGREGATOR_SITES` in `pipeline/config.js`). If fewer than 3 experts are left, the run stops. | Claude Opus 5.5 |
+| 3 | Classify | Decides which comments are one person's own ownership experience, whether each is positive, negative or mixed, and whether the writer's own unit broke or wore out (150 comments per call, medium effort). See [Which comments count](#which-comments-count). Only the owner opinions come back, which keeps the output short. Opus then reads every reported failure again; it can lower a claim, never add or raise one. | Claude Haiku 5.5, Opus 5.5 |
 | 4 | Analysis | Groups praise, complaints, problems over time and where experts disagree. | Claude Opus 5.5 |
 | 5 | Writer | Writes the page. Every claim is tied to a source id, with at most one short quote per source. | Claude Opus 5.5 |
-| 6 | Checks and photo | Schema and honesty checks, a separate fact-check pass, and the photo download, all at the same time. | Claude Opus 5.5 |
+| 6 | Checks and photo | Schema and honesty checks, a separate fact-check pass, and the photo download, all at the same time. The fact-check gets the text of every review page code can read (up to 24,000 characters each) and trusts it over the notes; that text is never saved, and a draft note says how many reviews it covered. A US safety recall lookup (`pipeline/recalls.js`, the free CPSC API) adds a recall to the page only when it names this exact model; a near match becomes a draft note to check. `npm run recalls` checks every published verdict. | Claude Opus 5.5 |
 
 The draft is then saved with its **publish gate** result, the fact-check issues, notes, and the token cost of every step.
 
@@ -41,6 +41,26 @@ A draft can only be approved when all of these are true (`client/pipeline/gate.j
 ### Early stop
 
 If research finds fewer than 3 expert reviews, or classification finds fewer than 20 owner opinions, the run stops **before** the analysis, writing and fact-check steps and prints what it spent. A product that can't pass the gate never pays for those steps.
+
+### Which comments count
+
+- **A fair sample.** Comments are read in a random order that is the same every time, with the videos taking turns (`fairOrder` in `client/pipeline/owners.js`). Reading stops at 200 owners or 2,400 comments.
+- **No one counts twice.** One video gives at most 50 owners, each person counts once, and a comment downloaded twice counts once.
+- **Only this product.** Each comment is shown to Claude with the title of its video. Under a video about another product or version, or a comparison, a comment counts only if its own words make clear the writer owns this product. "Love mine" under a review of another model doesn't count.
+
+### A second search for reviews
+
+A rebuild of a published page first reads the reviews that page already cites, then searches for others.
+
+Several review sites can belong to one company (`client/src/lib/publishers.js`). When research finds fewer than 4 reviews, or every review has the same publisher, a second, smaller search looks for more on sites not already used. If there is none, the run continues and the draft's notes say so.
+
+### Runs that crash
+
+Each paid step is saved in `client/.cache/runs/` for up to 2 days. Running the same product again picks up after the last finished step. The files are removed once the draft is made, or when a run stops for too few sources. A failed run still reports what it spent, so the queue's spending cap counts it.
+
+## Checking accuracy
+
+`npm run eval:comments -- --model <id> --effort <level>` sorts a fixed sample of owner comments and grades the result against answers checked by hand (`client/tests/eval/comment-labels.json`, ids and labels only; the text is fetched again and kept out of the repository). Run it before changing the comment prompt or model. On December 30, 2026 (276 labeled comments, 54 of them owners), Haiku at medium effort found 53 owners with 1 wrong pick and got 49 of 53 sentiments right; at low effort it made 9 wrong picks. Few of the comments report a failure, so that part of the test is still thin. `npm run rescore` prints what every published verdict would score with the current rules, without changing any.
 
 ## Comparison articles
 
@@ -84,7 +104,7 @@ Main cost controls in `config.js`: `maxSearches` (12), `maxFetches` (9), `fetchT
 - **Server-side fallback**: if Opus declines a request for a policy reason, the API retries it on its default fallback model. Haiku 5.5 has no server-side fallback, so a Haiku decline stops the run with a clear error. The cost log records the model that actually answered, and prices Haiku's long-prompt rate (over 100K tokens per prompt) when it applies.
 - **Structured outputs**: steps that need JSON pass a Zod schema, and the answer is parsed and validated.
 - Every call is **streamed** and checked for refusals and `max_tokens` truncation. Long web-search turns that pause are resumed up to 4 times.
-- **Effort per step**: score check low (one page, four questions), research medium, comment classification low, analysis, writing and fact-check high.
+- **Effort per step**: score check low (one page, four questions), research medium, comment classification medium, analysis, writing and fact-check high.
 - **Sources are numbered by code** (`pipeline/sources.js`): `e1…` experts, `s1…` spec pages, `o1…` one per owner YouTube video. Experts without a published score get an editor-scale score from their recommendation (highly recommends 9, recommends 8, with reservations 7, mixed 6, does not recommend 3).
 
 ## Product photos
@@ -124,6 +144,6 @@ Every video left out is listed with the reason in the draft's notes in /admin, a
 
 YouTube's free Data API quota is 10,000 units a day, reset at midnight Pacific. A search costs 100 units and everything else 1, so searches are what limit a day's runs. To stretch it:
 - The owner-video search runs first, on its own, before research. If the quota is used up, the run stops there with "YouTube's daily limit is used up" and nothing is spent; a queued product goes back to waiting, and the rest of that run waits too.
-- Searches stop once 8 videos naming the product are found (often after 1 or 2 of the 4 searches).
+- Searches stop once the videos that match the product hold enough comments to read (2,400, counting at most 1,000 per video), often after 1 or 2 of the 4 searches.
 - Searches are cached on disk for two weeks (`client/.cache/youtube/`, set by `scripts/runQueue.js` and `scripts/verdict.js`; `YOUTUBE_CACHE_DIR` changes the folder), so retrying a product costs no search quota. The cache holds search results only, never the API key.
 

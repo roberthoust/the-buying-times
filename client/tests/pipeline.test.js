@@ -104,7 +104,9 @@ test('pipeline end to end with fakes: valid draft, robots-blocked source dropped
   assert.ok(draft.notes.some((n) => n.includes('blocked.test')));
   // 22 owner comments + 1 owner video (only the "one year later" video is long-term)
   assert.equal(draft.verdict.owners.opinionsCount, 23);
-  assert.equal(draft.verdict.owners.reliabilityDeductions, 1);
+  // 1 of 23 owners had a unit break: 4.3% is 1.7 points off.
+  assert.deepEqual(draft.verdict.owners.failures, { broke: 1, wore: 0 });
+  assert.equal(draft.verdict.owners.reliabilityDeductions, 1.7);
   assert.equal(draft.verdict.amazon.asin, 'B000TEST01');
   assert.equal(draft.gate.ready, true, draft.gate.reasons.join(' '));
   assert.equal(draft.model, 'claude-haiku-5-5 reads, claude-opus-5-5 writes');
@@ -503,7 +505,7 @@ test('YouTube quota: searches are cached, stop once enough videos are found, and
   const dir = await mkdtemp(`${tmpdir()}/yt-cache-`);
   const searches = [];
   const named = (id) => ({ id: { videoId: id }, snippet: { title: `Acme Speaker 2 ${id} months later` } });
-  const site = (searchItems) => async (url) => {
+  const site = (searchItems, commentCount = '500') => async (url) => {
     const u = new URL(url);
     const kind = u.pathname.split('/').pop();
     if (kind === 'search') {
@@ -512,20 +514,23 @@ test('YouTube quota: searches are cached, stop once enough videos are found, and
     }
     if (kind === 'videos') {
       const ids = u.searchParams.get('id').split(',');
-      return { ok: true, status: 200, json: async () => ({ items: ids.map((id) => ({ id, snippet: { title: `Acme Speaker 2 ${id} months later`, channelTitle: 'c', publishedAt: '2026-01-01T00:00:00Z' }, statistics: { viewCount: '1', commentCount: '5' } })) }) };
+      return { ok: true, status: 200, json: async () => ({ items: ids.map((id) => ({ id, snippet: { title: `Acme Speaker 2 ${id} months later`, channelTitle: 'c', publishedAt: '2026-01-01T00:00:00Z' }, statistics: { viewCount: '1', commentCount } })) }) };
     }
     throw new Error(`unexpected ${url}`);
   };
   const eight = Array.from({ length: 8 }, (_, i) => named(`v${i}`));
   try {
     process.env.YOUTUBE_CACHE_DIR = dir;
-    // One search already found 8 videos naming the product: the other 3 searches are skipped.
+    // One search already found videos with plenty of comments: the other 3 are skipped.
     const first = await findOwnerVideos('Acme Speaker 2', { fetchImpl: site(eight) });
     assert.equal(searches.length, 1);
-    assert.equal(first.length, 6);
+    assert.equal(first.length, 8);
     // A retry of the same product reads the cached search: no search quota spent.
     await findOwnerVideos('Acme Speaker 2', { fetchImpl: site([]) });
     assert.equal(searches.length, 1);
+    // Enough videos but few comments: every search runs.
+    await findOwnerVideos('Acme Speaker 3', { fetchImpl: site(eight, '5') });
+    assert.equal(searches.length, 5);
     // The cache never holds the API key.
     for (const f of await readdir(dir)) assert.ok(!(await readFile(`${dir}/${f}`, 'utf8')).includes(process.env.YOUTUBE_API_KEY + '"'));
   } finally {

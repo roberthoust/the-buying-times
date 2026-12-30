@@ -1,5 +1,5 @@
 // Step 2: owner data from official APIs only.
-//  - YouTube Data API v3: long-term owner videos and their top comments
+//  - YouTube Data API v3: long-term owner videos and their comments
 //  - Gemini: structured notes on what long-term owners say in those videos
 //  - Best Buy Products API (optional): star rating average and count, shown
 //    for context only (store ratings do not count as owner opinions)
@@ -11,6 +11,8 @@ import { z } from 'zod';
 import { GEMINI_MODEL, LIMITS } from './config.js';
 import { rulesFor } from './ownerVideoRules.js';
 import { releaseReason, wrongModelReason } from './videoModel.js';
+
+const hash = (text) => createHash('sha256').update(String(text)).digest('hex');
 
 const YT = 'https://www.googleapis.com/youtube/v3';
 const LONG_TERM = /(long[- ]?term|months?|year|after\s+\d|\d+\s*(months?|years?)\s*(later|of use)|still worth|regret)/i;
@@ -75,6 +77,13 @@ export function keyWords(productName) {
   return normalize(productName).split(' ')
     .filter((w) => w.length > 1 && !FILLER.has(w) && !/^(19|20)\d\d$/.test(w) && !/^\d+(inch|in|mm|cm|gb|tb)$/.test(w));
 }
+// The words to search for: the same, plus a lone model number ("charge 5"),
+// without which the results fill up with other models. Not a size ("6 qt").
+export function searchName(productName) {
+  const kept = new Set(keyWords(productName));
+  const words = normalize(productName).split(' ');
+  return words.filter((w, i) => kept.has(w) || (i > 0 && /^\d$/.test(w) && !/^(qt|quarts?|inch|in|l|oz)$/.test(words[i + 1] || ''))).join(' ') || productName;
+}
 export const titleNamesProduct = (title, words) => {
   const t = ` ${normalize(title)} `;
   return words.filter((w) => t.includes(` ${w} `)).length >= Math.ceil(words.length * 0.6);
@@ -86,46 +95,54 @@ export const titleNamesProduct = (title, words) => {
 export async function findOwnerVideos(productName, { fetchImpl = fetch, asin = null, rules, leftOut = [] } = {}) {
   const { block, allow } = rulesFor(asin, rules);
   const words = keyWords(productName);
-  const name = words.join(' ') || productName;
-  const queries = [`${name} long term review`, `${name} after 1 year`, `${name} months later`, `${name} review`];
-  const ids = new Set(allow.keys());
-  const named = new Set(); // videos whose search title already names the product
-  for (const q of queries) {
-    // Enough matching videos found: skip the remaining searches (100 quota units each).
-    if (named.size >= LIMITS.youtubeVideos + 2) break;
-    const data = await yt('search', { part: 'snippet', q, type: 'video', maxResults: '8', relevanceLanguage: 'en' }, fetchImpl, { cache: true });
-    for (const item of data.items || []) {
-      ids.add(item.id.videoId);
-      if (titleNamesProduct(item.snippet?.title || '', words)) named.add(item.id.videoId);
+  const name = searchName(productName);
+  const queries = [`${name} long term review`, `${name} review`, `${name} after 1 year`, `${name} months later`];
+  const isAllowed = (v) => allow.has(v.id);
+
+  // The videos among `ids` that are about this exact product, and the ones that aren't.
+  const sortOut = async (ids) => {
+    const details = await yt('videos', { part: 'snippet,statistics', id: ids.slice(0, 50).join(',') }, fetchImpl);
+    const fits = [];
+    const left = [];
+    for (const d of details.items || []) {
+      const v = {
+        id: d.id,
+        url: `https://www.youtube.com/watch?v=${d.id}`,
+        title: d.snippet.title,
+        description: d.snippet.description || '',
+        channel: d.snippet.channelTitle,
+        published: d.snippet.publishedAt?.slice(0, 10),
+        views: Number(d.statistics?.viewCount || 0),
+        comments: Number(d.statistics?.commentCount || 0),
+        longTerm: LONG_TERM.test(d.snippet.title),
+      };
+      if (!block.has(v.id) && !isAllowed(v) && !titleNamesProduct(v.title, words)) continue;
+      const reason = block.has(v.id) ? `blocked by an editor: ${block.get(v.id)}` : isAllowed(v) ? null : wrongModelReason(productName, v);
+      if (reason) left.push({ id: v.id, url: v.url, title: v.title, reason });
+      else fits.push(v);
     }
-  }
-  if (!ids.size) return [];
-  const details = await yt('videos', { part: 'snippet,statistics', id: [...ids].slice(0, 50).join(',') }, fetchImpl);
-  const leave = ({ id, url, title }, reason) => { leftOut.push({ id, url, title, reason }); return false; };
-  const fits = (v) => {
-    if (block.has(v.id)) return leave(v, `blocked by an editor: ${block.get(v.id)}`);
-    if (allow.has(v.id)) return true;
-    // Keep videos whose title names the product, and this exact model of it.
-    if (!titleNamesProduct(v.title, words)) return false;
-    const reason = wrongModelReason(productName, v);
-    return reason ? leave(v, reason) : true;
+    return { fits, left };
   };
-  return (details.items || [])
-    .map((v) => ({
-      id: v.id,
-      url: `https://www.youtube.com/watch?v=${v.id}`,
-      title: v.snippet.title,
-      description: v.snippet.description || '',
-      channel: v.snippet.channelTitle,
-      published: v.snippet.publishedAt?.slice(0, 10),
-      views: Number(v.statistics?.viewCount || 0),
-      comments: Number(v.statistics?.commentCount || 0),
-      longTerm: LONG_TERM.test(v.snippet.title),
-    }))
-    .filter(fits)
-    .sort((a, b) => Number(allow.has(b.id)) - Number(allow.has(a.id)) || Number(b.longTerm) - Number(a.longTerm) || b.comments - a.comments)
-    .slice(0, LIMITS.youtubeVideos)
-    .map((v) => ({ ...v, description: undefined })); // only needed for the check
+
+  // Videos an editor allowed, then up to 3 long-term ones, then those with the
+  // most comments: small long-term videos must not crowd out where owners talk.
+  const pick = (fits) => {
+    const ranked = [...fits].sort((a, b) => b.comments - a.comments);
+    const first = [...ranked.filter(isAllowed), ...ranked.filter((v) => v.longTerm).slice(0, LIMITS.longTermVideos)];
+    return [...new Set([...first, ...ranked])].slice(0, LIMITS.youtubeVideos);
+  };
+
+  const ids = new Set(allow.keys());
+  let sorted = { fits: [], left: [] };
+  for (const q of queries) {
+    // Enough comments to read: skip the remaining searches (100 quota units each).
+    if (pick(sorted.fits).reduce((n, v) => n + Math.min(v.comments, LIMITS.commentsPerVideo), 0) >= LIMITS.commentsRead) break;
+    const data = await yt('search', { part: 'snippet', q, type: 'video', maxResults: '8', relevanceLanguage: 'en' }, fetchImpl, { cache: true });
+    for (const item of data.items || []) ids.add(item.id.videoId);
+    if (ids.size) sorted = await sortOut([...ids]);
+  }
+  leftOut.push(...sorted.left);
+  return pick(sorted.fits).map((v) => ({ ...v, description: undefined })); // only needed for the check
 }
 
 // Drops videos made before the product came out, with their comments and
@@ -147,26 +164,81 @@ export function withoutEarlierVideos(owners, released, { asin = null, rules } = 
   };
 }
 
-export async function fetchComments(video, { fetchImpl = fetch } = {}) {
+// Comments in the newest-first order. YouTube's "relevance" order favors
+// popular comments, so its top 100 is not a fair sample of the owners.
+// The channel's own comments are left out: the presenter counts as a video.
+export async function fetchComments(video, { fetchImpl = fetch, max = LIMITS.commentsPerVideo, order = 'time' } = {}) {
   if (!video.comments) return [];
-  const data = await yt('commentThreads', {
-    part: 'snippet', videoId: video.id, maxResults: String(LIMITS.commentsPerVideo), order: 'relevance', textFormat: 'plainText',
-  }, fetchImpl).catch(() => ({ items: [] })); // comments can be turned off
-  return (data.items || []).map((t) => {
-    const s = t.snippet.topLevelComment.snippet;
-    return {
-      id: t.id,
-      videoId: video.id,
-      text: String(s.textDisplay || '').slice(0, LIMITS.maxCommentChars),
-      likes: s.likeCount || 0,
-      published: s.publishedAt?.slice(0, 10),
-    };
-  });
+  const comments = [];
+  let pageToken;
+  do {
+    const data = await yt('commentThreads', {
+      part: 'snippet', videoId: video.id, maxResults: '100', order, textFormat: 'plainText', ...(pageToken ? { pageToken } : {}),
+    }, fetchImpl).catch((err) => {
+      if (err instanceof YouTubeQuotaError) throw err;
+      return { items: [] }; // comments can be turned off
+    });
+    for (const t of data.items || []) {
+      const s = t.snippet.topLevelComment.snippet;
+      const author = s.authorChannelId?.value;
+      if (author && author === t.snippet.channelId) continue;
+      comments.push({
+        id: t.id,
+        videoId: video.id,
+        videoTitle: video.title,
+        text: String(s.textDisplay || '').slice(0, LIMITS.maxCommentChars),
+        likes: s.likeCount || 0,
+        published: s.publishedAt?.slice(0, 10),
+        ...(author ? { author: hash(author).slice(0, 12) } : {}), // only to count each person once
+      });
+    }
+    pageToken = data.nextPageToken;
+  } while (pageToken && comments.length < max);
+  return comments.slice(0, max);
+}
+
+// A random order that is the same every time, so a rerun can't change a score
+// by luck, taking turns between videos so each gets an equal say.
+export function fairOrder(comments) {
+  const videoIds = [...new Set(comments.map((c) => c.videoId))];
+  const lists = videoIds.map((id) => comments.filter((c) => c.videoId === id).map((c) => [hash(c.id), c]).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, c]) => c));
+  const longest = Math.max(0, ...lists.map((l) => l.length));
+  return Array.from({ length: longest }, (_, i) => lists.map((l) => l[i]).filter(Boolean)).flat();
+}
+
+// Sorts comments in rounds until enough owners are found. `classify` takes
+// comments and returns their classes. Each person counts once, and each video
+// for at most `perVideo` owners. Comments never read are not in the result.
+export async function sampleOwners(comments, classify, { wanted = LIMITS.ownersWanted, most = LIMITS.commentsRead, perVideo = LIMITS.ownersPerVideo, round = 300 } = {}) {
+  let left = fairOrder([...new Map(comments.map((c) => [c.id, c])).values()]);
+  const classes = [];
+  const people = new Set();
+  const perVideoCount = new Map();
+  const full = (videoId) => (perVideoCount.get(videoId) || 0) >= perVideo;
+  let owners = 0;
+  while (left.length && owners < wanted && classes.length < most) {
+    const batch = left.slice(0, Math.min(round, most - classes.length));
+    const byId = new Map((await classify(batch)).map((c) => [c.id, c]));
+    for (const c of batch) {
+      const found = byId.get(c.id);
+      if (!found) continue;
+      const counts = found.isOwnerOpinion && !full(c.videoId) && !(c.author && people.has(c.author));
+      if (counts) {
+        owners++;
+        perVideoCount.set(c.videoId, (perVideoCount.get(c.videoId) || 0) + 1);
+        if (c.author) people.add(c.author);
+      }
+      classes.push({ ...found, isOwnerOpinion: counts });
+    }
+    left = left.slice(batch.length).filter((c) => !full(c.videoId));
+  }
+  return classes;
 }
 
 export const VideoNotesSchema = z.object({
   isOwnerReview: z.boolean().describe('true only if the presenter says they own and have used the product themselves'),
   ownershipDuration: z.string().nullable(),
+  ownUnit: z.enum(['none', 'wore', 'broke']).describe('what happened to the presenter’s own unit: broke = it stopped working, a part broke, or it needed repair or replacement; wore = it still works but a part wore out or got weaker; none = neither'),
   wouldRecommend: z.enum(['yes', 'no', 'mixed', 'unclear']),
   praises: z.array(z.string()),
   complaints: z.array(z.string()),

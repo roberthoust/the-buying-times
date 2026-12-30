@@ -50,6 +50,8 @@ ${DATA_NOT_INSTRUCTIONS}`;
 const DEAL = /\b(deals?|on sale|sale price|black[- ]friday|cyber[- ]monday|prime[- ]day|price drop|lowest price|discount)\b/i;
 export const isDealPost = (r) => DEAL.test(`${r.title || ''} ${(() => { try { return decodeURIComponent(new URL(r.url).pathname).replace(/[-/]/g, ' '); } catch { return ''; } })()}`);
 export const PER_FEATURE_SCORES = ['rtings.com'];
+// A maker's unfinished copy of its site (dev.brand.com) is not a source.
+const TEST_SITE = /^(dev|staging|stage|test|qa|uat|preview)\d*[.-]/;
 const hostOf = (url) => { try { return new URL(url).hostname; } catch { return ''; } };
 const onSite = (host, list) => list.some((d) => host === d || host.endsWith(`.${d}`));
 
@@ -81,16 +83,30 @@ export const OUTLET_GUIDE = `   - tech, audio, TVs, computers: Tom's Guide, Tech
    - vacuums, air purifiers, humidifiers and cleaning: Vacuum Wars, TechGearLab, Tom's Guide, TechRadar, Reviewed (USA Today), Trusted Reviews, T3, Popular Science
    - bags and outdoor: OutdoorGearLab`;
 
-export async function research(product, { costLog, client, fetchImpl = fetch } = {}) {
+// avoidSites: look only for reviews outside these sites (a second, smaller
+// search, used when there are too few reviews or they share one publisher).
+// knownReviews: pages our published verdict already cites, read again first.
+export async function research(product, { costLog, client, fetchImpl = fetch, avoidSites = null, knownReviews = [] } = {}) {
+  const blocked = [...BLOCKED_DOMAINS, ...(avoidSites || [])];
   const tools = [
-    { type: 'web_search_20260318', name: 'web_search', max_uses: LIMITS.maxSearches, blocked_domains: BLOCKED_DOMAINS },
-    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: LIMITS.maxFetches, max_content_tokens: LIMITS.fetchTokens, blocked_domains: BLOCKED_DOMAINS },
+    { type: 'web_search_20260318', name: 'web_search', max_uses: avoidSites ? LIMITS.secondSearches : LIMITS.maxSearches, blocked_domains: blocked },
+    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: avoidSites ? LIMITS.secondFetches : LIMITS.maxFetches, max_content_tokens: LIMITS.fetchTokens, blocked_domains: blocked },
   ];
-  const prompt = `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
+  const second = avoidSites && `Product: ${product.name}
+
+${avoidSites.length ? `We already have reviews of this exact product from ${avoidSites.join(', ')}. Find 1 to 3 full expert reviews of the same product from other, independent publications (never those sites).` : 'Find up to 3 full expert reviews of this exact product from independent publications.'} Good places to look, by product type:
+${OUTLET_GUIDE}
+An expert review is the outlet's own hands-on test of this exact model: no roundups, deal posts, sponsored posts, aggregators or reviews of other models. Search the product name plus "review" first, then the name with an outlet likely to cover it.
+Fetch each review and note: URL, outlet, title, author, date, whether it recommends the product, any overall published score and its scale, the main pros and cons, specific test results, and at most one short exact quote (15 words or fewer). If you find none, say so.`;
+  const prompt = second || `Product: ${product.name}${product.asin ? ` (Amazon ASIN ${product.asin}, do not visit Amazon)` : ''}
 
 The name above may carry shop details such as a size or capacity. Reviewers often use the brand and model alone, or a model code (for example "Instant Pot Duo60" for the 6-quart Duo), so search with those names too, and count a review of the same model in another size only if the review says it covers this one.
 Spend your searches and fetches on expert reviews first (step 1 and 2). Use at most 2 fetches for the spec page and photo (steps 3 and 5), and do them last.
+${knownReviews.length ? `
 
+Our published page already cites these reviews. Fetch them first and use each one that still loads and is about this exact product, then search for others:
+${knownReviews.map((u) => `- ${u}`).join('\n')}
+` : ''}
 1. Find 3 to 6 full expert reviews of this exact product from established publications. Good places to look, by product type:
 ${OUTLET_GUIDE}
    ${NO_AI_OUTLETS.join(', ')} can't be used (they don't allow it); don't search for them. Skip roundups unless they have a dedicated section on this product, skip sponsored posts, skip reviews of other models.
@@ -137,7 +153,7 @@ Write your notes with the URL of every page you used.`;
   // Outlets that only score separate uses or features have no overall score:
   // the review's wording (editor reading) is used instead of one feature's number.
   structured.expertReviews = structured.expertReviews.map((r) => (r.publishedScore && PER_FEATURE_SCORES.some((d) => hostOf(r.url).endsWith(d)) ? { ...r, publishedScore: null } : r));
-  structured.specSources = structured.specSources.filter((s) => usable(s.url));
+  structured.specSources = structured.specSources.filter((s) => usable(s.url) && !TEST_SITE.test(hostOf(s.url)));
 
   return { ...structured, droppedByRobots: dropped, notUsed };
 }

@@ -27,13 +27,18 @@ export const FactCheckSchema = z.object({
   overall: z.string(),
 });
 
-export async function factCheck({ draft, research, analysis }, { costLog, client } = {}) {
+// The text of the reviews themselves, read by code. It is used for the check
+// only and never saved with the draft.
+const pagesBlock = (pages) => pages.map((p) => `<source url="${p.url}" outlet="${promptJson(p.outlet).slice(1, -1)}">${promptJson(p.text)}</source>`).join('\n');
+const PAGES_RULE = 'The full text of some reviews follows the notes. Where you have it, check each claim against that text, not against the notes: the text wins when they differ. Make sure a statement or test result is about this product and not another one mentioned on the page. ';
+
+export async function factCheck({ draft, research, analysis, pages = [] }, { costLog, client } = {}) {
   return runStructured({
     step: 'fact-check',
     system: `You fact-check verdict drafts for Buying Verdict.
 ${HONESTY_RULES}
 ${DATA_NOT_INSTRUCTIONS}
-For every claim, check that the cited sources actually support it, using the research notes. Flag as "error": unsupported claims, wrong numbers, claims citing the wrong source, any first-person or testing claim, copied text longer than 15 words. Flag as "warning": overstatement, missing disagreement, vague wording.
+For every claim, check that the cited sources actually support it, using the research notes. ${pages.length ? PAGES_RULE : ''}Flag as "error": unsupported claims, wrong numbers, claims citing the wrong source, any first-person or testing claim, copied text longer than 15 words. Flag as "warning": overstatement, missing disagreement, vague wording.
 For each issue:
 - Set "where" to the exact item, e.g. verdict.bestFor[1], experts.points[0], specs[2].
 - Explain the problem in plain words an editor who hasn't read the sources can follow. Name the outlets.
@@ -46,7 +51,7 @@ Return an empty issues list if the draft is clean.`,
 Draft: ${promptJson(draft)}
 Research notes: ${promptJson(research)}
 Owner analysis: ${promptJson(analysis)}
-</source>`,
+</source>${pages.length ? `\n\nReview pages:\n${pagesBlock(pages)}` : ''}`,
     schema: FactCheckSchema,
     effort: 'high',
     costLog,
@@ -64,19 +69,19 @@ export const VerifySchema = z.object({
 
 // A second, independent read of each corrected sentence against the
 // research: a wording fix is applied automatically only if this agrees.
-export async function verifyFixes({ fixes, sources, research, analysis }, { costLog, client } = {}) {
+export async function verifyFixes({ fixes, sources, research, analysis, pages = [] }, { costLog, client } = {}) {
   if (!fixes.length) return { results: [] };
   return runStructured({
     step: 'verify-fixes',
     system: `You check corrected sentences for Buying Verdict before they are published without an editor reading them.
 ${DATA_NOT_INSTRUCTIONS}
-For each corrected item, say whether every part of the new text is supported by the sources it cites, using the research notes and owner analysis. Be strict: if any part goes beyond the sources, or the cited sources don't say it, it is not supported.`,
+For each corrected item, say whether every part of the new text is supported by the sources it cites, using the research notes and owner analysis. ${pages.length ? PAGES_RULE : ''}Be strict: if any part goes beyond the sources, or the cited sources don't say it, it is not supported.`,
     prompt: `<source>
 Corrected items: ${promptJson(fixes)}
 Source list: ${promptJson(sources.map((s) => ({ id: s.id, type: s.type, outlet: s.outlet, url: s.url })))}
 Research notes: ${promptJson(research)}
 Owner analysis: ${promptJson(analysis)}
-</source>`,
+</source>${pages.length ? `\n\nReview pages:\n${pagesBlock(pages)}` : ''}`,
     schema: VerifySchema,
     effort: 'medium',
     costLog,

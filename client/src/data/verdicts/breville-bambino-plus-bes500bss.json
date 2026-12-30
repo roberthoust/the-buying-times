@@ -12,7 +12,7 @@
     "asin": "B07JVD78TT"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Experts and most owners rate the Bambino Plus as one of the easiest ways into real espresso at home. Its 3-second heat-up and automatic milk steaming draw the most praise. Light-roast fans and tinkerers who like full control may outgrow it.",
     "bestFor": [
@@ -164,10 +164,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 154,
-    "positiveShare": 68,
-    "reliabilityDeductions": 3,
-    "summary": "Owner data is fairly broad: 154 owner opinions from six YouTube videos and their comments, with about 68% positive. The most common praise is fast heat-up, easy automatic milk, and long life with routine care. The most common complaints are the messy auto-purge, the small drip tray and weak results with light roasts. A smaller group reports outright failures.",
+    "opinionsCount": 178,
+    "positiveShare": 61,
+    "mixedShare": 10,
+    "failures": {
+      "broke": 24,
+      "wore": 2
+    },
+    "reliabilityDeductions": 5.6,
+    "summary": "We counted 178 owner opinions from 6 YouTube videos and their comments: 61% positive, 10% mixed and 29% negative. 24 said their own unit broke. The most common praise is fast heat-up, easy automatic milk, and long life with routine care. The most common complaints are the messy auto-purge, the small drip tray and weak results with light roasts. A smaller group reports outright failures. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Automatic milk steaming is the most praised feature, mentioned by 14 owners as effortless; some say it beats pricier machines",
@@ -630,7 +635,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Coffee Kev",
-      "title": "Sage (Breville) Bambino Plus Review After Nearly 4 Years (Owner video and 36 owner comments)",
+      "title": "Sage (Breville) Bambino Plus Review After Nearly 4 Years (Owner video and 21 owner comments)",
       "url": "https://www.youtube.com/watch?v=2aIJAY3SJuU",
       "checked": "2026-12-16",
       "published": "2023-11-30"
@@ -639,7 +644,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Craft Coffee Spot",
-      "title": "My 1-year Review Of Breville Bambino Vs Bambino Plus (Owner video and 19 owner comments)",
+      "title": "My 1-year Review Of Breville Bambino Vs Bambino Plus (Owner video and 10 owner comments)",
       "url": "https://www.youtube.com/watch?v=Ik3ZgfGaKgM",
       "checked": "2026-12-16",
       "published": "2023-02-07"
@@ -648,7 +653,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Tech Nuovo",
-      "title": "6 Months With The Sage Bambino Plus Coffee Machine | Watch BEFORE You Buy! (Owner video and 10 owner comments)",
+      "title": "6 Months With The Sage Bambino Plus Coffee Machine | Watch BEFORE You Buy! (Owner video and 7 owner comments)",
       "url": "https://www.youtube.com/watch?v=Qm9QQAYfucA",
       "checked": "2026-12-16",
       "published": "2022-12-30"
@@ -657,7 +662,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Lance Hedrick",
-      "title": "BAMBINO PLUS REVIEW: How Good Is It, Really? (24 owner comments)",
+      "title": "BAMBINO PLUS REVIEW: How Good Is It, Really? (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=U2TNEhrBU5Q",
       "checked": "2026-12-16",
       "published": "2023-04-16"
@@ -666,7 +671,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: Tom's Coffee Corner",
-      "title": "Sage (Breville) Bambino Plus Home Espresso Machine Review & Test (15 owner comments)",
+      "title": "Sage (Breville) Bambino Plus Home Espresso Machine Review & Test (37 owner comments)",
       "url": "https://www.youtube.com/watch?v=NdkEGdMOobo",
       "checked": "2026-12-16",
       "published": "2023-06-07"
@@ -675,7 +680,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: Alternative Brewing",
-      "title": "Breville Bambino Plus: The Honest Truth About This Espresso Machine (47 owner comments)",
+      "title": "Breville Bambino Plus: The Honest Truth About This Espresso Machine (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=VsOEFcdrgC8",
       "checked": "2026-12-16",
       "published": "2025-12-14"

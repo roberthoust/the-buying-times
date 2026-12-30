@@ -12,7 +12,7 @@
     "asin": "B08BGC6DRY"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Most reviewers rate the HS8 as an honest, revealing mixing monitor, but several say it needs a fairly large, treated room to work well. Its tonal balance, top-end brightness and value as a primary reference are disputed.",
     "bestFor": [
@@ -133,10 +133,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 37,
-    "positiveShare": 65,
-    "reliabilityDeductions": 1,
-    "summary": "Owner data is limited. It comes from 37 opinions in the comments of five YouTube videos, and most come from one video. About 65% are positive. Long-term problem reports come from a single owner, so they are anecdotes, not trends.",
+    "opinionsCount": 22,
+    "positiveShare": 64,
+    "mixedShare": 9,
+    "failures": {
+      "broke": 0,
+      "wore": 0
+    },
+    "reliabilityDeductions": 0,
+    "summary": "Owner data is limited. We counted 22 owner opinions from 4 YouTube videos and their comments: 64% positive, 9% mixed and 27% negative. Long-term problem reports come from a single owner, so they are anecdotes, not trends. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Seven owners describe the sound as punchy, clean, honest or present, and some call it amazing.",
@@ -482,7 +487,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Edward Smith",
-      "title": "These Studio Monitors are UNBEATABLE!!! - Yamaha HS8 Review (24 owner comments)",
+      "title": "These Studio Monitors are UNBEATABLE!!! - Yamaha HS8 Review (17 owner comments)",
       "url": "https://www.youtube.com/watch?v=J4ZutN6N_es",
       "checked": "2026-12-16",
       "published": "2022-01-20"
@@ -491,7 +496,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Brandon Taylor",
-      "title": "Yamaha HS8 Studio Monitor Review! Why Did I Wait So Long? (6 owner comments)",
+      "title": "Yamaha HS8 Studio Monitor Review! Why Did I Wait So Long? (2 owner comments)",
       "url": "https://www.youtube.com/watch?v=IWDpRHxkDtQ",
       "checked": "2026-12-16",
       "published": "2018-03-01"
@@ -500,7 +505,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Justin Young",
-      "title": "Sound Test: Yamaha HS8 vs HS5 Studio Monitor Comparison - Multi-track Sound Test (Wow!) (3 owner comments)",
+      "title": "Sound Test: Yamaha HS8 vs HS5 Studio Monitor Comparison - Multi-track Sound Test (Wow!) (1 owner comment)",
       "url": "https://www.youtube.com/watch?v=l4i-YV0K_as",
       "checked": "2026-12-16",
       "published": "2023-06-27"
@@ -509,7 +514,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Travis Rigney",
-      "title": "Yamaha HS8 Studio Monitor Repair // Travis Rigney (3 owner comments)",
+      "title": "Yamaha HS8 Studio Monitor Repair // Travis Rigney (2 owner comments)",
       "url": "https://www.youtube.com/watch?v=gMcMuphJEus",
       "checked": "2026-12-16",
       "published": "2020-04-07"
@@ -518,7 +523,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: FPL reviews",
-      "title": "YAMAHA HS8 Studio Monitor, What I actually think about the hs8 speaker (1 owner comment)",
+      "title": "YAMAHA HS8 Studio Monitor, What I actually think about the hs8 speaker",
       "url": "https://www.youtube.com/watch?v=X9uyjq5sLeg",
       "checked": "2026-12-16",
       "published": "2025-01-31"

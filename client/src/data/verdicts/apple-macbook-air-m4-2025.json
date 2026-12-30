@@ -12,7 +12,7 @@
     "asin": "B0DZG94B8H"
   },
   "published": "2026-12-15",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Experts rate the 15-inch M4 Air as one of the best big-screen laptops, praising its speed, display and battery life. Most owners agree, but some find the two ports, 60Hz screen and base storage limiting.",
     "bestFor": [
@@ -170,10 +170,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 149,
-    "positiveShare": 72,
-    "reliabilityDeductions": 1,
-    "summary": "This summary is based on 149 owner opinions from six YouTube videos and their comment sections, and about 72% are positive. Some of these videos cover the M4 Air in general, so not every comment is clearly about the 15-inch size. Battery life and performance get the most praise. Ports, the 60Hz screen, storage and fingerprints are the main complaints.",
+    "opinionsCount": 65,
+    "positiveShare": 77,
+    "mixedShare": 3,
+    "failures": {
+      "broke": 2,
+      "wore": 0
+    },
+    "reliabilityDeductions": 1.2,
+    "summary": "We counted 65 owner opinions from 6 YouTube videos and their comments: 77% positive, 3% mixed and 20% negative. 2 said their own unit broke. Some of these videos cover the M4 Air in general, so not every comment is clearly about the 15-inch size. Battery life and performance get the most praise. Ports, the 60Hz screen, storage and fingerprints are the main complaints. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "About 13 owners say the M4 handles coding, VMs, simulations, CAD, photo editing and audio work better than they expected from an Air.",
@@ -544,7 +549,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Marko",
-      "title": "Macbook Air M4 Long Term Review - As a Software Engineer (Owner video and 27 owner comments)",
+      "title": "Macbook Air M4 Long Term Review - As a Software Engineer (Owner video and 23 owner comments)",
       "url": "https://www.youtube.com/watch?v=Hw-PDMca6o4",
       "checked": "2026-12-16",
       "published": "2026-03-18"
@@ -553,7 +558,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: 6 Months Later",
-      "title": "M4 MacBook Air Review - 6 Months Later (Owner video and 35 owner comments)",
+      "title": "M4 MacBook Air Review - 6 Months Later (Owner video and 12 owner comments)",
       "url": "https://www.youtube.com/watch?v=7QY8xt2Qxmk",
       "checked": "2026-12-16",
       "published": "2025-10-18"
@@ -562,7 +567,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Created by Ella",
-      "title": "BEST TIME FOR A MAC? M4 MacBook Air Long Term Review (Owner video and 40 owner comments)",
+      "title": "BEST TIME FOR A MAC? M4 MacBook Air Long Term Review (13 owner comments)",
       "url": "https://www.youtube.com/watch?v=9yNDOIeqJXY",
       "checked": "2026-12-16",
       "published": "2025-05-02"
@@ -571,7 +576,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: TechiQ",
-      "title": "MacBook Air M4: Brutally Honest *Review 6 Months Later* (Owner video and 10 owner comments)",
+      "title": "MacBook Air M4: Brutally Honest *Review 6 Months Later* (Owner video and 6 owner comments)",
       "url": "https://www.youtube.com/watch?v=4O-L6n80Z8c",
       "checked": "2026-12-16",
       "published": "2025-09-13"
@@ -580,7 +585,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: ZONEofTECH",
-      "title": "M4 MacBook Air Review: 1.5 Months Later – Almost PERFECT! (28 owner comments)",
+      "title": "M4 MacBook Air Review: 1.5 Months Later – Almost PERFECT! (5 owner comments)",
       "url": "https://www.youtube.com/watch?v=zRJj0qs24po",
       "checked": "2026-12-16",
       "published": "2025-05-03"
@@ -589,7 +594,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: Matt WhoisMatt Johnson",
-      "title": "6 Months With MacBook Air M4 for Video Editing: WILDLY Good (But Not Perfect) (5 owner comments)",
+      "title": "6 Months With MacBook Air M4 for Video Editing: WILDLY Good (But Not Perfect) (3 owner comments)",
       "url": "https://www.youtube.com/watch?v=nNQjdDs2SZY",
       "checked": "2026-12-16",
       "published": "2025-11-11"

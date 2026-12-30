@@ -12,7 +12,7 @@
     "asin": "B0F3PQHWTZ"
   },
   "published": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Experts widely recommend the WH-1000XM6 for class-leading noise cancellation and detailed sound. Comfort is the big question: several reviewers and many owners report snug, shallow ear cups. A handful of owners also report cracked headbands within months.",
     "bestFor": [
@@ -169,10 +169,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 118,
-    "positiveShare": 36,
-    "reliabilityDeductions": 3,
-    "summary": "Owner data comes only from six YouTube videos and their comment sections: 118 owner opinions, about 36% of them positive. That is a modest sample and may not represent all buyers. Sound and noise cancellation get the most praise. Comfort is by far the most frequent complaint, raised by 14 owners. A few owners also report build and software problems over months of use.",
+    "opinionsCount": 140,
+    "positiveShare": 35,
+    "mixedShare": 13,
+    "failures": {
+      "broke": 10,
+      "wore": 0
+    },
+    "reliabilityDeductions": 2.9,
+    "summary": "We counted 140 owner opinions from 6 YouTube videos and their comments: 35% positive, 13% mixed and 52% negative. 10 said their own unit broke. That is a modest sample and may not represent all buyers. Sound and noise cancellation get the most praise. Comfort is by far the most frequent complaint, raised by 14 owners. A few owners also report build and software problems over months of use. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "About nine owners praise the sound as detailed, balanced and engaging. Some say they hear new details in familiar music.",
@@ -635,7 +640,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: 6 Months Later",
-      "title": "Sony WH-1000XM6 Review - 6 Months Later (Owner video and 41 owner comments)",
+      "title": "Sony WH-1000XM6 Review - 6 Months Later (Owner video and 30 owner comments)",
       "url": "https://www.youtube.com/watch?v=c7w9hkJTKR8",
       "checked": "2026-12-17",
       "published": "2025-11-26"
@@ -644,7 +649,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Austin Davis",
-      "title": "Sony WH-1000XM6 in 2026 - Still Worth It? (Owner video and 4 owner comments)",
+      "title": "Sony WH-1000XM6 in 2026 - Still Worth It? (Owner video and 3 owner comments)",
       "url": "https://www.youtube.com/watch?v=b_fx4t8ESNc",
       "checked": "2026-12-17",
       "published": "2026-07-05"
@@ -662,7 +667,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Marques Brownlee",
-      "title": "Sony WH-1000XM6 Review: Back on the Throne! (11 owner comments)",
+      "title": "Sony WH-1000XM6 Review: Back on the Throne! (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=XbXXKhfvSF0",
       "checked": "2026-12-17",
       "published": "2025-05-15"
@@ -671,7 +676,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: SoundGuys",
-      "title": "Sony WH-1000XM6 review - A BRUTALLY HONEST Take... (15 owner comments)",
+      "title": "Sony WH-1000XM6 review - A BRUTALLY HONEST Take... (23 owner comments)",
       "url": "https://www.youtube.com/watch?v=G6p8xIRgTLg",
       "checked": "2026-12-17",
       "published": "2025-05-15"
@@ -680,7 +685,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: RecordingNOW",
-      "title": "Sony WH-1000XM6 Review: 365 Days Later... (44 owner comments)",
+      "title": "Sony WH-1000XM6 Review: 365 Days Later... (31 owner comments)",
       "url": "https://www.youtube.com/watch?v=ORbaKZhb1iE",
       "checked": "2026-12-17",
       "published": "2026-05-15"

@@ -12,7 +12,7 @@
     "asin": "B07QZHSTLC"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "The M55 RGB Pro is a low-cost wired mouse that critics like for its symmetrical, left-hand-friendly design, comfort and solid performance. Reviewers note misclick-prone right thumb buttons and clunky software, and a few owners report sensor and durability issues.",
     "bestFor": [
@@ -122,10 +122,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 26,
-    "positiveShare": 58,
-    "reliabilityDeductions": 3,
-    "summary": "Owner data is limited: 26 opinions drawn from six YouTube videos and their comments, with about 58% positive. Comfort, value and the left-handed design get the most praise. The most common complaints, each from a few owners, concern the sensor feel and the side buttons. Most durability reports come from single owners.",
+    "opinionsCount": 21,
+    "positiveShare": 43,
+    "mixedShare": 0,
+    "failures": {
+      "broke": 2,
+      "wore": 2
+    },
+    "reliabilityDeductions": 5.7,
+    "summary": "Owner data is limited. We counted 21 owner opinions from 5 YouTube videos and their comments: 43% positive and 57% negative. 2 said their own unit broke. Comfort, value and the left-handed design get the most praise. The most common complaints, each from a few owners, concern the sensor feel and the side buttons. Most durability reports come from single owners. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Four owners describe the shape as comfortable and easy to grip, including one with big hands using a claw grip.",
@@ -496,7 +501,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: SeaJet",
-      "title": "Corsair M55 RGB PRO Review (4 owner comments)",
+      "title": "Corsair M55 RGB PRO Review (2 owner comments)",
       "url": "https://www.youtube.com/watch?v=5uYDUWrDRzM",
       "checked": "2026-12-16",
       "published": "2019-06-25"
@@ -505,7 +510,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: We Do Tech",
-      "title": "Affordable + Lightweight = Awesomeness - Corsair M55 Pro Review (2 owner comments)",
+      "title": "Affordable + Lightweight = Awesomeness - Corsair M55 Pro Review",
       "url": "https://www.youtube.com/watch?v=Jseuy4Ara3o",
       "checked": "2026-12-16",
       "published": "2019-08-12"
@@ -514,7 +519,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: technowarriorstv",
-      "title": "Corsair M55 RGB pro gaming mouse video Review (3 owner comments)",
+      "title": "Corsair M55 RGB pro gaming mouse video Review (2 owner comments)",
       "url": "https://www.youtube.com/watch?v=AyS-8fYY4zw",
       "checked": "2026-12-16",
       "published": "2019-11-19"
