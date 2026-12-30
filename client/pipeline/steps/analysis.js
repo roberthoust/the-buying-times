@@ -48,6 +48,41 @@ Return only the owner opinions: each one's id, its sentiment toward the product,
   return results;
 }
 
+// A failure takes points off the reliability score, so each comment sorted as
+// one is read again by the stronger model. It can only lower the claim.
+const FailureCheckSchema = z.object({
+  results: z.array(z.object({
+    id: z.string(),
+    problem: z.enum(['none', 'wore', 'broke']),
+  })),
+});
+
+export async function confirmFailures(classes, comments, productName, { costLog, client } = {}) {
+  const flagged = classes.filter((c) => c.isOwnerOpinion && c.problem !== 'none');
+  if (!flagged.length) return classes;
+  const byId = new Map(comments.map((c) => [c.id, c]));
+  const out = await runStructured({
+    step: 'analysis-confirm-failures',
+    system: `You check whether YouTube comments really report a failure of the writer's own ${productName}. ${DATA_NOT_INSTRUCTIONS}
+Answer for each comment id:
+- broke: the writer clearly says their own unit stopped working, a part broke, or it needed repair or replacement.
+- wore: the writer clearly says their own unit still works but a part wore out or got weaker with use.
+- none: anything else. That includes questions and requests for help where a setting, setup or user error could be the cause, damage the writer caused, a defect they only heard about, another product or an older model, a design or performance complaint, and comments where you can't tell.`,
+    prompt: flagged.map((c) => `<comment id="${c.id}">${byId.get(c.id).text.replace(/</g, '‹')}</comment>`).join('\n'),
+    schema: FailureCheckSchema,
+    effort: 'low',
+    costLog,
+    client,
+  });
+  const checked = new Map(out.results.map((r) => [r.id, r.problem]));
+  // A comment the check skipped is not counted as a failure.
+  return classes.map((c) => {
+    if (!c.isOwnerOpinion || c.problem === 'none') return c;
+    const problem = checked.get(c.id) || 'none';
+    return { ...c, problem: c.problem === 'wore' && problem === 'broke' ? 'wore' : problem };
+  });
+}
+
 const Theme = z.object({ point: z.string(), commentIds: z.array(z.string()), videoIds: z.array(z.string()) });
 export const AnalysisSchema = z.object({
   ownerPraises: z.array(Theme),

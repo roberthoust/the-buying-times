@@ -29,7 +29,7 @@ const pageAnswer = (url) => {
   return { pageLoaded: true, publishedScore: s, scoreText: s ? `${s.value}/${s.scale}` : null, recommendation: r.recommendation, published: r.published, author: r.author };
 };
 
-export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePages = {}, verifyResults = null } = {}) {
+export function fakeClaude({ failureChecks = {}, ownerOpinionIds = [], factCheckIssues = [], scorePages = {}, verifyResults = null } = {}) {
   const calls = [];
   const answer = (params) => {
     const sys = params.system;
@@ -43,6 +43,10 @@ export function fakeClaude({ ownerOpinionIds = [], factCheckIssues = [], scorePa
     if (sys.startsWith('You classify YouTube comments')) {
       const ids = [...params.messages[0].content.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
       return { parsed: { ownerOpinions: ids.filter((id) => ownerOpinionIds.includes(id)).map((id) => ({ id, sentiment: 'positive', problem: id === ownerOpinionIds[0] ? 'broke' : 'none' })).concat([{ id: 'made-up-id', sentiment: 'positive', problem: 'broke' }]) } };
+    }
+    if (sys.startsWith('You check whether YouTube comments')) {
+      const ids = [...params.messages[0].content.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
+      return { parsed: { results: ids.map((id) => ({ id, problem: failureChecks[id] || 'broke' })) } };
     }
     if (sys.startsWith('You analyze reviews')) {
       return { parsed: { ownerPraises: [{ point: 'Battery lasts', commentIds: ownerOpinionIds.slice(0, 2), videoIds: [] }], ownerComplaints: [], ownerProblemsOverTime: [], expertAgreements: [], expertDisagreements: [] } };

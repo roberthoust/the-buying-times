@@ -6,11 +6,11 @@
 import { READ_MODEL, WRITE_MODEL } from './config.js';
 import { openCheckpoint } from './checkpoint.js';
 import { CostLog } from './cost.js';
-import { findOwnerVideos, gatherOwnerData, withoutEarlierVideos } from './owners.js';
+import { findOwnerVideos, gatherOwnerData, sampleOwners, withoutEarlierVideos } from './owners.js';
 import { onlyPublisher, publisherOf, sitesOf } from '../src/lib/publishers.js';
 import { buildSources } from './sources.js';
 import { research as runResearch } from './steps/research.js';
-import { analyze, classifyComments } from './steps/analysis.js';
+import { analyze, classifyComments, confirmFailures } from './steps/analysis.js';
 import { writeVerdict } from './steps/writer.js';
 import { factCheck as runFactCheck } from './steps/factcheck.js';
 import { checkScores, scoreCheckIssues } from './steps/scorecheck.js';
@@ -155,10 +155,10 @@ async function run(product, { client, ai, costLog, saved, fetchImpl = fetch, now
 
   // The score check (Opus re-reads each expert review for its score) and the
   // comment sorting don't depend on each other, so they run at the same time.
-  log(`3/6 Checking expert scores and classifying ${owners.comments.length} comments...`);
+  log(`3/6 Checking expert scores and sorting owners out of ${owners.comments.length} comments...`);
   const [scored, classes] = await Promise.all([
     saved.step('scores', () => checkScores(research.expertReviews, { costLog, client, fetchImpl })),
-    saved.step('comments', () => (owners.comments.length ? classifyComments(owners.comments, product.name, { costLog, client }) : [])),
+    saved.step('comments', async () => confirmFailures(await sampleOwners(owners.comments, (batch) => classifyComments(batch, product.name, { costLog, client })), owners.comments, product.name, { costLog, client })),
   ]);
   research.expertReviews = scored.expertReviews;
   if (research.expertReviews.length < MIN_EXPERTS) {

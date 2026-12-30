@@ -32,7 +32,7 @@ async function fetchSample() {
   for (const slug of PRODUCTS) {
     const v = verdicts.find((x) => x.slug === slug);
     const ids = v.sources.filter((s) => s.type === 'owner').map((s) => new URL(s.url).searchParams.get('v')).filter(Boolean);
-    const comments = (await Promise.all(ids.map((id) => fetchComments({ id, comments: 1 })))).flat();
+    const comments = (await Promise.all(ids.map((id) => fetchComments({ id, comments: 1 }, { max: 100, order: 'relevance' })))).flat();
     products.push({ slug, name: v.productName, comments: sampleComments(comments, PER_PRODUCT) });
   }
   await mkdir(dir, { recursive: true });
