@@ -12,9 +12,9 @@
     "asin": "B0B2VTZ432"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "verdict": {
-    "summary": "Expert reviewers rate the Shark Stratos highly for suction, tangle resistance and filtration, and most owners in the sampled comments are happy with it. The main trade-offs are its weight and bulk, plus mixed results on thick carpet and pet fur.",
+    "summary": "Expert reviewers rate the Shark Stratos highly for suction, tangle resistance and filtration, and 70% of the 50 owner opinions we counted are positive. The main trade-offs are its weight and bulk, plus mixed results on thick carpet and pet fur.",
     "bestFor": [
       {
         "text": "Homes with a mix of low-pile carpet and hard floors that want strong everyday pickup.",
@@ -137,10 +137,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 36,
-    "positiveShare": 75,
-    "reliabilityDeductions": 1,
-    "summary": "This summary draws on 36 owner opinions from comments under five YouTube reviews, and about 75% are positive. Most comments come from two videos, so treat it as a modest sample. Long-term data is thin: only three owners mention around a year of use or regular weekly use.",
+    "opinionsCount": 50,
+    "positiveShare": 70,
+    "mixedShare": 0,
+    "failures": {
+      "broke": 5,
+      "wore": 2
+    },
+    "reliabilityDeductions": 4.8,
+    "summary": "We counted 50 owner opinions from 5 YouTube videos and their comments: 70% positive and 30% negative. 5 said their own unit broke. Most comments come from two videos, so treat it as a modest sample. Long-term data is thin: only three owners mention around a year of use or regular weekly use. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Seven owners describe strong suction. Some say it pulled noticeably more debris from carpets than their previous vacuum.",
@@ -432,7 +437,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Vacuum Wars",
-      "title": "Shark Stratos Upright Corded Vacuum REVIEW - Vacuum Wars (19 owner comments)",
+      "title": "Shark Stratos Upright Corded Vacuum REVIEW - Vacuum Wars (25 owner comments)",
       "url": "https://www.youtube.com/watch?v=KwMhR2FweRc",
       "checked": "2026-12-25",
       "published": "2022-07-01"
@@ -441,7 +446,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Freakin' Reviews",
-      "title": "New Shark Stratos Vacuum Review: vs Golden Retriever Pac-Man! (12 owner comments)",
+      "title": "New Shark Stratos Vacuum Review: vs Golden Retriever Pac-Man! (11 owner comments)",
       "url": "https://www.youtube.com/watch?v=wcJMoCORnYI",
       "checked": "2026-12-25",
       "published": "2022-07-31"
@@ -459,7 +464,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Modern Castle",
-      "title": "Shark Stratos Upright Review: 21 Objective & Data-Driven Tests (2 owner comments)",
+      "title": "Shark Stratos Upright Review: 21 Objective & Data-Driven Tests (3 owner comments)",
       "url": "https://www.youtube.com/watch?v=YeCoo44PDjE",
       "checked": "2026-12-25",
       "published": "2023-07-25"
@@ -468,7 +473,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: Vacuum Wars",
-      "title": "Shark PowerDetect Upright Vacuum REVIEW - Our New Top Pick! (1 comment, from a Stratos owner)",
+      "title": "Shark PowerDetect Upright Vacuum REVIEW - Our New Top Pick! (9 owner comments)",
       "url": "https://www.youtube.com/watch?v=2KMB2AQNNA4",
       "checked": "2026-12-25",
       "published": "2024-07-26"

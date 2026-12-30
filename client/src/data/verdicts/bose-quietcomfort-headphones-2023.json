@@ -12,9 +12,9 @@
     "asin": "B0CCZC9J1V"
   },
   "published": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": {
-    "summary": "Three of four expert reviews recommend these headphones for their comfort, light build and strong noise cancelling. SoundGuys disagrees on value and hardware, and owner opinion is mixed, with about 46% of 120 owner opinions positive.",
+    "summary": "Three of four expert reviews recommend these headphones for their comfort, light build and strong noise cancelling. SoundGuys disagrees on value and hardware, and owner opinion is mixed, with 51% of 45 owner opinions positive.",
     "bestFor": [
       {
         "text": "People who want very comfortable, light headphones for long wear.",
@@ -141,10 +141,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 120,
-    "positiveShare": 46,
-    "reliabilityDeductions": 3,
-    "summary": "The owner data comes from comments on six YouTube videos, about 120 opinions in total. These are unverified comments, not verified purchases. About 46% were positive, so owner opinion is mixed. Sound tuning was the most-discussed complaint, raised by seven owners who disagreed with each other. Most other themes come from only a handful of owners.",
+    "opinionsCount": 45,
+    "positiveShare": 51,
+    "mixedShare": 7,
+    "failures": {
+      "broke": 2,
+      "wore": 0
+    },
+    "reliabilityDeductions": 1.8,
+    "summary": "We counted 45 owner opinions from 6 YouTube videos and their comments: 51% positive, 7% mixed and 42% negative. 2 said their own unit broke. These are unverified comments, not verified purchases. Sound tuning was the most-discussed complaint, raised by seven owners who disagreed with each other. Most other themes come from only a handful of owners. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Four owners describe the noise cancelling as strong. One who switched from AirPods Max called it a level above.",
@@ -508,7 +513,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Vladimir Kostek",
-      "title": "New Bose QuietComfort - Long Term Review (Owner video and 16 owner comments)",
+      "title": "New Bose QuietComfort - Long Term Review (Owner video and 11 owner comments)",
       "url": "https://www.youtube.com/watch?v=fRbDtZDeXI0",
       "checked": "2026-12-17",
       "published": "2024-05-14"
@@ -517,7 +522,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: SoundGuys",
-      "title": "Bose QuietComfort Headphones Review in FIVE MINUTES! (32 owner comments)",
+      "title": "Bose QuietComfort Headphones Review in FIVE MINUTES! (16 owner comments)",
       "url": "https://www.youtube.com/watch?v=0viAlaTIT60",
       "checked": "2026-12-17",
       "published": "2023-09-30"
@@ -526,7 +531,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Tech Bandicoot",
-      "title": "Bose QuietComfort vs QuietComfort Ultra: Best ANC Headphones? (24 owner comments)",
+      "title": "Bose QuietComfort vs QuietComfort Ultra: Best ANC Headphones? (3 owner comments)",
       "url": "https://www.youtube.com/watch?v=mVcwygZ34p0",
       "checked": "2026-12-17",
       "published": "2024-08-12"
@@ -535,7 +540,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: RecordingNOW",
-      "title": "Bose QuietComfort Review: WORTH IT in 2025? (15 owner comments)",
+      "title": "Bose QuietComfort Review: WORTH IT in 2025? (6 owner comments)",
       "url": "https://www.youtube.com/watch?v=Yk7cLjAkfyk",
       "checked": "2026-12-17",
       "published": "2025-03-22"
@@ -544,7 +549,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: SoundGuys",
-      "title": "Bose FINALLY made the headphones I've been waiting for... (17 owner comments)",
+      "title": "Bose FINALLY made the headphones I've been waiting for... (1 owner comment)",
       "url": "https://www.youtube.com/watch?v=fEpBchO5bKM",
       "checked": "2026-12-17",
       "published": "2026-08-06"
@@ -553,7 +558,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: Pauly Perry",
-      "title": "Bose QuietComfort Wireless Headphones Review (15 owner comments)",
+      "title": "Bose QuietComfort Wireless Headphones Review (7 owner comments)",
       "url": "https://www.youtube.com/watch?v=t1_pZFj4nJM",
       "checked": "2026-12-17",
       "published": "2024-12-05"

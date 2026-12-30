@@ -12,7 +12,7 @@
     "asin": "B0CCZ1HQ39"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Expert reviewers almost all recommend these headphones highly for their noise cancelling, sound and comfort, and their main knocks are battery life and price. Owners are more divided, often over connection quirks, controls and wired use.",
     "bestFor": [
@@ -150,10 +150,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 100,
-    "positiveShare": 38,
+    "opinionsCount": 120,
+    "positiveShare": 32,
+    "mixedShare": 13,
+    "failures": {
+      "broke": 7,
+      "wore": 4
+    },
     "reliabilityDeductions": 3,
-    "summary": "This section draws on 100 owner opinions from four YouTube videos and their comments, and only 38% are positive. One of those videos focuses on the headphones' biggest issues, so the sample may lean negative. Noise cancelling, sound and comfort get the most praise. Connection problems, controls and wired listening draw the most complaints.",
+    "summary": "We counted 120 owner opinions from 4 YouTube videos and their comments: 32% positive, 13% mixed and 55% negative. 7 said their own unit broke. One of the videos focuses on the headphones' biggest issues, so the sample may lean negative. Noise cancelling, sound and comfort get the most praise. Connection problems, controls and wired listening draw the most complaints. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "14 owners describe the noise cancelling as top-tier or the best they have used, often compared with Sony and AirPods Max.",
@@ -511,7 +516,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Mike O'Brien",
-      "title": "Bose QuietComfort Ultra Headphones (Problems & Best Features after 1 Month) (Owner video and 28 owner comments)",
+      "title": "Bose QuietComfort Ultra Headphones (Problems & Best Features after 1 Month) (Owner video and 50 owner comments)",
       "url": "https://www.youtube.com/watch?v=regefcjRabU",
       "checked": "2026-12-25",
       "published": "2023-12-21"
@@ -529,7 +534,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: The French Glow",
-      "title": "16 BIGGEST ISSUES with the Bose QuietComfort ULTRA Headphones (35 owner comments)",
+      "title": "16 BIGGEST ISSUES with the Bose QuietComfort ULTRA Headphones (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=5JhNTpbO7nA",
       "checked": "2026-12-25",
       "published": "2023-10-23"
@@ -538,7 +543,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Tech Bandicoot",
-      "title": "Bose QuietComfort vs QuietComfort Ultra: Best ANC Headphones? (25 owner comments)",
+      "title": "Bose QuietComfort vs QuietComfort Ultra: Best ANC Headphones? (8 owner comments)",
       "url": "https://www.youtube.com/watch?v=mVcwygZ34p0",
       "checked": "2026-12-25",
       "published": "2024-08-12"

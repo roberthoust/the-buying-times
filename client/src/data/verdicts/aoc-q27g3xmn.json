@@ -12,7 +12,7 @@
     "asin": "B0C8ZJKPWC"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Four expert reviews recommend the AOC Q27G3XMN as a very bright, high-contrast mini-LED HDR gaming monitor for the money. Expect basic ports, some blooming, and owner reports of VRR flicker.",
     "bestFor": [
@@ -142,10 +142,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 65,
-    "positiveShare": 57,
-    "reliabilityDeductions": 1,
-    "summary": "This summary draws on 65 owner opinions from comments under five YouTube review videos, and about 57% are positive. These are self-reported comments, not verified purchases. Owners mostly praise HDR brightness, contrast and value. The most common complaint is VRR brightness flicker.",
+    "opinionsCount": 89,
+    "positiveShare": 53,
+    "mixedShare": 7,
+    "failures": {
+      "broke": 1,
+      "wore": 0
+    },
+    "reliabilityDeductions": 0.4,
+    "summary": "We counted 89 owner opinions from 4 YouTube videos and their comments: 53% positive, 7% mixed and 40% negative. 1 said their own unit broke. These are self-reported comments, not verified purchases. Owners mostly praise HDR brightness, contrast and value. The most common complaint is VRR brightness flicker. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Ten owners say HDR gaming looks impressive and very bright for a budget monitor. Some compare it favourably with OLED or mini-LED TVs.",
@@ -534,7 +539,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Monitors Unboxed",
-      "title": "The Best Budget HDR Monitor - AOC Q27G3XMN Review (23 owner comments)",
+      "title": "The Best Budget HDR Monitor - AOC Q27G3XMN Review (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=XbQ8Pe4WVxc",
       "checked": "2026-12-16",
       "published": "2024-02-01"
@@ -543,7 +548,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Type-C Tech Reviews",
-      "title": "AOC Q27G3XMN Mini LED 27\" Gaming Monitor Review (15 owner comments)",
+      "title": "AOC Q27G3XMN Mini LED 27\" Gaming Monitor Review (18 owner comments)",
       "url": "https://www.youtube.com/watch?v=Nw0a3dTyYtc",
       "checked": "2026-12-16",
       "published": "2024-02-19"
@@ -552,7 +557,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: RTINGS Home Theater",
-      "title": "AOC Q27G3XMN Review - A Good Budget Gaming Monitor? (18 owner comments)",
+      "title": "AOC Q27G3XMN Review - A Good Budget Gaming Monitor? (12 owner comments)",
       "url": "https://www.youtube.com/watch?v=kYwV_1bIJ4g",
       "checked": "2026-12-16",
       "published": "2024-01-26"
@@ -561,7 +566,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Type-C Tech Reviews",
-      "title": "AOC Q27G3XMN Mini LED 27\" Gaming Monitor Unboxing (7 owner comments)",
+      "title": "AOC Q27G3XMN Mini LED 27\" Gaming Monitor Unboxing (9 owner comments)",
       "url": "https://www.youtube.com/watch?v=4DOgR-sxVcw",
       "checked": "2026-12-16",
       "published": "2024-02-15"
@@ -570,7 +575,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: The Consumer's Friend",
-      "title": "AOC Q27G3XMN Review - Is This Budget Gaming Monitor WORTH It? (2 owner comments)",
+      "title": "AOC Q27G3XMN Review - Is This Budget Gaming Monitor WORTH It?",
       "url": "https://www.youtube.com/watch?v=mHGyuGk54m4",
       "checked": "2026-12-16",
       "published": "2025-11-27"

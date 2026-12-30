@@ -12,7 +12,7 @@
     "asin": "B0C6KKQ7ND"
   },
   "published": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Two of three expert reviews recommend the Space One as a budget noise-canceller with long battery life. Weak call quality and sound that may need EQ tweaking are the main catches, and TechGearLab does not recommend it at all.",
     "bestFor": [
@@ -132,10 +132,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 76,
-    "positiveShare": 57,
-    "reliabilityDeductions": 1,
-    "summary": "The owner data covers 76 opinions from comments and videos across six YouTube reviews, about 57% of them positive. Owners mostly praise the ANC, comfort and value. Many say the sound needs tuning. Long-term data is thin: only two single-owner reports cover problems over time.",
+    "opinionsCount": 62,
+    "positiveShare": 48,
+    "mixedShare": 6,
+    "failures": {
+      "broke": 2,
+      "wore": 3
+    },
+    "reliabilityDeductions": 2.3,
+    "summary": "We counted 62 owner opinions from 6 YouTube videos and their comments: 48% positive, 6% mixed and 46% negative. 2 said their own unit broke. Owners mostly praise the ANC, comfort and value. Many say the sound needs tuning. Long-term data is thin: only two single-owner reports cover problems over time. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Eight owners say the sound gets much better after tuning with the app EQ, HearID, LDAC or the HQ audio setting.",
@@ -452,7 +457,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: TechTablets",
-      "title": "Soundcore Space One Review - One Year Later Still A Great Buy? (Owner video and 2 owner comments)",
+      "title": "Soundcore Space One Review - One Year Later Still A Great Buy? (Owner video and 5 owner comments)",
       "url": "https://www.youtube.com/watch?v=Vs7mLjAXxkM",
       "checked": "2026-12-17",
       "published": "2024-08-19"
@@ -461,7 +466,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Pirated Sardar",
-      "title": "Soundcore Space One Headphones Review: 6 Months Later… (Owner video and 3 owner comments)",
+      "title": "Soundcore Space One Headphones Review: 6 Months Later… (Owner video and 1 owner comment)",
       "url": "https://www.youtube.com/watch?v=9L_lfRB9mzQ",
       "checked": "2026-12-17",
       "published": "2024-03-23"
@@ -470,7 +475,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: GearUP with Aaron",
-      "title": "Things to know before you buy // SOUNDCORE SPACE ONE (Full Review) (26 owner comments)",
+      "title": "Things to know before you buy // SOUNDCORE SPACE ONE (Full Review) (29 owner comments)",
       "url": "https://www.youtube.com/watch?v=WUWNtP3Bflo",
       "checked": "2026-12-17",
       "published": "2023-08-28"
@@ -479,7 +484,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: CEONTHEMAKING",
-      "title": "Soundcore Space One VS Space Q45 - [The TRUTH] (24 owner comments)",
+      "title": "Soundcore Space One VS Space Q45 - [The TRUTH] (12 owner comments)",
       "url": "https://www.youtube.com/watch?v=OHLKuEUg86M",
       "checked": "2026-12-17",
       "published": "2023-09-01"
@@ -488,7 +493,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: CEONTHEMAKING",
-      "title": "Soundcore Space One - Budget WH-1000XM5 KILLER!? (16 owner comments)",
+      "title": "Soundcore Space One - Budget WH-1000XM5 KILLER!? (10 owner comments)",
       "url": "https://www.youtube.com/watch?v=7zY_3lDmIF0",
       "checked": "2026-12-17",
       "published": "2023-08-28"

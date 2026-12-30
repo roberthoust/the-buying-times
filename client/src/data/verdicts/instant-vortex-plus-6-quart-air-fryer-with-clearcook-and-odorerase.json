@@ -2,7 +2,7 @@
   "slug": "instant-vortex-plus-6-quart-air-fryer-with-clearcook-and-odorerase",
   "productName": "Instant Vortex Plus 6-quart Air Fryer with ClearCook and OdorErase",
   "title": "Instant Vortex Plus 6-quart Air Fryer with ClearCook and OdorErase",
-  "headline": "Instant Vortex Plus 6-Quart With ClearCook Review: A Quiet Air Fryer With a Window That Experts Rate Highly",
+  "headline": "Instant Vortex Plus 6-Quart With ClearCook Review: A Quiet Air Fryer With a Window That Most Experts Rate Highly",
   "brand": "Instant",
   "category": "kitchen",
   "subcategory": "air-fryers",
@@ -12,9 +12,21 @@
     "asin": "B096N28SZP"
   },
   "published": "2026-12-17",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
+  "versionNote": {
+    "text": "This verdict covers two versions of the 6-quart Vortex Plus: the one linked here, with the OdorErase odor filter, and one without it. TechGearLab's review doesn't mention the filter, and neither do most owners, so we can't always tell which version they have. The score counts both versions together.",
+    "sources": [
+      "e6",
+      "o1",
+      "o2",
+      "o3",
+      "o4",
+      "o5",
+      "o6"
+    ]
+  },
   "verdict": {
-    "summary": "Four of five expert reviews give this window-equipped 6-quart air fryer top or near-top marks, mostly for crisp results, low noise and the ClearCook window. The odor filter, the thin manual and conflicting dishwasher advice are the main points to weigh.",
+    "summary": "Four of six expert reviews give this window-equipped 6-quart air fryer top or near-top marks, mostly for crisp results, low noise and the ClearCook window. TechGearLab doesn't recommend buying it because its cooking results were uneven, and owners are split. The odor filter, the thin manual and conflicting dishwasher advice are other points to weigh.",
     "bestFor": [
       {
         "text": "People who want to check browning without opening the basket, thanks to the window and internal light.",
@@ -77,15 +89,16 @@
     ]
   },
   "experts": {
-    "summary": "Five expert reviews from 2022 all recommend it. Three give it 5 out of 5, and TechRadar gives 4.5 out of 5, calling it \"the best air fryer on the market right now.\" Reviewed is the most cautious of the five. It praises the window but found mixed cooking results and an ineffective odor filter.",
+    "summary": "Five of six expert reviews from 2022 and 2023 recommend it. Three give it 5 out of 5, and TechRadar gives 4.5 out of 5, calling it \"the best air fryer on the market right now.\" Reviewed recommends it with reservations. It praises the window but found mixed cooking results and an ineffective odor filter. TechGearLab scored it 75 out of 100 but doesn't recommend buying it, because several foods didn't cook well.",
     "points": [
       {
         "heading": "Crisp results, with some caveats",
-        "text": "TechRadar and Homes & Gardens report crisp, evenly browned fries, and TechRadar also got good wings. TechRadar's wings were cooked through in nine minutes but needed six more minutes to brown. Reviewed got undercooked fries when the basket was crowded.",
+        "text": "TechRadar and Homes & Gardens report crisp, evenly browned fries, and TechRadar also got good wings. TechRadar's wings were cooked through in nine minutes but needed six more minutes to brown. Reviewed got undercooked fries when the basket was crowded. TechGearLab got crisp potato tots, but dry chicken and uneven onion rings.",
         "sources": [
           "e1",
           "e3",
-          "e2"
+          "e2",
+          "e6"
         ]
       },
       {
@@ -140,10 +153,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 26,
-    "positiveShare": 85,
-    "reliabilityDeductions": 1,
-    "summary": "Owner data is limited. It comes from about 25 opinions in the comments on two YouTube review videos, plus one owner's video after more than a year of use. About 85% of these 26 opinions are positive. Most points below come from only one to five owners, so treat them as anecdotes rather than trends.",
+    "opinionsCount": 29,
+    "positiveShare": 55,
+    "mixedShare": 3,
+    "failures": {
+      "broke": 3,
+      "wore": 0
+    },
+    "reliabilityDeductions": 4.1,
+    "summary": "Owner data is limited. We counted 29 owner opinions from 6 YouTube videos and their comments: 55% positive, 3% mixed and 42% negative. 3 said their own unit broke. Most points below come from only one to five owners, so treat them as anecdotes rather than trends. The themes below come from an earlier reading of three of these videos.",
     "praises": [
       {
         "text": "Five owners, including first-time buyers and people upgrading, say they are satisfied. One says it beats their previous air fryer.",
@@ -259,11 +277,12 @@
     },
     {
       "topic": "Cooking consistency and speed",
-      "text": "TechRadar and Homes & Gardens praise even, crisp results. Reviewed got undercooked fries when the basket was crowded and soggy chicken from the bundled recipe. Homes & Gardens also found it slower on average than the Ninja models it tested.",
+      "text": "TechRadar and Homes & Gardens praise even, crisp results. Reviewed got undercooked fries when the basket was crowded and soggy chicken from the bundled recipe. Homes & Gardens also found it slower on average than the Ninja models it tested. TechGearLab got crisp tots but dry chicken and uneven onion rings.",
       "sources": [
         "e1",
         "e3",
-        "e2"
+        "e2",
+        "e6"
       ]
     },
     {
@@ -378,10 +397,10 @@
       "url": "https://www.reviewed.com/cooking/content/instant-vortex-plus-air-fryers-review",
       "checked": "2026-12-25",
       "score": {
-        "value": 8,
+        "value": 7,
         "scale": 10,
         "basis": "editor",
-        "label": "Editor reading of the review: Recommends"
+        "label": "Editor reading of the review: Recommends with reservations"
       },
       "author": "Monica Petrucci",
       "published": "2022-09-29",
@@ -438,6 +457,22 @@
       "quote": "for households of four to six, you really can't go wrong"
     },
     {
+      "id": "e6",
+      "type": "expert",
+      "outlet": "TechGearLab",
+      "title": "Instant Vortex Plus Clear Cook Review",
+      "url": "https://www.techgearlab.com/reviews/kitchen/air-fryer/instant-vortex-plus-clear-cook",
+      "checked": "2026-12-30",
+      "score": {
+        "value": 75,
+        "scale": 100,
+        "basis": "published",
+        "label": "Published score: 75/100"
+      },
+      "author": "Lesley Robinson",
+      "published": "2023-03-23"
+    },
+    {
       "id": "s1",
       "type": "spec",
       "outlet": "Instant Pot",
@@ -465,7 +500,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Empowered Cooks",
-      "title": "NEW Instant Vortex vs DREO AIR FRYER - Full Review → Watch THIS Before You Buy Your Next Air Fryer! (17 owner comments)",
+      "title": "NEW Instant Vortex vs DREO AIR FRYER - Full Review → Watch THIS Before You Buy Your Next Air Fryer! (10 owner comments)",
       "url": "https://www.youtube.com/watch?v=zns23yaQ9hE",
       "checked": "2026-12-25",
       "published": "2022-03-19"
@@ -474,7 +509,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: bestkitchenreviews",
-      "title": "Instant Vortex Plus Air Fryer Review (8 owner comments)",
+      "title": "Instant Vortex Plus Air Fryer Review (9 owner comments)",
       "url": "https://www.youtube.com/watch?v=q1jYXL0M7Vw",
       "checked": "2026-12-25",
       "published": "2024-03-14"
@@ -487,6 +522,33 @@
       "url": "https://www.youtube.com/watch?v=wg64DQnk3yw",
       "checked": "2026-12-25",
       "published": "2026-05-05"
+    },
+    {
+      "id": "o4",
+      "type": "owner",
+      "outlet": "YouTube: Just A Dad Approved",
+      "title": "Instant Pot Vortex Plus 6qt Air Fryer Comparison with Window OLD vs NEW Style (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=_xTjg2aeW2A",
+      "checked": "2026-12-30",
+      "published": "2022-10-04"
+    },
+    {
+      "id": "o5",
+      "type": "owner",
+      "outlet": "YouTube: Lucid Product Reviews",
+      "title": "Instant Vortex Plus 6 Quart Air Fryer - The Must-Watch Review and Demo (4 owner comments)",
+      "url": "https://www.youtube.com/watch?v=W3agXRlypYg",
+      "checked": "2026-12-30",
+      "published": "2023-07-21"
+    },
+    {
+      "id": "o6",
+      "type": "owner",
+      "outlet": "YouTube: Blue Collar Cook",
+      "title": "Instant Vortex Plus Air Fryer Review and Tips (1 owner comment)",
+      "url": "https://www.youtube.com/watch?v=PRxa32uaifQ",
+      "checked": "2026-12-30",
+      "published": "2024-06-15"
     }
   ],
   "imageCredit": "Image: Instant"

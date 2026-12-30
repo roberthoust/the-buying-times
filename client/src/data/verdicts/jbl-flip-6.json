@@ -12,7 +12,7 @@
     "asin": "B09GJVTRNZ"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Most expert reviewers recommend the Flip 6 as a tough, waterproof speaker with balanced sound for its size. Battery life and loudness results vary widely, and it has no mic, aux input or phone charging.",
     "bestFor": [
@@ -140,10 +140,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 23,
+    "opinionsCount": 30,
     "positiveShare": 70,
-    "reliabilityDeductions": 3,
-    "summary": "Owner data is thin. It comes from 23 comments on five YouTube videos, and about 70% are positive. Most points come from only one to three owners, so treat them as anecdotes.",
+    "mixedShare": 0,
+    "failures": {
+      "broke": 2,
+      "wore": 0
+    },
+    "reliabilityDeductions": 2.7,
+    "summary": "We counted 30 owner opinions from 5 YouTube videos and their comments: 70% positive and 30% negative. 2 said their own unit broke. Most points come from only one to three owners, so treat them as anecdotes. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Seven owners praise the sound, calling it balanced, loud or pleasant for long sessions. One preferred its balance over the Charge 5.",
@@ -521,7 +526,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Techder Audios",
-      "title": "JBL Flip 6 VS JBL Charge 5 - One Year Later ! (2 owner comments)",
+      "title": "JBL Flip 6 VS JBL Charge 5 - One Year Later ! (1 owner comment)",
       "url": "https://www.youtube.com/watch?v=8Sig6e4J8VA",
       "checked": "2026-12-16",
       "published": "2022-11-04"
@@ -548,7 +553,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: New Stuff TV",
-      "title": "JBL Charge 5 vs TWO JBL Flip 6 (12 owner comments)",
+      "title": "JBL Charge 5 vs TWO JBL Flip 6 (15 owner comments)",
       "url": "https://www.youtube.com/watch?v=bzsxzJS6gxw",
       "checked": "2026-12-16",
       "published": "2023-06-06"
@@ -557,7 +562,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: True Techy",
-      "title": "JBL Flip 6 Review | Small Speaker with a BIG Problem? (2 owner comments)",
+      "title": "JBL Flip 6 Review | Small Speaker with a BIG Problem? (7 owner comments)",
       "url": "https://www.youtube.com/watch?v=jTt2ZSvLpYs",
       "checked": "2026-12-16",
       "published": "2024-09-15"

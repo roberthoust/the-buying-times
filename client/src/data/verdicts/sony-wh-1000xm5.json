@@ -12,9 +12,9 @@
     "asin": "B09XS7JWHH"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": {
-    "summary": "Experts still rate the XM5 highly for noise cancelling, calls and ease of use. Some now prefer rivals for sound and battery life. Owners are more split: 43% of 143 owner opinions are positive, with repeated reports of comfort problems and hinge breaks.",
+    "summary": "Experts still rate the XM5 highly for noise cancelling, calls and ease of use. Some now prefer rivals for sound and battery life. Owners are more split: 43% of 169 owner opinions are positive, with repeated reports of comfort problems and hinge breaks.",
     "bestFor": [
       {
         "text": "Commuters and flyers who want strong noise cancelling with little effort.",
@@ -181,10 +181,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 143,
+    "opinionsCount": 169,
     "positiveShare": 43,
-    "reliabilityDeductions": 3,
-    "summary": "Owner feedback is plentiful: 143 opinions across six long-term YouTube videos and their comments. Only 43% are positive. Owners agree most on the noise cancelling. They split sharply on comfort and sound. The most repeated long-term problem is the earcup hinge breaking.",
+    "mixedShare": 12,
+    "failures": {
+      "broke": 17,
+      "wore": 2
+    },
+    "reliabilityDeductions": 4.3,
+    "summary": "We counted 169 owner opinions from 6 YouTube videos and their comments: 43% positive, 12% mixed and 45% negative. 17 said their own unit broke. Owners agree most on the noise cancelling. They split sharply on comfort and sound. The most repeated long-term problem is the earcup hinge breaking. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Noise cancelling is the most praised feature (16 owners). Several owners who came from the XM4 say the XM5 is quieter with no background hiss.",
@@ -679,7 +684,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Mark Ellis Reviews",
-      "title": "Sony WH-1000XM5 headphones - 3 months later | Mark Ellis Reviews (Owner video and 21 owner comments)",
+      "title": "Sony WH-1000XM5 headphones - 3 months later | Mark Ellis Reviews (Owner video and 50 owner comments)",
       "url": "https://www.youtube.com/watch?v=UZhn-Q5OhJw",
       "checked": "2026-12-16",
       "published": "2022-08-12"
@@ -688,7 +693,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Mike O'Brien",
-      "title": "Sony WH-1000XM5  (Problems & Best Features after 1 Month Daily Use) (Owner video and 33 owner comments)",
+      "title": "Sony WH-1000XM5  (Problems & Best Features after 1 Month Daily Use) (Owner video and 50 owner comments)",
       "url": "https://www.youtube.com/watch?v=9a-3r2llDjI",
       "checked": "2026-12-16",
       "published": "2022-06-24"
@@ -697,7 +702,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: 6 Months Later",
-      "title": "Sony WH-1000XM5 Headphones Review - 6 Months Later (Owner video and 35 owner comments)",
+      "title": "Sony WH-1000XM5 Headphones Review - 6 Months Later (Owner video and 26 owner comments)",
       "url": "https://www.youtube.com/watch?v=dEHYA-jACoU",
       "checked": "2026-12-16",
       "published": "2022-11-21"
@@ -706,7 +711,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: SoundGuys",
-      "title": "Sony WH-1000XM5 Two-Years Later Review: Still Worth BUYING? (Owner video and 23 owner comments)",
+      "title": "Sony WH-1000XM5 Two-Years Later Review: Still Worth BUYING? (Owner video and 19 owner comments)",
       "url": "https://www.youtube.com/watch?v=vMi6olkSj7g",
       "checked": "2026-12-16",
       "published": "2024-07-13"
@@ -715,7 +720,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: SoundGuys",
-      "title": "Sony WH-1000XM5 - 3 Years Later Review (16 owner comments)",
+      "title": "Sony WH-1000XM5 - 3 Years Later Review (14 owner comments)",
       "url": "https://www.youtube.com/watch?v=vRc_6PgmM8M",
       "checked": "2026-12-16",
       "published": "2025-12-23"
@@ -724,7 +729,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: Steven Foster",
-      "title": "Sony WH-1000XM5 Review | 18 Months On | Long Term Review (11 owner comments)",
+      "title": "Sony WH-1000XM5 Review | 18 Months On | Long Term Review (6 owner comments)",
       "url": "https://www.youtube.com/watch?v=YSLaWs5FzuU",
       "checked": "2026-12-16",
       "published": "2023-12-28"

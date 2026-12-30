@@ -12,13 +12,19 @@
     "asin": "B01NBKTPTS"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "versionNote": {
-    "text": "This verdict covers two versions of the Duo Plus. Only the Tom's Guide review is about the current WhisperQuiet model. TechGearLab and TechRadar reviewed the earlier version in 2021, and about 40 of the 72 owner opinions come from 2021 videos about it. The score counts both versions together.",
-    "sources": ["e1", "e2", "e3", "o1", "o3"]
+    "text": "This verdict covers two versions of the Duo Plus. Only the Tom's Guide review is about the current WhisperQuiet model. TechGearLab and TechRadar reviewed the earlier version in 2021, and 51 of the 82 owner opinions come from 2021 videos about it. The score counts both versions together.",
+    "sources": [
+      "e1",
+      "e2",
+      "e3",
+      "o1",
+      "o3"
+    ]
   },
   "verdict": {
-    "summary": "All three expert reviews recommend the Duo Plus as a versatile, fairly easy multi-cooker with a quieter steam release. Rice results are mixed, and owner comments are split, with many reports of units stuck on 'Preheating'.",
+    "summary": "All three expert reviews recommend the Duo Plus as a versatile, fairly easy multi-cooker with a quieter steam release. Rice results are mixed, and only 32% of 82 owner opinions are positive, with many reports of units stuck on 'Preheating'.",
     "bestFor": [
       {
         "text": "People who want one appliance for pressure cooking, slow cooking, sauté, rice, yogurt, sous vide and more.",
@@ -140,10 +146,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 72,
-    "positiveShare": 47,
-    "reliabilityDeductions": 1,
-    "summary": "This is based on 72 owner opinions from YouTube comments, and about 47% are positive. Nearly all come from two videos (o1 and o2). The other three videos add only 1 to 4 comments each. Feeling is mixed. Many like the versatility and new lid, but the biggest single theme is units that will not reach pressure.",
+    "opinionsCount": 82,
+    "positiveShare": 32,
+    "mixedShare": 4,
+    "failures": {
+      "broke": 0,
+      "wore": 0
+    },
+    "reliabilityDeductions": 0,
+    "summary": "We counted 82 owner opinions from 4 YouTube videos and their comments: 32% positive, 4% mixed and 64% negative. Nearly all come from two videos. Many like the versatility and new lid, but the biggest single theme is units that will not reach pressure. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Five owners report good first cooks, including brown rice, chicken with vegetables, hard-boiled eggs and a whole chicken.",
@@ -441,7 +452,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Pressure Luck Cooking",
-      "title": "Review: How To Use Your UPGRADED Instant Pot Duo Plus (39 owner comments)",
+      "title": "Review: How To Use Your UPGRADED Instant Pot Duo Plus (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=yTGpN1_N6b0",
       "checked": "2026-12-16",
       "published": "2021-04-11"
@@ -450,7 +461,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Pressure Cooking Today | Instant Pot Recipes",
-      "title": "How To Use The Whisper Quiet Instant Pot Duo Plus | Review and Demo (27 owner comments)",
+      "title": "How To Use The Whisper Quiet Instant Pot Duo Plus | Review and Demo (28 owner comments)",
       "url": "https://www.youtube.com/watch?v=7w_KHNs8IUM",
       "checked": "2026-12-16",
       "published": "2022-11-13"
@@ -468,7 +479,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Cooking and Calm",
-      "title": "Is the Instant Pot Duo Plus Whisper Quiet a good fit for you? (4 owner comments)",
+      "title": "Is the Instant Pot Duo Plus Whisper Quiet a good fit for you? (3 owner comments)",
       "url": "https://www.youtube.com/watch?v=lUD9yHYkuxQ",
       "checked": "2026-12-16",
       "published": "2025-09-19"
@@ -477,7 +488,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: Home Kitchen Outdoor Products Arena",
-      "title": "Instant Pot Duo Plus 6 Qt Review – 9-in-1 Cooker That Can Do Almost Everything! #pot (1 owner comment)",
+      "title": "Instant Pot Duo Plus 6 Qt Review – 9-in-1 Cooker That Can Do Almost Everything! #pot",
       "url": "https://www.youtube.com/watch?v=F4oLucdDClc",
       "checked": "2026-12-16",
       "published": "2026-09-21"

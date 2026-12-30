@@ -12,7 +12,7 @@
     "asin": "B0DDDD8WD6"
   },
   "published": "2026-12-17",
-  "updated": "2026-12-17",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Most expert reviewers recommend the Ninja Crispi for small households that want to cook, serve and store food in the same easy-clean glass dish. It has no temperature setting, the glass gets very hot, and capacity is small, so one expert does not recommend it.",
     "bestFor": [
@@ -163,10 +163,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 61,
-    "positiveShare": 64,
-    "reliabilityDeductions": 1,
-    "summary": "Owner feedback comes only from four YouTube videos and their comments, about 61 opinions in total. About 64% are positive. Owners mostly like the small footprint, easy cleaning and the glass dishes. The main complaints are the lack of temperature control and portability that falls short. Reports of long-term problems are few and come from one or two owners each.",
+    "opinionsCount": 90,
+    "positiveShare": 73,
+    "mixedShare": 3,
+    "failures": {
+      "broke": 5,
+      "wore": 0
+    },
+    "reliabilityDeductions": 2.2,
+    "summary": "We counted 90 owner opinions from 4 YouTube videos and their comments: 73% positive, 3% mixed and 24% negative. 5 said their own unit broke. Owners mostly like the small footprint, easy cleaning and the glass dishes. The main complaints are the lack of temperature control and portability that falls short. Reports of long-term problems are few and come from one or two owners each. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "9 owners across all four videos say the compact footprint saves counter space. Some store it in a cabinet or under the counter.",
@@ -581,7 +586,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Kitchen Gadgets Zone",
-      "title": "Ninja Crispi Review After 6 Months: Small But Mighty Glass Air Fryer? (Owner video and 5 owner comments)",
+      "title": "Ninja Crispi Review After 6 Months: Small But Mighty Glass Air Fryer? (Owner video and 11 owner comments)",
       "url": "https://www.youtube.com/watch?v=eOPTAuxG5JA",
       "checked": "2026-12-17",
       "published": "2025-10-15"
@@ -590,7 +595,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Freakin' Reviews",
-      "title": "Ninja Crispi Review: A Portable Glass Air Fryer? (20 owner comments)",
+      "title": "Ninja Crispi Review: A Portable Glass Air Fryer? (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=Huabddlgr_0",
       "checked": "2026-12-17",
       "published": "2024-10-13"
@@ -599,7 +604,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Barry Lewis",
-      "title": "I Tried the £150 Ninja Crispi Air Fryer - Is It Worth It? (20 owner comments)",
+      "title": "I Tried the £150 Ninja Crispi Air Fryer - Is It Worth It? (18 owner comments)",
       "url": "https://www.youtube.com/watch?v=E_-a4MDvtPI",
       "checked": "2026-12-17",
       "published": "2026-03-19"
@@ -608,7 +613,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Bob Diff",
-      "title": "Ninja Crispi Portable Air Fryer Review - Is it worth the hype? (15 owner comments)",
+      "title": "Ninja Crispi Portable Air Fryer Review - Is it worth the hype? (10 owner comments)",
       "url": "https://www.youtube.com/watch?v=9rRsCKzmGws",
       "checked": "2026-12-17",
       "published": "2024-12-30"

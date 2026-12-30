@@ -12,7 +12,7 @@
     "asin": "B0FLG6D6Z3"
   },
   "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Reviewers agree the Crispi Pro cooks quickly and well in nonstick-free glass bowls, but most flag the price. Owners like the glass, yet the most common owner complaint is that the bowl is awkward to seat in the base.",
     "bestFor": [
@@ -140,10 +140,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 39,
-    "positiveShare": 44,
-    "reliabilityDeductions": 1,
-    "summary": "Owner data is limited: 39 opinions, mostly YouTube comments under four videos plus one owner video, with about 44% positive. Owners like the glass bowls and the cooking results. The most common complaint is difficulty seating the bowl.",
+    "opinionsCount": 45,
+    "positiveShare": 36,
+    "mixedShare": 11,
+    "failures": {
+      "broke": 2,
+      "wore": 1
+    },
+    "reliabilityDeductions": 2.2,
+    "summary": "We counted 45 owner opinions from 4 YouTube videos and their comments: 36% positive, 11% mixed and 53% negative. 2 said their own unit broke. Owners like the glass bowls and the cooking results. The most common complaint is difficulty seating the bowl. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "About five owners value the glass bowls for avoiding PTFE/PFAS coatings. Some say it was their main reason to buy, including one with pet birds.",
@@ -459,7 +464,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Joe's Phenomenal",
-      "title": "Is Ninja Crispi Pro Air Fryer WORTH The UPGRADE From Last Year's Model? (Owner video and 15 owner comments)",
+      "title": "Is Ninja Crispi Pro Air Fryer WORTH The UPGRADE From Last Year's Model? (Owner video and 16 owner comments)",
       "url": "https://www.youtube.com/watch?v=uZDVAwRgUD4",
       "checked": "2026-12-25",
       "published": "2025-11-18"
@@ -468,7 +473,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Logan Nathanson",
-      "title": "Watch This BEFORE You Buy The Ninja Crispi Pro! (12 owner comments)",
+      "title": "Watch This BEFORE You Buy The Ninja Crispi Pro! (14 owner comments)",
       "url": "https://www.youtube.com/watch?v=ft58zIRYC8c",
       "checked": "2026-12-25",
       "published": "2025-11-02"
@@ -477,7 +482,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Meem Reviews & Tips",
-      "title": "Ninja Crispi Pro Review: Cooks Well… But There’s a Catch (10 owner comments)",
+      "title": "Ninja Crispi Pro Review: Cooks Well… But There’s a Catch (12 owner comments)",
       "url": "https://www.youtube.com/watch?v=khPVTrNBYpg",
       "checked": "2026-12-25",
       "published": "2026-04-02"
@@ -486,7 +491,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Sprint Kitchen",
-      "title": "Ninja Crispi Pro Review: I Might Return It (1 owner comments)",
+      "title": "Ninja Crispi Pro Review: I Might Return It (2 owner comments)",
       "url": "https://www.youtube.com/watch?v=NmypCqDpe0s",
       "checked": "2026-12-25",
       "published": "2026-11-07"

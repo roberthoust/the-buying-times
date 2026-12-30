@@ -12,7 +12,7 @@
     "asin": "B00HVLUR86"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "The ATH-M50x is a well-built, foldable wired headphone with an engaging sound that suits recording and casual listening. Weak isolation, small earcups and peeling pads are the main trade-offs, and reviewers split on how neutral it really is.",
     "bestFor": [
@@ -116,10 +116,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 77,
-    "positiveShare": 48,
-    "reliabilityDeductions": 3,
-    "summary": "Owner input comes from 77 opinions gathered from YouTube owner videos and comment sections, and only about half (48%) are positive. Owners largely like the sound and long life. The most common complaints are small earcups, clamping force and pads that peel over time.",
+    "opinionsCount": 92,
+    "positiveShare": 49,
+    "mixedShare": 14,
+    "failures": {
+      "broke": 6,
+      "wore": 9
+    },
+    "reliabilityDeductions": 4.6,
+    "summary": "We counted 92 owner opinions from 4 YouTube videos and their comments: 49% positive, 14% mixed and 37% negative. 6 said their own unit broke. Owners largely like the sound and long life. The most common complaints are small earcups, clamping force and pads that peel over time. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "About 10 owners like the sound, calling it fun, punchy, warm or clear. Some prefer it to pricier rivals.",
@@ -447,7 +452,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: ReadySitGeek",
-      "title": "6 Month Review: Audio-Technica ATH-M50xBT2 - SIMPLY ICONIC (Owner video)",
+      "title": "6 Month Review: Audio-Technica ATH-M50xBT2 - SIMPLY ICONIC",
       "url": "https://www.youtube.com/watch?v=6moGxlHBkzo",
       "checked": "2026-12-16",
       "published": "2023-05-13"
@@ -456,7 +461,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Audio University",
-      "title": "Audio-Technica ATH-M50x vs Beyerdynamic DT 770 Pro | Why I Decided To Switch... (27 owner comments)",
+      "title": "Audio-Technica ATH-M50x vs Beyerdynamic DT 770 Pro | Why I Decided To Switch... (44 owner comments)",
       "url": "https://www.youtube.com/watch?v=hoAluLeJ6qM",
       "checked": "2026-12-16",
       "published": "2021-12-09"
@@ -465,7 +470,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Edward Smith",
-      "title": "Audio-Technica ATH-M50X VS Beyerdynamic DT770 Pro (Headphone Comparison) 2021 (16 owner comments)",
+      "title": "Audio-Technica ATH-M50X VS Beyerdynamic DT770 Pro (Headphone Comparison) 2021 (22 owner comments)",
       "url": "https://www.youtube.com/watch?v=Rj4v-eDli0I",
       "checked": "2026-12-16",
       "published": "2021-06-07"
@@ -474,7 +479,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: Austin Davis",
-      "title": "Audio-Technica ATH-M50X: Still the Best Budget Headphones? (32 owner comments)",
+      "title": "Audio-Technica ATH-M50X: Still the Best Budget Headphones? (25 owner comments)",
       "url": "https://www.youtube.com/watch?v=PvkGHtUlOXg",
       "checked": "2026-12-16",
       "published": "2024-05-23"

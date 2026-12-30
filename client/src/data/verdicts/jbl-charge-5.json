@@ -12,7 +12,7 @@
     "asin": "B08X4YMTPM"
   },
   "published": "2026-12-15",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Experts broadly recommend the JBL Charge 5 for full, loud sound, IP67 toughness and about 20 hours of battery. It has no aux input or microphone, takes about 4 hours to charge, and may distort near maximum volume.",
     "bestFor": [
@@ -176,10 +176,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 106,
-    "positiveShare": 75,
-    "reliabilityDeductions": 3,
-    "summary": "The owner picture comes from 106 opinions in YouTube videos and comments, and about 75% are positive. Sound quality is the clear favorite, with about 15 owners praising it. Battery reports are mixed: about 10 owners praise it, while about 7 report much shorter runtimes. A small number report hardware problems over time.",
+    "opinionsCount": 114,
+    "positiveShare": 63,
+    "mixedShare": 5,
+    "failures": {
+      "broke": 5,
+      "wore": 5
+    },
+    "reliabilityDeductions": 2.6,
+    "summary": "We counted 114 owner opinions from 6 YouTube videos and their comments: 63% positive, 5% mixed and 32% negative. 5 said their own unit broke. Sound quality is the clear favorite, with about 15 owners praising it. Battery reports are mixed: about 10 owners praise it, while about 7 report much shorter runtimes. A small number report hardware problems over time. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Sound quality is the most common praise, from about 15 owners. They describe clear, well-separated audio that impresses for the size.",
@@ -611,7 +616,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: SoundGuys",
-      "title": "JBL Charge 6 review: Four years later… What’s new? (Owner video and 14 owner comments)",
+      "title": "JBL Charge 6 review: Four years later… What’s new? (16 owner comments)",
       "url": "https://www.youtube.com/watch?v=JcZNRTgPnnU",
       "checked": "2026-12-16",
       "published": "2025-03-10"
@@ -620,7 +625,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: Purecast 9",
-      "title": "JBL CHARGE 5: AFTER 1 YEAR OF USE! (Owner video and 15 owner comments)",
+      "title": "JBL CHARGE 5: AFTER 1 YEAR OF USE! (Owner video and 5 owner comments)",
       "url": "https://www.youtube.com/watch?v=D6Zm5iezESY",
       "checked": "2026-12-16",
       "published": "2022-12-04"
@@ -638,7 +643,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: I Am Sandeep",
-      "title": "JBL Charge 5 Review After 1 Year of Hard Use! 🔥 (Owner video and 1 owner comment)",
+      "title": "JBL Charge 5 Review After 1 Year of Hard Use! 🔥 (Owner video)",
       "url": "https://www.youtube.com/watch?v=AfqViq5Tdfc",
       "checked": "2026-12-16",
       "published": "2026-10-04"
@@ -647,7 +652,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: The Product Lab",
-      "title": "JBL Charge 5 Review | Watch Before You Buy (25 owner comments)",
+      "title": "JBL Charge 5 Review | Watch Before You Buy (33 owner comments)",
       "url": "https://www.youtube.com/watch?v=o4Ka3W3wKBo",
       "checked": "2026-12-16",
       "published": "2022-02-25"
@@ -656,7 +661,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: New Stuff TV",
-      "title": "JBL Charge 5: JBL's BEST Portable Speaker (40 owner comments)",
+      "title": "JBL Charge 5: JBL's BEST Portable Speaker (50 owner comments)",
       "url": "https://www.youtube.com/watch?v=-t2Q3HBb19U",
       "checked": "2026-12-16",
       "published": "2023-03-31"

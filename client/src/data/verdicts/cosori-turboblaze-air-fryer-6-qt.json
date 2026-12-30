@@ -12,7 +12,7 @@
     "asin": "B0C33CHG99"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Two of three expert reviews strongly recommend the TurboBlaze for fast, crisp cooking and easy cleanup. TechRadar found results inconsistent, especially with fries. Most YouTube commenters who own it are positive, citing quiet running, speed and versatility.",
     "bestFor": [
@@ -132,10 +132,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 94,
-    "positiveShare": 79,
-    "reliabilityDeductions": 1,
-    "summary": "Owner input comes from 94 opinions in comments on five YouTube videos, and about 79% are positive. These are self-selected comments, not a survey. Most praise centers on cooking results, quiet running, speed and versatility. Complaints are scattered and usually come from a handful of people each.",
+    "opinionsCount": 78,
+    "positiveShare": 88,
+    "mixedShare": 3,
+    "failures": {
+      "broke": 2,
+      "wore": 1
+    },
+    "reliabilityDeductions": 1.3,
+    "summary": "We counted 78 owner opinions from 5 YouTube videos and their comments: 88% positive, 3% mixed and 9% negative. 2 said their own unit broke. These are self-selected comments, not a survey. Most praise centers on cooking results, quiet running, speed and versatility. Complaints are scattered and usually come from a handful of people each. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "About 12 owner comments describe strong results across many foods, including steak, chicken, salmon, pizza and eggs, often crisp outside and juicy inside.",
@@ -498,7 +503,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: Empowered Cooks",
-      "title": "Cosori TurboBlaze Air Fryer Review - My New Favorite Air Fryer??? (16 owner comments)",
+      "title": "Cosori TurboBlaze Air Fryer Review - My New Favorite Air Fryer??? (29 owner comments)",
       "url": "https://www.youtube.com/watch?v=YRCO_fWvGpM",
       "checked": "2026-12-16",
       "published": "2023-12-09"
@@ -507,7 +512,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: NOOB'S KITCHEN",
-      "title": "Is the Cosori TurboBlaze the BEST Air Fryer of 2025? Full Test! 🔥 (18 owner comments)",
+      "title": "Is the Cosori TurboBlaze the BEST Air Fryer of 2025? Full Test! 🔥 (12 owner comments)",
       "url": "https://www.youtube.com/watch?v=kh6PI4IwJ9w",
       "checked": "2026-12-16",
       "published": "2025-06-30"
@@ -516,7 +521,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: Sprint Kitchen",
-      "title": "Cosori Air Fryer Review: Insane Deal or Total Junk? (Turboblaze) (38 owner comments)",
+      "title": "Cosori Air Fryer Review: Insane Deal or Total Junk? (Turboblaze) (18 owner comments)",
       "url": "https://www.youtube.com/watch?v=rJdF3tv44uM",
       "checked": "2026-12-16",
       "published": "2025-10-26"
@@ -525,7 +530,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: NOOB'S KITCHEN",
-      "title": "$90 vs $250 Cosori Air Fryer. The Results Surprised Me (10 owner comments)",
+      "title": "$90 vs $250 Cosori Air Fryer. The Results Surprised Me (9 owner comments)",
       "url": "https://www.youtube.com/watch?v=X1YxnUpGtmg",
       "checked": "2026-12-16",
       "published": "2026-04-07"
@@ -534,7 +539,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: I Want To Cook",
-      "title": "The COSORI TurboBlaze Air Fryer Does What Others Don't (12 owner comments)",
+      "title": "The COSORI TurboBlaze Air Fryer Does What Others Don't (10 owner comments)",
       "url": "https://www.youtube.com/watch?v=vcpn4oGKIdM",
       "checked": "2026-12-16",
       "published": "2025-07-02"

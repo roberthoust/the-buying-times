@@ -3,11 +3,11 @@
   "a": "dyson-v15-detect-cordless-vacuum",
   "b": "dyson-gen5detect",
   "headline": "Dyson V15 Detect vs Dyson Gen5detect: Which Dyson Cordless Vacuum Should You Buy?",
-  "summary": "Experts say the Gen5detect has stronger suction, longer low-power runtime and a power button you don't have to hold down. The V15 Detect has far more owner feedback, and that feedback is noticeably happier. Pick the Gen5detect for performance and comfort, or the V15 Detect for a better-documented track record.",
+  "summary": "Experts say the Gen5detect has stronger suction, longer low-power runtime and a power button you don't have to hold down. The V15 Detect has far more owner feedback, though owners are about equally happy with both. Pick the Gen5detect for performance and comfort, or the V15 Detect if you want more owners to judge by.",
   "winner": "depends",
   "chooseA": [
     {
-      "text": "Owner sentiment is stronger. 58% of 129 owner opinions are positive, and 5 long-term owners report years of trouble-free use.",
+      "text": "You want more owner evidence. It has 179 owner opinions against 22, and 5 long-term owners report years of trouble-free use.",
       "sources": [
         "a:o1",
         "a:o2",
@@ -126,8 +126,8 @@
     },
     {
       "heading": "Owner reports and reliability",
-      "winner": "a",
-      "text": "The V15 Detect has 129 owner opinions and 58% are positive. The Gen5detect has only 20 and about 35% are positive, with complaints about customer service, slow parts and early faults. One Gen5detect owner says the unit was replaced twice and repaired at least three times. The V15 Detect is not spotless either: owners report loose bin seals, worn head wheels and early failures.",
+      "winner": "tie",
+      "text": "The V15 Detect has 179 owner opinions and 56% are positive. The Gen5detect has only 22 and 55% are positive, with complaints about customer service, slow parts and early faults. One Gen5detect owner says the unit was replaced twice and repaired at least three times. The V15 Detect is not spotless either: owners report loose bin seals, worn head wheels and early failures, and 23 of the 179 say their own unit broke.",
       "sources": [
         "a:o1",
         "a:o2",
@@ -154,7 +154,7 @@
       ]
     }
   ],
-  "bottomLine": "On expert test results, the Gen5detect is the stronger and more comfortable vacuum. The V15 Detect has a much larger and happier owner base, so pick it if a proven track record matters more than the last bit of suction.</br>",
+  "bottomLine": "On expert test results, the Gen5detect is the stronger and more comfortable vacuum. The V15 Detect has far more owner feedback to go on, so pick it if that matters more to you than the last bit of suction.",
   "published": "2026-12-17",
-  "updated": "2026-12-17"
+  "updated": "2026-12-30"
 }

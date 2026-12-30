@@ -12,7 +12,7 @@
     "asin": "B0FQFB8FMG"
   },
   "published": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-30",
   "verdict": {
     "summary": "Experts broadly rate the AirPods Pro 3 as top-tier earbuds for iPhone users, with stronger noise cancelling, better sound and a surprisingly accurate heart rate sensor. Owners are more mixed: many love the ANC and battery, but a sizable group struggles with the new tips and fit, and some report ANC weakening over time.",
     "bestFor": [
@@ -150,10 +150,15 @@
     ]
   },
   "owners": {
-    "opinionsCount": 200,
-    "positiveShare": 57,
-    "reliabilityDeductions": 3,
-    "summary": "Owner data is fairly broad: about 200 owner opinions from six long-term YouTube videos and their comments, with roughly 57% positive. Noise cancelling, battery life and sound get the most praise. The biggest complaints are tip pressure and poor fit for some ears, a faster-draining case, and, over time, reports of ANC weakening.",
+    "opinionsCount": 188,
+    "positiveShare": 52,
+    "mixedShare": 18,
+    "failures": {
+      "broke": 10,
+      "wore": 2
+    },
+    "reliabilityDeductions": 2.3,
+    "summary": "We counted 188 owner opinions from 6 YouTube videos and their comments: 52% positive, 18% mixed and 30% negative. 10 said their own unit broke. Noise cancelling, battery life and sound get the most praise. The biggest complaints are tip pressure and poor fit for some ears, a faster-draining case, and, over time, reports of ANC weakening. The themes below come from an earlier reading of the same videos.",
     "praises": [
       {
         "text": "Noise cancelling is the most praised feature, mentioned by about 22 owners. Many call it a clear step up from earlier AirPods, and some say it replaced their over-ear headphones.",
@@ -579,7 +584,7 @@
       "id": "o1",
       "type": "owner",
       "outlet": "YouTube: zollotech",
-      "title": "AirPods Pro 3 Over 5 Months Later - What I Noticed! (Owner video and 67 owner comments)",
+      "title": "AirPods Pro 3 Over 5 Months Later - What I Noticed! (Owner video and 50 owner comments)",
       "url": "https://www.youtube.com/watch?v=V4UUaXLm700",
       "checked": "2026-12-16",
       "published": "2026-02-20"
@@ -588,7 +593,7 @@
       "id": "o2",
       "type": "owner",
       "outlet": "YouTube: 6 Months Later",
-      "title": "AirPods Pro 3 Review - 6 Months Later (Owner video and 52 owner comments)",
+      "title": "AirPods Pro 3 Review - 6 Months Later (Owner video and 50 owner comments)",
       "url": "https://www.youtube.com/watch?v=JeIKquUHjs0",
       "checked": "2026-12-16",
       "published": "2026-04-11"
@@ -597,7 +602,7 @@
       "id": "o3",
       "type": "owner",
       "outlet": "YouTube: 9to5Mac",
-      "title": "AirPods Pro 3 vs Pro 2 One Year Later… It’s Not Even Close (Owner video and 26 owner comments)",
+      "title": "AirPods Pro 3 vs Pro 2 One Year Later… It’s Not Even Close (Owner video and 33 owner comments)",
       "url": "https://www.youtube.com/watch?v=DEXgPom3wXQ",
       "checked": "2026-12-16",
       "published": "2026-10-06"
@@ -606,7 +611,7 @@
       "id": "o4",
       "type": "owner",
       "outlet": "YouTube: Jon Adams ",
-      "title": "I Regretted Buying The AirPods Pro 3… Until THIS Happened (Owner video and 16 owner comments)",
+      "title": "I Regretted Buying The AirPods Pro 3… Until THIS Happened (Owner video and 17 owner comments)",
       "url": "https://www.youtube.com/watch?v=p9QAlakkoRQ",
       "checked": "2026-12-16",
       "published": "2026-01-05"
@@ -615,7 +620,7 @@
       "id": "o5",
       "type": "owner",
       "outlet": "YouTube: AppleInsider",
-      "title": "AirPods Pro 3 6-Months Later! Honest Long-Term Review! (31 owner comments)",
+      "title": "AirPods Pro 3 6-Months Later! Honest Long-Term Review! (28 owner comments)",
       "url": "https://www.youtube.com/watch?v=5uFCY-14j94",
       "checked": "2026-12-16",
       "published": "2026-02-19"
@@ -624,7 +629,7 @@
       "id": "o6",
       "type": "owner",
       "outlet": "YouTube: Arthur Winer",
-      "title": "AirPods Pro 3 — The Untold Truth After 1 Year of Use (Long-term Review) (4 owner comments)",
+      "title": "AirPods Pro 3 — The Untold Truth After 1 Year of Use (Long-term Review) (6 owner comments)",
       "url": "https://www.youtube.com/watch?v=Im5kzH8tfpI",
       "checked": "2026-12-16",
       "published": "2026-08-28"

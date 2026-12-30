@@ -53,7 +53,7 @@ test('problems: one call, no web searches, the writer sees only this verdict, an
   assert.deepEqual(draft.issues, []);
   assert.ok(draft.cost.totalUsd > 0 && draft.cost.totalUsd < 0.3, `about $0.10, got ${draft.cost.totalUsd}`);
   const brief = problemsBrief(xm6);
-  assert.equal(brief.ownerOpinions, 118);
+  assert.equal(brief.ownerOpinions, xm6.owners.opinionsCount);
   assert.match(client.calls[0].messages[0].content, /"o1/);
 });
 
