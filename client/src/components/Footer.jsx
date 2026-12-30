@@ -30,7 +30,8 @@ export default function Footer() {
       </div>
       <div className={styles.inner}>
         <p className={styles.small}>{AFFILIATE_DISCLOSURE}</p>
-        <p className={styles.small}>&copy; {new Date().getFullYear()} Buying Verdict</p>
+        {/* The year in the prerendered page can be last year's. */}
+        <p className={styles.small} suppressHydrationWarning>&copy; {new Date().getFullYear()} Buying Verdict</p>
       </div>
     </footer>
   );

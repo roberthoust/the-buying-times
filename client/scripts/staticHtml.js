@@ -28,7 +28,7 @@ export function pageHtml(template, route, { html, helmet }) {
   const head = [helmet.title, helmet.meta, helmet.link, helmet.script].map((part) => part.toString()).join('\n    ');
   const page = bare(template)
     .replace('</head>', () => `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root" data-page="${route}">${html}</div>`);
   const refused = jsonLdTypes(page).filter((t) => REFUSED_TYPES.test(t));
   if (refused.length) throw new Error(`${route} has structured data search engines refuse: ${refused.join(', ')}`);
   return page;

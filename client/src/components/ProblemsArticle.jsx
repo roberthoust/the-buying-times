@@ -4,6 +4,7 @@ import CheckPriceButton from './CheckPriceButton';
 import { AffiliateDisclosure, TransparencyNote } from './Notices';
 import { EXPERTS_SAW, citedProblemSources } from '../lib/problemRefs';
 import { formatDate } from '../lib/verdicts';
+import { photo } from '../lib/photo';
 import styles from './ProblemsArticle.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -67,7 +68,7 @@ export default function ProblemsArticle({ p, v, related = null }) {
         <h2 id="bottom-line">Bottom line</h2>
         <p>{p.bottomLine}</p>
         <div className={styles.product}>
-          {v.image && <img src={v.image} alt={v.imageAlt || v.productName} loading="lazy" width="120" height="90" />}
+          {v.image && <img alt={v.imageAlt || v.productName} loading="lazy" width="120" height="90" {...photo(v.image, '120px')} />}
           <div className={styles.productText}>
             <Link to={`/reviews/${v.slug}`} className={styles.productName}>{v.productName}: read the full verdict</Link>
             <div className={styles.score}>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ScoreBadge, { VerdictLabel } from './ScoreBadge';
 import CheckPriceButton from './CheckPriceButton';
+import { photo } from '../lib/photo';
 import styles from './VerdictCard.module.css';
 
 export default function VerdictCard({ v }) {
@@ -9,7 +10,7 @@ export default function VerdictCard({ v }) {
     <article className={styles.card}>
       <Link to={`/reviews/${v.slug}`} className={styles.link}>
         <div className={styles.imageWrap}>
-          <img src={v.image} alt={v.imageAlt || v.productName} loading="lazy" width="400" height="300" />
+          <img alt={v.imageAlt || v.productName} loading="lazy" width="400" height="300" {...photo(v.image, '240px')} />
         </div>
         <div className={styles.body}>
           <div className={styles.top}>

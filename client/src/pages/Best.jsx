@@ -17,6 +17,7 @@ import { RankingNote, UseSources } from '../components/UseRanking';
 import BestUse from './BestUse';
 import { getBestUsePage, getUseSection, sectionsFor } from '../lib/bestUsePages';
 import { numberUseSources } from '../lib/bestUse';
+import { photo } from '../lib/photo';
 import styles from './Best.module.css';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -103,7 +104,7 @@ export default function Best() {
           <li key={v.slug} id={v.slug} className={styles.item}>
             <div className={styles.media}>
               <span className={styles.rank} aria-hidden="true">{i + 1}</span>
-              {v.image && <img src={v.image} alt={v.imageAlt || v.productName} loading={i ? 'lazy' : 'eager'} width="400" height="300" />}
+              {v.image && <img alt={v.imageAlt || v.productName} loading={i ? 'lazy' : 'eager'} width="400" height="300" {...photo(v.image, '240px')} />}
             </div>
             <div className={styles.body}>
               <h2 className={styles.name}><Link to={`/reviews/${v.slug}`}>{v.productName}</Link></h2>
