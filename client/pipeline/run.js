@@ -17,10 +17,11 @@ import { checkScores, scoreCheckIssues } from './steps/scorecheck.js';
 import { autoFix } from './review.js';
 import { settleChecks } from './autofix.js';
 import { verdictProblems } from '../src/lib/verdictSchema.js';
-import { MIN_EXPERTS, MIN_OWNER_OPINIONS, reliabilityDeduction } from '../src/lib/score.js';
+import { BUY_NEEDS, MIN_EXPERTS, MIN_OWNER_OPINIONS, reliabilityDeduction } from '../src/lib/score.js';
 import { categoryOf } from '../src/lib/site.js';
 import { gateFor } from './gate.js';
 import { findRecalls } from './recalls.js';
+import { readDataFolder } from './siteData.js';
 import { fetchOfficialImage, hasLocalImage } from './image.js';
 
 export { gateFor };
@@ -128,21 +129,27 @@ async function run(product, { client, ai, costLog, saved, fetchImpl = fetch, now
   // daily quota is used up the run stops here, before research spends money.
   const leftOut = []; // owner videos not used, and why
   const videos = process.env.YOUTUBE_API_KEY ? await findOwnerVideos(product.name, { fetchImpl, asin: product.asin, leftOut }) : null;
+  const live = (await readDataFolder('verdicts')).find((v) => (product.slug && v.slug === product.slug) || (product.asin && v.amazon?.asin === product.asin));
+  const knownReviews = (live?.sources || []).filter((x) => x.type === 'expert').map((x) => x.url);
   const [research, gathered] = await Promise.all([
-    saved.step('research', () => runResearch(product, { costLog, client, fetchImpl })),
+    saved.step('research', () => runResearch(product, { costLog, client, fetchImpl, knownReviews })),
     saved.step('owners', () => gatherOwnerData(product, { costLog, fetchImpl, ai, videos })),
   ]);
   const extraNotes = [];
+  // Too few reviews for a Buy, or all from one company: one more search, away
+  // from the sites already found.
   const publisher = onlyPublisher(research.expertReviews);
-  if (publisher && research.expertReviews.length >= MIN_EXPERTS - 1) {
-    log(`Every expert review so far is from ${publisher}; looking for another publisher...`);
-    const more = await saved.step('second-publisher', () => runResearch(product, { costLog, client, fetchImpl, avoidSites: sitesOf(publisher) }));
-    const known = new Set(research.expertReviews.map((r) => r.url));
-    const found = more.expertReviews.filter((r) => !known.has(r.url) && publisherOf(r.url) !== publisher).slice(0, 2);
+  if (publisher || research.expertReviews.length < BUY_NEEDS.experts) {
+    const have = [...new Set(research.expertReviews.flatMap((r) => sitesOf(publisherOf(r.url))))];
+    log(`${research.expertReviews.length} expert reviews so far${publisher ? `, all from ${publisher}` : ''}; looking for more...`);
+    const more = await saved.step('more-experts', () => runResearch(product, { costLog, client, fetchImpl, avoidSites: have }));
+    const taken = new Set(research.expertReviews.map((r) => publisherOf(r.url)));
+    const found = more.expertReviews.filter((r) => !taken.has(publisherOf(r.url))).slice(0, 3);
     research.expertReviews.push(...found);
     research.droppedByRobots.push(...more.droppedByRobots);
-    if (!found.length) extraNotes.push(`All expert reviews are from one company (${publisher}); no other publisher’s review was found.`);
   }
+  const stillOne = onlyPublisher(research.expertReviews);
+  if (stillOne) extraNotes.push(`All expert reviews are from one company (${stillOne}); no other publisher’s review was found.`);
   if (research.expertReviews.length < MIN_EXPERTS) {
     throw new NotEnoughSources(
       `Only ${research.expertReviews.length} expert reviews found (need ${MIN_EXPERTS}). Stopped before writing to save money.`,

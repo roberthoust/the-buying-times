@@ -209,7 +209,7 @@ export function fairOrder(comments) {
 // comments and returns their classes. Each person counts once, and each video
 // for at most `perVideo` owners. Comments never read are not in the result.
 export async function sampleOwners(comments, classify, { wanted = LIMITS.ownersWanted, most = LIMITS.commentsRead, perVideo = LIMITS.ownersPerVideo, round = 300 } = {}) {
-  let left = fairOrder(comments);
+  let left = fairOrder([...new Map(comments.map((c) => [c.id, c])).values()]);
   const classes = [];
   const people = new Set();
   const perVideoCount = new Map();

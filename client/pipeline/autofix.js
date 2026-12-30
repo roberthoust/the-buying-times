@@ -2,6 +2,8 @@
 // draft never requires reading a review:
 // - A wrong or overstated sentence (or spec row) is corrected when a second,
 //   independent check re-reads the sources and agrees: "Auto-fixed".
+// - Errors come first: when an error and a warning are about the same line, the
+//   error's correction is used.
 // - Anything that still can't be confirmed (paywalled or unreadable page,
 //   unclear source) is removed: "Removed: couldn't confirm".
 // - If that would empty a required section, or leave fewer than 3 expert
@@ -23,6 +25,9 @@ const setField = (v, f, text) => {
 };
 const isScore = (i) => /^Expert score for /.test(i.claim || '');
 const open = (i) => i.severity === 'error' && !isScore(i);
+// A warning (an overstatement, a vague line) is corrected the same way when
+// the fact-check wrote a fix, but never removed: it stays as a note.
+const fixable = (i) => !isScore(i) && !i.autoFixed && !i.removed && Boolean(String(i.fix?.text || '').trim());
 const firstSentence = (t = '') => (String(t).match(/^.*?[.!?](\s|$)/)?.[0] || String(t)).trim();
 
 // Required: something in each of these, and at least MIN_EXPERTS expert reviews cited.
@@ -32,8 +37,9 @@ export function fixCandidates(verdict, issues = []) {
   const ids = new Set((verdict.sources || []).map((s) => s.id));
   const seen = new Set();
   const out = [];
-  issues.forEach((i, index) => {
-    if (!open(i) || !i.fix || !String(i.fix.text || '').trim()) return;
+  const order = issues.map((i, index) => [i, index]).sort(([a], [b]) => Number(b.severity === 'error') - Number(a.severity === 'error'));
+  order.forEach(([i, index]) => {
+    if (!fixable(i)) return;
     const field = textField(i.where);
     const path = field ? null : itemPath(i.where);
     const key = field || path;
